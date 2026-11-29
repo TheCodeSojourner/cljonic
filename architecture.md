@@ -820,6 +820,22 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | component_boundary(x) → keep_operation_specific_arity_and_overflow_rules_in_requirements_and_specs)
   | traces_to(REQ-NUM-015A–REQ-NUM-015L ∧ REQ-NUM-017 ∧ REQ-FN-002N)
 
+λ S2_compare_function_contract(x). compare(lhs, rhs) → return(SignOnlyResult)
+  | admit(exactly_two_operands)
+  | mechanism(x) → classify(scalar ∨ sequential ∨ string ∨ variant)
+  | scalar(x) → require(TotalOrder ∧ TotallyOrdered) ∧ compare_in_lossless_common_domain
+  | boolean(x) → admit(bool,bool) ∧ false_before_true
+  | character(x) → admit(plain_char, plain_char) ∧ compare_plain_char_unsigned_byte_codes
+  | integral(x) → admit(SafeImplicitConversionPair) ∧ reject(mixed_integer_float ∨ boolean_integer ∨ character_integer ∨ incompatible_sign)
+  | enumeration(x) → admit(same_scoped_enum_type) ∧ compare_underlying_values_without_public_integral_conversion
+  | sequential(x) → lexicographic(Vector ∨ Queue ∨ String ∨ supported_producers) ∧ observe_at_most(CollectionMaximumElementCount)
+  | string(x) → permit(String,String) ∨ (String,plain_char_sequence) ∨ (plain_char_sequence,String) ∧ compare_plain_char_unsigned_byte_codes
+  | variant(x) → admit(same_variant_type) ∧ require_every_alternative(TotallyOrdered) ∧ apply_established_alternative_strict_policy
+  | reject(Map ∨ Set ∨ MapEntry ∨ raw_float ∨ pointer ∨ standard_container_or_range ∨ std_variant ∨ unsupported_wrapper)
+  | operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ never_throw ∧ never_materialize
+  | responsibility(x) → return_sign_only ∧ do_not_create_public_preflight ∧ caller_may_not_depend_on_magnitude
+  | traces_to(REQ-NUM-015M ∧ REQ-NUM-017)
+
 λ S2_disj_function_contract(x). disj(set, values...) → admit(CljonicSet(set) ∧ ∀ value: SafeImplicitConversion(Set::value_type, value))
   | arity(values) = 0 → return(unchanged_copy(set))
   | arity(values) > 0 → fold(left_to_right, Set::disj, set, values)
