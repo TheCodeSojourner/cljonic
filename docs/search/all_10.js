@@ -56,6 +56,7 @@ var searchData=
   ['result_53',['Result',['../structcljonic_1_1core_1_1conversion__detail_1_1_result.html',1,'cljonic::core::conversion_detail']]],
   ['result_5for_5ffallback_54',['result_or_fallback',['../namespacecljonic_1_1core_1_1arithmetic__detail.html#a5eef6bd0dd48d2ae806defd6b8ca2b79',1,'cljonic::core::arithmetic_detail']]],
   ['result_5ft_55',['result_t',['../namespacecljonic_1_1core_1_1arithmetic__detail.html#a2ae1748a7169101bdc59ec78fdb06565',1,'cljonic::core::arithmetic_detail']]],
-  ['rules_56',['Check the operation&apos;s own rules',['../implicit-conversions.html#conversion-operation',1,'']]],
-  ['runtime_5ffailure_57',['runtime_failure',['../namespacecljonic_1_1core_1_1conversion__detail.html#a12a7ea20ecf8047be5d7a513eebdd89b',1,'cljonic::core::conversion_detail']]]
+  ['rhs_5ftype_56',['rhs_type',['../structcljonic_1_1concepts__detail_1_1compare__common__type.html#a5ef03c1a23c31301166b38934f1ca04b',1,'cljonic::concepts_detail::compare_common_type']]],
+  ['rules_57',['Check the operation&apos;s own rules',['../implicit-conversions.html#conversion-operation',1,'']]],
+  ['runtime_5ffailure_58',['runtime_failure',['../namespacecljonic_1_1core_1_1conversion__detail.html#a12a7ea20ecf8047be5d7a513eebdd89b',1,'cljonic::core::conversion_detail']]]
 ];

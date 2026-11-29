@@ -6,6 +6,7 @@ var searchData=
   ['integerarithmeticpack_3',['IntegerArithmeticPack',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_integer_arithmetic_pack.html',1,'cljonic::core::arithmetic_detail']]],
   ['integerarithmeticpair_4',['IntegerArithmeticPair',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_integer_arithmetic_pair.html',1,'cljonic::core::arithmetic_detail']]],
   ['integerindextype_5',['IntegerIndexType',['../conceptcljonic_1_1concepts__detail_1_1_integer_index_type.html',1,'cljonic::concepts_detail']]],
-  ['iterateclassargument_6',['IterateClassArgument',['../conceptcljonic_1_1concepts__detail_1_1_iterate_class_argument.html',1,'cljonic::concepts_detail']]],
-  ['iteratestep_7',['IterateStep',['../conceptcljonic_1_1concepts_1_1_iterate_step.html',1,'cljonic::concepts']]]
+  ['integralpair_6',['IntegralPair',['../conceptcljonic_1_1concepts__detail_1_1_integral_pair.html',1,'cljonic::concepts_detail']]],
+  ['iterateclassargument_7',['IterateClassArgument',['../conceptcljonic_1_1concepts__detail_1_1_iterate_class_argument.html',1,'cljonic::concepts_detail']]],
+  ['iteratestep_8',['IterateStep',['../conceptcljonic_1_1concepts_1_1_iterate_step.html',1,'cljonic::concepts']]]
 ];

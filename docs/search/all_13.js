@@ -8,5 +8,6 @@ var searchData=
   ['unsigned_5ft_5',['unsigned_t',['../namespacecljonic_1_1core_1_1arithmetic__detail.html#a731672ee001c104d5d9f3afb0b60ae7a',1,'cljonic::core::arithmetic_detail']]],
   ['unsigned_5fvalue_5ffits_5fchar_6',['unsigned_value_fits_char',['../namespacecljonic_1_1concepts__detail.html#a1fb29103b68deec639740ad527003d69',1,'cljonic::concepts_detail']]],
   ['unsupported_5fsigned_5fzero_7',['unsupported_signed_zero',['../namespacecljonic_1_1core.html#acbc01f7d5beec88712c8a83855efae0eade8bcec8be2a85e971d762ba3743f003',1,'cljonic::core']]],
-  ['upper_8',['upper',['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_bracket.html#ab1ec5fdff7194cf9a24bcd9a0ab01fc8',1,'cljonic::core::conversion_detail::FloatingBracket::upper'],['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_neighbors.html#a8b25d6c65bce40d7fca908a144899e96',1,'cljonic::core::conversion_detail::FloatingNeighbors::upper']]]
+  ['upper_8',['upper',['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_bracket.html#ab1ec5fdff7194cf9a24bcd9a0ab01fc8',1,'cljonic::core::conversion_detail::FloatingBracket::upper'],['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_neighbors.html#a8b25d6c65bce40d7fca908a144899e96',1,'cljonic::core::conversion_detail::FloatingNeighbors::upper']]],
+  ['userdefinedorderedpair_9',['UserDefinedOrderedPair',['../conceptcljonic_1_1concepts__detail_1_1_user_defined_ordered_pair.html',1,'cljonic::concepts_detail']]]
 ];
