@@ -1,5 +1,39 @@
 ## Current Session State
 
+- last_session_id: fed6e100-efe0-41e9-9a8a-50c41a6c357b
+- current_timestamp: 2026-11-28T17:21:04-07:00
+- session_complete: true
+- recover: Completed the Clojure-compatible `compare(x, y)` free-function API across requirements, vocabulary, architecture, Allium, implementation, tests, compile-failure diagnostics, no-heap probes, coverage, traceability, and Doxygen examples. The API uses sign-only results and admits scalar, collection, producer, String, and Variant domains. Direct `char` and cross-family `char` sequences compare by unsigned plain-character byte codes. String-to-Vector and collection-to-producer cases are active in the implementation and Doxygen example. The Doxygen example uses named `auto` values and ordinary runtime-derived inputs, with no `volatile`.
+- task: Complete and refine the Clojure-compatible `compare(x, y)` API.
+- questions:
+  - No unresolved Compare contract, implementation, diagnostic, traceability, no-heap, coverage, or Doxygen example question remains.
+  - HTML regeneration remains human-owned and deferred.
+  - Git staging and commits outside `mementum/` remain human-owned.
+- decisions:
+  - Added binding `REQ-NUM-015M` and the Compare vocabulary/architecture/Allium propagation.
+  - Allowed String cross-family comparison with plain-`char` sequences; direct `char` and cross-family `char` operands compare by unsigned plain-character byte codes.
+  - Map, Set, MapEntry, raw floating-point, pointers, signed/unsigned `char` aliases, standard-library containers/ranges/views, wrappers, and `std::variant` remain rejected.
+  - Added focused modular/single-header tests, compile-failure cases, no-heap probes, a 100% Compare coverage case, and runnable Doxygen evidence.
+  - Added 68 assertions in each modular and single-header Compare test binary.
+  - Removed unnecessary `<concepts>` from `cljonic-comp.hpp`; `<utility>` remains needed for `std::forward` there.
+- next:
+  1. Human reviews the Compare API and worktree.
+  2. Human stages and commits the implementation and generated amalgamation when ready.
+  3. Human regenerates and reviews HTML docs at a later Git gate.
+- validation:
+  - Requirements structure: PASS, 382 clauses.
+  - Vocabulary structure: PASS, 225 terms.
+  - Allium check/analyse: PASS.
+  - Exact focused trace: PASS, 22 obligations and 22 traces.
+  - Authoritative traceability: PASS.
+  - Compare modular/single-header tests: PASS, 68 assertions in each binary.
+  - Compare compile-failure diagnostics: PASS.
+  - `make no-heap`: PASS in modular and single-header probes.
+  - Compare focused coverage: PASS, 100%.
+  - Doxygen examples: PASS, 98 examples compiled and ran.
+  - `make upsert-gate-fast`: PASS.
+  - Gybis check, refine, and weed fixed-point passes: PASS with no unresolved decisions.
+
 - last_session_id: 4cce5d37-bb86-4cdc-a0f3-0c61bf5404fb
 - current_timestamp: 2026-11-27T19:11:16-07:00
 - session_complete: true
