@@ -2,7 +2,6 @@
 
 #include <cljonic-concepts.hpp>
 
-#include <concepts>
 #include <functional>
 #include <tuple>
 #include <type_traits>
