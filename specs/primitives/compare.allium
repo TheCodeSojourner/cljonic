@@ -1,0 +1,120 @@
+-- allium: 3
+
+-- Sign-only comparison free function for the governed scalar, sequential,
+-- producer, String, and Variant domains (REQ-NUM-015M).
+-- Maps, Sets, MapEntries, raw floating-point values, pointers, standard
+-- library ranges and wrappers, and unsupported types are rejected at compile
+-- time. Comparison is constexpr, noexcept, non-mutating, and non-allocating,
+-- and never materializes a producer.
+
+entity CompareFunction {
+    accepts_exactly_two_operands: Boolean
+    returns_sign_only: Boolean
+    boolean_false_before_true: Boolean
+    plain_char_compares_unsigned_byte_codes: Boolean
+    integral_pairs_use_lossless_common_domain: Boolean
+    incompatible_integral_and_character_pairs_rejected: Boolean
+    scoped_enumerations_compare_same_type_underlying_values: Boolean
+    user_defined_types_require_stable_equality_and_total_order: Boolean
+    sequential_values_compare_lexicographically: Boolean
+    shorter_sequential_prefix_is_less: Boolean
+    string_cross_family_plain_char_unsigned_byte_codes: Boolean
+    vector_queue_and_producers_cross_compare_by_elements: Boolean
+    map_set_and_map_entry_rejected: Boolean
+    producer_comparison_is_lazy_and_bounded: Boolean
+    finite_exhaustion_is_distinguished_from_observation_limit: Boolean
+    callback_producers_invoke_no_unnecessary_callbacks: Boolean
+    variant_requires_totally_ordered_alternatives: Boolean
+    unsupported_domain_rejected_at_compile_time: Boolean
+    comparison_laws_apply_to_admitted_domain: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    never_materializes_producers: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant CompareAcceptsExactlyTwoOperands {
+        this.accepts_exactly_two_operands = true
+    }
+
+    invariant CompareReturnsSignOnly {
+        this.returns_sign_only = true
+    }
+
+    invariant CompareBooleanFalseBeforeTrue {
+        this.boolean_false_before_true = true
+    }
+
+    invariant ComparePlainCharUnsignedByteCodes {
+        this.plain_char_compares_unsigned_byte_codes = true
+    }
+
+    invariant CompareIntegralLosslessDomain {
+        this.integral_pairs_use_lossless_common_domain = true
+    }
+
+    invariant CompareRejectsIncompatibleScalarPairs {
+        this.incompatible_integral_and_character_pairs_rejected = true
+    }
+
+    invariant CompareScopedEnumerations {
+        this.scoped_enumerations_compare_same_type_underlying_values = true
+    }
+
+    invariant CompareUserDefinedTypes {
+        this.user_defined_types_require_stable_equality_and_total_order = true
+    }
+
+    invariant CompareSequentialLexicographic {
+        this.sequential_values_compare_lexicographically = true
+    }
+
+    invariant CompareShorterSequentialPrefix {
+        this.shorter_sequential_prefix_is_less = true
+    }
+
+    invariant CompareStringCrossFamilyPlainCharCodes {
+        this.string_cross_family_plain_char_unsigned_byte_codes = true
+    }
+
+    invariant CompareCrossFamilySequentialElements {
+        this.vector_queue_and_producers_cross_compare_by_elements = true
+    }
+
+    invariant CompareRejectsMapSetMapEntry {
+        this.map_set_and_map_entry_rejected = true
+    }
+
+    invariant CompareProducerLazyBounded {
+        this.producer_comparison_is_lazy_and_bounded = true
+    }
+
+    invariant CompareFiniteProducerExhaustion {
+        this.finite_exhaustion_is_distinguished_from_observation_limit = true
+    }
+
+    invariant CompareCallbackProducerBoundedCalls {
+        this.callback_producers_invoke_no_unnecessary_callbacks = true
+    }
+
+    invariant CompareVariantAlternatives {
+        this.variant_requires_totally_ordered_alternatives = true
+    }
+
+    invariant CompareUnsupportedDomainRejected {
+        this.unsupported_domain_rejected_at_compile_time = true
+    }
+
+    invariant CompareOrderingLaws {
+        this.comparison_laws_apply_to_admitted_domain = true
+    }
+
+    invariant CompareResourceAndMutationContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.never_materializes_producers = true
+    }
+
+    invariant CompareNoRuntimePreflight {
+        this.no_runtime_preflight = true
+    }
+}
+
+actor CompareFunctionOperator { identified_by: CompareFunction }
