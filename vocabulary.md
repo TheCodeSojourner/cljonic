@@ -193,6 +193,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `comp()` returns a callable that preserves `42`; `comp(inc, inc)(5)` returns `7`; `comp(f, g, h)(x)` invokes `f(g(h(x)))`.
 
+### Compare
+- **Definition:** The canonical sign-only comparison free function `cljonic::core::compare(x, y)`. It accepts exactly two operands and returns a negative integer for less, zero for equivalent, and a positive integer for greater; callers depend only on the sign, not the magnitude. It is `constexpr`, `noexcept`, non-mutating, non-allocating, and never materializes producers. Sequential comparison includes String and permits cross-family comparison with Vector, Queue, or supported producers when String and the partner sequence use plain `char` elements; partner values outside String's character range are compared by their unsigned plain-character byte codes.
+- **Deprecated Synonyms:** comparator, Clojure compare
+- **Related:** FreeFunction, TotalOrder, TotallyOrdered, SafeImplicitConversion, SequentialEquality, Variant
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `compare(false, true)` is negative and `compare(true, false)` is positive; direct and sequential `char` values compare by unsigned plain-character byte codes; `compare(vector(1, 2), range(1, 4))` compares the first differing logical element; `compare(prefix, longer_vector)` is negative after equal corresponding elements.
+
 ### BoundedStorage
 - **Definition:** Storage with a finite, statically knowable bound that does not require dynamic allocation for supported operations.
 - **Deprecated Synonyms:** bounded storage, fixed storage
