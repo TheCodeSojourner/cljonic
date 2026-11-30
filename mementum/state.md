@@ -1,6 +1,30 @@
 ## Current Session State
 
 - last_session_id: current-session
+- current_timestamp: 2026-11-30T12:39:37-07:00
+- session_complete: true
+- recover: Completed the Atom documentation placement correction. Moved the runnable Atom example from the Atom type block to the atom(value) FreeFunction API block, and added cross-references from deref, reset, and swap to that example. Regenerated the single public header and HTML documentation.
+- task: Place the Atom example under the atom(value) FreeFunction API and reference it from the related APIs.
+- questions:
+  - No unresolved documentation placement or generated-HTML reference question remains.
+  - The source/header/HTML product changes remain ready for human review and separate Git execution.
+- decisions:
+  - Made atom(value) the owner of the complete runnable Atom example.
+  - Kept deref, reset, and swap as separate API documentation entries with links to the atom(value) example.
+  - Used the existing Doxygen bare-fence and FreeFunction documentation conventions.
+- next:
+  1. Human reviews the Atom documentation and generated artifacts.
+  2. Commit the product documentation changes separately from this Mementum closeout if desired.
+  3. No further Atom documentation implementation remains.
+- validation:
+  - format-doc-samples PASS twice.
+  - core-cheatsheet-format PASS.
+  - cljonic.hpp regeneration PASS.
+  - docs-examples PASS with 102 compiled examples, including the Atom example.
+  - make docs PASS.
+  - git diff --check PASS.
+
+- last_session_id: current-session
 - current_timestamp: 2026-11-30T11:31:10-07:00
 - session_complete: true
 - recover: Completed the single-threaded Atom API based on the existing requirements and the approved atom(value) construction surface. Added Atom<T>, atom(value), deref, reset, and swap with noexcept and non-allocating behavior; reset and swap replace the complete stored value, and swap invokes once without retry or compare-and-set. Refined the public Doxygen example to use idiomatic Map state, compile-time and runtime cases, mutation-style reset/swap calls, and auto-heavy local syntax.
