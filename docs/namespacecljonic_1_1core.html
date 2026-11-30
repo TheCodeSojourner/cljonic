@@ -331,6 +331,75 @@ requires concepts::CljonicCollection&lt;C&gt;</td></tr>
 <tr class="memitem:afe2dbbfd7c2671abeb4d65d1229ce023" id="r_afe2dbbfd7c2671abeb4d65d1229ce023"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K1, typename V1, typename K2, typename V2, typename... Rest&gt; <br />
 requires concepts::CljonicCollection&lt;C&gt; &amp;&amp; (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#a570dcc6213b05f494ff55d6be1497334">concepts_detail::all_assoc_pairs_admissible_v</a>&lt;C, K1, V1, K2, V2, Rest...&gt;)</td></tr>
 <tr class="memitem:afe2dbbfd7c2671abeb4d65d1229ce023 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#afe2dbbfd7c2671abeb4d65d1229ce023">assoc</a> (const C &amp;collection, const K1 &amp;key1, const V1 &amp;value1, const K2 &amp;key2, const V2 &amp;value2, const Rest &amp;... rest) noexcept -&gt; C</td></tr>
+<tr class="memitem:a042887a043ec682a48a6bad6871bdf95" id="r_a042887a043ec682a48a6bad6871bdf95"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt;</td></tr>
+<tr class="memitem:a042887a043ec682a48a6bad6871bdf95 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a042887a043ec682a48a6bad6871bdf95">atom</a> (T &amp;&amp;value) noexcept -&gt; <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; std::remove_cvref_t&lt; T &gt; &gt;</td></tr>
+<tr class="memitem:aaabfe425665bc5132e78ce6e7009bd74" id="r_aaabfe425665bc5132e78ce6e7009bd74"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt;)</td></tr>
+<tr class="memitem:aaabfe425665bc5132e78ce6e7009bd74 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaabfe425665bc5132e78ce6e7009bd74">atom</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:ace5d0c0bc5704afd75b1338650fb5825" id="r_ace5d0c0bc5704afd75b1338650fb5825"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</td></tr>
+<tr class="memitem:ace5d0c0bc5704afd75b1338650fb5825 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ace5d0c0bc5704afd75b1338650fb5825">atom</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f" id="r_aeaba11d8d5255e22f05669d0c583607f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a> (const <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom) noexcept -&gt; T</td></tr>
+<tr class="memitem:a3a5bbceafcd52af7c5efded22b77bfdd" id="r_a3a5bbceafcd52af7c5efded22b77bfdd"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value || sizeof...(Args) != 0U)</td></tr>
+<tr class="memitem:a3a5bbceafcd52af7c5efded22b77bfdd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3a5bbceafcd52af7c5efded22b77bfdd">deref</a> (const Arg &amp;arg, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2d4778af2b54d8d15be41be193c37634" id="r_a2d4778af2b54d8d15be41be193c37634"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a2d4778af2b54d8d15be41be193c37634 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2d4778af2b54d8d15be41be193c37634">deref</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a7a062ccad2140293ef43c17678e16b01" id="r_a7a062ccad2140293ef43c17678e16b01"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Replacement&gt; <br />
+requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;</td></tr>
+<tr class="memitem:a7a062ccad2140293ef43c17678e16b01 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7a062ccad2140293ef43c17678e16b01">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, Replacement &amp;&amp;replacement) noexcept -&gt; T</td></tr>
+<tr class="memitem:a64de6aa9ee6ae8c14600501b58cd8753" id="r_a64de6aa9ee6ae8c14600501b58cd8753"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Replacement&gt; <br />
+requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;</td></tr>
+<tr class="memitem:a64de6aa9ee6ae8c14600501b58cd8753 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a64de6aa9ee6ae8c14600501b58cd8753">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, Replacement &amp;&amp;replacement) noexcept -&gt; T</td></tr>
+<tr class="memitem:a3dd23726d695238cbeca3b370e36cc04" id="r_a3dd23726d695238cbeca3b370e36cc04"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Replacement&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;)</td></tr>
+<tr class="memitem:a3dd23726d695238cbeca3b370e36cc04 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3dd23726d695238cbeca3b370e36cc04">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, const Replacement &amp;replacement) noexcept -&gt; void</td></tr>
+<tr class="memitem:a8bc12cef2acfc00581f2ee932c63f9c2" id="r_a8bc12cef2acfc00581f2ee932c63f9c2"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Replacement&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;)</td></tr>
+<tr class="memitem:a8bc12cef2acfc00581f2ee932c63f9c2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8bc12cef2acfc00581f2ee932c63f9c2">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, const Replacement &amp;replacement) noexcept -&gt; void</td></tr>
+<tr class="memitem:ab480a429adf7449e87bdb3956510d93e" id="r_ab480a429adf7449e87bdb3956510d93e"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</td></tr>
+<tr class="memitem:ab480a429adf7449e87bdb3956510d93e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab480a429adf7449e87bdb3956510d93e">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:af919262a3459179b22480ce00fc833c5" id="r_af919262a3459179b22480ce00fc833c5"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</td></tr>
+<tr class="memitem:af919262a3459179b22480ce00fc833c5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af919262a3459179b22480ce00fc833c5">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ab6038f41fd5f5e47c5e93b834fb9a151" id="r_ab6038f41fd5f5e47c5e93b834fb9a151"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value)</td></tr>
+<tr class="memitem:ab6038f41fd5f5e47c5e93b834fb9a151 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab6038f41fd5f5e47c5e93b834fb9a151">reset</a> (const Arg &amp;arg, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a00b9c278b22ff04b583a753118babdc5" id="r_a00b9c278b22ff04b583a753118babdc5"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a00b9c278b22ff04b583a753118babdc5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a00b9c278b22ff04b583a753118babdc5">reset</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2fce2a86795722ba4fb12f0d493b1359" id="r_a2fce2a86795722ba4fb12f0d493b1359"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Update&gt; <br />
+requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; &amp;&amp;<br class="typebreak" />
+ concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;</td></tr>
+<tr class="memitem:a2fce2a86795722ba4fb12f0d493b1359 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2fce2a86795722ba4fb12f0d493b1359">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, const Update &amp;update) noexcept -&gt; T</td></tr>
+<tr class="memitem:aa6cbcbca35c1097544266c11d4800d71" id="r_aa6cbcbca35c1097544266c11d4800d71"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Update&gt; <br />
+requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; &amp;&amp;<br class="typebreak" />
+ concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;</td></tr>
+<tr class="memitem:aa6cbcbca35c1097544266c11d4800d71 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa6cbcbca35c1097544266c11d4800d71">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, const Update &amp;update) noexcept -&gt; T</td></tr>
+<tr class="memitem:a1ac7bdf7a5ee1504a04fa48e3c151961" id="r_a1ac7bdf7a5ee1504a04fa48e3c151961"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Update&gt; <br />
+requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; ||<br class="typebreak" />
+ !concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;)</td></tr>
+<tr class="memitem:a1ac7bdf7a5ee1504a04fa48e3c151961 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1ac7bdf7a5ee1504a04fa48e3c151961">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, const Update &amp;update) noexcept -&gt; void</td></tr>
+<tr class="memitem:a15202a07da9706b3a4b2fad21b941387" id="r_a15202a07da9706b3a4b2fad21b941387"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Update&gt; <br />
+requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; ||<br class="typebreak" />
+ !concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;)</td></tr>
+<tr class="memitem:a15202a07da9706b3a4b2fad21b941387 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a15202a07da9706b3a4b2fad21b941387">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, const Update &amp;update) noexcept -&gt; void</td></tr>
+<tr class="memitem:acae0dd559799a65b6c09b0a63e984f86" id="r_acae0dd559799a65b6c09b0a63e984f86"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</td></tr>
+<tr class="memitem:acae0dd559799a65b6c09b0a63e984f86 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acae0dd559799a65b6c09b0a63e984f86">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:afd86586b731436a21702c84d10a6ed77" id="r_afd86586b731436a21702c84d10a6ed77"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</td></tr>
+<tr class="memitem:afd86586b731436a21702c84d10a6ed77 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#afd86586b731436a21702c84d10a6ed77">swap</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;atom, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2ce24b2b4e6c121a9f153f4e9d7e705c" id="r_a2ce24b2b4e6c121a9f153f4e9d7e705c"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value)</td></tr>
+<tr class="memitem:a2ce24b2b4e6c121a9f153f4e9d7e705c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2ce24b2b4e6c121a9f153f4e9d7e705c">swap</a> (const Arg &amp;arg, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ae32439b4097dd92946d5f29f49683063" id="r_ae32439b4097dd92946d5f29f49683063"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:ae32439b4097dd92946d5f29f49683063 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae32439b4097dd92946d5f29f49683063">swap</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:ad562923393f45db39de09a156daad07d" id="r_ad562923393f45db39de09a156daad07d"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
 requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</td></tr>
 <tr class="memitem:ad562923393f45db39de09a156daad07d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad562923393f45db39de09a156daad07d">butlast</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
@@ -1743,6 +1812,97 @@ template&lt;typename C, typename P, typename V&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-assoc-in_8hpp_source.html#l00282">282</a> of file <a class="el" href="cljonic-assoc-in_8hpp_source.html">cljonic-assoc-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ace5d0c0bc5704afd75b1338650fb5825" name="ace5d0c0bc5704afd75b1338650fb5825"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace5d0c0bc5704afd75b1338650fb5825">&#9670;&#160;</a></span>atom() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::atom </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aaabfe425665bc5132e78ce6e7009bd74" name="aaabfe425665bc5132e78ce6e7009bd74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaabfe425665bc5132e78ce6e7009bd74">&#9670;&#160;</a></span>atom() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::atom </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00121">121</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a042887a043ec682a48a6bad6871bdf95" name="a042887a043ec682a48a6bad6871bdf95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a042887a043ec682a48a6bad6871bdf95">&#9670;&#160;</a></span>atom() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::atom </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; std::remove_cvref_t&lt; T &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="AtomFactory"></a>Constructs an <a class="el" href="classcljonic_1_1_atom.html#Atom" title="Atom">Atom</a> containing exactly one initial value. </p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00114">114</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -5848,6 +6008,100 @@ requires concepts_detail::DedupeSourceArguments&lt;std::remove_cvref_t&lt;Source
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-dedupe_8hpp_source.html#l00254">254</a> of file <a class="el" href="cljonic-dedupe_8hpp_source.html">cljonic-dedupe.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3a5bbceafcd52af7c5efded22b77bfdd" name="a3a5bbceafcd52af7c5efded22b77bfdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a5bbceafcd52af7c5efded22b77bfdd">&#9670;&#160;</a></span>deref() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value || sizeof...(Args) != 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::deref </td>
+          <td>(</td>
+          <td class="paramtype">const Arg &amp;</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00142">142</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2d4778af2b54d8d15be41be193c37634" name="a2d4778af2b54d8d15be41be193c37634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d4778af2b54d8d15be41be193c37634">&#9670;&#160;</a></span>deref() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::deref </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00148">148</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aeaba11d8d5255e22f05669d0c583607f" name="aeaba11d8d5255e22f05669d0c583607f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaba11d8d5255e22f05669d0c583607f">&#9670;&#160;</a></span>deref() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::deref </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span></td><td>)</td>
+          <td> -&gt; T</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Deref"></a>Reads the current value of an <a class="el" href="classcljonic_1_1_atom.html#Atom" title="Atom">Atom</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00136">136</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -11506,6 +11760,275 @@ requires concepts::RepeatedlyStep&lt;T, std::decay_t&lt;Step&gt;&gt;</div>
 
 </div>
 </div>
+<a id="af919262a3459179b22480ce00fc833c5" name="af919262a3459179b22480ce00fc833c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af919262a3459179b22480ce00fc833c5">&#9670;&#160;</a></span>reset() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00193">193</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8bc12cef2acfc00581f2ee932c63f9c2" name="a8bc12cef2acfc00581f2ee932c63f9c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bc12cef2acfc00581f2ee932c63f9c2">&#9670;&#160;</a></span>reset() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Replacement&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Replacement &amp;</td>          <td class="paramname"><span class="paramname"><em>replacement</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00178">178</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a64de6aa9ee6ae8c14600501b58cd8753" name="a64de6aa9ee6ae8c14600501b58cd8753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64de6aa9ee6ae8c14600501b58cd8753">&#9670;&#160;</a></span>reset() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Replacement&gt; <br />
+requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Replacement &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>replacement</em></span>&#160;) -&gt; T</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00165">165</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab480a429adf7449e87bdb3956510d93e" name="ab480a429adf7449e87bdb3956510d93e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab480a429adf7449e87bdb3956510d93e">&#9670;&#160;</a></span>reset() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00186">186</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3dd23726d695238cbeca3b370e36cc04" name="a3dd23726d695238cbeca3b370e36cc04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dd23726d695238cbeca3b370e36cc04">&#9670;&#160;</a></span>reset() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Replacement&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Replacement &amp;</td>          <td class="paramname"><span class="paramname"><em>replacement</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00171">171</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7a062ccad2140293ef43c17678e16b01" name="a7a062ccad2140293ef43c17678e16b01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a062ccad2140293ef43c17678e16b01">&#9670;&#160;</a></span>reset() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Replacement&gt; <br />
+requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Replacement &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>replacement</em></span>&#160;) -&gt; T</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Reset"></a>Replaces the current value of an <a class="el" href="classcljonic_1_1_atom.html#Atom" title="Atom">Atom</a> and returns the replacement value. </p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00157">157</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab6038f41fd5f5e47c5e93b834fb9a151" name="ab6038f41fd5f5e47c5e93b834fb9a151"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6038f41fd5f5e47c5e93b834fb9a151">&#9670;&#160;</a></span>reset() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype">const Arg &amp;</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00200">200</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a00b9c278b22ff04b583a753118babdc5" name="a00b9c278b22ff04b583a753118babdc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00b9c278b22ff04b583a753118babdc5">&#9670;&#160;</a></span>reset() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::reset </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00207">207</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a623592cd16fa02d7867097fd6efdc837" name="a623592cd16fa02d7867097fd6efdc837"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a623592cd16fa02d7867097fd6efdc837">&#9670;&#160;</a></span>rest() <span class="overload">[1/2]</span></h2>
 
@@ -12034,6 +12557,279 @@ requires arithmetic_detail::SupportedInteger&lt;T&gt; || arithmetic_detail::Supp
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab3c2fbb22b4b8885529f98c94179d06b"><div class="ttname"><a href="#ab3c2fbb22b4b8885529f98c94179d06b">cljonic::core::sub</a></div><div class="ttdeci">constexpr auto sub(T value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00735">cljonic-arithmetic.hpp:735</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-arithmetic_8hpp_source.html#l00735">735</a> of file <a class="el" href="cljonic-arithmetic_8hpp_source.html">cljonic-arithmetic.hpp</a>.</p>
+
+</div>
+</div>
+<a id="afd86586b731436a21702c84d10a6ed77" name="afd86586b731436a21702c84d10a6ed77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd86586b731436a21702c84d10a6ed77">&#9670;&#160;</a></span>swap() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00257">257</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa6cbcbca35c1097544266c11d4800d71" name="aa6cbcbca35c1097544266c11d4800d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6cbcbca35c1097544266c11d4800d71">&#9670;&#160;</a></span>swap() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Update&gt; <br />
+requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; &amp;&amp;<br class="typebreak" />
+ concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Update &amp;</td>          <td class="paramname"><span class="paramname"><em>update</em></span>&#160;) -&gt; T</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00227">227</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a15202a07da9706b3a4b2fad21b941387" name="a15202a07da9706b3a4b2fad21b941387"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15202a07da9706b3a4b2fad21b941387">&#9670;&#160;</a></span>swap() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Update&gt; <br />
+requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; ||<br class="typebreak" />
+ !concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Update &amp;</td>          <td class="paramname"><span class="paramname"><em>update</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00243">243</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acae0dd559799a65b6c09b0a63e984f86" name="acae0dd559799a65b6c09b0a63e984f86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acae0dd559799a65b6c09b0a63e984f86">&#9670;&#160;</a></span>swap() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename... Args&gt; <br />
+requires (sizeof...(Args) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00251">251</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2fce2a86795722ba4fb12f0d493b1359" name="a2fce2a86795722ba4fb12f0d493b1359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fce2a86795722ba4fb12f0d493b1359">&#9670;&#160;</a></span>swap() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Update&gt; <br />
+requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; &amp;&amp;<br class="typebreak" />
+ concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Update &amp;</td>          <td class="paramname"><span class="paramname"><em>update</em></span>&#160;) -&gt; T</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Swap"></a>Invokes an update exactly once with the current <a class="el" href="classcljonic_1_1_atom.html">Atom</a> value and stores its result. </p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00218">218</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1ac7bdf7a5ee1504a04fa48e3c151961" name="a1ac7bdf7a5ee1504a04fa48e3c151961"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ac7bdf7a5ee1504a04fa48e3c151961">&#9670;&#160;</a></span>swap() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Update&gt; <br />
+requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_nothrow_invocable_v&lt;const Update&amp;, const T&amp;&gt; ||<br class="typebreak" />
+ !concepts::NothrowElementConstruction&lt;T, std::invoke_result_t&lt;const Update&amp;, const T&amp;&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Update &amp;</td>          <td class="paramname"><span class="paramname"><em>update</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00234">234</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2ce24b2b4e6c121a9f153f4e9d7e705c" name="a2ce24b2b4e6c121a9f153f4e9d7e705c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ce24b2b4e6c121a9f153f4e9d7e705c">&#9670;&#160;</a></span>swap() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Arg, typename... Args&gt; <br />
+requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype">const Arg &amp;</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae32439b4097dd92946d5f29f49683063" name="ae32439b4097dd92946d5f29f49683063"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae32439b4097dd92946d5f29f49683063">&#9670;&#160;</a></span>swap() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::swap </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00270">270</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
