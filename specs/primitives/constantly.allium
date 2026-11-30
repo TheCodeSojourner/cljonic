@@ -1,0 +1,76 @@
+-- allium: 3
+
+entity Constantly {
+    accepts_exactly_one_value: Boolean
+    captures_value_by_copy: Boolean
+    ignores_invocation_arguments: Boolean
+    returns_copied_value: Boolean
+    supports_compile_time_evaluation: Boolean
+    is_nothrow_for_nothrow_copy: Boolean
+    is_non_mutating: Boolean
+    is_non_allocating: Boolean
+    has_no_rtti: Boolean
+    has_no_exceptions: Boolean
+    uses_single_threaded_execution: Boolean
+    is_referentially_transparent: Boolean
+    rejects_zero_and_multiple_values: Boolean
+    rejects_throwing_copy_values: Boolean
+
+    invariant ConstantlyAcceptsExactlyOneValue {
+        this.accepts_exactly_one_value = true
+    }
+
+    invariant ConstantlyCapturesValueByCopy {
+        this.captures_value_by_copy = true
+    }
+
+    invariant ConstantlyIgnoresInvocationArguments {
+        this.ignores_invocation_arguments = true
+    }
+
+    invariant ConstantlyReturnsCopiedValue {
+        this.returns_copied_value = true
+    }
+
+    invariant ConstantlySupportsCompileTimeEvaluation {
+        this.supports_compile_time_evaluation = true
+    }
+
+    invariant ConstantlyIsNothrowForNothrowCopy {
+        this.is_nothrow_for_nothrow_copy = true
+    }
+
+    invariant ConstantlyIsNonMutating {
+        this.is_non_mutating = true
+    }
+
+    invariant ConstantlyIsNonAllocating {
+        this.is_non_allocating = true
+    }
+
+    invariant ConstantlyHasNoRtti {
+        this.has_no_rtti = true
+    }
+
+    invariant ConstantlyHasNoExceptions {
+        this.has_no_exceptions = true
+    }
+
+    invariant ConstantlyUsesSingleThreadedExecution {
+        this.uses_single_threaded_execution = true
+    }
+
+    invariant ConstantlyIsReferentiallyTransparent {
+        this.is_referentially_transparent = true
+    }
+
+    invariant ConstantlyRejectsZeroAndMultipleValues {
+        this.rejects_zero_and_multiple_values = true
+    }
+
+    invariant ConstantlyRejectsThrowingCopyValues {
+        this.rejects_throwing_copy_values = true
+    }
+}
+
+actor ConstantlyOperator { identified_by: Constantly }
