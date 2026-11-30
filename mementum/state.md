@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: current-session
+- current_timestamp: 2026-11-30T11:31:10-07:00
+- session_complete: true
+- recover: Completed the single-threaded Atom API based on the existing requirements and the approved atom(value) construction surface. Added Atom<T>, atom(value), deref, reset, and swap with noexcept and non-allocating behavior; reset and swap replace the complete stored value, and swap invokes once without retry or compare-and-set. Refined the public Doxygen example to use idiomatic Map state, compile-time and runtime cases, mutation-style reset/swap calls, and auto-heavy local syntax.
+- task: Complete and verify the Atom free-function API.
+- questions:
+  - No unresolved Atom contract, implementation, test, diagnostic, no-heap, or Doxygen example question remains.
+  - HTML regeneration remains human-owned and deferred.
+  - Git staging, commits, and Mementum closeout commits remain human-owned.
+- decisions:
+  - Extended the Atom requirement with the atom(value) factory under REQ-FN-002I1.
+  - Added the active Atom Allium specification, exact traced tests, compile-failure cases, no-heap probe, public umbrella/single-header registration, and Doxygen example.
+  - Preserved T-compatible safe replacement/update conversions, exactly-once update execution, and no-retry behavior.
+  - Removed "bounded" and direct-construction wording from the Atom Doxygen type description.
+  - Documented reset and swap as mutation calls without retaining their return values; the compile-time and runtime Map examples check the resulting state through deref.
+- validation:
+  - Requirements structure PASS with 386 unique clauses.
+  - Vocabulary structure PASS with 228 terms.
+  - Atom Allium check and analyse PASS.
+  - Exact Atom trace PASS with 16 obligations and 16 traces.
+  - Modular and single-header Atom tests PASS with 16 assertions.
+  - Atom, deref, reset, and swap compile-failure diagnostics PASS.
+  - make no-heap PASS in modular and single-header probes.
+  - make docs-examples PASS with 102 examples; the Atom extracted program validated successfully.
+  - make upsert-gate-fast PASS.
+
 - last_session_id: 77bd9b51-895a-4745-b046-04cbdb2677c0
 - current_timestamp: 2026-11-30T11:20:23-07:00
 - session_complete: true
