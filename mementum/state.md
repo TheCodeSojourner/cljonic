@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: 41cac1d0-27c4-4baf-9d6d-c65caa859dd5
+- current_timestamp: 2026-11-29T17:50:27-07:00
+- session_complete: true
+- recover: Completed the Clojure-compatible `complement(predicate)` free-function API across requirements, vocabulary, architecture, Allium, implementation, tests, compile-failure diagnostics, no-heap probes, traceability, and Doxygen examples. The API captures one nothrow-copy-constructible predicate, forwards invocation arguments, and negates a bool-convertible predicate result. The implementation rejects zero/multiple predicates, throwing-copy predicates, incompatible invocations, and non-bool-convertible results. The Doxygen program demonstrates scalar parity predicates, Vector elements, Set membership by explicit predicate arguments, a Range count, and runtime-derived Vector, Set, and Range values.
+- task: Complete and verify the complement free function and its Doxygen example.
+- questions:
+  - No unresolved complement contract, implementation, diagnostic, traceability, no-heap, or Doxygen example question remains.
+  - HTML regeneration remains human-owned and deferred.
+  - Git staging and commits outside `mementum/` remain human-owned.
+- decisions:
+  - Added binding `REQ-FN-025B` and propagated it through the Complement vocabulary term, S2 architecture rule, and `specs/primitives/complement.allium`.
+  - Added `src/cljonic-complement.hpp`, public umbrella/single-header registration, dedicated traced tests, compile-failure coverage, and a no-heap probe.
+  - The implementation captures predicate state by copy and returns a bounded callable that uses ordinary C++ invocation and bool conversion.
+  - The Set Doxygen demonstration passes the Set as an invocation argument instead of capturing it, avoiding Set construction semantics inside a captured predicate.
+  - Gybis check, refine, and weed fixed-point passes found no unresolved layer divergence.
+- next:
+  1. Human reviews the complement API and worktree.
+  2. Human runs final Git execution and commits the implementation, generated amalgamation, and this Mementum closeout.
+  3. Human regenerates and reviews HTML docs at a later Git gate.
+- validation:
+  - Requirements structure: PASS, 383 unique clauses.
+  - Vocabulary structure: PASS, 226 terms.
+  - Allium check/analyse: PASS for the complement specification and full specification set.
+  - Exact complement trace: PASS, 15 obligations and 15 traces.
+  - Authoritative spec-to-code traceability: PASS.
+  - Complement modular/single-header tests: PASS, 7 assertions in each binary.
+  - Complement compile-failure diagnostics: PASS.
+  - `make no-heap`: PASS in modular and single-header probes.
+  - Doxygen examples: PASS, 99 examples compiled and the complement extracted program executed successfully.
+  - `make upsert-gate-fast`: PASS.
+  - Gybis check, refine, and weed fixed-point passes: PASS with no unresolved decisions.
+
 - last_session_id: fed6e100-efe0-41e9-9a8a-50c41a6c357b
 - current_timestamp: 2026-11-28T17:21:04-07:00
 - session_complete: true
