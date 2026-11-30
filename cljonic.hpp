@@ -68,7 +68,8 @@
  *   \ref ExplicitConversions "can_to_short", \ref ExplicitConversions "can_to_size", \ref ExplicitConversions "can_to_uint",
  *   \ref ExplicitConversions "can_to_ulong", \ref ExplicitConversions "can_to_ulong_long",
  *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right",
- *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", complement, \ref Conj "conj", constantly,
+ *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
+ *   \ref Conj "conj", constantly,
  *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
  * - \ref Dec "dec", dedupe, deref, \ref Disj "disj", \ref Dissoc "dissoc", distinct,
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
@@ -7941,6 +7942,142 @@ constexpr auto compare([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const R
 
 } // namespace cljonic::core
 // End cljonic-compare.hpp
+// Begin cljonic-complement.hpp
+#pragma once
+
+
+#include <functional>
+#include <type_traits>
+#include <utility>
+
+namespace cljonic::core {
+
+namespace complement_detail {
+
+template <typename Predicate>
+struct ComplementCallable {
+    Predicate predicate;
+
+    constexpr explicit ComplementCallable(Predicate predicate_value) noexcept(
+        std::is_nothrow_move_constructible_v<Predicate>)
+        : predicate(std::move(predicate_value)) {
+    }
+
+    template <typename... Args>
+        requires(std::is_invocable_v<const Predicate&, Args&&...> &&
+                 std::is_convertible_v<std::invoke_result_t<const Predicate&, Args&&...>, bool>)
+    [[nodiscard]] constexpr auto operator()(Args&&... args) const
+        noexcept(std::is_nothrow_invocable_v<const Predicate&, Args&&...>) -> bool {
+        return !static_cast<bool>(std::invoke(predicate, std::forward<Args>(args)...));
+    }
+
+    template <typename... Args>
+        requires(!std::is_invocable_v<const Predicate&, Args&&...> ||
+                 !std::is_convertible_v<std::invoke_result_t<const Predicate&, Args&&...>, bool>)
+    constexpr auto operator()([[maybe_unused]] Args&&... args) const -> void {
+        static_assert(concepts_detail::dependent_false<Predicate, Args...>,
+                      "cljonic::complement: the predicate must accept the invocation arguments and return a "
+                      "bool-convertible result.");
+    }
+};
+
+} // namespace complement_detail
+
+/** \anchor Complement
+ * The \b complement free function creates a callable that negates the bool result of a predicate.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+
+ int main() {
+   constexpr auto is_not_positive = complement(is_positive);
+   static_assert(is_not_positive(0));
+   static_assert(!is_not_positive(3));
+
+   constexpr auto is_in_range = [](int value, int low, int high) noexcept {
+     return value >= low && value <= high;
+   };
+   constexpr auto is_out_of_range = complement(is_in_range);
+   static_assert(is_out_of_range(12, 0, 10));
+   static_assert(!is_out_of_range(7, 0, 10));
+
+   constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+   constexpr auto is_odd = complement(is_even);
+
+   constexpr auto numbers = vector(1, 2, 3, 4);
+   static_assert(is_odd(numbers(0)));
+   static_assert(!is_odd(numbers(1)));
+   static_assert(is_odd(numbers(2)));
+
+   constexpr auto selected = hash_set<int, 4>(2, 4, 6);
+   constexpr auto is_missing =
+       complement([](const Set<int, 4> &values, int value) noexcept {
+         return values(value) == value;
+       });
+   static_assert(is_missing(selected, 3));
+   static_assert(!is_missing(selected, 4));
+
+   constexpr auto observed = range(10, 13);
+   constexpr auto is_not_three =
+       complement([](std::size_t value) noexcept { return value == 3U; });
+   static_assert(!is_not_three(count(observed)));
+   static_assert(is_not_three(count(take(2, observed))));
+
+   const auto runtime_value = 5;
+   const auto runtime_result = is_odd(runtime_value);
+   const auto runtime_numbers =
+       vector(runtime_value, runtime_value + 1, runtime_value + 2);
+   const auto runtime_selected =
+       hash_set<int, 4>(runtime_value, runtime_value + 2);
+   const auto runtime_missing =
+       complement([](const Set<int, 4> &values, int value) noexcept {
+         return values(value) == value;
+       });
+   const auto runtime_observed = range(runtime_value, runtime_value + 4);
+
+   return runtime_result && is_odd(runtime_numbers(0)) &&
+                  !is_odd(runtime_numbers(1)) &&
+                  runtime_missing(runtime_selected, runtime_value + 1) &&
+                  !runtime_missing(runtime_selected, runtime_value) &&
+                  count(runtime_observed) == 4U
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename Predicate>
+    requires std::is_nothrow_copy_constructible_v<std::remove_cvref_t<Predicate>>
+[[nodiscard]] constexpr auto complement(Predicate&& predicate) noexcept(
+    std::is_nothrow_constructible_v<complement_detail::ComplementCallable<std::remove_cvref_t<Predicate>>,
+                                    std::remove_cvref_t<Predicate>>)
+    -> complement_detail::ComplementCallable<std::remove_cvref_t<Predicate>> {
+    using StoredPredicate = std::remove_cvref_t<Predicate>;
+    return complement_detail::ComplementCallable<StoredPredicate>{
+        static_cast<StoredPredicate>(std::forward<Predicate>(predicate)),
+    };
+}
+
+template <typename Predicate>
+    requires(!std::is_nothrow_copy_constructible_v<std::remove_cvref_t<Predicate>>)
+constexpr auto complement([[maybe_unused]] Predicate&& predicate) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Predicate>,
+                  "cljonic::complement: the predicate must be nothrow copy constructible.");
+}
+
+template <typename... Predicates>
+    requires(sizeof...(Predicates) != 1U)
+constexpr auto complement([[maybe_unused]] Predicates&&... predicates) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Predicates...>,
+                  "cljonic::complement: expected exactly one predicate.");
+}
+
+} // namespace cljonic::core
+// End cljonic-complement.hpp
 // Begin cljonic-conj.hpp
 #pragma once
 
