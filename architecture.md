@@ -1245,6 +1245,15 @@ concept SequenceableProducer =
   | reject(zero_arguments(identity) ∨ multiple_arguments(identity) ∨ throwing_copy(x))
   → targeted_compile_time_diagnostic(x)
 
+λ S2_complement_callable_adapter(x).
+  complement(predicate) → public_free_function(cljonic::core) ∧ exactly_one_nothrow_copy_constructible(predicate)
+  | complement(predicate) → bounded_callable(predicate_copy) ∧ forward(invocation_arguments) ∧ negate(bool(predicate_result))
+  | complement(predicate) → constexpr_when(predicate_copy_and_invocation_support_constant_evaluation)
+    ∧ non_mutating ∧ non_allocating ∧ referentially_transparent
+  | reject(zero_arguments(complement) ∨ multiple_predicates(complement) ∨ throwing_copy(predicate)
+    ∨ incompatible_invocation_arguments(predicate) ∨ non_bool_convertible_result(predicate))
+  → targeted_compile_time_diagnostic(complement)
+
 λ S2_comp_callable_composition(x).
   comp() → public_free_function(cljonic::core) ∧ identity_callable(x)
   | comp(function) → equivalent_bounded_callable(function)
