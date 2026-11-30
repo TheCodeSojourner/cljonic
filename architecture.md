@@ -1253,7 +1253,21 @@ concept SequenceableProducer =
   | reject(zero_arguments(constantly) ∨ multiple_values(constantly) ∨ throwing_copy(value))
   → targeted_compile_time_diagnostic(constantly)
 
+λ S2_dedupe_free_producer(x).
+  dedupe(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
+  | source ∈ {Collection ∨ Producer} ∧ ¬source(MapEntry ∨ external_Cpp_range ∨ container ∨ array)
+  | source_element(source) → require(StableEqualityComparable ∧ NothrowStableEqualityComparable ∧ NothrowCollectionElement)
+  | dedupe(source) → return(explicit_owning_producer(Dedupe) ∧ ¬bounded_owning_collection_result)
+  | Dedupe(source) → copy_source(source) ∧ no_traversal_during_construction ∧ no_materialized_cache
+  | traversal(Dedupe) → preserve(source_order) ∧ remove(consecutive_equal_values_only)
+  | count(Dedupe) ∨ is_empty(Dedupe) → fresh_bounded_traversal(exact_output_cardinality)
+  | complete_conversion(Dedupe) → into(admitted_bounded_destination) ∧ fits_into(existing_preflight)
+  | dedupe(Dedupe_producer) → admitted_nested_source ∧ remove(across_outer_observable_traversal)
+  | dedupe(source) → constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
+  → targeted_compile_time_diagnostic(dedupe)
+
 λ S2_complement_callable_adapter(x).
+  complement(predicate) → public_free_function(cljonic::core) ∧ exactly_one_nothrow_copy_constructible(predicate)
   complement(predicate) → public_free_function(cljonic::core) ∧ exactly_one_nothrow_copy_constructible(predicate)
   | complement(predicate) → bounded_callable(predicate_copy) ∧ forward(invocation_arguments) ∧ negate(bool(predicate_result))
   | complement(predicate) → constexpr_when(predicate_copy_and_invocation_support_constant_evaluation)
