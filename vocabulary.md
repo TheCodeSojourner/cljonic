@@ -186,6 +186,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `identity(42)` equals `42` with type `int`; `identity(vector(1, 2, 3))` returns the same `Vector<int, 3>` value.
 
+### Constantly
+- **Definition:** The Clojure-compatible public `cljonic::core::constantly(value)` callable adapter that captures exactly one nothrow-copy-constructible value and returns a bounded callable. Every invocation of the returned callable ignores zero or more arguments and returns a copy of the captured value with the same C++ type and value. It is `constexpr` when copy and storage support constant evaluation, `noexcept` where copy construction is nothrow, non-mutating, non-allocating, and ordinary-callable behavior. Zero or multiple constructor arguments and throwing-copy values are rejected at compile time.
+- **Deprecated Synonyms:** constant callable, always-returning callable
+- **Related:** FreeFunction, Identity, Complement
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `constantly(42)(0, 100)` equals `42`; `constantly(vector(1, 2))(3)` returns a `Vector<int, 2>` copy.
+
 ### Complement
 - **Definition:** The Clojure-compatible public `cljonic::core::complement(predicate)` callable adapter. It captures exactly one nothrow-copy-constructible predicate and returns a bounded callable that forwards invocation arguments to the predicate and logically negates its bool-convertible result. It is `constexpr` where predicate copy and invocation support constant evaluation, non-mutating, non-allocating, and referentially transparent for ordinary predicates. Zero or multiple predicates, throwing-copy predicates, incompatible invocation arguments, and non-bool-convertible predicate results are rejected at compile time.
 - **Deprecated Synonyms:** predicate complement, complement function
