@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 Namespaces</h2></td></tr>
 <tr class="memitem:arithmetic_5Fdetail" id="r_arithmetic_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html">arithmetic_detail</a></td></tr>
 <tr class="memitem:comp_5Fdetail" id="r_comp_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1comp__detail.html">comp_detail</a></td></tr>
+<tr class="memitem:complement_5Fdetail" id="r_complement_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1complement__detail.html">complement_detail</a></td></tr>
 <tr class="memitem:conversion" id="r_conversion"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1conversion.html">conversion</a></td></tr>
 <tr class="memitem:conversion_5Fdetail" id="r_conversion_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1conversion__detail.html">conversion_detail</a></td></tr>
 </table><table class="memberdecls">
@@ -608,6 +609,15 @@ requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_variant_pair
 <tr class="memitem:a8d1f224a0b688476b562e4d61ceb1030" id="r_a8d1f224a0b688476b562e4d61ceb1030"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
 requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</td></tr>
 <tr class="memitem:a8d1f224a0b688476b562e4d61ceb1030 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8d1f224a0b688476b562e4d61ceb1030">compare</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac581a6d0365ed746c4584fd98b9e4bde" id="r_ac581a6d0365ed746c4584fd98b9e4bde"><td class="memTemplParams" colspan="2">template&lt;typename Predicate&gt; <br />
+requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicate&gt;&gt;</td></tr>
+<tr class="memitem:ac581a6d0365ed746c4584fd98b9e4bde template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a> (Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; <a class="el" href="structcljonic_1_1core_1_1complement__detail_1_1_complement_callable.html">complement_detail::ComplementCallable</a>&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; <a class="el" href="structcljonic_1_1core_1_1complement__detail_1_1_complement_callable.html">complement_detail::ComplementCallable</a>&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</td></tr>
+<tr class="memitem:a98d91231e59175413a722498a4643d1e" id="r_a98d91231e59175413a722498a4643d1e"><td class="memTemplParams" colspan="2">template&lt;typename Predicate&gt; <br />
+requires (!std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicate&gt;&gt;)</td></tr>
+<tr class="memitem:a98d91231e59175413a722498a4643d1e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a98d91231e59175413a722498a4643d1e">complement</a> (Predicate &amp;&amp;predicate) noexcept -&gt; void</td></tr>
+<tr class="memitem:af8e10fe2bc554e8c8226e5cb6d75064a" id="r_af8e10fe2bc554e8c8226e5cb6d75064a"><td class="memTemplParams" colspan="2">template&lt;typename... Predicates&gt; <br />
+requires (sizeof...(Predicates) != 1U)</td></tr>
+<tr class="memitem:af8e10fe2bc554e8c8226e5cb6d75064a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af8e10fe2bc554e8c8226e5cb6d75064a">complement</a> (Predicates &amp;&amp;... predicates) noexcept -&gt; void</td></tr>
 <tr class="memitem:aac371f0bb2b285efe2e02a8b4edb8bad" id="r_aac371f0bb2b285efe2e02a8b4edb8bad"><td class="memTemplParams" colspan="2">template&lt;typename C, typename T&gt; <br />
 requires concepts_detail::ConjValueAdmissible&lt;C, T&gt;</td></tr>
 <tr class="memitem:aac371f0bb2b285efe2e02a8b4edb8bad template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aac371f0bb2b285efe2e02a8b4edb8bad">conj</a> (const C &amp;collection, const T &amp;value) noexcept(noexcept(collection.conj(value))) -&gt; C</td></tr>
@@ -4812,6 +4822,160 @@ requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pa
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-compare_8hpp_source.html#l00353">353</a> of file <a class="el" href="cljonic-compare_8hpp_source.html">cljonic-compare.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a98d91231e59175413a722498a4643d1e" name="a98d91231e59175413a722498a4643d1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98d91231e59175413a722498a4643d1e">&#9670;&#160;</a></span>complement() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Predicate&gt; <br />
+requires (!std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicate&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::complement </td>
+          <td>(</td>
+          <td class="paramtype">Predicate &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>predicate</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00123">123</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac581a6d0365ed746c4584fd98b9e4bde" name="ac581a6d0365ed746c4584fd98b9e4bde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">&#9670;&#160;</a></span>complement() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Predicate&gt; <br />
+requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicate&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::complement </td>
+          <td>(</td>
+          <td class="paramtype">Predicate &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>predicate</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1core_1_1complement__detail_1_1_complement_callable.html">complement_detail::ComplementCallable</a>&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Complement"></a> The <b>complement</b> free function creates a callable that negates the bool result of a predicate.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> is_positive = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value &gt; 0; };</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_positive = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(is_positive);</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_not_positive(0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!is_not_positive(3));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_in_range = [](<span class="keywordtype">int</span> value, <span class="keywordtype">int</span> low, <span class="keywordtype">int</span> high) <span class="keyword">noexcept</span> {</div>
+<div class="line">    <span class="keywordflow">return</span> value &gt;= low &amp;&amp; value &lt;= high;</div>
+<div class="line">  };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_out_of_range = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(is_in_range);</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_out_of_range(12, 0, 10));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!is_out_of_range(7, 0, 10));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_even = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_odd = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(is_even);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> numbers = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_odd(numbers(0)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!is_odd(numbers(1)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_odd(numbers(2)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> selected = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set&lt;int, 4&gt;</a>(2, 4, 6);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_missing =</div>
+<div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](<span class="keyword">const</span> <a class="code hl_function" href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">Set&lt;int, 4&gt;</a> &amp;values, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
+<div class="line">        <span class="keywordflow">return</span> values(value) == value;</div>
+<div class="line">      });</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_missing(selected, 3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!is_missing(selected, 4));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> observed = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_three =</div>
+<div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](std::size_t value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == 3U; });</div>
+<div class="line">  <span class="keyword">static_assert</span>(!is_not_three(<a class="code hl_function" href="#a664e4ba8bc8fbc1a64e75a0dd9cec633">count</a>(observed)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_not_three(<a class="code hl_function" href="#a664e4ba8bc8fbc1a64e75a0dd9cec633">count</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(2, observed))));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_value = 5;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = is_odd(runtime_value);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_numbers =</div>
+<div class="line">      <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, runtime_value + 1, runtime_value + 2);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_selected =</div>
+<div class="line">      <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set&lt;int, 4&gt;</a>(runtime_value, runtime_value + 2);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_missing =</div>
+<div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](<span class="keyword">const</span> <a class="code hl_function" href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">Set&lt;int, 4&gt;</a> &amp;values, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
+<div class="line">        <span class="keywordflow">return</span> values(value) == value;</div>
+<div class="line">      });</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_observed = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(runtime_value, runtime_value + 4);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result &amp;&amp; is_odd(runtime_numbers(0)) &amp;&amp;</div>
+<div class="line">                 !is_odd(runtime_numbers(1)) &amp;&amp;</div>
+<div class="line">                 runtime_missing(runtime_selected, runtime_value + 1) &amp;&amp;</div>
+<div class="line">                 !runtime_missing(runtime_selected, runtime_value) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#a664e4ba8bc8fbc1a64e75a0dd9cec633">count</a>(runtime_observed) == 4U</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00060">cljonic-take.hpp:60</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac581a6d0365ed746c4584fd98b9e4bde"><div class="ttname"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">cljonic::core::complement</a></div><div class="ttdeci">constexpr auto complement(Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-complement_8hpp_source.html#l00111">cljonic-complement.hpp:111</a></div></div>
+<div class="ttc" id="anamespacecljonic_html_af20d169ef36288b54ca608a14eb6b557"><div class="ttname"><a href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">cljonic::Set</a></div><div class="ttdeci">Set(First, Rest...) -&gt; Set&lt; First, 1+sizeof...(Rest)&gt;</div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00111">111</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af8e10fe2bc554e8c8226e5cb6d75064a" name="af8e10fe2bc554e8c8226e5cb6d75064a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8e10fe2bc554e8c8226e5cb6d75064a">&#9670;&#160;</a></span>complement() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Predicates&gt; <br />
+requires (sizeof...(Predicates) != 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::complement </td>
+          <td>(</td>
+          <td class="paramtype">Predicates &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>predicates</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00130">130</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
 
 </div>
 </div>
@@ -11772,7 +11936,6 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00060">cljonic-take.hpp:60</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
