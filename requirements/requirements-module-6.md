@@ -474,7 +474,17 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible complement negates a predicate result while forwarding the predicate's invocation arguments
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-29, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-025C(x).
+  ∀ `constantly(value)`: public free function accepts exactly one argument ∧ captures or represents a copy of `value` in a bounded callable
+  ∧ ∀ invocation of the returned callable: accepts zero or more supplied invocation arguments ∧ ignores every supplied argument ∧ returns a copy of the same C++ type and value as `value`
+  ∧ ∀ `value`: requires nothrow copy construction ∧ rejects throwing-copy values at compile time
+  ∧ ∀ `constantly(value)`: is constexpr when copy and storage support constant evaluation ∧ noexcept for copy and invocation when the stored value and bounded callable support nothrow copy construction and invocation ∧ non-mutating ∧ non-allocating
+  ∧ ∀ (`constantly()` ∨ `constantly(value₁, value₂, …)`): rejected at compile time
+  ∧ ∀ `constantly`: remains an ordinary callable operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  rationale: Clojure-compatible constantly creates a callable that returns the captured value for every invocation
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and callable builder adapters (`identity`, `complement`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025B`.
+- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and callable builder adapters (`identity`, `constantly`, `complement`, `partial`, `juxt`, `fnil`, `apply`).
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025C`.
