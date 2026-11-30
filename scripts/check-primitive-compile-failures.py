@@ -790,6 +790,82 @@ PRIMITIVES["dedupe"] = {
     },
 }
 
+PRIMITIVES["atom"] = {
+    "diagnostic_anchor": "cljonic::atom:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::atom();", "exactly one initial value"),
+        "extra": ("(void)cljonic::core::atom(1, 2);", "exactly one initial value"),
+        "throwing-copy": (
+            "struct Value { Value() noexcept = default; Value(const Value&) noexcept(false) {} }; "
+            "(void)cljonic::core::atom(Value{});",
+            "NothrowCollectionElement",
+        ),
+    },
+    "pass_cases": {
+        "int": "(void)cljonic::core::atom(7);",
+        "vector": "(void)cljonic::core::atom(cljonic::core::vector(1, 2));",
+    },
+}
+
+PRIMITIVES["deref"] = {
+    "diagnostic_anchor": "cljonic::deref:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::deref();", "exactly one Atom"),
+        "extra": ("(void)cljonic::core::deref(cljonic::core::atom(1), cljonic::core::atom(2));", "exactly one Atom"),
+        "scalar": ("(void)cljonic::core::deref(7);", "exactly one Atom"),
+    },
+    "pass_cases": {
+        "int": "(void)cljonic::core::deref(cljonic::core::atom(7));",
+        "vector": "(void)cljonic::core::deref(cljonic::core::atom(cljonic::core::vector(1, 2)));",
+    },
+}
+
+PRIMITIVES["reset"] = {
+    "diagnostic_anchor": "cljonic::reset:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::reset();", "exactly one Atom"),
+        "missing-replacement": ("(void)cljonic::core::reset(cljonic::core::atom(7));", "exactly one replacement"),
+        "extra": (
+            "(void)cljonic::core::reset(cljonic::core::atom(7), 8, 9);",
+            "exactly one replacement",
+        ),
+        "narrowing": ("(void)cljonic::core::reset(cljonic::core::atom<int>(7), 1.5);", "safely convert"),
+        "scalar-atom": ("(void)cljonic::core::reset(7, 8);", "exactly one Atom"),
+    },
+    "pass_cases": {
+        "int": "(void)cljonic::core::reset(cljonic::core::atom(7), 8);",
+        "safe-short": "(void)cljonic::core::reset(cljonic::core::atom<int>(7), short{8});",
+    },
+}
+
+PRIMITIVES["swap"] = {
+    "diagnostic_anchor": "cljonic::swap:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::swap();", "exactly one Atom"),
+        "missing-update": ("(void)cljonic::core::swap(cljonic::core::atom(7));", "exactly one update function"),
+        "extra": (
+            "(void)cljonic::core::swap(cljonic::core::atom(7), [](int value) noexcept { return value; }, 1);",
+            "exactly one update function",
+        ),
+        "throwing-update": (
+            "(void)cljonic::core::swap(cljonic::core::atom(7), [](int value) { return value + 1; });",
+            "noexcept invocable",
+        ),
+        "incompatible-update": (
+            "(void)cljonic::core::swap(cljonic::core::atom<int>(7), [](int) noexcept { return 1.5; });",
+            "safely convert",
+        ),
+        "scalar-atom": ("(void)cljonic::core::swap(7, [](int value) noexcept { return value; });", "exactly one Atom"),
+    },
+    "pass_cases": {
+        "int": "(void)cljonic::core::swap(cljonic::core::atom(7), [](int value) noexcept { return value + 1; });",
+        "const-reference": (
+            "(void)cljonic::core::swap(cljonic::core::atom(7), "
+            "[](const int& value) noexcept { return value + 1; });"
+        ),
+    },
+}
+
 for adapter in ("take_while", "drop_while"):
     statement = f"const auto p = cljonic::core::{adapter}([](int) noexcept {{ return true; }}, cljonic::core::vector(1));"
     for api in ("has_next", "has_rest"):
