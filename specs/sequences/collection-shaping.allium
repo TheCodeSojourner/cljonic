@@ -739,10 +739,17 @@ entity Dedupe {
     requires_stable_equality: Boolean
     removes_adjacent_duplicates_only: Boolean
     preserves_source_order: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    result_element_type_is_source_element_type: Boolean
+    result_is_explicit_owning_producer: Boolean
+    no_bounded_owning_collection_result: Boolean
+    no_result_capacity_parameter: Boolean
+    construction_performs_no_traversal: Boolean
+    no_borrowed_source_or_materialized_cache: Boolean
+    count_is_exact_by_fresh_traversal: Boolean
+    is_empty_uses_exact_count: Boolean
+    complete_conversion_uses_into: Boolean
+    fits_into_reports_complete_result: Boolean
+    unbounded_source_uses_observation_cap: Boolean
+    repeated_traversal_preserves_source_copy_rules: Boolean
     failure_policy_is_typed: Boolean
     preserves_input: Boolean
 
@@ -752,10 +759,17 @@ entity Dedupe {
     invariant EqualityGateIsRequired { this.requires_stable_equality = true }
     invariant AdjacentDuplicatePolicyIsDeclared { this.removes_adjacent_duplicates_only = true }
     invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant ResultElementTypeIsSourceElementType { this.result_element_type_is_source_element_type = true }
+    invariant ResultIsExplicitOwningProducer { this.result_is_explicit_owning_producer = true }
+    invariant NoBoundedOwningCollectionResult { this.no_bounded_owning_collection_result = true }
+    invariant NoResultCapacityParameter { this.no_result_capacity_parameter = true }
+    invariant ConstructionPerformsNoTraversal { this.construction_performs_no_traversal = true }
+    invariant NoBorrowedSourceOrMaterializedCache { this.no_borrowed_source_or_materialized_cache = true }
+    invariant ExactCountByFreshTraversal { this.count_is_exact_by_fresh_traversal = true }
+    invariant IsEmptyUsesExactCount { this.is_empty_uses_exact_count = true }
+    invariant CompleteConversionUsesInto { this.complete_conversion_uses_into = true }
+    invariant FitsIntoReportsCompleteResult { this.fits_into_reports_complete_result = true }
+    invariant UnboundedSourceUsesObservationCap { this.unbounded_source_uses_observation_cap = true }
+    invariant RepeatedTraversalPreservesSourceCopyRules { this.repeated_traversal_preserves_source_copy_rules = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
