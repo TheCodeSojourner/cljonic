@@ -258,6 +258,29 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
   rationale: the stakeholder approved `last(source)` as the single-element counterpart of `butlast` and `take_last(1, source)` within the bounded collection-shaping family, promoting the deferred map/entry access drafts (`REQ-FN-002A`–`002B`) into this binding contract while `key` and `val` remain deferred
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-20, rationale_source: origin_artifact, compound_by_design: true}
 
+λ REQ-FN-047(x).
+  ∀ `dedupe(source)`: accepts exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, or Dedupe producer)
+  ∧ ∀ source: MapEntry, external C++ range, container, array, and other non-cljonic sources are rejected at compile time
+  ∧ ∀ result: an explicit named `Dedupe` owning producer with no bounded owning collection result and no result-capacity template parameter
+  ∧ ∀ `Dedupe`: owns its source copy and yields source elements in original traversal order while removing only consecutive equal elements
+  ∧ ∀ source element: satisfies `StableEqualityComparable` ∧ `NothrowStableEqualityComparable` ∧ the no-throwing element-storage contract
+  ∧ ∀ admitted element: may be a scalar, scoped enumeration, collection, producer with stable parameters, `MapEntry`, `Variant`, or opaque user-defined class whose own non-throwing `operator==` supplies stable equality
+  ∧ ∀ composite element: recursive admission applies only when every stored component the library can analyze satisfies stable equality; raw floating-point elements, callable elements, and storable-but-not-comparable elements are rejected
+  ∧ ∀ construction: copies the source by value, performs no source traversal, equality check, or materialization, and stores no borrowed source or materialized cache
+  ∧ ∀ traversal: each independent traversal begins from the source's existing traversal position and copy rules ∧ consecutive equality comparisons are performed at output boundaries ∧ equality does not introduce hidden mutable state or alter the source
+  ∧ ∀ count ∧ is_empty: follow fresh bounded traversals of the producer and return exact observable output cardinality and whether that cardinality is zero
+  ∧ ∀ complete conversion: uses `into` with an admitted bounded destination ∧ `fits_into` reports whether the complete result fits under the existing preflight rules
+  ∧ ∀ unbounded_source: remains subject to the library's configured observable traversal cap and returns at most that many source observations in one Dedupe traversal
+  ∧ ∀ repeated traversal: preserves stored value-held source state ∧ effects through references or static storage remain shared only as authorized by the underlying source contract
+  ∧ ∀ `Map` ∧ `Set`: traversal order is semantically unordered ∧ consecutive duplicate suppression follows the source's presented logical traversal
+  ∧ ∀ `Vector`: index traversal order is preserved ∧ `Queue`: FIFO traversal order is preserved ∧ `String`: characters are yielded in source order
+  ∧ ∀ nested composition: admits existing producer values, including Dedupe producers, and source-taking free functions under their normal producer contracts ∧ nested Dedupe calls remove consecutive duplicates across the outer producer's complete observable traversal
+  ∧ ∀ invalid call ∨ wrong arity: fails compilation with one targeted diagnostic naming `dedupe` and its supported source domain
+  ∧ ∀ operation: constexpr ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ non-Rtti ∧ no transducer-only arity or hidden lazy-sequence machinery
+  ∧ ∀ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
+  rationale: the stakeholder approved `dedupe(source)` on 2026-11-30 as a named explicit producer for consecutive duplicate removal, composed through existing source consumers and materialized with `into`, with no bounded owning collection result
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30, rationale_source: origin_artifact, compound_by_design: true}
+
 λ REQ-SEQ-022(x).
   ∀ context: the first-pass collection-shaping and traversal family includes bounded operations corresponding to `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `take_nth`, `nth`, `nthnext`, `nthrest`, `butlast`, `last`, `map_indexed`, `rseq`, `second`, `ffirst`, `fnext`, `nfirst`, `nnext`, `some`, `is_every`, `not_any`, `not_every`, `distinct`, `dedupe`, `frequencies`, `reductions`, `split_at`, `split_with`, `mapcat`, `interleave`, `interpose`, `partition`, `partition_all`, `partition_by`, `partitionv`, `partitionv_all`, `group_by`, `flatten`, `tree_seq`, `keep`, `keep_indexed`, `remove`, `replace`, `mapv`, `filter`, `filterv`, `subvec`, `find`, `reduce`, `reduce_kv`, `sort`, and `sort_by`
   ∧ ∀ listed_operation: an individually named downstream behavioral specification exists before it is treated as implementation-ready
@@ -269,9 +292,10 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
     3. ∀ operation whose approved contract returns a materialized collection: produces bounded owning results when a useful finite capacity can be derived ∧ ∀ operation whose approved contract returns an explicit producer: retains that producer result and is exempt from the owning-result rule, including the finite `TakeWhile` and `DropWhile` adapters under `REQ-FN-039` and `REQ-FN-040` ∧ ∀ operation whose results are unbounded: returns an explicit producer
     4. ∀ traversal over `Map` ∧ `Set`: treats `LogicalTraversalOrder` as semantically unordered
     5. ∀ (transducer-only arities ∧ hidden lazy-sequence machinery): unsupported
+    6. ∀ `dedupe`: the producer-only policy in `REQ-FN-047` supersedes the generic materialization preference ∧ ¬∃ a bounded owning collection return contract
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Free-function templates for sequence shaping, slicing, filtering, mapping, grouping, and ordering.
-- **Governed REQs**: `REQ-FN-032` (binding), `REQ-FN-033` (binding, active), `REQ-FN-034` (binding), `REQ-FN-035` (binding), `REQ-FN-036` (binding alias), `REQ-FN-037` (binding), `REQ-FN-038` (binding), `REQ-FN-039` (binding, active), `REQ-FN-040` (binding, active), `REQ-FN-041` (binding integration contract), `REQ-FN-042` (binding; implementation approval separate), `REQ-FN-043` (binding; implementation approval separate), `REQ-FN-044` (binding; implementation approval separate), `REQ-FN-045` (binding; implementation approval separate), `REQ-FN-046` (binding; implementation approval separate), `REQ-SEQ-022`.
+- **Governed REQs**: `REQ-FN-032` (binding), `REQ-FN-033` (binding, active), `REQ-FN-034` (binding), `REQ-FN-035` (binding), `REQ-FN-036` (binding alias), `REQ-FN-037` (binding), `REQ-FN-038` (binding), `REQ-FN-039` (binding, active), `REQ-FN-040` (binding, active), `REQ-FN-041` (binding integration contract), `REQ-FN-042` (binding; implementation approval separate), `REQ-FN-043` (binding; implementation approval separate), `REQ-FN-044` (binding; implementation approval separate), `REQ-FN-045` (binding; implementation approval separate), `REQ-FN-046` (binding; implementation approval separate), `REQ-FN-047` (binding; implementation approval separate), `REQ-SEQ-022`.
