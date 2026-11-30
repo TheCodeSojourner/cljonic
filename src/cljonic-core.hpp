@@ -25,6 +25,7 @@
  * ## Producer Types
  *
  * - \ref Cycle "Cycle"
+ * - \ref Dedupe "Dedupe"
  * - \ref DropWhile "DropWhile"
  * - \ref Iterate "Iterate"
  * - \ref Range "Range"
@@ -60,7 +61,7 @@
  *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
  *   \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
- * - \ref Dec "dec", dedupe, deref, \ref Disj "disj", \ref Dissoc "dissoc", distinct,
+ * - \ref Dec "dec", \ref Dedupe "dedupe", deref, \ref Disj "disj", \ref Dissoc "dissoc", distinct,
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - emplace, \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
@@ -160,6 +161,7 @@
 #include <cljonic-core-collection-maximum-element-count.hpp>
 #include <cljonic-core-conversions.hpp>
 #include <cljonic-count.hpp>
+#include <cljonic-dedupe.hpp>
 #include <cljonic-disj.hpp>
 #include <cljonic-dissoc.hpp>
 #include <cljonic-drop-last.hpp>
