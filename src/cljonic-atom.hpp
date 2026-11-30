@@ -30,45 +30,6 @@ struct IsAtom<Atom<T>> : std::true_type {};
  *
  * Construct an Atom with \ref atom "atom(value)". Read it with \ref Deref "deref", replace it with \ref Reset "reset",
  * or update it exactly once with \ref Swap "swap".
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto initial = atom(7);
-   static_assert(deref(initial) == 7);
-
-   constexpr auto compile_profile = [] {
-     auto state = atom(hash_map(1, 100, 2, 200));
-     reset(state, hash_map(1, 110, 2, 220));
-     swap(state, [](const auto &profile) noexcept {
-       return assoc(profile, 1, profile(1) + 5, 2, profile(2) + 10);
-     });
-
-     return deref(state)(1) == 115 && deref(state)(2) == 230;
-   }();
-   static_assert(compile_profile);
-
-   const auto runtime_amount = 300;
-   const auto runtime_delta = 20;
-   auto runtime_profile =
-       atom(hash_map(1, runtime_amount, 2, runtime_amount + 100));
-
-   reset(runtime_profile, hash_map(1, runtime_amount + runtime_delta, 2,
-                                   runtime_amount + runtime_delta + 100));
-   swap(runtime_profile, [runtime_delta](const auto &profile) noexcept {
-     return assoc(profile, 1, profile(1) + runtime_delta, 2,
-                  profile(2) + runtime_delta);
-   });
-
-   return deref(runtime_profile)(1) == 340 && deref(runtime_profile)(2) == 440
-              ? 0
-              : 1;
- }
- ~~~~~
  */
 template <concepts::NothrowCollectionElement T>
 class Atom {
@@ -107,7 +68,47 @@ struct Access {
 namespace core {
 
 /** \anchor AtomFactory
- * Constructs an \ref Atom containing exactly one initial value.
+ * The \b atom free function API constructs an \ref Atom containing exactly one initial value. Read the value with \ref
+ * Deref "deref", replace it with \ref Reset "reset", or update it exactly once with \ref Swap "swap".
+ *
+ * \b Examples
+~~~~~{.cpp}
+#include "cljonic.hpp"
+using namespace cljonic;
+using namespace cljonic::core;
+
+int main() {
+  constexpr auto initial = atom(7);
+  static_assert(deref(initial) == 7);
+
+  constexpr auto compile_profile = [] {
+    auto state = atom(hash_map(1, 100, 2, 200));
+    reset(state, hash_map(1, 110, 2, 220));
+    swap(state, [](const auto &profile) noexcept {
+      return assoc(profile, 1, profile(1) + 5, 2, profile(2) + 10);
+    });
+
+    return deref(state)(1) == 115 && deref(state)(2) == 230;
+  }();
+  static_assert(compile_profile);
+
+  const auto runtime_amount = 300;
+  const auto runtime_delta = 20;
+  auto runtime_profile =
+      atom(hash_map(1, runtime_amount, 2, runtime_amount + 100));
+
+  reset(runtime_profile, hash_map(1, runtime_amount + runtime_delta, 2,
+                                  runtime_amount + runtime_delta + 100));
+  swap(runtime_profile, [runtime_delta](const auto &profile) noexcept {
+    return assoc(profile, 1, profile(1) + runtime_delta, 2,
+                 profile(2) + runtime_delta);
+  });
+
+  return deref(runtime_profile)(1) == 340 && deref(runtime_profile)(2) == 440
+             ? 0
+             : 1;
+}
+~~~~~
  */
 template <typename T>
     requires concepts::NothrowCollectionElement<std::remove_cvref_t<T>>
@@ -130,7 +131,8 @@ constexpr auto atom([[maybe_unused]] const Args&... args) noexcept -> void {
 }
 
 /** \anchor Deref
- * Reads the current value of an \ref Atom.
+ * Reads the current value of an \ref Atom. See \ref AtomFactory "the example" for construction, replacement, update,
+ * and read examples.
  */
 template <typename T>
 [[nodiscard]] constexpr auto deref(const Atom<T>& atom) noexcept -> T {
@@ -150,7 +152,8 @@ constexpr auto deref([[maybe_unused]] const Args&... args) noexcept -> void {
 }
 
 /** \anchor Reset
- * Replaces the current value of an \ref Atom and returns the replacement value.
+ * Replaces the current value of an \ref Atom and returns the replacement value. See \ref AtomFactory "the example" for
+ * construction, replacement, update, and read examples.
  */
 template <typename T, typename Replacement>
     requires concepts::NothrowElementConstruction<T, std::remove_cvref_t<Replacement>>
@@ -210,7 +213,8 @@ constexpr auto reset([[maybe_unused]] const Args&... args) noexcept -> void {
 }
 
 /** \anchor Swap
- * Invokes an update exactly once with the current Atom value and stores its result.
+ * Invokes an update exactly once with the current Atom value and stores its result. See \ref AtomFactory "the example"
+ * for construction, replacement, update, and read examples.
  */
 template <typename T, typename Update>
     requires std::invocable<const Update&, const T&> && std::is_nothrow_invocable_v<const Update&, const T&> &&
