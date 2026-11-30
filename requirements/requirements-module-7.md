@@ -146,6 +146,11 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ `swap`: evaluated exactly once per call without (retry ∨ compare-and-set semantics)
   {source: stakeholder_decided, decided_by: original_spec_author}
 
+λ REQ-FN-002I1(x).
+  ∀ `atom(value)`: returns an owning `Atom<T>` initialized with exactly one `T`-compatible value ∧ the stored value uses the same bounded, non-throwing storage semantics as `T`
+  ∧ ∀ zero or multiple factory arguments ∨ throwing-copy or otherwise inadmissible storage: rejected at compile time
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30}
+
 λ REQ-FN-021(x).
   ∀ function corresponding to a Clojure nil-returning operation: uses typed cljonic absence semantics — single element or value results return their documented default value ∧ collection results return an empty bounded collection ∧ boolean predicates return `false` ∧ single-match regex functions return an empty owning `String`
   ∧ ∀ `some`: returns the first truthy predicate result or typed default ∧ ∀ `has_some`: the corresponding presence predicate
@@ -324,4 +329,4 @@ This module specifies specialized domain conveniences built on top of lower modu
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, and the test suite (`REQ-TEST-*`).
-- **Governed REQs**: `REQ-FN-002I`–`002K`, `REQ-FN-002O`, `REQ-FN-015`–`024`, `REQ-FN-028`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029D`–`029H`, `REQ-FN-030`–`031`, `REQ-PLAT-024`–`035`, `REQ-PLAT-038`–`042`, `REQ-VAL-022`, `REQ-TEST-001`–`005`.
+- **Governed REQs**: `REQ-FN-002I`–`002I1`, `REQ-FN-002J`–`002K`, `REQ-FN-002O`, `REQ-FN-015`–`024`, `REQ-FN-028`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029D`–`029H`, `REQ-FN-030`–`031`, `REQ-PLAT-024`–`035`, `REQ-PLAT-038`–`042`, `REQ-VAL-022`, `REQ-TEST-001`–`005`.
