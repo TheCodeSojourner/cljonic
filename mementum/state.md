@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: 77bd9b51-895a-4745-b046-04cbdb2677c0
+- current_timestamp: 2026-11-30T11:20:23-07:00
+- session_complete: true
+- recover: Completed the Dedupe free-function API across requirements, vocabulary, architecture, Allium, implementation, tests, compile-failure diagnostics, no-heap probes, coverage, traceability, Doxygen examples, and public-header/docs promotion. Dedupe is an explicit owning producer that removes consecutive equal values, has no bounded owning collection result or result-capacity parameter, preserves Vector index, Queue FIFO, and String character order, leaves Map/Set order semantically unordered, admits nested Dedupe producers, and materializes through the existing into/fits_into surfaces without changes to those headers.
+- task: Complete and verify the Dedupe free function and its documentation.
+- questions:
+  - No unresolved Dedupe contract, implementation, diagnostic, traceability, no-heap, coverage, or Doxygen example question remains.
+  - HTML documentation has been updated by the repository commit sequence.
+  - Git staging and commits for product work are already complete; only this Mementum closeout remains.
+- decisions:
+  - Added binding `REQ-FN-047` for the producer-only Dedupe API and propagated it through vocabulary, architecture, dedicated Allium, implementation, tests, and no-heap evidence.
+  - Added `src/cljonic-dedupe.hpp`, public umbrella/single-header registration, Dedupe producer traits and next/rest support, compile-failure coverage, a dedicated no-heap probe, and a runnable Doxygen example.
+  - Explicitly preserved Vector index order, Queue FIFO order, and String character order; Map/Set traversal remains semantically unordered.
+  - No source changes were required for `into` or `fits_into`; Dedupe participates through existing CljonicSource admission and materialization behavior.
+- next:
+  1. Review the Dedupe commits and worktree if needed.
+  2. Commit this Mementum closeout only.
+  3. No implementation or HTML follow-up remains for Dedupe.
+- validation:
+  - Requirements structure: PASS, 385 unique clauses.
+  - Vocabulary structure: PASS, 228 terms.
+  - Full Allium check/analyse: PASS.
+  - Exact Dedupe trace: PASS, 23 obligations and 23 traces.
+  - Authoritative spec-to-code traceability: PASS.
+  - Dedupe modular/single-header tests: PASS, 19 assertions in each focused binary.
+  - Dedupe primitive compile-failure diagnostics: PASS.
+  - `make no-heap`: PASS in modular and single-header probes.
+  - Coverage: PASS, 100.0% line coverage.
+  - Doxygen examples: PASS, 101 examples compiled; the Dedupe extracted program linked and ran successfully.
+  - `make upsert-gate-fast`: PASS.
+  - Worktree: clean after commits `641b6023`, `618ae40d`, and `63a49bbf`.
+
 - last_session_id: d6fc34fe-6bd2-48eb-855f-c4834301adfa
 - current_timestamp: 2026-11-30T09:33:24-07:00
 - session_complete: true
