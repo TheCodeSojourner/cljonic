@@ -22,6 +22,10 @@
  * - \ref String "String"
  * - \ref Vector "Vector"
  *
+ * ## State Type
+ *
+ * - \ref Atom "Atom"
+ *
  * ## Producer Types
  *
  * - \ref Cycle "Cycle"
@@ -42,7 +46,7 @@
  * Every Core function is declared in \c cljonic::core. Entries linked to documentation have implemented documentation.
  * Unlinked names include both planned functions and implemented functions without a dedicated cheatsheet link.
  *
- * - \ref Add "add", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in"
+ * - \ref Add "add", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in", \ref AtomFactory "atom"
  * - \ref BitAnd "bit_and", \ref BitAndNot "bit_and_not", \ref BitClear "bit_clear", \ref BitFlip "bit_flip",
  *   \ref BitNot "bit_not", \ref BitOr "bit_or", \ref BitSet "bit_set", \ref BitShiftLeft "bit_shift_left",
  *   \ref BitShiftRight "bit_shift_right", \ref BitTest "bit_test", \ref BitXor "bit_xor", \ref ButLast "butlast"
@@ -61,7 +65,7 @@
  *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
  *   \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
- * - \ref Dec "dec", \ref Dedupe "dedupe", deref, \ref Disj "disj", \ref Dissoc "dissoc", distinct,
+ * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc", distinct,
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - emplace, \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
@@ -85,9 +89,9 @@
  * - \ref RangeFactory "range", re_find, re_groups, re_matcher, re_matches, re_pattern, re_seq,
  *   \ref ReduceFunction "reduce", reduce_kv, reductions, \ref Rem "rem", remove, \ref RepeatFactory "repeat",
  *   \ref Repeatedly "repeatedly",
- *   replace, replicate, reset, reset_vals, \ref Rest "rest", rseq
+ *   replace, replicate, \ref Reset "reset", reset_vals, \ref Rest "rest", rseq
  * - second, select_keys, \ref Seq "seq", some, some_fn, sort, sort_by, split_at, split_with, str, \ref StringFactory "string",
- *   \ref Sub "sub", subvec, swap, swap_vals
+ *   \ref Sub "sub", subvec, \ref Swap "swap", swap_vals
  * - \ref Take "take", \ref TakeLast "take_last", \ref TakeNth "take_nth", \ref TakeWhile "take_while", \ref ExplicitConversions "to",
  *   \ref ExplicitConversions "to_byte", \ref ExplicitConversions "to_char", \ref ExplicitConversions "to_count",
  *   \ref ExplicitConversions "to_double", \ref ExplicitConversions "to_float", \ref ExplicitConversions "to_index",
@@ -140,6 +144,7 @@
 #include <cljonic-arithmetic.hpp>
 #include <cljonic-assoc-in.hpp>
 #include <cljonic-assoc.hpp>
+#include <cljonic-atom.hpp>
 #include <cljonic-butlast.hpp>
 #include <cljonic-can-assoc-in.hpp>
 #include <cljonic-can-assoc.hpp>
