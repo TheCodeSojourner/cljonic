@@ -772,6 +772,24 @@ PRIMITIVES["drop_while"] = {
     },
 }
 
+PRIMITIVES["dedupe"] = {
+    "diagnostic_anchor": "cljonic::dedupe:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::dedupe();", "exactly one cljonic collection or producer"),
+        "extra": ("(void)cljonic::core::dedupe(cljonic::core::vector(1), cljonic::core::vector(2));", "exactly one"),
+        "scalar": ("(void)cljonic::core::dedupe(42);", "cljonic collection or producer"),
+        "array": ("(void)cljonic::core::dedupe(std::array<int, 2>{});", "cljonic collection or producer"),
+        "map-entry": ("(void)cljonic::core::dedupe(cljonic::core::map_entry(1, 2));", "cljonic collection or producer"),
+        "floating": ("(void)cljonic::core::dedupe(cljonic::core::repeat(1.0));", "stable non-throwing equality"),
+    },
+    "pass_cases": {
+        "vector": "(void)cljonic::core::dedupe(cljonic::core::vector(1, 1, 2));",
+        "queue": "(void)cljonic::core::dedupe(cljonic::core::queue(1, 1, 2));",
+        "string": "(void)cljonic::core::dedupe(cljonic::core::string<3>(\"ab\"));",
+        "nested": "(void)cljonic::core::dedupe(cljonic::core::dedupe(cljonic::core::vector(1, 1, 2)));",
+    },
+}
+
 for adapter in ("take_while", "drop_while"):
     statement = f"const auto p = cljonic::core::{adapter}([](int) noexcept {{ return true; }}, cljonic::core::vector(1));"
     for api in ("has_next", "has_rest"):
