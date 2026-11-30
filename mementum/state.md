@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: d6fc34fe-6bd2-48eb-855f-c4834301adfa
+- current_timestamp: 2026-11-30T09:33:24-07:00
+- session_complete: true
+- recover: Completed the Clojure-compatible `constantly(value)` callable-adapter API across requirements, vocabulary, architecture, Allium, implementation, tests, compile-failure diagnostics, no-heap probes, traceability, and Doxygen examples. The API captures exactly one nothrow-copy-constructible value and returns a bounded callable that ignores invocation arguments and returns a copy of the captured value. Zero/multiple constructor arguments and throwing-copy values are rejected at compile time.
+- task: Complete and verify the constantly free function and its Doxygen example.
+- questions:
+  - No unresolved constantly contract, implementation, diagnostic, traceability, no-heap, or Doxygen example question remains.
+  - HTML regeneration remains human-owned and deferred.
+  - Git staging and commits remain human-owned.
+- decisions:
+  - Added binding `REQ-FN-025C` and propagated it through the Constantly vocabulary term, S2 architecture rule, and `specs/primitives/constantly.allium`.
+  - Added `src/cljonic-constantly.hpp`, public umbrella/single-header registration, dedicated traced tests, compile-failure coverage, and a no-heap probe.
+  - The implementation stores the value by copy and returns the stored value from a variadic callable invocation without mutating or allocating.
+- next:
+  1. Human reviews the constantly API and worktree.
+  2. Human runs final Git execution and commits the implementation, generated amalgamation, requirements, and Mementum closeout.
+  3. Human regenerates and reviews HTML docs at a later Git gate.
+- validation:
+  - Requirements structure: PASS, 384 unique clauses.
+  - Vocabulary structure: PASS, 227 terms.
+  - Constantly Allium check/analyse: PASS; full Allium check/analyse: PASS.
+  - Exact constantly trace: PASS, 15 obligations and 15 traces.
+  - Authoritative spec-to-code traceability: PASS.
+  - Constantly modular/single-header tests: PASS, 7 assertions in each binary.
+  - Constantly compile-failure diagnostics: PASS.
+  - `make no-heap`: PASS in modular and single-header probes.
+  - Doxygen examples: PASS, 100 examples compiled; the constantly extracted program linked and exited successfully.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: 41cac1d0-27c4-4baf-9d6d-c65caa859dd5
 - current_timestamp: 2026-11-29T17:50:27-07:00
 - session_complete: true
