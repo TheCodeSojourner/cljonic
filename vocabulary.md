@@ -186,6 +186,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `identity(42)` equals `42` with type `int`; `identity(vector(1, 2, 3))` returns the same `Vector<int, 3>` value.
 
+### Complement
+- **Definition:** The Clojure-compatible public `cljonic::core::complement(predicate)` callable adapter. It captures exactly one nothrow-copy-constructible predicate and returns a bounded callable that forwards invocation arguments to the predicate and logically negates its bool-convertible result. It is `constexpr` where predicate copy and invocation support constant evaluation, non-mutating, non-allocating, and referentially transparent for ordinary predicates. Zero or multiple predicates, throwing-copy predicates, incompatible invocation arguments, and non-bool-convertible predicate results are rejected at compile time.
+- **Deprecated Synonyms:** predicate complement, complement function
+- **Related:** FreeFunction, Identity, Comp
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `complement(is_positive)(0)` is `true`; `complement(is_positive)(3)` is `false`.
+
 ### Comp
 - **Definition:** The Clojure-compatible public `cljonic::core::comp(...)` callable-composition free function. Zero functions produce an identity callable; one function produces an equivalent callable; two or more functions produce a bounded callable that invokes functions from right to left. The composed callable is `constexpr`, non-throwing, non-allocating, non-mutating, and referentially transparent where its copied functions and result types satisfy those properties. Incompatible parameter and return types are rejected at compile time.
 - **Deprecated Synonyms:** function composition, callable composition
