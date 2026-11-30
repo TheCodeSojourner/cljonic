@@ -1,0 +1,87 @@
+-- allium: 3
+
+-- lifecycle: active
+
+-- Clojure-compatible Atom state reference API (REQ-VAL-022, REQ-FN-002I, REQ-FN-002I1).
+-- Atom values are bounded, single-threaded, explicit mutable references. Mutation is
+-- visible only through the Atom API and replaces the complete stored value.
+
+entity Atom {
+    atom_factory_supported: Boolean
+    direct_atom_type_supported: Boolean
+    deref_reads_current_value: Boolean
+    reset_replaces_with_assignable_value: Boolean
+    swap_invokes_update_once: Boolean
+    swap_replaces_with_assignable_result: Boolean
+    no_retry_or_compare_and_set: Boolean
+    throwing_storage_rejected: Boolean
+    throwing_update_rejected: Boolean
+    incompatible_update_result_rejected: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    single_threaded_execution_model: Boolean
+    ordinary_value_semantics_preserved: Boolean
+
+    invariant AtomFactorySupported {
+        this.atom_factory_supported = true
+    }
+
+    invariant DirectAtomTypeSupported {
+        this.direct_atom_type_supported = true
+    }
+
+    invariant DerefReadsCurrentValue {
+        this.deref_reads_current_value = true
+    }
+
+    invariant ResetReplacesWithAssignableValue {
+        this.reset_replaces_with_assignable_value = true
+    }
+
+    invariant SwapInvokesUpdateOnce {
+        this.swap_invokes_update_once = true
+    }
+
+    invariant SwapReplacesWithAssignableResult {
+        this.swap_replaces_with_assignable_result = true
+    }
+
+    invariant NoRetryOrCompareAndSet {
+        this.no_retry_or_compare_and_set = true
+    }
+
+    invariant ThrowingStorageRejected {
+        this.throwing_storage_rejected = true
+    }
+
+    invariant ThrowingUpdateRejected {
+        this.throwing_update_rejected = true
+    }
+
+    invariant IncompatibleUpdateResultRejected {
+        this.incompatible_update_result_rejected = true
+    }
+
+    invariant NoHeapAllocation {
+        this.no_heap_allocation = true
+    }
+
+    invariant NoRtti {
+        this.no_rtti = true
+    }
+
+    invariant NoExceptions {
+        this.no_exceptions = true
+    }
+
+    invariant SingleThreadedExecutionModel {
+        this.single_threaded_execution_model = true
+    }
+
+    invariant OrdinaryValueSemanticsPreserved {
+        this.ordinary_value_semantics_preserved = true
+    }
+}
+
+actor AtomOperator { identified_by: Atom }
