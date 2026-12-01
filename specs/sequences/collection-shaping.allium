@@ -711,11 +711,22 @@ entity Distinct {
     maximum_arity: Integer
     source_argument_position: Integer
     requires_stable_equality: Boolean
-    preserves_first_occurrence_order: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    result_element_type_is_source_element_type: Boolean
+    removes_all_repeated_values: Boolean
+    preserves_source_order: Boolean
+    result_is_explicit_owning_producer: Boolean
+    no_bounded_owning_collection_result: Boolean
+    no_result_capacity_parameter: Boolean
+    source_is_owned_copy: Boolean
+    construction_performs_no_traversal: Boolean
+    no_borrowed_source_or_materialized_cache: Boolean
+    count_is_exact_by_fresh_traversal: Boolean
+    is_empty_uses_exact_count: Boolean
+    complete_conversion_uses_into: Boolean
+    fits_into_reports_complete_result: Boolean
+    unbounded_source_uses_observation_cap: Boolean
+    dedupe_and_distinct_producers_are_admitted_nested_sources: Boolean
+    map_set_and_map_entry_are_rejected: Boolean
+    vector_queue_fifo_and_string_order_are_preserved: Boolean
     failure_policy_is_typed: Boolean
     preserves_input: Boolean
 
@@ -723,11 +734,22 @@ entity Distinct {
     invariant MaximumArityIsOne { this.maximum_arity = 1 }
     invariant SourceIsFirstArgument { this.source_argument_position = 1 }
     invariant EqualityGateIsRequired { this.requires_stable_equality = true }
-    invariant FirstOccurrenceOrderIsPreserved { this.preserves_first_occurrence_order = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant ResultElementTypeIsSourceElementType { this.result_element_type_is_source_element_type = true }
+    invariant AllRepeatedValuesAreRemoved { this.removes_all_repeated_values = true }
+    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
+    invariant ResultIsExplicitOwningProducer { this.result_is_explicit_owning_producer = true }
+    invariant NoBoundedOwningCollectionResult { this.no_bounded_owning_collection_result = true }
+    invariant NoResultCapacityParameter { this.no_result_capacity_parameter = true }
+    invariant SourceIsOwnedCopy { this.source_is_owned_copy = true }
+    invariant ConstructionPerformsNoTraversal { this.construction_performs_no_traversal = true }
+    invariant NoBorrowedSourceOrMaterializedCache { this.no_borrowed_source_or_materialized_cache = true }
+    invariant ExactCountByFreshTraversal { this.count_is_exact_by_fresh_traversal = true }
+    invariant IsEmptyUsesExactCount { this.is_empty_uses_exact_count = true }
+    invariant CompleteConversionUsesInto { this.complete_conversion_uses_into = true }
+    invariant FitsIntoReportsCompleteResult { this.fits_into_reports_complete_result = true }
+    invariant UnboundedSourceUsesObservationCap { this.unbounded_source_uses_observation_cap = true }
+    invariant DedupeAndDistinctProducersAreAdmittedNestedSources { this.dedupe_and_distinct_producers_are_admitted_nested_sources = true }
+    invariant MapSetAndMapEntryAreRejected { this.map_set_and_map_entry_are_rejected = true }
+    invariant VectorQueueFifoAndStringOrderArePreserved { this.vector_queue_fifo_and_string_order_are_preserved = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
