@@ -1276,6 +1276,22 @@ concept SequenceableProducer =
   | dedupe(source) → constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
   → targeted_compile_time_diagnostic(dedupe)
 
+λ S2_distinct_free_producer(x).
+   distinct(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
+   | source ∈ {Vector ∨ Queue ∨ String ∨ Range ∨ Repeat ∨ Cycle ∨ Iterate ∨ Repeatedly
+               ∨ TakeWhile ∨ DropWhile ∨ Dedupe ∨ Distinct}
+   | source ∉ {Map ∨ Set ∨ MapEntry ∨ external_Cpp_range ∨ container ∨ array}
+   | source_element(source) → require(StableEqualityComparable ∧ NothrowStableEqualityComparable ∧ NothrowCollectionElement)
+   | distinct(source) → return(explicit_owning_producer(Distinct) ∧ ¬bounded_owning_collection_result)
+   | Distinct(source) → copy_source(source) ∧ no_traversal_during_construction ∧ no_materialized_cache
+   | traversal(Distinct) → preserve(source_order) ∧ yield(candidate)
+     only_when(candidate_is_distinct_from_every_earlier_yielded_element)
+   | count(Distinct) ∨ is_empty(Distinct) → fresh_bounded_traversal(exact_output_cardinality)
+   | complete_conversion(Distinct) → into(admitted_bounded_destination) ∧ fits_into(existing_preflight)
+   | distinct(Dedupe_producer) ∨ distinct(Distinct_producer) → admitted_nested_source
+   | distinct(source) → constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
+   → targeted_compile_time_diagnostic(distinct)
+
 λ S2_complement_callable_adapter(x).
   complement(predicate) → public_free_function(cljonic::core) ∧ exactly_one_nothrow_copy_constructible(predicate)
   complement(predicate) → public_free_function(cljonic::core) ∧ exactly_one_nothrow_copy_constructible(predicate)
