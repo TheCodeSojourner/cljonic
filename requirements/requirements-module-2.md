@@ -143,10 +143,11 @@ This module establishes the C++20 concept capability framework, result status ou
 
 λ REQ-CAP-012(x).
   ∀ cljonic::Variant capability: exposed as a cljonic free function ∧ backed by a `cljonic::Variant` member method, consistent with the `std::variant` capability set filtered by cljonic embedded constraints
-  ∧ ∀ required_capability: active-index query (`index`); alternative-membership predicate by type or index (`holds`); checked access to the active alternative by type or index (`get`, precondition: the queried alternative is active); checked access returning a pointer or null when the alternative is not active (`get_if`); non-throwing in-place rebinding of the active alternative by type or index (`emplace`); swap (`swap`); single-value visit (`visit`); equality comparison (`equal` and the native `==`); alternative count and alternative type queries (`variant_size`, `variant_alternative`)
-  ∧ ∀ access ∨ rebinding: non-throwing ∧ ¬∃ `bad_variant_access` ∧ rebinding leaves no valueless state
+  ∧ ∀ required_capability: active-index query (`index`); alternative-membership predicate by type or index (`holds`); checked access to the active alternative by type or index (`get`, precondition: the queried alternative is active); equality comparison (`equal` and the native `==`); alternative count and alternative type queries (`variant_size`, `variant_alternative`)
+  ∧ ∀ access: non-throwing ∧ ¬∃ `bad_variant_access`
   ∧ ∀ free_function: has the same behavior as its backing member method ∧ non-allocating ∧ non-mutating for query operations
-  ∧ ∀ excluded_std_variant_capability ∈ {`valueless_by_exception`, exception-based `get`, multi-variant `visit`}: not provided
+  ∧ ∀ excluded_std_variant_capability ∈ {`valueless_by_exception`, exception-based `get`}: not provided
+  ∧ ∀ Variant API: the approved public surface is exactly `{index, holds, get, variant_size, variant_alternative}` ∧ no additional Variant operation surface is approved
   ∧ ∀ class_template_argument_deduction: a single-alternative deduction guide is provided, consistent with the library's `SameTypeArgumentIsOneElement` policy
   {source: stakeholder_decided, decided_by: original_spec_author}
 
