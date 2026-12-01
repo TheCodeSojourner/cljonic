@@ -1,6 +1,33 @@
 ## Current Session State
 
 - last_session_id: current-session
+- current_timestamp: 2026-12-01T13:38:53-07:00
+- session_complete: true
+- recover: Committed the is_distinct and every_pred requirements and added opaque user-defined equality responsibility to distinct. The requirements commit is e38691de. is_distinct is REQ-FN-002Z: at least one argument, no equal pairs across adjacent or non-adjacent values, heterogeneous admitted types, existing equality families and safe conversions, opaque struct equality delegated to a non-throwing user operator==, and compile-time rejection of unsupported or throwing cases. every_pred is REQ-FN-025D: at least one predicate, shared invocation arguments, exact-bool and non-throwing predicates, left-to-right evaluation, and first-false short-circuiting. distinct was retained as a producer-only API under REQ-FN-048 and now also states that opaque elements defer hidden-member equality validity to their type author.
+- task: Add and describe the is_distinct and every_pred free-function requirements and align distinct opaque equality responsibility.
+- questions:
+  - No unresolved contract question remains for is_distinct or every_pred.
+  - No unresolved opaque user-defined equality question remains for distinct.
+  - Vocabulary, architecture, Allium specifications, tests, implementation, and documentation remain intentionally unchanged.
+- decisions:
+  - Added binding REQ-FN-002Z for is_distinct.
+  - Added binding REQ-FN-025D for every_pred.
+  - Kept every_pred predicate evaluation left-to-right and short-circuiting.
+  - Upserted REQ-FN-048 with opaque user-defined equality responsibility and compile-time rejection of unavailable or throwing equality.
+  - Removed the same opaque-user-edits from Dedupe; the final Dedupe contract remains unchanged.
+  - Requirements commit e38691de contains 389 unique clauses and passes requirements-structure and diff-whitespace validation.
+- next:
+  1. Human review of requirements commit e38691de.
+  2. Propagate is_distinct, distinct, and every_pred through vocabulary before architecture.
+  3. Then follow architecture, dedicated Allium specifications, tests, implementation, and documentation under separate implementation approvals.
+  4. Emplace remains outside the approved requirement set.
+- validation:
+  - Requirements structure PASS with 389 unique clauses.
+  - Designator uniqueness PASS with no duplicates.
+  - git diff --check PASS.
+  - Requirements commit e38691de verified.
+
+- last_session_id: current-session
 - current_timestamp: 2026-12-01T10:54:55-07:00
 - session_complete: true
 - recover: Upserted and committed the binding producer-only contract for distinct(source). The API excludes Map, Set, MapEntry, external ranges, containers, arrays, and other non-cljonic sources. It returns an owning Distinct producer, yields elements once across stable equality, preserves Vector/Queue/String traversal behavior, admits valid nested producer combinations, and has no bounded owning collection result. The requirements-only commit is 263910aa.
