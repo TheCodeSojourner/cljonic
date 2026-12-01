@@ -30,6 +30,7 @@
  *
  * - \ref Cycle "Cycle"
  * - \ref Dedupe "Dedupe"
+ * - \ref Distinct "Distinct"
  * - \ref DropWhile "DropWhile"
  * - \ref Iterate "Iterate"
  * - \ref Range "Range"
