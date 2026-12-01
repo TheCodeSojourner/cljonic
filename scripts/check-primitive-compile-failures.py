@@ -790,6 +790,39 @@ PRIMITIVES["dedupe"] = {
     },
 }
 
+PRIMITIVES["distinct"] = {
+    "diagnostic_anchor": "cljonic::distinct:",
+    "diagnostic_cases": {
+        "missing": ("(void)cljonic::core::distinct();", "exactly one"),
+        "extra": (
+            "(void)cljonic::core::distinct(cljonic::core::vector(1), cljonic::core::vector(2));",
+            "exactly one",
+        ),
+        "scalar": ("(void)cljonic::core::distinct(42);", "supported cljonic"),
+        "array": ("(void)cljonic::core::distinct(std::array<int, 2>{});", "supported cljonic"),
+        "map-entry": (
+            "(void)cljonic::core::distinct(cljonic::core::map_entry(1, 2));",
+            "supported cljonic",
+        ),
+        "map": (
+            "(void)cljonic::core::distinct(cljonic::Map<int, int, 2>{});",
+            "supported cljonic",
+        ),
+        "set": ("(void)cljonic::core::distinct(cljonic::Set<int, 2>{});", "supported cljonic"),
+        "floating": (
+            "(void)cljonic::core::distinct(cljonic::core::repeat(1.0));",
+            "stable non-throwing equality",
+        ),
+    },
+    "pass_cases": {
+        "vector": "(void)cljonic::core::distinct(cljonic::core::vector(1, 2, 1));",
+        "queue": "(void)cljonic::core::distinct(cljonic::core::queue(1, 2, 1));",
+        "string": "(void)cljonic::core::distinct(cljonic::core::string<3>(\"aba\"));",
+        "nested-dedupe": "(void)cljonic::core::distinct(cljonic::core::dedupe(cljonic::core::vector(1, 1, 2)));",
+        "nested-distinct": "(void)cljonic::core::distinct(cljonic::core::distinct(cljonic::core::vector(1, 2, 1)));",
+    },
+}
+
 PRIMITIVES["atom"] = {
     "diagnostic_anchor": "cljonic::atom:",
     "diagnostic_cases": {

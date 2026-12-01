@@ -59,6 +59,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-producer-take-while.hpp": "fallback",
     "cljonic-producer-drop-while.hpp": "fallback",
     "cljonic-dedupe.hpp": "fallback",
+    "cljonic-distinct.hpp": "fallback",
     "cljonic-collection-map.hpp": "fallback",
     "cljonic-collection-queue.hpp": "fallback",
     "cljonic-collection-set.hpp": "fallback",

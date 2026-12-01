@@ -40,6 +40,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto take_while_probe() noexcept -> bool;
 [[nodiscard]] auto drop_while_probe() noexcept -> bool;
 [[nodiscard]] auto dedupe_probe() noexcept -> bool;
+[[nodiscard]] auto distinct_probe() noexcept -> bool;
 [[nodiscard]] auto first_probe() noexcept -> bool;
 [[nodiscard]] auto has_first_probe() noexcept -> bool;
 [[nodiscard]] auto has_next_probe() noexcept -> bool;
