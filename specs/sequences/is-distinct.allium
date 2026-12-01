@@ -1,0 +1,64 @@
+-- allium: 3
+
+-- Canonical distinctness predicate for Clojure-compatible `distinct?` behavior.
+-- REQ-FN-002Z requires at least one stable-equality-domain operand, unary truth,
+-- binary equality by existing equal family rules, and variadic all-pair distinctness
+-- including non-adjacent pairs with left-to-right short-circuiting.
+
+entity IsDistinctFunction {
+    canonical_named_distinctness_operation: Boolean
+    at_least_one_argument_required: Boolean
+    unary_form_returns_true: Boolean
+    binary_form_negates_equal_when_pair_is_compatible: Boolean
+    variadic_form_checks_every_pair_including_nonadjacent_pairs: Boolean
+    variadic_evaluation_left_to_right_short_circuit: Boolean
+    every_argument_individually_compile_time_gated: Boolean
+    heterogeneous_admitted_types_allowed: Boolean
+    incompatible_or_cross_family_pairs_are_distinct: Boolean
+    reusable_equal_family_and_safe_conversion_rules: Boolean
+    opaque_user_type_equality_is_author_responsibility: Boolean
+    unsupported_throwing_or_float_operands_rejected: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+
+    invariant CanonicalNamedDistinctnessOperation {
+        this.canonical_named_distinctness_operation = true
+    }
+    invariant AtLeastOneArgumentRequired {
+        this.at_least_one_argument_required = true
+    }
+    invariant UnaryFormReturnsTrue {
+        this.unary_form_returns_true = true
+    }
+    invariant BinaryFormNegatesEqualWhenPairIsCompatible {
+        this.binary_form_negates_equal_when_pair_is_compatible = true
+    }
+    invariant VariadicFormChecksEveryPairIncludingNonadjacentPairs {
+        this.variadic_form_checks_every_pair_including_nonadjacent_pairs = true
+    }
+    invariant VariadicEvaluationLeftToRightShortCircuit {
+        this.variadic_evaluation_left_to_right_short_circuit = true
+    }
+    invariant EveryArgumentIndividuallyCompileTimeGated {
+        this.every_argument_individually_compile_time_gated = true
+    }
+    invariant HeterogeneousAdmittedTypesAllowed {
+        this.heterogeneous_admitted_types_allowed = true
+    }
+    invariant IncompatibleOrCrossFamilyPairsAreDistinct {
+        this.incompatible_or_cross_family_pairs_are_distinct = true
+    }
+    invariant ReusableEqualFamilyAndSafeConversionRules {
+        this.reusable_equal_family_and_safe_conversion_rules = true
+    }
+    invariant OpaqueUserTypeEqualityIsAuthorResponsibility {
+        this.opaque_user_type_equality_is_author_responsibility = true
+    }
+    invariant UnsupportedThrowingOrFloatOperandsRejected {
+        this.unsupported_throwing_or_float_operands_rejected = true
+    }
+    invariant ConstexprNoexceptNonmutatingNonallocating {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+    }
+}
+
+actor IsDistinctFunctionOperator { identified_by: IsDistinctFunction }
