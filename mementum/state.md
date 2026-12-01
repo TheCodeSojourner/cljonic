@@ -1,5 +1,57 @@
 ## Current Session State
 
+- last_session_id: cheatsheet-distinct-producer-entry
+- current_timestamp: 2026-12-01T15:48:52-07:00
+- session_complete: true
+- recover: Added `Distinct` to the Producer Types section of the curated Core Doxygen cheatsheet. Before the correction, `distinct` appeared only in the Core Functions list and was absent from the producer-type index. Regenerated `cljonic.hpp` and HTML docs, then verified the source entry and rendered `docs/index.html` entry.
+- task: Add the Distinct producer entry to the Core cheatsheet.
+- questions:
+  - No unresolved Distinct cheatsheet, formatting, amalgamation, or rendered-index question remains.
+- decisions:
+  - Added `\ref Distinct "Distinct"` beside `Dedupe` in the Producer Types list.
+  - Kept `distinct` in the Core Functions D entry.
+  - Ran `make docs` explicitly because this turn requested a visible documentation correction rather than leaving HTML deferred.
+- next:
+  1. Review and commit the generated documentation through the normal project workflow.
+  2. No further Distinct implementation or cheatsheet work remains.
+- validation:
+  - `make format` twice PASS.
+  - `make core-cheatsheet-format` PASS.
+  - `make cljonic` PASS.
+  - `make docs` PASS.
+  - Source and rendered `docs/index.html` entries for `Distinct` verified.
+
+- last_session_id: distinct-api-complete
+- current_timestamp: 2026-12-01T15:25:00-07:00
+- session_complete: true
+- recover: Completed the distinct(source) free-function API across the approved REQ-FN-048 contract. Added a dedicated Distinct owning producer, explicit source-domain gating, bounded first-occurrence traversal, next/rest integration, public umbrella/single-header promotion, Allium specification, exact traced tests, compile-failure cases, no-heap probe, Doxygen example, and traceability snapshot synchronization.
+- task: Complete and verify the distinct free function and its documentation.
+- questions:
+  - No unresolved Distinct contract, source domain, diagnostic, implementation, test, no-heap, coverage, or Doxygen example question remains.
+  - HTML documentation remains deferred to the human-owned final Git gate.
+- decisions:
+  - Added `src/cljonic-distinct.hpp` and registered it in `cljonic-core.hpp` and `cljonic.hpp`.
+  - Added the active `specs/sequences/distinct.allium` specification and reconciled the stale bounded-result entity in `collection-shaping.allium`.
+  - Added the Distinct vocabulary and S2 architecture rule.
+  - Implemented source ownership, source-order unique traversal, exact bounded count/emptiness, and nested Dedupe/Distinct source admission.
+  - Rejected Map, Set, MapEntry, external ranges and containers, arrays, and unsupported elements with the targeted `cljonic::distinct` diagnostic.
+- next:
+  1. Human review of the Distinct worktree.
+  2. Human runs `make git` and performs human-guided commits.
+  3. HTML documentation remains deferred unless explicitly requested.
+- validation:
+  - Allium check/plan/analyse PASS for the dedicated Distinct specification.
+  - Requirements structure and vocabulary structure PASS.
+  - make test PASS in modular and single-header suites.
+  - Exact Distinct trace PASS with 23 obligations and 23 traces.
+  - Authoritative spec-to-code traceability PASS.
+  - Distinct primitive compile-failure diagnostics PASS.
+  - make no-heap PASS in modular and single-header probes.
+  - make coverage-cli PASS at 100.0% line coverage.
+  - make docs-examples PASS with 104 compiled examples.
+  - Extracted Distinct example linked and executed successfully.
+  - make upsert-gate-fast PASS.
+
 - last_session_id: current-session
 - current_timestamp: 2026-12-01T15:10:27-07:00
 - session_complete: true
