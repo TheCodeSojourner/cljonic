@@ -1,6 +1,62 @@
 ## Current Session State
 
 - last_session_id: current-session
+- current_timestamp: 2026-12-01T15:10:27-07:00
+- session_complete: true
+- recover: Completed the final is_distinct Doxygen example refinements and closed the coverage branch gap. The example uses the idiomatic range(1, 3) form and now demonstrates nested Vector-of-Set and Vector-of-String values at compile time and runtime, with no volatile inputs. A dedicated variadic test for equal first arguments exercises the fast return branch. Coverage-cli now reports 100.0%, modular and single-header IsDistinct tests pass, no-heap probes pass, and the extracted example links and runs.
+- task: Finish IsDistinct example presentation and restore 100% source line coverage.
+- questions:
+  - No unresolved IsDistinct contract, example, diagnostic, test, or coverage question remains.
+  - HTML documentation remains deferred to the human-owned final Git gate.
+- decisions:
+  - Changed the Doxygen Range example to range(1, 3).
+  - Removed volatile usage from the IsDistinct example and tests.
+  - Replaced scalar nested vectors with nested Vector-of-Set and Vector-of-String demonstrations.
+  - Changed the example negation assertion to !is_distinct(v, r).
+  - Added a direct variadic equal-first-pair case for the branch at src/cljonic-is-distinct.hpp line 117.
+- next:
+  1. Human review of the completed IsDistinct worktree.
+  2. Human runs make git and commits product, documentation, and Mementum changes.
+  3. HTML documentation remains deferred unless explicitly requested.
+- validation:
+  - make format twice PASS.
+  - make coverage-cli PASS at 100.0%.
+  - Modular and single-header IsDistinct tests PASS with 23 assertions each.
+  - Modular and single-header no-heap probes PASS.
+  - is-distinct compile-failure diagnostics PASS.
+  - make docs-examples PASS with 103 compiled examples.
+  - Extracted IsDistinct example linked and executed successfully.
+  - git diff --check PASS.
+
+- last_session_id: current-session
+- current_timestamp: 2026-12-01T14:10:00-07:00
+- session_complete: true
+- recover: Completed the is_distinct API across requirements, vocabulary, architecture, a dedicated Allium specification, implementation, focused tests, compile-failure diagnostics, no-heap probes, the public amalgamation, traceability, and a runnable Doxygen example.
+- task: Complete is_distinct from the binding REQ-FN-002Z contract.
+- questions:
+  - No unresolved is_distinct contract or evidence question remains.
+  - HTML documentation remains deferred to the human-owned final Git gate.
+- decisions:
+  - Added the IsDistinct vocabulary term and S2 architecture rule.
+  - Added the active specs/sequences/is-distinct.allium specification.
+  - Added src/cljonic-is-distinct.hpp and public umbrella/single-header registration.
+  - Implemented unary truth, binary existing-equality-family comparison, and variadic all-pair left-to-right distinctness including non-adjacent pairs.
+  - Added dedicated tests, compile-failure coverage, no-heap probe coverage, and a Doxygen example.
+- next:
+  1. Human review of the is_distinct worktree.
+  2. Human runs make git and commits product and Mementum changes.
+  3. HTML documentation remains deferred unless explicitly requested.
+- validation:
+  - Allium check/plan/analyse PASS.
+  - Requirements structure and vocabulary structure PASS.
+  - Modular and single-header is_distinct tests PASS with 23 assertions each.
+  - is_distinct compile-failure diagnostics PASS.
+  - Modular and single-header no-heap probes PASS.
+  - Doxygen example compiled by make docs-examples with compiled=103 and was separately linked and executed.
+  - Traceability strict gate PASS.
+  - make upsert-gate-fast PASS.
+
+- last_session_id: current-session
 - current_timestamp: 2026-12-01T13:38:53-07:00
 - session_complete: true
 - recover: Committed the is_distinct and every_pred requirements and added opaque user-defined equality responsibility to distinct. The requirements commit is e38691de. is_distinct is REQ-FN-002Z: at least one argument, no equal pairs across adjacent or non-adjacent values, heterogeneous admitted types, existing equality families and safe conversions, opaque struct equality delegated to a non-throwing user operator==, and compile-time rejection of unsupported or throwing cases. every_pred is REQ-FN-025D: at least one predicate, shared invocation arguments, exact-bool and non-throwing predicates, left-to-right evaluation, and first-false short-circuiting. distinct was retained as a producer-only API under REQ-FN-048 and now also states that opaque elements defer hidden-member equality validity to their type author.
@@ -1766,7 +1822,7 @@ Task:
 1. Human invoked `/gybis-init`; oriented on mementum/state.md (api-complete verification session, committed as `a3b5fb5`). Working tree was clean; open question inherited: human direction on the deferred rest/seq promotion.
 2. Human asked to upsert the `Core Functions`, `Set Functions`, and `String Functions` mainpage sections in `src/cljonic-core.hpp` to reflect the requirements (prototype-era names diverged). Inventory was derived from requirements modules 3-7 plus vocabulary.md function terms. Removed all prototype-only names (e.g. Abs, Add, Char, CString, Div, DoSeq, EQ/GT/LT/GE/LE/NE, Factorial, IsAlpha family, Ord, Subs, Concat, Format, StrToFloat, StrToIntHex, FloatToString, IntToStringHex, StrLen, StrOfChar, Subs, SplitCount, String Compare, Set ConjBy/DisjBy/ToSetBy/IndexOfBy families, and similar). Kept/renamed requirements-backed names: implemented functions keep their \ref links (assoc, can_assoc, can_conj, character_is_valid, conj, contains, count, cycle, disj, dissoc, empty, equal, first, fits_into, get, hash_map, hash_set, into, is_empty, iterate, map_entry, next, not_empty, not_equal, peek, pop, queue, range, repeat, repeatedly, string, vector); deferred requirements-backed functions are listed as plain names without links, interleaved alphabetically per human choice via ask_user.
 3. Deferred entries per human choices (ask_user): plain unlinked names; scope = all requirements-backed functions (module 5 higher-order sequence family, module 6 numeric/callable family, module 7 core conveniences, set algebra/relational/set-convenience families in Set Functions, string conveniences + parsing + regex in String Functions); regex/parsing placed in String Functions per human choice.
-4. Human asked whether `cljonic::Variant` functions are in the requirements: yes — REQ-CAP-012 (module 2) with deferred spec `specs/capabilities/variant-api.allium` (Slice B). Added the missing variant free functions to the Core deferred list: emplace, get_if, holds, index, variant_alternative, variant_size, visit (get, swap, equal already covered by existing entries).
+4. Human asked whether `cljonic::Variant` functions are in the requirements: yes — REQ-CAP-012 (module 2) with deferred spec `specs/capabilities/variant-api.allium` (Slice B). The approved Variant API list is index, holds, get, variant_size, and variant_alternative.
 5. Human relayed a coworker suggestion to move `Variant` into a new `Variant Type` section just below `Producer Types`. Agreed and implemented: `ClosedNominalCollectionDomain`/`CollectionKind` admit only vector/map/set/queue/string, and the `Variant` vocabulary term calls it the nominal composite value type, so the old Collection Types placement contradicted the type model. Variant removed from Collection Types; new `## Variant Type` section inserted below Producer Types, above Core Functions.
 6. `make cljonic` regenerated the amalgamated header after each edit.
 
@@ -3361,7 +3417,7 @@ Validation:
 
 Next:
 1. **Continue the diagnostic-coverage sweep** — the remaining 12 `pending` primitives: `can-conj`, `conj`, `contains`, `count`, `disj`, `dissoc`, `fits-into`, `get`, `into`, `is-empty`, `peek`, `pop`. Use ONE consolidated `scripts/check-primitive-compile-failures.py` + a single Makefile target (human-approved 2026-10-06); consider migrating `check-assoc…`/`check-can-assoc…` into it. Each flip `pending`→`fallback` in the registry.
-2. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+2. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 3. `REQ-COLL-020R` `value_type`→`association_value_type` wording (Upsert-4).
 4. Candidate memory (proposed, awaiting approval): (a) a fold-concept base case must be `false` (empty tail `true`) or an odd trailing argument is concept-admissible — evidence: the variadic `assoc` bug; (b) the diagnostic-coverage gate pattern (registry + forward-binding).
 
@@ -3420,7 +3476,7 @@ Validation:
 
 Next:
 1. Commit the session's code work (human `make git`) — regenerates `docs/**`; then commit the `mementum/` delta.
-2. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); un-defer `specs/capabilities/variant-api.allium` when implemented.
+2. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); un-defer `specs/capabilities/variant-api.allium` when implemented.
 3. Optional: family-wide REQ-DIAG-009 diagnostic fallbacks for the collection primitives (Upsert-3); `REQ-COLL-020R` `value_type`→`association_value_type` wording (Upsert-4).
 4. Optional: constrain `disj`/`peek`/`pop` headers (same treatment as the four reviewed); `can_conj`/`contains` already done.
 
@@ -3465,7 +3521,7 @@ Validation:
 6. `MapEntry` probe (`/tmp/me_probe.cpp`) confirmed the single named constraint diagnostic and the accurate (non-misleading) conversion error for `MapEntry<int,int>{"x",2}`.
 
 Next:
-1. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+1. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 2. Extend the REQ-DIAG-010 constructor-diagnostic policy to any other closed-source-domain public constructor.
 3. Regenerate `docs/**` (stale after commit 685b0ec) — expected via the next `make git`/`make docs`.
 4. Candidate memory (proposed, awaiting approval): a 💡/🎯 insight generalizing "a rejection-diagnostic fallback is unnecessary (and often impossible) when the closed domain is gated by a class-template constraint — C++ already emits one named constraint-failure diagnostic; additionally, adding a constructor would destroy aggregate status". Evidence: REQ-DIAG-009's `Range` carve-out + the MapEntry analysis. Related: `rejection-diagnostic-fallback.md`, `source-construction-diagnostic-fallback.md`, `requires-expression-constrained-template-sfinae-limitation.md`.
@@ -3538,7 +3594,7 @@ Validation:
 8. `make git` (user-run) → `git:ok` end-to-end; docs regenerated; all slice commits (9ee59aa, ea38ddf, e0ccecd, ba0bfb9, 7fae611, bdb2abb, 2e832f7, 61efb9b, 70674bf).
 
 Next:
-1. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+1. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 2. Extend the REQ-DIAG-010 constructor-diagnostic policy to any other closed-source-domain public constructor.
 3. Candidate future API: a Clojure-parity `range()` factory function (would give `Range` a diagnostic fallback and mirror `(range ...)`); and a `hash-set` free-function constructor (runtime duplicate-deduping set). Both are new public APIs requiring their own slice.
 4. (Optional — human scoped out) normalize "default value" in internal comments / governance docs.
@@ -3581,7 +3637,7 @@ Validation:
 4. Post-repair requirements footer coverage: all modules `uncovered=[]`.
 
 Next:
-1. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+1. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 2. Candidate synthesis — DONE (2026-10-06, commit 71025d7): `mementum/knowledge/collection-source-interoperability.md` updated in place from `ctad-copy-deduction-vs-enclosure-guides.md`, `source-construction-diagnostic-fallback.md`, `same-type-constructor-pack-preference.md`, and `materializer-vs-preflight-terminology.md`. Status `designing` → `active`; rewrote around the three admission paths (SourceConstruction / SameTypeArgumentIsOneElement / EnclosureConstruction), the `into`/`fits_into` pair, bounds/overflow, the REQ-DIAG-010 diagnostic, and a corrected open-work list.
 3. Extend the REQ-DIAG-010 constructor-diagnostic policy to any other closed-source-domain public constructor.
 4. Candidate synthesis — DONE (2026-10-06): created `mementum/knowledge/doxygen-doc-tooling.md` (status: active) distilling the doc-tooling family: `doc/` source vs `docs/` generated, the two formatter/checker scripts (`format-doc-samples.pl`, `check-core-cheatsheet-format.py`), bare-fence example compilation + `DEFERRED_NON_PUBLIC_HEADERS` visible skip, example content rules (runnable `main()`, free-function API, types-construct vs functions-use), regeneration/preservation discipline, and the mainpage-entry rule.
@@ -3642,7 +3698,7 @@ Validation:
 
 Next:
 1. (None — the source-construction enclosure and REQ-DIAG-010 slices are committed: 1fff6dd (code), f239e43 (harness+Makefile), c0336c7 (req), 13fa54e/73b81cd (spec), c774542 (memories), cc5d813 (docs). This fini commits only the Mementum state delta.)
-2. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+2. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 3. Extend the REQ-DIAG-010 constructor-diagnostic policy to any other public constructor whose source domain is closed.
 4. Candidate synthesis (PROPOSED, awaiting human approval): `mementum/knowledge/collection-source-interoperability.md` is likely STALE — it predates the enclosure/REQ-DIAG-010 changes and the non-cljonic-source restriction. Propose updating it (or a new `source-construction` knowledge page) from `ctad-copy-deduction-vs-enclosure-guides.md`, `source-construction-diagnostic-fallback.md`, `same-type-constructor-pack-preference.md`, `defer-vector-construction-spec.md`.
 5. Candidate synthesis (still pending from prior session): `doxygen-doc-tooling.md` from the ≥3 doc-tooling memories.
@@ -3688,7 +3744,7 @@ Validation:
 6. Diagnostic content assertion: both harnesses `:ok` with the strengthened checks; drift-detection proven by a negative simulation (a mutated taxonomy token fails the assertion).
 
 Next:
-1. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+1. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 2. Extend the REQ-DIAG-009 rejection-diagnostic policy to other closed-domain public free functions when they gain a fallback.
 3. Deferred comparison family (`equal_by`/`identical`, `less`, `less_equal`, `greater`, `greater_equal`) and `REQ-SEQ-022` operation-level reconciliation remain candidates.
 4. All changes for tasks 2–7 are committed as dbddb9b (pushed to origin/main); no code/docs work remains uncommitted. `/gybis-fini` (this run) commits only the Mementum state/memory deltas.
@@ -3730,7 +3786,7 @@ Validation:
 3. New tests: `tests/cljonic-variant-spec-tests.cpp` (with runtime coverage case) and `tests/cljonic-diagnostics-spec-tests.cpp`; new `tests/no_heap/cljonic-variant-probes.cpp`.
 
 Next:
-1. Slice B — `cljonic::Variant` free-function API (index, holds, get, get_if, emplace, swap, visit, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
+1. Slice B — `cljonic::Variant` free-function API (index, holds, get, variant_size, variant_alternative); remove `lifecycle: deferred` from `specs/capabilities/variant-api.allium` when implemented.
 2. Extend the REQ-DIAG-009 rejection-diagnostic policy to other closed-domain public free functions when they gain a fallback.
 3. Deferred comparison family (`equal_by`/`identical`, `less`, `less_equal`, `greater`, `greater_equal`) and `REQ-SEQ-022` operation-level reconciliation remain candidates.
 
