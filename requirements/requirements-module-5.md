@@ -288,6 +288,9 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
   ∧ ∀ `Distinct`: owns a copy of the source and yields source elements once according to stable equality with every earlier yielded element
   ∧ ∀ source element: satisfies `StableEqualityComparable` ∧ `NothrowStableEqualityComparable` ∧ the no-throwing element-storage contract
   ∧ ∀ admitted element: may be a scalar, scoped enumeration, collection, producer with stable parameters, `MapEntry`, `Variant`, or opaque user-defined class whose own non-throwing `operator==` supplies stable equality
+  ∧ ∀ opaque user-defined element: the library neither inspects nor verifies hidden member types or member equality semantics
+  ∧ ∀ opaque user-defined element: the type author remains responsible for equality validity and stability, including any floating-point, wrapper, pointer, or other hidden component that could make equality unstable or semantically unsuitable
+  ∧ ∀ unavailable ∨ potentially throwing user-defined equality: outside the `StableEqualityComparable` and `NothrowStableEqualityComparable` domains ∧ rejected at compile time
   ∧ ∀ composite element: recursive admission applies only when every stored component the library can analyze satisfies stable equality; raw floating-point elements, callable elements, and storable-but-not-comparable elements are rejected
   ∧ ∀ construction: copies the source by value, performs no source traversal, equality check, or materialization, and stores no borrowed source or materialized cache
   ∧ ∀ traversal: each independent traversal begins from the source's existing traversal position and copy rules ∧ for every candidate element, compares it against earlier yielded elements ∧ yields it only when no earlier yielded element is equal

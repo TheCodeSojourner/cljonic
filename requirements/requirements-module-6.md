@@ -484,7 +484,19 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible constantly creates a callable that returns the captured value for every invocation
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-025D(x).
+  ∀ `every_pred(p)` ∨ `every_pred(p₁, p₂, …, pₙ)`: accepts at least one predicate ∧ captures or represents copies of every predicate in a bounded callable
+  ∧ ∀ returned callable: accepts a common supplied invocation argument list ∧ forwards the complete argument list to each invoked predicate ∧ returns true exactly when every predicate returns a logical true bool result
+  ∧ ∀ invocation: evaluates predicates from left to right ∧ short-circuits at the first predicate that returns false ∧ invokes no later predicate after that first false result
+  ∧ ∀ predicate: copy-constructible without throwing ∧ invocable without throwing for the common invocation argument list ∧ returns exactly `bool`
+  ∧ ∀ inspectable predicate parameter type: accepts each corresponding supplied invocation argument only through the existing safe implicit-conversion policy ∧ an uninspectable callable is admitted only when its common argument-list invocation is nothrow and returns exactly `bool`
+  ∧ ∀ (`every_pred()` ∨ throwing-copy predicate ∨ incompatible invocation ∨ non-bool predicate result ∨ potentially throwing predicate invocation): rejected at compile time with a targeted diagnostic naming `every_pred`
+  ∧ ∀ `every_pred`: is constexpr when the predicates and invocation support constant evaluation ∧ noexcept for admitted invocation ∧ non-mutating ∧ non-allocating ∧ ordinary callable behavior
+  ∧ ∀ `every_pred`: ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  rationale: Clojure-compatible every_pred combines predicates into one callable that tests all supplied arguments against every predicate, left to right, and short-circuits after the first false predicate
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and callable builder adapters (`identity`, `constantly`, `complement`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025C`.
+- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and callable builder adapters (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025D`.

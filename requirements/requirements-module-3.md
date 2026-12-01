@@ -660,6 +660,21 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ `not_equal`: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ its supported domain, equality-family classification, recursion over nested values, and termination behavior are identical to `equal` (`REQ-FN-002G`) because it delegates to `equal` and negates the result
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07}
 
+λ REQ-FN-002Z(x).
+  ∀ `is_distinct(x)`: accepts at least one argument ∧ returns true
+  ∧ ∀ `is_distinct(x, y)`: returns true exactly when the admitted arguments are distinct under the rules below
+  ∧ ∀ `is_distinct(x, y, more...)`: returns true exactly when no pair of arguments compares equal, including non-adjacent pairs ∧ evaluates argument pairs left to right and short-circuits at the first equal pair
+  ∧ ∀ argument pair in any arity: admissible when both argument types belong to the cljonic equality value domain, including cljonic Collections and Producers ∧ nested collection and producer combinations remain admissible when every analyzed component satisfies stable equality
+  ∧ ∀ user-defined struct or class: admissible only when it provides stable equality through a non-throwing `operator==` ∧ the library neither inspects nor verifies hidden member types or member equality semantics
+  ∧ ∀ opaque user-defined type: the type author remains responsible for equality validity and stability, including any floating-point, wrapper, pointer, or other hidden component that could make equality unstable or semantically unsuitable
+  ∧ ∀ potentially throwing ∨ unavailable user-defined equality: outside the cljonic stable-equality domain ∧ rejected at compile time with a targeted diagnostic naming `is_distinct`
+  ∧ ∀ heterogeneous admitted parameter types: allowed ∧ a pair with different types or different equality families is distinct and compares unequal ∧ compatible pairs retain the existing `equal` family and safe-conversion rules (`REQ-FN-002G`)
+  ∧ ∀ nested collection or producer pair: uses the corresponding existing collection or sequential equality family, including nested admitted sources, and remains subject to the existing Map, Set, Variant, String, and sequential identity rules
+  ∧ ∀ zero arguments ∨ detectable floating-point-bearing operand ∨ standard-library range or container operand ∨ array ∨ pointer ∨ callable operand ∨ wrapper or other C++ operand outside the cljonic equality value domain ∨ potentially throwing comparison: fails compilation with a targeted diagnostic naming `is_distinct`
+  ∧ ∀ admitted call: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating
+  rationale: Clojure's `distinct?` predicate reports whether no arguments compare equal; cljonic exposes that contract as `is_distinct` and admits all cljonic collection and producer types covered by stable equality, while heterogeneous supported types that cannot compare equal through the existing equality families are distinct instead of introducing a C++-type rejection
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-FN-002M(x).
   ∀ `can_conj(collection, value)` defined for every `Conjable` collection (`Vector`, `Set`, `Map`, `Queue`, `String`): returns true when `conj` can produce its documented result without capacity failure
   ∧ ∀ `can_conj(collection)`: returns true without changing or requiring capacity from the collection
@@ -805,5 +820,5 @@ The clauses in this section define the active `seq` contract. The human approved
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: `Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String` class templates and core collection free functions (`character_is_valid`, `count`, `get`, `conj`, `assoc`, `can_assoc`, `dissoc`, `disj`, `peek`, `pop`, `empty`, `is_empty`, `not_empty`, `first`, `has_first`, `next`, `has_next`, `has_rest`, `rest`, `seq`).
-- **Governed REQs**: `REQ-COLL-001`, `REQ-COLL-001A`, `REQ-COLL-002`, `REQ-COLL-002A`, `REQ-COLL-004`, `REQ-COLL-004A`–`004C`, `REQ-COLL-005`, `REQ-COLL-005A`–`005B`, `REQ-COLL-006`–`007`, `REQ-COLL-007A`, `REQ-COLL-008`–`010`, `REQ-COLL-010A`–`010B`, `REQ-COLL-011`–`012`, `REQ-COLL-012A`, `REQ-COLL-013`, `REQ-COLL-013A`–`013B`, `REQ-COLL-014`–`018`, `REQ-COLL-018A`, `REQ-COLL-019`, `REQ-COLL-019A`–`019B`, `REQ-COLL-020`, `REQ-COLL-020A`–`020AA`, `REQ-COLL-021`–`022`, `REQ-SEQ-001`–`002`, `REQ-SEQ-002A`–`002B`, `REQ-SEQ-003`–`014`, `REQ-FN-001`–`002`, `REQ-FN-002A`, `REQ-FN-002A1`, `REQ-FN-002A2`, `REQ-FN-002A3`, `REQ-FN-002A4`–`002A8`, `REQ-FN-002B`–`002H`, `REQ-FN-002M`, `REQ-FN-002P`–`002Y`, `REQ-FN-003`–`008`, `REQ-FN-008A`, `REQ-FN-026`.
+- **Governed REQs**: `REQ-COLL-001`, `REQ-COLL-001A`, `REQ-COLL-002`, `REQ-COLL-002A`, `REQ-COLL-004`, `REQ-COLL-004A`–`004C`, `REQ-COLL-005`, `REQ-COLL-005A`–`005B`, `REQ-COLL-006`–`007`, `REQ-COLL-007A`, `REQ-COLL-008`–`010`, `REQ-COLL-010A`–`010B`, `REQ-COLL-011`–`012`, `REQ-COLL-012A`, `REQ-COLL-013`, `REQ-COLL-013A`–`013B`, `REQ-COLL-014`–`018`, `REQ-COLL-018A`, `REQ-COLL-019`, `REQ-COLL-019A`–`019B`, `REQ-COLL-020`, `REQ-COLL-020A`–`020AA`, `REQ-COLL-021`–`022`, `REQ-SEQ-001`–`002`, `REQ-SEQ-002A`–`002B`, `REQ-SEQ-003`–`014`, `REQ-FN-001`–`002`, `REQ-FN-002A`, `REQ-FN-002A1`, `REQ-FN-002A2`, `REQ-FN-002A3`, `REQ-FN-002A4`–`002A8`, `REQ-FN-002B`–`002H`, `REQ-FN-002M`, `REQ-FN-002P`–`002Z`, `REQ-FN-003`–`008`, `REQ-FN-008A`, `REQ-FN-026`.
 - **Deferred REQs**: `REQ-FN-002A`–`002B`.
