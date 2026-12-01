@@ -10,5 +10,7 @@ var searchData=
   ['deducedvectorelementtype_7',['DeducedVectorElementType',['../structcljonic_1_1concepts__detail_1_1_deduced_vector_element_type.html',1,'cljonic::concepts_detail']]],
   ['dedupe_8',['Dedupe',['../classcljonic_1_1concepts__detail_1_1_dedupe.html',1,'cljonic::concepts_detail']]],
   ['dedupenextaccess_9',['DedupeNextAccess',['../structcljonic_1_1concepts__detail_1_1_dedupe_next_access.html',1,'cljonic::concepts_detail']]],
-  ['division_5fresult_5finput_10',['division_result_input',['../structcljonic_1_1core_1_1arithmetic__detail_1_1division__result__input.html',1,'cljonic::core::arithmetic_detail']]]
+  ['distinct_10',['Distinct',['../classcljonic_1_1concepts__detail_1_1_distinct.html',1,'cljonic::concepts_detail']]],
+  ['distinctnextaccess_11',['DistinctNextAccess',['../structcljonic_1_1concepts__detail_1_1_distinct_next_access.html',1,'cljonic::concepts_detail']]],
+  ['division_5fresult_5finput_12',['division_result_input',['../structcljonic_1_1core_1_1arithmetic__detail_1_1division__result__input.html',1,'cljonic::core::arithmetic_detail']]]
 ];
