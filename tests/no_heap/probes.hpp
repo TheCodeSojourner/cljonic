@@ -26,6 +26,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto disj_probe() noexcept -> bool;
 [[nodiscard]] auto dissoc_probe() noexcept -> bool;
 [[nodiscard]] auto equal_probe() noexcept -> bool;
+[[nodiscard]] auto is_distinct_probe() noexcept -> bool;
 [[nodiscard]] auto fits_into_probe() noexcept -> bool;
 [[nodiscard]] auto filter_probe() noexcept -> bool;
 [[nodiscard]] auto filterv_probe() noexcept -> bool;
