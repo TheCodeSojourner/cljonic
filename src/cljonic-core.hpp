@@ -65,7 +65,8 @@
  *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
  *   \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
- * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc", distinct,
+ * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
+ *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
@@ -169,6 +170,7 @@
 #include <cljonic-dedupe.hpp>
 #include <cljonic-disj.hpp>
 #include <cljonic-dissoc.hpp>
+#include <cljonic-distinct.hpp>
 #include <cljonic-drop-last.hpp>
 #include <cljonic-drop.hpp>
 #include <cljonic-empty.hpp>

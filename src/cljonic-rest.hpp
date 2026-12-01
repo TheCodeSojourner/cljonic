@@ -16,8 +16,8 @@ namespace cljonic::core {
  *
  * For producers, `rest` preserves all of `next`'s producer-specific tail behavior, including the eager callback timing
  * of \ref Iterate "Iterate" and \ref Repeatedly "Repeatedly", deferred callback-free \ref TakeWhile "TakeWhile", \ref
- * DropWhile "DropWhile", and \ref Dedupe "Dedupe" tail creation, and eager bounded length determination for finite
- * adapter-source Cycles.
+ * DropWhile "DropWhile", \ref Dedupe "Dedupe", and \ref Distinct "Distinct" tail creation, and eager bounded length
+ * determination for finite adapter-source Cycles.
  *
  * \b Examples
  ~~~~~{.cpp}
