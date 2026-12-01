@@ -589,6 +589,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | component_boundary(x) → preserve_no_valueless_no_exception_variant_access_boundary)
   | variant_value(x) → trace_to(REQ-CAP-011 ∧ REQ-CAP-012)
 
+
 λ S2_collection_equality(x). bounded_collection(x) ∧ stable_equality_components(x)
   | mechanism(x) → centralize_capability_gated_collection_equality_across_bounded_collection_kinds)
   | responsibility(x) → preserve_order_sensitive_and_semantically_unordered_comparison_boundaries)
@@ -603,6 +604,15 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | mechanism(x) → reuse(stable_equality_implementation_and_left_to_right_pair_conjunction)
   | responsibility(x) → preserve(operator_equality_distinction_and_compile_time_domain_gating)
   | traces_to(REQ-FN-002E ∧ REQ-FN-002G ∧ REQ-NUM-018 ∧ REQ-NUM-019 ∧ REQ-SEQ-017)
+
+λ S2_is_distinct_function(x). is_distinct(args...) → report_no_equal_pair_across_admitted_stable_equality_domain
+  | unary_form(x) → admit(single_stable_equality_operand(x)) ∧ return(true)
+  | binary_form(x) → equal-compatible_pair(x) ? return(¬equal(pair)) : return(true)
+  | variadic_form(x) → evaluate(all_argument_pairs(left_to_right)) ∧ return(∀pair(¬equal(pair)))
+  | heterogeneous_admitted_types(x) → classify(incompatible_pair ∨ different_family_as_distinct)
+  | mechanism(x) → reuse(EqualPairAdmissible ∧ equal family behavior) ∧ gate_each_argument_individually
+  | responsibility(x) → preserve_compile_time_domain_gating ∧ opaque_user_type_author_equality_contract
+  | trace_to(REQ-FN-002Z)
 
 λ S2_not_equal_function(x). not_equal(lhs, rhs) ≡ named_general_value_inequality(x)
   | not_equal_arity(x) ≡ three_clojure_arities(unary ∨ binary ∨ variadic)
