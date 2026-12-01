@@ -1,6 +1,31 @@
 ## Current Session State
 
 - last_session_id: current-session
+- current_timestamp: 2026-12-01T10:54:55-07:00
+- session_complete: true
+- recover: Upserted and committed the binding producer-only contract for distinct(source). The API excludes Map, Set, MapEntry, external ranges, containers, arrays, and other non-cljonic sources. It returns an owning Distinct producer, yields elements once across stable equality, preserves Vector/Queue/String traversal behavior, admits valid nested producer combinations, and has no bounded owning collection result. The requirements-only commit is 263910aa.
+- task: Add and describe the distinct FreeFunction API requirements without changing any other layer.
+- questions:
+  - No unresolved distinct requirements question remains.
+  - Vocabulary, architecture, Allium specs, tests, implementation, and documentation remain intentionally unchanged.
+- decisions:
+  - Added REQ-FN-048 with stakeholder attribution.
+  - Updated REQ-SEQ-022 to classify distinct as producer-only and reject Map/Set calls as redundant.
+  - Added distinct to the Module 5 requirements index.
+  - Every accepted source type may be top-level; Dedupe and Distinct may participate in valid nested combinations.
+  - No bounded owning collection result variant was approved.
+- next:
+  1. Human review of commit 263910aa.
+  2. Downstream distinct work begins only with explicit human direction.
+  3. Propagation should then follow the project order: vocabulary, architecture, dedicated specification, tests, implementation.
+- validation:
+  - Internal startup skill checks PASS.
+  - Requirements structure PASS with 387 unique clauses.
+  - Designator uniqueness PASS with no duplicates.
+  - git diff --check PASS.
+  - Requirements commit 263910aa verified.
+
+- last_session_id: current-session
 - current_timestamp: 2026-11-30T12:39:37-07:00
 - session_complete: true
 - recover: Completed the Atom documentation placement correction. Moved the runnable Atom example from the Atom type block to the atom(value) FreeFunction API block, and added cross-references from deref, reset, and swap to that example. Regenerated the single public header and HTML documentation.
