@@ -67,14 +67,14 @@
  *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
  * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc", distinct,
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
- * - emplace, \ref Empty "empty", \ref Equal "equal", every_pred
+ * - \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
- * - \ref Get "get", get_if, get_in, greater, greater_equal, group_by
+ * - \ref Get "get", get_in, greater, greater_equal, group_by
  * - \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches, \ref HasRest "has_rest", has_some,
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", holds
- * - \ref Identity "identity", \ref Inc "inc", index, interleave, interpose, \ref Into "into", \ref IsEmpty "is_empty",
- *   is_even, is_every,
+ * - \ref Identity "identity", \ref Inc "inc", index, interleave, interpose, \ref Into "into",
+ *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
  *   is_negative, is_odd, is_positive, is_zero, \ref Iterate "iterate"
  * - juxt
  * - keep, keep_indexed, keys
@@ -100,7 +100,7 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
- * - vals, \ref VariantFactory "variant", variant_alternative, variant_size, vec, \ref cljonic::vector "vector", visit
+ * - vals, \ref VariantFactory "variant", variant_alternative, variant_size, vec, \ref cljonic::vector "vector"
  * - zipmap
  *
  * See \ref ExplicitConversions "Explicit conversions" for numeric, character, and byte conversion policies, and \ref
@@ -182,6 +182,7 @@
 #include <cljonic-has-rest.hpp>
 #include <cljonic-identity.hpp>
 #include <cljonic-into.hpp>
+#include <cljonic-is-distinct.hpp>
 #include <cljonic-is-empty.hpp>
 #include <cljonic-last.hpp>
 #include <cljonic-map.hpp>

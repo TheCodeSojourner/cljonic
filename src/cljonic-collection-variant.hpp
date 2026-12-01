@@ -19,8 +19,7 @@ inline constexpr std::size_t matching_alternative_count_v =
 
 // Alternative-strict equality within a single active index. Recursion is by
 // index so only same-alternative comparisons are instantiated: a two-variant
-// std::visit would instantiate cross-alternative comparisons (which need not
-// exist) and fail to compile.
+// Recursive index dispatch instantiates only same-alternative comparisons.
 template <std::size_t Index = 0, typename Variant>
 [[nodiscard]] constexpr auto same_index_equal(const Variant& lhs, const Variant& rhs) noexcept -> bool {
     if constexpr (Index + 1 == std::variant_size_v<Variant>) {
