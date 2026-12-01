@@ -55,6 +55,7 @@ TEST_CASE("is_distinct implements unary, binary, and all-pair variadic distinctn
     STATIC_REQUIRE(!is_distinct(cljonic::Vector<int, 2>{1, 2}, cljonic::Queue<int, 2>{1, 2}));
 
     STATIC_REQUIRE(is_distinct(1, 2, 3));
+    STATIC_REQUIRE(!is_distinct(1, 1, 2));
     STATIC_REQUIRE(!is_distinct(1, 2, 1));
     STATIC_REQUIRE(!is_distinct(1, 1L, 2));
     STATIC_REQUIRE(is_distinct(1, cljonic::Vector<int, 2>{1}, 2));
@@ -71,6 +72,7 @@ TEST_CASE("is_distinct implements unary, binary, and all-pair variadic distinctn
     CHECK(is_distinct(first));
     CHECK(!is_distinct(first, first));
     CHECK(is_distinct(first, second));
+    CHECK(!is_distinct(first, first, second));
     CHECK(!is_distinct(first, second, first));
     CHECK(is_distinct(first, runtime_vector));
     CHECK(is_distinct(first, second, 3L));
