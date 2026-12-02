@@ -16,8 +16,11 @@ namespace cljonic::no_heap::probes {
     const auto factory_value = variant<int, long>(1L);
     const auto v = Vector<Variant<int, long>, 4>{a, b};
 
-    return a.index() == 0U && a.holds<int>() && a == b && a != c && factory_value == c && v.count() == 2U &&
-           (v(0) == v(1));
+    return cljonic::core::index(a) == 0U && cljonic::core::holds<int>(a) && cljonic::core::holds<0>(a) &&
+           cljonic::core::holds(0U, a) && cljonic::core::get<int>(a) == 1 && cljonic::core::get<0>(a) == 1 &&
+           cljonic::core::get<int>(c) == 0 && cljonic::core::get<int>(c, -1) == -1 && cljonic::core::can_get<int>(a) &&
+           !cljonic::core::can_get<long>(a) && cljonic::core::count<Variant<int, long>>() == 2U && a == b && a != c &&
+           factory_value == c && v.count() == 2U && (v(0) == v(1));
 }
 
 } // namespace cljonic::no_heap::probes

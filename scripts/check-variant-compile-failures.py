@@ -48,6 +48,64 @@ PASS_CASES = {
     "Vector-of-producers-equality": "cljonic::Vector<cljonic::Range<int>, 4> a{cljonic::Range<int>{1, 5, 2}, cljonic::Range<int>{2, 4}}; cljonic::Vector<cljonic::Range<int>, 4> b{cljonic::Range<int>{1, 5, 2}, cljonic::Range<int>{2, 4}}; (void)(a == b);",
 }
 
+VARIANT_FREE_FUNCTION_FAILURE_CASES = {
+    "index-unsupported": ("(void)cljonic::core::index(42);", "cljonic::index:",
+                          "the argument must be a cljonic::Variant"),
+    "holds-unsupported-value": ("(void)cljonic::core::holds<int>(42);", "cljonic::holds:",
+                                "the second argument must be a cljonic::Variant"),
+    "holds-type-not-alternative": (
+        "(void)cljonic::core::holds<double>(cljonic::Variant<int, long>{1});",
+        "cljonic::holds:",
+        "T must name exactly one alternative",
+    ),
+    "holds-index-outside": (
+        "(void)cljonic::core::holds<2>(cljonic::Variant<int, long>{1});",
+        "cljonic::holds:",
+        "compile-time alternative index is outside",
+    ),
+    "get-unsupported-value": ("(void)cljonic::core::get<int>(42);", "cljonic::get:",
+                              "the first argument must be a cljonic::Variant"),
+    "get-type-not-alternative": (
+        "(void)cljonic::core::get<double>(cljonic::Variant<int, long>{1});",
+        "cljonic::get:",
+        "T must name exactly one alternative",
+    ),
+    "get-index-outside": (
+        "(void)cljonic::core::get<2>(cljonic::Variant<int, long>{1});",
+        "cljonic::get:",
+        "compile-time alternative index is outside",
+    ),
+    "count-non-variant": ("(void)cljonic::core::count<int>();", "cljonic::count:",
+                          "T must be a cljonic::Variant"),
+    "alternative-non-variant": (
+        "(void)sizeof(cljonic::core::alternative<0, int>);",
+        "cljonic::alternative:",
+        "T must be a cljonic::Variant",
+    ),
+    "alternative-index-outside": (
+        "(void)sizeof(cljonic::core::alternative<2, cljonic::Variant<int, long>>);",
+        "cljonic::alternative:",
+        "Index must name an existing alternative",
+    ),
+}
+
+VARIANT_FREE_FUNCTION_PASS_CASES = {
+    "index": "cljonic::core::index(cljonic::Variant<int, long>{1L});",
+    "holds-type": "cljonic::core::holds<int>(cljonic::Variant<int, long>{1});",
+    "holds-compile-index": "cljonic::core::holds<1>(cljonic::Variant<int, long>{1L});",
+    "holds-runtime-index": "cljonic::core::holds(1U, cljonic::Variant<int, long>{1L});",
+    "get-type": "(void)cljonic::core::get<long>(cljonic::Variant<int, long>{1L});",
+    "get-compile-index": "(void)cljonic::core::get<1>(cljonic::Variant<int, long>{1L});",
+    "count": "(void)cljonic::core::count<cljonic::Variant<int, long>>();",
+    "alternative": "(void)sizeof(cljonic::core::alternative<1, cljonic::Variant<int, long>>);",
+    "get-type-default": "(void)cljonic::core::get<int>(cljonic::Variant<int, long>{1L});",
+    "get-index-default": "(void)cljonic::core::get<0>(cljonic::Variant<int, long>{1L});",
+    "get-type-fallback": "(void)cljonic::core::get<int>(cljonic::Variant<int, long>{1L}, -1);",
+    "get-index-fallback": "(void)cljonic::core::get<0>(cljonic::Variant<int, long>{1L}, -1);",
+    "can-get-type": "(void)cljonic::core::can_get<int>(cljonic::Variant<int, long>{1});",
+    "can-get-index": "(void)cljonic::core::can_get<0>(cljonic::Variant<int, long>{1});",
+}
+
 # Extra source lines injected before main() for each case (shared preamble):
 PREAMBLE = """
 struct NonDefaultStep {
@@ -98,6 +156,35 @@ def compile_case(compiler: list[str], include_dir: str, header: str, body: str, 
     return result.returncode == 0
 
 
+def compile_diagnostic_case(
+    compiler: list[str],
+    include_dir: str,
+    header: str,
+    body: str,
+    required_text: tuple[str, str],
+) -> tuple[bool, str]:
+    source = "\n".join(
+        (
+            "#include <variant>",
+            f'#include "{header}"',
+            "int main() {",
+            f"  {body}",
+            "  (void)0;",
+            "}",
+        )
+    )
+    result = subprocess.run(
+        [*compiler, "-std=c++23", "-fsyntax-only", "-I", include_dir, "-x", "c++", "-"],
+        input=source,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    output = (result.stdout + result.stderr).replace("\n", " ")
+    passed = result.returncode != 0 and all(text in output for text in required_text)
+    return passed, output
+
+
 def main() -> int:
     compiler = os.environ.get("CXX", "c++").split()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +204,25 @@ def main() -> int:
         for name, body in PASS_CASES.items():
             if not compile_case(compiler, include_dir, header, body, preamble=PREAMBLE):
                 failures.append(f"{configuration}/{name}: expected to compile, but failed")
+
+        for name, (body, anchor, message) in VARIANT_FREE_FUNCTION_FAILURE_CASES.items():
+            passed, output = compile_diagnostic_case(
+                compiler,
+                include_dir,
+                header,
+                body,
+                (anchor, message),
+            )
+            if not passed:
+                failures.append(
+                    f"{configuration}/free-function/{name}: missing targeted Variant diagnostic"
+                )
+
+        for name, body in VARIANT_FREE_FUNCTION_PASS_CASES.items():
+            if not compile_case(compiler, include_dir, header, body):
+                failures.append(
+                    f"{configuration}/free-function/{name}: expected to compile, but failed"
+                )
 
     if failures:
         print("variant-compile-fail:failures:")

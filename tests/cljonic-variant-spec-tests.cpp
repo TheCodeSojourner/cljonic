@@ -112,6 +112,57 @@ TEST_CASE("cljonic::variant constructs explicitly typed Variants", "[variant][fa
     CHECK(runtime_variant.holds<long>());
 }
 
+TEST_CASE("cljonic::Variant free-function API", "[variant][free-functions]") {
+    TRACE_ID("entity-fields.VariantFreeFunctionApi");
+    TRACE_ID("invariant.VariantFreeFunctionApi.IndexIsFreeFunction");
+    TRACE_ID("invariant.VariantFreeFunctionApi.HoldsOverloads");
+    TRACE_ID("invariant.VariantFreeFunctionApi.GetOverloads");
+    TRACE_ID("invariant.VariantFreeFunctionApi.GetFallbacks");
+    TRACE_ID("invariant.VariantFreeFunctionApi.CanGetOverloads");
+    TRACE_ID("invariant.VariantFreeFunctionApi.CountIsTypeBased");
+    TRACE_ID("invariant.VariantFreeFunctionApi.AlternativeIsCompileTimeTypeLookup");
+    TRACE_ID("invariant.VariantFreeFunctionApi.AccessNonThrowing");
+    TRACE_ID("invariant.VariantFreeFunctionApi.NoBadVariantAccess");
+    TRACE_ID("invariant.VariantFreeFunctionApi.ExcludesVisit");
+    TRACE_ID("invariant.VariantFreeFunctionApi.ExcludesValuelessByException");
+    TRACE_ID("invariant.VariantFreeFunctionApi.ExcludesExceptionBasedGet");
+    TRACE_ID("invariant.VariantFreeFunctionApi.ExcludesRuntimeIndexGet");
+    TRACE_ID("invariant.VariantFreeFunctionApi.IndexHasTargetedDiagnostic");
+    TRACE_ID("invariant.VariantFreeFunctionApi.HoldsHasTargetedDiagnostics");
+    TRACE_ID("invariant.VariantFreeFunctionApi.GetHasTargetedDiagnostics");
+    TRACE_ID("invariant.VariantFreeFunctionApi.CountHasTargetedDiagnostic");
+    TRACE_ID("invariant.VariantFreeFunctionApi.AlternativeHasTargetedDiagnostic");
+
+    using Number = cljonic::Variant<int, long>;
+
+    constexpr auto int_number = cljonic::core::variant<int, long>(42);
+    constexpr auto long_number = cljonic::core::variant<int, long>(42L);
+
+    STATIC_REQUIRE(cljonic::core::index(int_number) == 0U);
+    STATIC_REQUIRE(cljonic::core::index(long_number) == 1U);
+
+    STATIC_REQUIRE(cljonic::core::holds<int>(int_number));
+    STATIC_REQUIRE_FALSE(cljonic::core::holds<int>(long_number));
+    STATIC_REQUIRE(cljonic::core::holds<0>(int_number));
+    STATIC_REQUIRE(cljonic::core::holds<1>(long_number));
+    STATIC_REQUIRE(cljonic::core::holds(1U, long_number));
+    STATIC_REQUIRE_FALSE(cljonic::core::holds(0U, long_number));
+
+    STATIC_REQUIRE(cljonic::core::get<int>(int_number) == 42);
+    STATIC_REQUIRE(cljonic::core::get<1>(long_number) == 42L);
+    STATIC_REQUIRE(cljonic::core::get<int>(long_number) == 0);
+    STATIC_REQUIRE(cljonic::core::get<0>(long_number) == 0);
+    STATIC_REQUIRE(cljonic::core::get<int>(long_number, -1) == -1);
+    STATIC_REQUIRE(cljonic::core::get<0>(long_number, -1) == -1);
+    STATIC_REQUIRE(cljonic::core::can_get<int>(int_number));
+    STATIC_REQUIRE_FALSE(cljonic::core::can_get<int>(long_number));
+    STATIC_REQUIRE(cljonic::core::can_get<1>(long_number));
+
+    STATIC_REQUIRE(cljonic::core::count<Number>() == 2U);
+    STATIC_REQUIRE(std::same_as<cljonic::core::alternative<0, Number>, int>);
+    STATIC_REQUIRE(std::same_as<cljonic::core::alternative<1, Number>, long>);
+}
+
 TEST_CASE("cljonic::Variant storage admission", "[variant][concepts]") {
     using cljonic::Variant;
 

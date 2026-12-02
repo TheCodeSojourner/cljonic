@@ -107,7 +107,7 @@ help:
 	@printf '%-12s %s\n' 'no-heap-symbols' 'Fail if compiled artifact contains forbidden allocator symbols'
 	@printf '%-12s %s\n' 'single-threaded-src' 'Fail if src creates or synchronizes threads internally'
 	@printf '%-12s %s\n' 'range-compile-fail' 'Verify statically oversized range sources fail for all collections and header variants'
-	@printf '%-12s %s\n' 'variant-compile-fail' 'Verify composite keys with floating-point or callable components and non-storable producers fail for all header variants'
+	@printf '%-12s %s\n' 'variant-compile-fail' 'Verify Variant storage rejection and free-function targeted diagnostics for all header variants'
 	@printf '%-12s %s\n' 'sanitizer' 'Build with ASan+UBSan and run tests'
 	@printf '%-12s %s\n' 'sanitizer-cli' 'Quiet ASan+UBSan run for loops; prints sanitizer:ok on pass'
 	@printf '%-12s %s\n' 'source-construction-compile-fail' 'Verify source-construction admission: cljonic sources rejected unless element-type or enclosure; C++ range/view sources admitted'
