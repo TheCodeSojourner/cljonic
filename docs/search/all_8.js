@@ -6,7 +6,7 @@ var searchData=
   ['in_5fnon_5fcljonic_5ffallthrough_5fdomain_5fv_3',['in_non_cljonic_fallthrough_domain_v',['../namespacecljonic_1_1concepts__detail.html#a455ccaa3a11af58fca779e4b0ced6e95',1,'cljonic::concepts_detail']]],
   ['inc_4',['inc',['../namespacecljonic_1_1core.html#a818905881cfc3952f8f21b8753df66b6',1,'cljonic::core']]],
   ['increment_5fvalue_5',['increment_value',['../namespacecljonic_1_1core_1_1arithmetic__detail.html#aa43ac4513a2b5cb7679e073053cfff0f',1,'cljonic::core::arithmetic_detail']]],
-  ['index_6',['index',['../classcljonic_1_1_variant.html#a048b1ca5d841d2add653a170ec7208d8',1,'cljonic::Variant::index()'],['../classcljonic_1_1_variant.html#a048b1ca5d841d2add653a170ec7208d8',1,'cljonic::Variant&lt; concepts_detail::VariantDomainViolation &gt;::index()']]],
+  ['index_6',['index',['../classcljonic_1_1_variant.html#a048b1ca5d841d2add653a170ec7208d8',1,'cljonic::Variant::index()'],['../classcljonic_1_1_variant.html#a048b1ca5d841d2add653a170ec7208d8',1,'cljonic::Variant&lt; concepts_detail::VariantDomainViolation &gt;::index()'],['../namespacecljonic_1_1core.html#a5afaa4bd7ca4f8b7e3b8580139ccd184',1,'cljonic::core::index(const Variant&lt; Alternatives... &gt; &amp;value) noexcept -&gt; std::size_t'],['../namespacecljonic_1_1core.html#a648cca5ecd20dcec1de13fafeacb7c1e',1,'cljonic::core::index(const T &amp;value) noexcept -&gt; void']]],
   ['indexedcollection_7',['IndexedCollection',['../conceptcljonic_1_1concepts_1_1_indexed_collection.html',1,'cljonic::concepts']]],
   ['indexedproducer_8',['IndexedProducer',['../conceptcljonic_1_1concepts_1_1_indexed_producer.html',1,'cljonic::concepts']]],
   ['integer_9',['Integer',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_integer.html',1,'cljonic::core::conversion_detail']]],

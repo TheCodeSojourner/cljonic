@@ -32,7 +32,7 @@ var searchData=
   ['source_5ftype_29',['source_type',['../classcljonic_1_1_cycle.html#a73d8403883a341650fa1a555dbeff6f9',1,'cljonic::Cycle::source_type'],['../classcljonic_1_1_cycle.html#a73d8403883a341650fa1a555dbeff6f9',1,'cljonic::Cycle&lt; concepts_detail::CycleSourceDomainViolation &gt;::source_type']]],
   ['sourceresultcapacity_30',['SourceResultCapacity',['../namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc',1,'cljonic::concepts_detail']]],
   ['stableequalitycomparable_31',['StableEqualityComparable',['../conceptcljonic_1_1concepts_1_1_stable_equality_comparable.html',1,'cljonic::concepts']]],
-  ['state_20type_32',['State Type',['../index.html#autotoc_md3',1,'']]],
+  ['state_20type_32',['State Type',['../index.html#autotoc_md4',1,'']]],
   ['static_5fextent_33',['static_extent',['../structcljonic_1_1concepts__detail_1_1static__extent.html',1,'cljonic::concepts_detail']]],
   ['static_5fextent_3c_20elementtype_5bextent_5d_3e_34',['static_extent&lt; ElementType[Extent]&gt;',['../structcljonic_1_1concepts__detail_1_1static__extent_3_01_element_type_0f_extent_0e_4.html',1,'cljonic::concepts_detail']]],
   ['static_5fextent_3c_20std_3a_3aarray_3c_20elementtype_2c_20extent_20_3e_20_3e_35',['static_extent&lt; std::array&lt; ElementType, Extent &gt; &gt;',['../structcljonic_1_1concepts__detail_1_1static__extent_3_01std_1_1array_3_01_element_type_00_01_extent_01_4_01_4.html',1,'cljonic::concepts_detail']]],
