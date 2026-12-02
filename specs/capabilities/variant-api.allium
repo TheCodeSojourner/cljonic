@@ -1,29 +1,58 @@
 -- allium: 3
 
--- lifecycle: deferred
+-- lifecycle: active
 
 -- cljonic::Variant free-function API (REQ-CAP-012).
--- Slice B: the cljonic free-function surface backing every cljonic::Variant
--- capability (index, holds, get, variant_size,
--- variant_alternative), consistent with std::variant's capability set filtered
--- by cljonic's embedded constraints. Deferred until the slice-B implementation;
--- excluded from the spec-to-code obligation snapshot while deferred.
+-- The public surface is declared in cljonic::core and contains only index,
+-- holds, get, count, and alternative. It excludes visit, valueless state,
+-- exception-based access, and runtime-index get.
 
 entity VariantFreeFunctionApi {
-    every_capability_exposed_as_free_function: Boolean
-    free_function_backed_by_member_method: Boolean
+    index_is_free_function: Boolean
+    holds_supports_type_compile_time_index_and_runtime_index: Boolean
+    get_supports_type_and_compile_time_index: Boolean
+    get_supports_default_and_explicit_fallback: Boolean
+    can_get_supports_type_and_compile_time_index: Boolean
+    count_supports_variant_type: Boolean
+    alternative_supports_compile_time_index_and_variant_type: Boolean
     access_non_throwing: Boolean
     no_bad_variant_access: Boolean
+    excludes_visit: Boolean
     excludes_valueless_by_exception: Boolean
     excludes_exception_based_get: Boolean
-    provides_single_alternative_deduction_guide: Boolean
+    excludes_runtime_index_get: Boolean
+    index_has_targeted_diagnostic: Boolean
+    holds_has_targeted_diagnostics: Boolean
+    get_has_targeted_diagnostics: Boolean
+    count_has_targeted_diagnostic: Boolean
+    alternative_has_targeted_diagnostic: Boolean
 
-    invariant EveryCapabilityExposedAsFreeFunction {
-        this.every_capability_exposed_as_free_function = true
+    invariant IndexIsFreeFunction {
+        this.index_is_free_function = true
     }
 
-    invariant FreeFunctionBackedByMemberMethod {
-        this.free_function_backed_by_member_method = true
+    invariant HoldsOverloads {
+        this.holds_supports_type_compile_time_index_and_runtime_index = true
+    }
+
+    invariant GetOverloads {
+        this.get_supports_type_and_compile_time_index = true
+    }
+
+    invariant GetFallbacks {
+        this.get_supports_default_and_explicit_fallback = true
+    }
+
+    invariant CanGetOverloads {
+        this.can_get_supports_type_and_compile_time_index = true
+    }
+
+    invariant CountIsTypeBased {
+        this.count_supports_variant_type = true
+    }
+
+    invariant AlternativeIsCompileTimeTypeLookup {
+        this.alternative_supports_compile_time_index_and_variant_type = true
     }
 
     invariant AccessNonThrowing {
@@ -42,8 +71,32 @@ entity VariantFreeFunctionApi {
         this.excludes_exception_based_get = true
     }
 
-    invariant ProvidesSingleAlternativeDeductionGuide {
-        this.provides_single_alternative_deduction_guide = true
+    invariant ExcludesVisit {
+        this.excludes_visit = true
+    }
+
+    invariant ExcludesRuntimeIndexGet {
+        this.excludes_runtime_index_get = true
+    }
+
+    invariant IndexHasTargetedDiagnostic {
+        this.index_has_targeted_diagnostic = true
+    }
+
+    invariant HoldsHasTargetedDiagnostics {
+        this.holds_has_targeted_diagnostics = true
+    }
+
+    invariant GetHasTargetedDiagnostics {
+        this.get_has_targeted_diagnostics = true
+    }
+
+    invariant CountHasTargetedDiagnostic {
+        this.count_has_targeted_diagnostic = true
+    }
+
+    invariant AlternativeHasTargetedDiagnostic {
+        this.alternative_has_targeted_diagnostic = true
     }
 }
 
