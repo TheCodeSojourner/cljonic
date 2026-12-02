@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: variant-api-and-cheatsheet-closeout
+- current_timestamp: 2026-12-02T12:02:55-07:00
+- session_complete: true
+- recover: Completed the Variant free-function API closeout and the State/Variant cheatsheet ordering correction. Upserted REQ-CAP-012 for index, holds, get, can_get, count, and alternative; propagated the API through vocabulary, architecture, Allium, implementation, diagnostics, tests, no-heap coverage, the public header, traceability, and HTML documentation. Added dedicated GetVariant, CountVariant, HoldsVariant, IndexVariant, AlternativeVariant, and CanGetVariant documentation pages and examples. Reordered the cheatsheet sections to Collection Types, Producer Types, State Type, Variant Type, and Core Functions. The workspace was committed through documentation commit a36a0f1d; no implementation or documentation work remains for this closeout.
+- task: Complete and verify the Variant API documentation and cheatsheet closeout.
+- questions:
+  - No unresolved Variant API, diagnostic, example, traceability, documentation, or cheatsheet-order question remains.
+  - The proposed gybis-upserts.md ownership plan was written during the session but is not present in the final clean worktree.
+- decisions:
+  - Implemented get default-value and explicit-fallback forms, plus can_get type and compile-time-index preflights.
+  - Kept get runtime access strongly typed through compile-time index or alternative type selectors.
+  - Moved State Type after Producer Types and immediately before Variant Type.
+  - Added dedicated Doxygen pages rather than overloading collection get/count documentation.
+  - Used global aliases and named index constants in the Variant example programs.
+- next:
+  1. Human reviews commit a36a0f1d and the preceding Variant API commits.
+  2. Human decides whether the gybis-upserts.md ownership plan should be recreated in a future dedicated session.
+  3. No further Variant API or cheatsheet implementation work is pending.
+- validation:
+  - Requirements structure PASS.
+  - Vocabulary structure PASS.
+  - Allium check/analyse PASS for the Variant API specification.
+  - Modular and single-header Variant tests PASS.
+  - Variant compile-failure harness PASS.
+  - No-heap validation PASS.
+  - Lint PASS.
+  - Traceability spec-to-code PASS after snapshot synchronization.
+  - make docs-examples PASS with 110 compiled examples.
+  - make cljonic PASS.
+  - git diff --check PASS.
+  - Worktree clean after commits through a36a0f1d.
+
 - last_session_id: cheatsheet-distinct-producer-entry
 - current_timestamp: 2026-12-01T15:48:52-07:00
 - session_complete: true
