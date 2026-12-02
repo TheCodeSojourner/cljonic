@@ -47,13 +47,14 @@
  * Every Core function is declared in \c cljonic::core. Entries linked to documentation have implemented documentation.
  * Unlinked names include both planned functions and implemented functions without a dedicated cheatsheet link.
  *
- * - \ref Add "add", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in", \ref AtomFactory "atom"
+ * - \ref Add "add", \ref AlternativeVariant "alternative(variant)", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in",
+ *   \ref AtomFactory "atom"
  * - \ref BitAnd "bit_and", \ref BitAndNot "bit_and_not", \ref BitClear "bit_clear", \ref BitFlip "bit_flip",
  *   \ref BitNot "bit_not", \ref BitOr "bit_or", \ref BitSet "bit_set", \ref BitShiftLeft "bit_shift_left",
  *   \ref BitShiftRight "bit_shift_right", \ref BitTest "bit_test", \ref BitXor "bit_xor", \ref ButLast "butlast"
  * - \ref CanAdd "can_add", \ref CanAssoc "can_assoc", \ref CanAssocIn "can_assoc_in", \ref CanBitShiftLeft "can_bit_shift_left",
  *   \ref CanBitShiftRight "can_bit_shift_right", \ref CanConj "can_conj", \ref CanDec "can_dec",
- *   \ref CanDiv "can_div", \ref CanInc "can_inc", \ref CanMod "can_mod",
+ *   \ref CanDiv "can_div", \ref CanGetVariant "can_get(variant)", \ref CanInc "can_inc", \ref CanMod "can_mod",
  *   \ref CanMult "can_mult", \ref CanNegate "can_negate", \ref CanQuot "can_quot",
  *   \ref CanRem "can_rem", \ref CanSub "can_sub",
  *   \ref ExplicitConversions "can_to", \ref ExplicitConversions "can_to_byte", \ref ExplicitConversions "can_to_char",
@@ -62,20 +63,21 @@
  *   \ref ExplicitConversions "can_to_long_double", \ref ExplicitConversions "can_to_long_long",
  *   \ref ExplicitConversions "can_to_short", \ref ExplicitConversions "can_to_size", \ref ExplicitConversions "can_to_uint",
  *   \ref ExplicitConversions "can_to_ulong", \ref ExplicitConversions "can_to_ulong_long",
- *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right",
- *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
+ *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right"
+ * - \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
  *   \ref Conj "conj", \ref Constantly "constantly",
- *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
+ *   \ref Contains "contains", \ref Count "count", \ref CountVariant "count(variant)",
+ *   \ref Cycle "cycle"
  * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
  *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
- * - \ref Get "get", get_in, greater, greater_equal, group_by
+ * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
  * - \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches, \ref HasRest "has_rest", has_some,
- *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", holds
- * - \ref Identity "identity", \ref Inc "inc", index, interleave, interpose, \ref Into "into",
+ *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
+ * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
  *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
  *   is_negative, is_odd, is_positive, is_zero, \ref Iterate "iterate"
  * - juxt
@@ -102,7 +104,7 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
- * - vals, \ref VariantFactory "variant", variant_alternative, variant_size, vec, \ref cljonic::vector "vector"
+ * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
  *
  * See \ref ExplicitConversions "Explicit conversions" for numeric, character, and byte conversion policies, and \ref

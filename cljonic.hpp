@@ -58,13 +58,14 @@
  * Every Core function is declared in \c cljonic::core. Entries linked to documentation have implemented documentation.
  * Unlinked names include both planned functions and implemented functions without a dedicated cheatsheet link.
  *
- * - \ref Add "add", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in", \ref AtomFactory "atom"
+ * - \ref Add "add", \ref AlternativeVariant "alternative(variant)", apply, \ref Assoc "assoc", \ref AssocIn "assoc_in",
+ *   \ref AtomFactory "atom"
  * - \ref BitAnd "bit_and", \ref BitAndNot "bit_and_not", \ref BitClear "bit_clear", \ref BitFlip "bit_flip",
  *   \ref BitNot "bit_not", \ref BitOr "bit_or", \ref BitSet "bit_set", \ref BitShiftLeft "bit_shift_left",
  *   \ref BitShiftRight "bit_shift_right", \ref BitTest "bit_test", \ref BitXor "bit_xor", \ref ButLast "butlast"
  * - \ref CanAdd "can_add", \ref CanAssoc "can_assoc", \ref CanAssocIn "can_assoc_in", \ref CanBitShiftLeft "can_bit_shift_left",
  *   \ref CanBitShiftRight "can_bit_shift_right", \ref CanConj "can_conj", \ref CanDec "can_dec",
- *   \ref CanDiv "can_div", \ref CanInc "can_inc", \ref CanMod "can_mod",
+ *   \ref CanDiv "can_div", \ref CanGetVariant "can_get(variant)", \ref CanInc "can_inc", \ref CanMod "can_mod",
  *   \ref CanMult "can_mult", \ref CanNegate "can_negate", \ref CanQuot "can_quot",
  *   \ref CanRem "can_rem", \ref CanSub "can_sub",
  *   \ref ExplicitConversions "can_to", \ref ExplicitConversions "can_to_byte", \ref ExplicitConversions "can_to_char",
@@ -73,20 +74,21 @@
  *   \ref ExplicitConversions "can_to_long_double", \ref ExplicitConversions "can_to_long_long",
  *   \ref ExplicitConversions "can_to_short", \ref ExplicitConversions "can_to_size", \ref ExplicitConversions "can_to_uint",
  *   \ref ExplicitConversions "can_to_ulong", \ref ExplicitConversions "can_to_ulong_long",
- *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right",
- *   \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
+ *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right"
+ * - \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
  *   \ref Conj "conj", \ref Constantly "constantly",
- *   \ref Contains "contains", \ref Count "count", \ref Cycle "cycle"
+ *   \ref Contains "contains", \ref Count "count", \ref CountVariant "count(variant)",
+ *   \ref Cycle "cycle"
  * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
  *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", every_pred
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
- * - \ref Get "get", get_in, greater, greater_equal, group_by
+ * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
  * - \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches, \ref HasRest "has_rest", has_some,
- *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", holds
- * - \ref Identity "identity", \ref Inc "inc", index, interleave, interpose, \ref Into "into",
+ *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
+ * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
  *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
  *   is_negative, is_odd, is_positive, is_zero, \ref Iterate "iterate"
  * - juxt
@@ -113,7 +115,7 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
- * - vals, \ref VariantFactory "variant", variant_alternative, variant_size, vec, \ref cljonic::vector "vector"
+ * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
  *
  * See \ref ExplicitConversions "Explicit conversions" for numeric, character, and byte conversion policies, and \ref
@@ -7404,6 +7406,8 @@ template <typename... Alternatives>
     requires concepts_detail::VariantClassArgument<Alternatives...>
 class Variant {
   public:
+    static constexpr std::size_t alternative_count = sizeof...(Alternatives);
+
     constexpr Variant() noexcept = default;
 
     template <typename T>
@@ -7420,6 +7424,26 @@ class Variant {
     template <typename T>
     [[nodiscard]] constexpr auto holds() const noexcept -> bool {
         return std::holds_alternative<T>(storage_);
+    }
+
+    /** Reports whether active alternative index \p Index is active. */
+    template <std::size_t Index>
+    [[nodiscard]] constexpr auto holds() const noexcept -> bool {
+        return storage_.index() == Index;
+    }
+
+    /** Returns the active value as the exact alternative type \p T. */
+    template <typename T>
+    [[nodiscard]] constexpr auto get() const noexcept -> T {
+        return std::holds_alternative<T>(storage_) ? std::get<T>(storage_) : T{};
+    }
+
+    /** Returns the active value at compile-time alternative index \p Index. */
+    template <std::size_t Index>
+    [[nodiscard]] constexpr auto get() const noexcept
+        -> std::variant_alternative_t<Index, std::variant<Alternatives...>> {
+        using Alternative = std::variant_alternative_t<Index, std::variant<Alternatives...>>;
+        return storage_.index() == Index ? std::get<Index>(storage_) : Alternative{};
     }
 
     /** Alternative-strict equality; provided only when every alternative is
@@ -7462,6 +7486,17 @@ class Variant {
     std::variant<Alternatives...> storage_{};
 };
 
+namespace concepts_detail {
+
+template <typename T, typename VariantType, typename = void>
+struct variant_alternative_type_match : std::false_type {};
+
+template <typename T, typename... Alternatives>
+struct variant_alternative_type_match<T, Variant<Alternatives...>, void>
+    : std::bool_constant<(std::same_as<std::remove_cvref_t<T>, Alternatives> || ...)> {};
+
+} // namespace concepts_detail
+
 } // namespace cljonic
 
 namespace cljonic::core {
@@ -7480,6 +7515,441 @@ template <typename... Alternatives, typename T>
 [[nodiscard]] constexpr auto variant(const T& value) noexcept -> Variant<Alternatives...> {
     return Variant<Alternatives...>{value};
 }
+
+/** \anchor IndexVariant
+ * The \b index(variant) free function returns the zero-based index of a cljonic \ref Variant active alternative.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ #include <type_traits>
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ using Number = Variant<int, long>;
+ constexpr auto IntIndex = 0U;
+ constexpr auto LongIndex = 1U;
+ using IntAlternative = alternative<IntIndex, Number>;
+ using LongAlternative = alternative<LongIndex, Number>;
+
+ constexpr Number int_number{42};
+ constexpr Number long_number{42L};
+
+ int main() {
+   static_assert(std::is_same_v<IntAlternative, int>);
+   static_assert(std::is_same_v<LongAlternative, long>);
+   static_assert(index(int_number) == IntIndex);
+   static_assert(index(long_number) == LongIndex);
+   static_assert(holds<IntIndex>(int_number));
+   static_assert(holds<LongIndex>(long_number));
+   static_assert(get<IntIndex>(int_number) == IntAlternative{42});
+   static_assert(get<LongIndex>(long_number) == LongAlternative{42L});
+
+   IntAlternative runtime_int_input = 7;
+   LongAlternative runtime_long_input = 9L;
+   const Number runtime_int_number{runtime_int_input};
+   const Number runtime_long_number{runtime_long_input};
+   const auto runtime_int_index = index(runtime_int_number);
+   const auto runtime_long_index = index(runtime_long_number);
+   const auto runtime_int_value = holds(runtime_int_index, runtime_int_number)
+                                      ? get<IntIndex>(runtime_int_number)
+                                      : IntAlternative{};
+   const auto runtime_long_value = holds(runtime_long_index, runtime_long_number)
+                                       ? get<LongIndex>(runtime_long_number)
+                                       : LongAlternative{};
+
+   return (runtime_int_index == IntIndex && runtime_long_index == LongIndex &&
+           runtime_int_value == 7 && runtime_long_value == 9L)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename... Alternatives>
+[[nodiscard]] constexpr auto index(const Variant<Alternatives...>& value) noexcept -> std::size_t {
+    return value.index();
+}
+
+template <typename T>
+constexpr auto index([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::index: the argument must be a cljonic::Variant.");
+}
+
+/** \anchor HoldsVariant
+ * The \b holds(variant) free-function family reports whether a cljonic \ref Variant alternative is active.
+ *
+ * Use \c holds<T>(variant) for an alternative selected by type, \c holds<I>(variant) for an alternative selected by a
+ * compile-time index, and \c holds(i, variant) for an alternative selected by a runtime index.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto number = variant<int, long>(42L);
+
+   static_assert(holds<long>(number));
+   static_assert(!holds<int>(number));
+   static_assert(holds<1>(number));
+
+   const std::size_t runtime_index = 1U;
+   const auto runtime_number = variant<int, long>(9L);
+   return holds(runtime_index, runtime_number) ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T, typename... Alternatives>
+    requires concepts_detail::variant_alternative_type_match<T, Variant<Alternatives...>>::value
+[[nodiscard]] constexpr auto holds(const Variant<Alternatives...>& value) noexcept -> bool {
+    return value.template holds<T>();
+}
+
+template <typename T, typename Variant>
+constexpr auto holds([[maybe_unused]] const Variant& value) noexcept -> bool
+    requires(!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>> ||
+             !concepts_detail::variant_alternative_type_match<T, std::remove_cvref_t<Variant>>::value)
+{
+    if constexpr (!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>>) {
+        static_assert(concepts_detail::dependent_false<Variant>,
+                      "cljonic::holds: the second argument must be a cljonic::Variant.");
+    } else {
+        static_assert(concepts_detail::dependent_false<T, Variant>,
+                      "cljonic::holds: T must name exactly one alternative of the cljonic::Variant.");
+    }
+    return false;
+}
+
+/** Reports whether a compile-time alternative index is active. */
+template <std::size_t Index, typename... Alternatives>
+    requires(Index < sizeof...(Alternatives))
+[[nodiscard]] constexpr auto holds(const Variant<Alternatives...>& value) noexcept -> bool {
+    return value.template holds<Index>();
+}
+
+template <std::size_t Index, typename Variant>
+constexpr auto holds([[maybe_unused]] const Variant& value) noexcept -> bool
+    requires(!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>>)
+{
+    static_assert(concepts_detail::dependent_false<Variant>,
+                  "cljonic::holds: the second argument must be a cljonic::Variant.");
+    return false;
+}
+
+template <std::size_t Index, typename... Alternatives>
+constexpr auto holds([[maybe_unused]] const Variant<Alternatives...>& value) noexcept -> bool
+    requires(Index >= sizeof...(Alternatives))
+{
+    static_assert(concepts_detail::dependent_false<Variant<Alternatives...>>,
+                  "cljonic::holds: the compile-time alternative index is outside the cljonic::Variant.");
+    return false;
+}
+
+/** Reports whether a runtime alternative index is active. */
+template <typename... Alternatives>
+[[nodiscard]] constexpr auto holds(std::size_t index, const Variant<Alternatives...>& value) noexcept -> bool {
+    return index < sizeof...(Alternatives) && index == value.index();
+}
+
+/** \anchor GetVariant
+ * The \b get(variant) free-function family accesses an active cljonic \ref Variant alternative. Use \c get<T>(variant)
+ * for an alternative selected by type or \c get<I>(variant) for an alternative selected by a compile-time index.
+ *
+ * \c get<T>(variant) and \c get<I>(variant) return the selected alternative's default value when it is not active.
+ * Supplying a fallback as the second argument returns that fallback instead. Use \ref Holds "holds" or \ref CanGet
+ * "can_get" to distinguish the active alternative before access.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ using Number = Variant<int, long>;
+ constexpr auto IntIndex = 0U;
+ constexpr auto LongIndex = 1U;
+ using IntAlternative = alternative<IntIndex, Number>;
+ using LongAlternative = alternative<LongIndex, Number>;
+
+ constexpr Number int_number{42};
+ constexpr Number long_number{42L};
+
+ int main() {
+   static_assert(holds<LongAlternative>(long_number));
+   static_assert(get<LongAlternative>(long_number) == LongAlternative{42L});
+   static_assert(holds<LongIndex>(long_number));
+   static_assert(get<LongIndex>(long_number) == LongAlternative{42L});
+
+   static_assert(get<IntAlternative>(long_number) == IntAlternative{});
+   static_assert(get<IntIndex>(long_number) == IntAlternative{});
+   static_assert(get<IntAlternative>(long_number, IntAlternative{-1}) ==
+                 IntAlternative{-1});
+   static_assert(get<IntIndex>(long_number, IntAlternative{-1}) ==
+                 IntAlternative{-1});
+
+   const IntAlternative runtime_int_input = 7;
+   const LongAlternative runtime_long_input = 9L;
+   const Number runtime_int_number{runtime_int_input};
+   const Number runtime_long_number{runtime_long_input};
+
+   const auto runtime_int_value =
+       get<IntIndex>(runtime_int_number, IntAlternative{-1});
+   const auto runtime_long_value =
+       get<LongIndex>(runtime_long_number, LongAlternative{-1L});
+
+   return (runtime_int_value == 7 && runtime_long_value == 9L) ? 0 : 1;
+ }
+ ~~~~~
+ */
+/** Returns a Variant's active value as alternative type \p T. */
+template <typename T, typename... Alternatives>
+    requires concepts_detail::variant_alternative_type_match<T, Variant<Alternatives...>>::value
+[[nodiscard]] constexpr auto get(const Variant<Alternatives...>& value) noexcept -> T {
+    return value.template get<T>();
+}
+
+template <typename T, typename Variant>
+constexpr auto get([[maybe_unused]] const Variant& value) noexcept -> void
+    requires(!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>> ||
+             !concepts_detail::variant_alternative_type_match<T, std::remove_cvref_t<Variant>>::value)
+{
+    if constexpr (!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>>) {
+        static_assert(concepts_detail::dependent_false<Variant>,
+                      "cljonic::get: the first argument must be a cljonic::Variant.");
+    } else {
+        static_assert(concepts_detail::dependent_false<T, Variant>,
+                      "cljonic::get: T must name exactly one alternative of the cljonic::Variant.");
+    }
+}
+
+/** Returns a Variant's active value as alternative type \p T or the supplied fallback. */
+template <typename T, typename... Alternatives>
+    requires concepts_detail::variant_alternative_type_match<T, Variant<Alternatives...>>::value
+[[nodiscard]] constexpr auto get(const Variant<Alternatives...>& value, const T& fallback) noexcept -> T {
+    return value.template holds<T>() ? value.template get<T>() : fallback;
+}
+
+/** Returns a Variant's active value at compile-time alternative index \p Index. */
+template <std::size_t Index, typename... Alternatives>
+    requires(Index < sizeof...(Alternatives))
+[[nodiscard]] constexpr auto get(const Variant<Alternatives...>& value) noexcept
+    -> std::variant_alternative_t<Index, std::variant<Alternatives...>> {
+    return value.template get<Index>();
+}
+
+/** Returns a Variant's active value at compile-time index \p Index or the supplied fallback. */
+template <std::size_t Index, typename... Alternatives>
+    requires(Index < sizeof...(Alternatives))
+[[nodiscard]] constexpr auto
+get(const Variant<Alternatives...>& value,
+    const std::variant_alternative_t<Index, std::variant<Alternatives...>>& fallback) noexcept
+    -> std::variant_alternative_t<Index, std::variant<Alternatives...>> {
+    return value.template holds<Index>() ? value.template get<Index>() : fallback;
+}
+
+template <std::size_t Index, typename... Alternatives>
+constexpr auto get([[maybe_unused]] const Variant<Alternatives...>& value) noexcept -> void
+    requires(Index >= sizeof...(Alternatives))
+{
+    static_assert(concepts_detail::dependent_false<Variant<Alternatives...>>,
+                  "cljonic::get: the compile-time alternative index is outside the cljonic::Variant.");
+}
+
+template <std::size_t Index, typename T>
+constexpr auto get([[maybe_unused]] const T& value) noexcept -> void
+    requires(!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<T>>)
+{
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::get: the first argument must be a cljonic::Variant.");
+}
+
+/** \anchor CanGetVariant
+ * The \b can_get(variant) free-function family reports whether a cljonic \ref Variant alternative is active.
+ *
+ * Use \c can_get<T>(variant) for a type-selected alternative or \c can_get<I>(variant) for a
+ * compile-time-index-selected alternative.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ using Number = Variant<int, long>;
+ constexpr auto IntIndex = 0U;
+ constexpr auto LongIndex = 1U;
+ using IntAlternative = alternative<IntIndex, Number>;
+ using LongAlternative = alternative<LongIndex, Number>;
+
+ constexpr Number int_number{42};
+ constexpr Number long_number{42L};
+
+ int main() {
+   static_assert(can_get<IntAlternative>(int_number));
+   static_assert(can_get<IntIndex>(int_number));
+   static_assert(!can_get<LongAlternative>(int_number));
+   static_assert(!can_get<LongIndex>(int_number));
+
+   static_assert(can_get<LongAlternative>(long_number));
+   static_assert(can_get<LongIndex>(long_number));
+   static_assert(!can_get<IntAlternative>(long_number));
+   static_assert(!can_get<IntIndex>(long_number));
+
+   const IntAlternative runtime_int_input = 7;
+   const LongAlternative runtime_long_input = 9L;
+   const Number runtime_int_number{runtime_int_input};
+   const Number runtime_long_number{runtime_long_input};
+   const auto runtime_int_index = index(runtime_int_number);
+   const auto runtime_long_index = index(runtime_long_number);
+
+   const auto int_available = can_get<IntAlternative>(runtime_int_number);
+   const auto long_available = can_get<LongAlternative>(runtime_long_number);
+
+   return (int_available && runtime_int_index == IntIndex && long_available &&
+           runtime_long_index == LongIndex)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+/** Reports whether alternative type \p T is active. */
+template <typename T, typename... Alternatives>
+    requires concepts_detail::variant_alternative_type_match<T, Variant<Alternatives...>>::value
+[[nodiscard]] constexpr auto can_get(const Variant<Alternatives...>& value) noexcept -> bool {
+    return value.template holds<T>();
+}
+
+template <typename T, typename Variant>
+constexpr auto can_get([[maybe_unused]] const Variant& value) noexcept -> bool
+    requires(!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>> ||
+             !concepts_detail::variant_alternative_type_match<T, std::remove_cvref_t<Variant>>::value)
+{
+    if constexpr (!concepts_detail::is_cljonic_variant_v<std::remove_cvref_t<Variant>>) {
+        static_assert(concepts_detail::dependent_false<Variant>,
+                      "cljonic::can_get: the argument must be a cljonic::Variant.");
+    } else {
+        static_assert(concepts_detail::dependent_false<T, Variant>,
+                      "cljonic::can_get: T must name exactly one alternative of the cljonic::Variant.");
+    }
+    return false;
+}
+
+/** Reports whether compile-time alternative index \p Index is active. */
+template <std::size_t Index, typename... Alternatives>
+    requires(Index < sizeof...(Alternatives))
+[[nodiscard]] constexpr auto can_get(const Variant<Alternatives...>& value) noexcept -> bool {
+    return value.template holds<Index>();
+}
+
+template <std::size_t Index, typename... Alternatives>
+constexpr auto can_get([[maybe_unused]] const Variant<Alternatives...>& value) noexcept -> bool
+    requires(Index >= sizeof...(Alternatives))
+{
+    static_assert(concepts_detail::dependent_false<Variant<Alternatives...>>,
+                  "cljonic::can_get: the compile-time alternative index is outside the cljonic::Variant.");
+    return false;
+}
+
+/** \anchor CountVariant
+ * The \b count(variant) free-function family reports the number of alternatives declared by a cljonic \ref Variant
+ * type. The type form \c count<T>() returns the compile-time alternative count.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   using Number = Variant<int, long>;
+
+   constexpr auto number = variant<int, long>(42L);
+   static_assert(count<Number>() == 2U);
+   static_assert(index(number) == 1U);
+   return count<Number>() == 2U ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+[[nodiscard]] constexpr auto count() noexcept
+    requires(concepts_detail::is_cljonic_variant_v<T>)
+{
+    return T::alternative_count;
+}
+
+template <typename T>
+constexpr auto count() noexcept
+    requires(!concepts_detail::is_cljonic_variant_v<T>)
+{
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::count: T must be a cljonic::Variant.");
+}
+
+/** \anchor AlternativeVariant
+ * The \b alternative(variant) compile-time type query names the alternative type at a compile-time index in a cljonic
+ * \ref Variant type.
+ *
+ * The index must be in range and the selected type must be a cljonic \ref Variant specialization.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ #include <type_traits>
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ using Number = Variant<int, long>;
+ constexpr auto IntIndex = 0U;
+ constexpr auto LongIndex = 1U;
+ using IntAlternative = alternative<IntIndex, Number>;
+ using LongAlternative = alternative<LongIndex, Number>;
+
+ constexpr Number int_number{42};
+ constexpr Number long_number{42L};
+
+ int main() {
+   static_assert(std::is_same_v<IntAlternative, int>);
+   static_assert(std::is_same_v<LongAlternative, long>);
+   static_assert(index(int_number) == IntIndex);
+   static_assert(index(long_number) == LongIndex);
+   static_assert(holds<IntIndex>(int_number));
+   static_assert(holds<LongIndex>(long_number));
+   static_assert(get<IntIndex>(int_number) == IntAlternative{42});
+   static_assert(get<LongIndex>(long_number) == LongAlternative{42L});
+
+   IntAlternative runtime_int_input = 7;
+   LongAlternative runtime_long_input = 9L;
+   const Number runtime_int_number{runtime_int_input};
+   const Number runtime_long_number{runtime_long_input};
+   const auto runtime_int_index = index(runtime_int_number);
+   const auto runtime_long_index = index(runtime_long_number);
+   const auto runtime_int_value = holds(runtime_int_index, runtime_int_number)
+                                      ? get<IntIndex>(runtime_int_number)
+                                      : IntAlternative{};
+   const auto runtime_long_value = holds(runtime_long_index, runtime_long_number)
+                                       ? get<LongIndex>(runtime_long_number)
+                                       : LongAlternative{};
+
+   return (runtime_int_index == IntIndex && runtime_long_index == LongIndex &&
+           runtime_int_value == 7 && runtime_long_value == 9L)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <std::size_t Index, typename T, typename = void>
+struct alternative_impl {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::alternative: T must be a cljonic::Variant and Index must name an existing alternative.");
+    using type = void;
+};
+
+template <std::size_t Index, typename... Alternatives>
+struct alternative_impl<Index, Variant<Alternatives...>, std::enable_if_t<(Index < sizeof...(Alternatives))>> {
+    using type = std::variant_alternative_t<Index, std::variant<Alternatives...>>;
+};
+
+template <std::size_t Index, typename T>
+using alternative = alternative_impl<Index, T>::type;
 
 } // namespace cljonic::core
 
