@@ -587,6 +587,8 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | mechanism(x) → enforce(nominal_alternative_admission, capability_gated_equality_and_ordering, and closed_component_recognition)
   | responsibility(x) → coordinate_variant_storage_with_collection_storage_and_composite_equality_policy)
   | component_boundary(x) → preserve_no_valueless_no_exception_variant_access_boundary)
+  | free_function_api(x) → expose(index ∧ holds(type_or_compile_time_index_or_runtime_index) ∧ get(type_or_compile_time_index_or_default_or_fallback) ∧ can_get(type_or_compile_time_index) ∧ count(type) ∧ alternative(index_and_type))(x)
+  | closed_surface(x) → ¬expose(std_variant_visit ∧ exception_based_get ∧ valueless_state)(x)
   | variant_value(x) → trace_to(REQ-CAP-011 ∧ REQ-CAP-012)
 
 
