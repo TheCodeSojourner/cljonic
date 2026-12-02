@@ -4638,7 +4638,7 @@ struct IsAtom<Atom<T>> : std::true_type {};
  * An \b Atom is a single-threaded mutable reference to one cljonic value.
  *
  * Construct an Atom with \ref atom "atom(value)". Read it with \ref Deref "deref", replace it with \ref Reset "reset",
- * or update it exactly once with \ref Swap "swap".
+ * or update it exactly once with \ref Swap "swap". See \ref AtomFactory "the atom(value) example".
  */
 template <concepts::NothrowCollectionElement T>
 class Atom {
