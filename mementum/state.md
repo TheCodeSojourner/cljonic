@@ -1,5 +1,24 @@
 ## Current Session State
 
+- last_session_id: atom-cheatsheet-example-link
+- current_timestamp: 2026-12-02T15:54:47-07:00
+- session_complete: true
+- recover: Added a direct link from the Atom State-type description to the atom(value) runnable example. Regenerated the public single header and HTML documentation, and verified all 110 documentation examples compile.
+- task: Link the Atom cheat-sheet description to the atom(value) example program.
+- questions:
+  - No unresolved Atom example-link, generated-header, or documentation-example question remains.
+- decisions:
+  - Added a See reference to AtomFactory in the Atom type description.
+  - Kept the example owned by the atom(value) API block.
+- next:
+  1. Human reviews the source, generated-header, HTML, and Mementum changes.
+  2. No further Atom documentation implementation work remains.
+- validation:
+  - make format PASS.
+  - make docs-examples PASS with 110 compiled examples.
+  - make docs PASS.
+  - git diff --check PASS.
+
 - last_session_id: variant-api-and-cheatsheet-closeout
 - current_timestamp: 2026-12-02T12:02:55-07:00
 - session_complete: true
