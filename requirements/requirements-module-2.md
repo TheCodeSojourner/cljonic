@@ -142,14 +142,23 @@ This module establishes the C++20 concept capability framework, result status ou
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 λ REQ-CAP-012(x).
-  ∀ cljonic::Variant capability: exposed as a cljonic free function ∧ backed by a `cljonic::Variant` member method, consistent with the `std::variant` capability set filtered by cljonic embedded constraints
-  ∧ ∀ required_capability: active-index query (`index`); alternative-membership predicate by type or index (`holds`); checked access to the active alternative by type or index (`get`, precondition: the queried alternative is active); equality comparison (`equal` and the native `==`); alternative count and alternative type queries (`variant_size`, `variant_alternative`)
-  ∧ ∀ access: non-throwing ∧ ¬∃ `bad_variant_access`
-  ∧ ∀ free_function: has the same behavior as its backing member method ∧ non-allocating ∧ non-mutating for query operations
-  ∧ ∀ excluded_std_variant_capability ∈ {`valueless_by_exception`, exception-based `get`}: not provided
-  ∧ ∀ Variant API: the approved public surface is exactly `{index, holds, get, variant_size, variant_alternative}` ∧ no additional Variant operation surface is approved
-  ∧ ∀ class_template_argument_deduction: a single-alternative deduction guide is provided, consistent with the library's `SameTypeArgumentIsOneElement` policy
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  ∀ cljonic::Variant free_function_api: declared in `cljonic::core`
+  ∧ ∀ Variant value: `index(value)` returns the active alternative's zero-based index ∧ supports compile-time and runtime evaluation
+  ∧ ∀ active-alternative type query: `holds<T>(value)` reports whether `T` is active ∧ supports compile-time and runtime evaluation
+  ∧ ∀ compile-time alternative-index query: `holds<I>(value)` reports whether compile-time index `I` is active ∧ supports compile-time evaluation
+  ∧ ∀ runtime alternative-index query: `holds(i, value)` reports whether runtime index `i` is active ∧ supports compile-time evaluation when `i` is constant and runtime evaluation otherwise
+  ∧ ∀ active-alternative type access: `get<T>(value)` returns the active value as `T` when `T` is active ∧ otherwise returns `T{}` ∧ supports compile-time and runtime evaluation
+  ∧ ∀ explicit-fallback type access: `get<T>(value, fallback)` returns the active value as `T` when `T` is active ∧ otherwise returns the supplied fallback ∧ fallback type is exactly `T`
+  ∧ ∀ compile-time alternative-index access: `get<I>(value)` returns the active value at compile-time index `I` when `I` is active ∧ otherwise returns `alternative<I, V>{}` for the value's Variant type `V`
+  ∧ ∀ explicit-fallback index access: `get<I>(value, fallback)` returns the active value at compile-time index `I` when `I` is active ∧ otherwise returns the supplied fallback ∧ fallback type is exactly `alternative<I, V>`
+  ∧ ∀ compile-time alternative-index preflight: `can_get<I>(value)` reports whether compile-time index `I` is active
+  ∧ ∀ alternative-type preflight: `can_get<T>(value)` reports whether alternative type `T` is active
+  ∧ ∀ alternative count: `count<T>()` returns the number of alternatives declared by Variant type `T` ∧ supports compile-time evaluation
+  ∧ ∀ alternative type: `alternative<I, T>` names the alternative type at compile-time index `I` in Variant type `T` ∧ supports compile-time evaluation
+  ∧ ∀ access: defaulting and explicit-fallback access is non-throwing ∧ ¬∃ `bad_variant_access` ∧ non-allocating ∧ non-mutating
+  ∧ ∀ Variant API: the approved public surface is exactly `{index, holds, get, can_get, count, alternative}` ∧ no additional Variant free-function operation is approved
+  ∧ ∀ excluded std_variant capability ∈ {`valueless_by_exception`, exception-based `get`, `visit`}: not provided
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-02, compound_by_design: true}
 
 λ REQ-CAP-012A(x).
   ∀ `variant<Alternatives...>()`: returns a `Variant<Alternatives...>` default-constructed with its first alternative active
