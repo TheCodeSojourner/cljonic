@@ -22,10 +22,6 @@
  * - \ref String "String"
  * - \ref Vector "Vector"
  *
- * ## State Type
- *
- * - \ref Atom "Atom"
- *
  * ## Producer Types
  *
  * - \ref Cycle "Cycle"
@@ -37,6 +33,10 @@
  * - \ref Repeat "Repeat"
  * - \ref Repeatedly "Repeatedly"
  * - \ref TakeWhile "TakeWhile"
+ *
+ * ## State Type
+ *
+ * - \ref Atom "Atom"
  *
  * ## Variant Type
  *
