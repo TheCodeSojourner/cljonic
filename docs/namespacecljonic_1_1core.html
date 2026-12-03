@@ -119,6 +119,7 @@ Namespaces</h2></td></tr>
 <tr class="memitem:conversion" id="r_conversion"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1conversion.html">conversion</a></td></tr>
 <tr class="memitem:conversion_5Fdetail" id="r_conversion_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1conversion__detail.html">conversion_detail</a></td></tr>
 <tr class="memitem:every_5Fpred_5Fdetail" id="r_every_5Fpred_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1every__pred__detail.html">every_pred_detail</a></td></tr>
+<tr class="memitem:ffirst_5Fdetail" id="r_ffirst_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1ffirst__detail.html">ffirst_detail</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -912,6 +913,21 @@ requires (sizeof...(Predicates) == 0U)</td></tr>
 <tr class="memitem:a23c1941e3ee82a2029ad8bbd811ca6d8" id="r_a23c1941e3ee82a2029ad8bbd811ca6d8"><td class="memTemplParams" colspan="2">template&lt;typename... Predicates&gt; <br />
 requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; !((std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicates&gt;&gt; &amp;&amp; ...)))</td></tr>
 <tr class="memitem:a23c1941e3ee82a2029ad8bbd811ca6d8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a23c1941e3ee82a2029ad8bbd811ca6d8">every_pred</a> (Predicates &amp;&amp;... predicates) noexcept -&gt; void</td></tr>
+<tr class="memitem:a0ae7166d34a2a7af16e38a2ee9ba7ebd" id="r_a0ae7166d34a2a7af16e38a2ee9ba7ebd"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;</td></tr>
+<tr class="memitem:a0ae7166d34a2a7af16e38a2ee9ba7ebd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a> (const C &amp;source) noexcept -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td></tr>
+<tr class="memitem:a8898fc5b377abe409ea789e0fbe0ac58" id="r_a8898fc5b377abe409ea789e0fbe0ac58"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;</td></tr>
+<tr class="memitem:a8898fc5b377abe409ea789e0fbe0ac58 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8898fc5b377abe409ea789e0fbe0ac58">ffirst</a> (const P &amp;source) noexcept -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td></tr>
+<tr class="memitem:a23b6bd068a61055d088c7d93046d8a07" id="r_a23b6bd068a61055d088c7d93046d8a07"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;)</td></tr>
+<tr class="memitem:a23b6bd068a61055d088c7d93046d8a07 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a23b6bd068a61055d088c7d93046d8a07">ffirst</a> (const C &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a8b508290f71bbabea17e6cdcf93cd1a4" id="r_a8b508290f71bbabea17e6cdcf93cd1a4"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;)</td></tr>
+<tr class="memitem:a8b508290f71bbabea17e6cdcf93cd1a4 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8b508290f71bbabea17e6cdcf93cd1a4">ffirst</a> (const P &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a6666b68a3f91a5b9832f03a1cc4f0ec7" id="r_a6666b68a3f91a5b9832f03a1cc4f0ec7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt;)</td></tr>
+<tr class="memitem:a6666b68a3f91a5b9832f03a1cc4f0ec7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6666b68a3f91a5b9832f03a1cc4f0ec7">ffirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
 <tr class="memitem:a8c651d7f034696f122dddfea3e15a92c" id="r_a8c651d7f034696f122dddfea3e15a92c"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
 requires concepts_detail::FilterCallable&lt;F, Source&gt;</td></tr>
 <tr class="memitem:a8c651d7f034696f122dddfea3e15a92c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a> (const F &amp;predicate, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a293d84675713b03092a43107d8725f3b">concepts_detail::FilterResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
@@ -8038,6 +8054,177 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constr
 <div class="ttc" id="anamespacecljonic_1_1core_html_a1a7da272b4401d8008b7808e8593c136"><div class="ttname"><a href="#a1a7da272b4401d8008b7808e8593c136">cljonic::core::every_pred</a></div><div class="ttdeci">constexpr auto every_pred(Predicates &amp;&amp;... predicates) noexcept((std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Predicates &gt; &gt; &amp;&amp;...)) -&gt; every_pred_detail::EveryPredCallable&lt; std::remove_cvref_t&lt; Predicates &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-every-pred_8hpp_source.html#l00140">cljonic-every-pred.hpp:140</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00140">140</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0ae7166d34a2a7af16e38a2ee9ba7ebd" name="a0ae7166d34a2a7af16e38a2ee9ba7ebd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">&#9670;&#160;</a></span>ffirst() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::ffirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Ffirst"></a> The <b>ffirst</b> free function returns the first element of the first element of a cljonic collection or producer. It is equivalent to applying <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> twice and introduces no materialized nested result.</p>
+<p>The outer source must be admitted by <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span>. The result of the outer <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> operation must also be admitted by <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span>. Unsupported outer or inner values and wrong arities are rejected at compile time with a diagnostic naming <span class="tt"><a class="el" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a></span>. Empty outer or inner values return the inner element type's default value.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> nested = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(30, 40));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_outer = <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;Vector&lt;int, 4&gt;</a>, 2&gt;{};</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_inner = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;int, 4&gt;</a>{});</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(nested) == 10);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(empty_outer) == 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(empty_inner) == 0);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">volatile</span> <span class="keywordtype">int</span> raw = 70;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = raw;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_nested = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, 80));</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(runtime_nested) == runtime_value ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a0ae7166d34a2a7af16e38a2ee9ba7ebd"><div class="ttname"><a href="#a0ae7166d34a2a7af16e38a2ee9ba7ebd">cljonic::core::ffirst</a></div><div class="ttdeci">constexpr auto ffirst(const C &amp;source) noexcept -&gt; decltype(first(first(source)))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-ffirst_8hpp_source.html#l00047">cljonic-ffirst.hpp:47</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-ffirst_8hpp_source.html#l00047">47</a> of file <a class="el" href="cljonic-ffirst_8hpp_source.html">cljonic-ffirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a23b6bd068a61055d088c7d93046d8a07" name="a23b6bd068a61055d088c7d93046d8a07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23b6bd068a61055d088c7d93046d8a07">&#9670;&#160;</a></span>ffirst() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::ffirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-ffirst_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-ffirst_8hpp_source.html">cljonic-ffirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8898fc5b377abe409ea789e0fbe0ac58" name="a8898fc5b377abe409ea789e0fbe0ac58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8898fc5b377abe409ea789e0fbe0ac58">&#9670;&#160;</a></span>ffirst() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::ffirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Returns the first element of the first observable producer value. </p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-ffirst_8hpp_source.html#l00054">54</a> of file <a class="el" href="cljonic-ffirst_8hpp_source.html">cljonic-ffirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8b508290f71bbabea17e6cdcf93cd1a4" name="a8b508290f71bbabea17e6cdcf93cd1a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b508290f71bbabea17e6cdcf93cd1a4">&#9670;&#160;</a></span>ffirst() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::ffirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-ffirst_8hpp_source.html#l00067">67</a> of file <a class="el" href="cljonic-ffirst_8hpp_source.html">cljonic-ffirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6666b68a3f91a5b9832f03a1cc4f0ec7" name="a6666b68a3f91a5b9832f03a1cc4f0ec7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6666b68a3f91a5b9832f03a1cc4f0ec7">&#9670;&#160;</a></span>ffirst() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::ffirst </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-ffirst_8hpp_source.html#l00074">74</a> of file <a class="el" href="cljonic-ffirst_8hpp_source.html">cljonic-ffirst.hpp</a>.</p>
 
 </div>
 </div>
