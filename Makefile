@@ -31,6 +31,7 @@ COMPILE_FAIL_TARGETS = \
 	range-compile-fail \
 	variant-compile-fail \
 	identity-compile-fail \
+	ffirst-compile-fail \
 	constantly-compile-fail \
 	complement-compile-fail \
 	every-pred-compile-fail \
@@ -268,6 +269,9 @@ character-is-valid-compile-fail: cljonic scripts/check-character-is-valid-compil
 
 identity-compile-fail: cljonic scripts/check-identity-compile-failures.py
 	@python3 scripts/check-identity-compile-failures.py
+
+ffirst-compile-fail: cljonic scripts/check-ffirst-compile-failures.py
+	@python3 scripts/check-ffirst-compile-failures.py
 
 constantly-compile-fail: cljonic scripts/check-constantly-compile-failures.py
 	@python3 scripts/check-constantly-compile-failures.py

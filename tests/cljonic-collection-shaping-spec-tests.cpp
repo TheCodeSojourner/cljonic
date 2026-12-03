@@ -343,15 +343,6 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     TRACE_ID("invariant.Second.ResultIsScalarElementOrDefault");
     TRACE_ID("invariant.Second.FailurePolicyIsTyped");
     TRACE_ID("invariant.Second.InputIsPreserved");
-    TRACE_ID("entity-fields.Ffirst");
-    TRACE_ID("invariant.Ffirst.MinimumArityIsOne");
-    TRACE_ID("invariant.Ffirst.MaximumArityIsOne");
-    TRACE_ID("invariant.Ffirst.SourceIsFirstArgument");
-    TRACE_ID("invariant.Ffirst.TypedAbsenceIsDeclared");
-    TRACE_ID("invariant.Ffirst.TraversalIsBounded");
-    TRACE_ID("invariant.Ffirst.ResultIsScalarElementOrDefault");
-    TRACE_ID("invariant.Ffirst.FailurePolicyIsTyped");
-    TRACE_ID("invariant.Ffirst.InputIsPreserved");
     TRACE_ID("entity-fields.Fnext");
     TRACE_ID("invariant.Fnext.MinimumArityIsOne");
     TRACE_ID("invariant.Fnext.MaximumArityIsOne");
@@ -389,7 +380,6 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     constexpr int map_indexed_source_argument = 2;
     constexpr int rseq_source_argument = 1;
     constexpr int second_source_argument = 1;
-    constexpr int ffirst_source_argument = 1;
     constexpr int fnext_source_argument = 1;
     constexpr int nfirst_source_argument = 1;
     constexpr int nnext_source_argument = 1;
@@ -401,7 +391,6 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     CHECK(map_indexed_source_argument == 2);
     CHECK(rseq_source_argument == 1);
     CHECK(second_source_argument == 1);
-    CHECK(ffirst_source_argument == 1);
     CHECK(fnext_source_argument == 1);
     CHECK(nfirst_source_argument == 1);
     CHECK(nnext_source_argument == 1);
