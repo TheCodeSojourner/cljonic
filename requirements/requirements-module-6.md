@@ -1,8 +1,8 @@
-# cljonic Requirements - Module 6: Numeric & Callable Convenience
+# cljonic Requirements - Module 6: Numeric & Higher-Order Functions
 
 ## Purpose and Scope
 
-This module specifies the checked fixed-width `NumericPolicy`, scalar comparison/selection, bitwise math, conversion/`Parsing` restrictions, raw floating-point policies, closure storage, and callable convenience adapters (`partial`, `juxt`, `fnil`, `apply`, etc.). Module 6 ensures numeric and functional computations remain deterministic, non-allocating, and compile-time checked.
+This module specifies the checked fixed-width `NumericPolicy`, scalar comparison/selection, bitwise math, conversion/`Parsing` restrictions, raw floating-point policies, closure storage, and higher-order functions (`partial`, `juxt`, `fnil`, `apply`, etc.). Module 6 ensures numeric and functional computations remain deterministic, non-allocating, and compile-time checked.
 
 ## Fixed-Width NumericPolicy
 
@@ -442,7 +442,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ ∀ corresponding arithmetic function: uses the documented checked default behavior ∧ ∀ wrapping ∨ saturating alternative: uses distinct names
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-18}
 
-## Stored Closures and Callable Convenience Family
+## Stored Closures and Higher-Order Function Family
 
 λ REQ-VAL-021(x).
   ∀ stored closure whose closure type satisfies the required bounded representation, construction, copying, moving, destruction, and non-allocation capabilities: supported as a collection element and map value in the supported collection contract
@@ -450,53 +450,53 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-FN-025(x).
-  ∀ context: the first-pass callable convenience family includes `identity`, `constantly`, `complement`, `partial`, `fnil`, `juxt`, `every_pred`, `some_fn`, and `apply`, in addition to the `comp` behavior defined by this document
-  ∧ ∀ callable constructor ∨ adapter: expresses compatible parameter and return types through concepts or equivalent compile-time constraints ∧ returns a bounded callable representation when it returns a callable ∧ preserves the invocation and non-allocation requirements of its captured functions and values
+  ∀ context: the first-pass higher-order function family includes `identity`, `constantly`, `complement`, `partial`, `fnil`, `juxt`, `every_pred`, `some_fn`, and `apply`, in addition to the `comp` behavior defined by this document
+  ∧ ∀ higher-order function or function adapter: expresses compatible parameter and return types through concepts or equivalent compile-time constraints ∧ returns a function when the function's contract specifies one ∧ preserves the invocation and non-allocation requirements of its captured functions and values
   ∧ ∀ (`juxt` ∧ `every_pred` ∧ `some_fn`): define their short-circuit, result-shape, and invocation-order behavior ∧ ∀ (`partial` ∧ `fnil`): define their captured-argument and default-argument behavior ∧ ∀ `apply`: defines its supported final sequence argument and capacity behavior
-  ∧ ∀ such_function: remains an ordinary callable operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  ∧ ∀ such_function: remains an ordinary function operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-FN-025A(x).
   ∀ `identity(x)`: public free function accepts exactly one argument ∧ returns `x` unchanged while preserving its exact C++ type and value
   ∧ ∀ `identity(x)`: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating
   ∧ ∀ (`identity()` ∨ `identity(x₁, x₂, …)`): rejected at compile time
-  ∧ ∀ `identity`: remains an ordinary callable operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching)
+  ∧ ∀ `identity`: remains an ordinary function operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching)
   rationale: Clojure's `identity` function returns its argument unchanged
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-27, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 λ REQ-FN-025B(x).
-  ∀ `complement(predicate)`: public free function accepts exactly one predicate argument ∧ returns a bounded callable that captures or represents the predicate copy
-  ∧ ∀ returned callable: forwards every supplied invocation argument unchanged to the predicate ∧ returns the logical negation of the predicate invocation's bool result
+  ∀ `complement(predicate)`: public higher-order function accepts exactly one predicate argument ∧ returns a function that captures or represents the predicate copy
+  ∧ ∀ returned function: forwards every supplied invocation argument unchanged to the predicate ∧ returns the logical negation of the predicate invocation's bool result
   ∧ ∀ predicate invocation: uses the predicate's ordinary C++ callable result as a bool value ∧ supports predicate call signatures accepted by the library concepts
   ∧ ∀ (`complement()` ∨ `complement(predicate₁, predicate₂, …)` ∨ incompatible predicate): rejected at compile time
-  ∧ ∀ `complement`: is constexpr when the predicate and invocation support constant evaluation ∧ non-mutating ∧ non-allocating ∧ ordinary callable behavior ∧ preserves the predicate's invocation behavior
+  ∧ ∀ `complement`: is constexpr when the predicate and invocation support constant evaluation ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ preserves the predicate's invocation behavior
   ∧ ∀ `complement`: ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
   rationale: Clojure-compatible complement negates a predicate result while forwarding the predicate's invocation arguments
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-29, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 λ REQ-FN-025C(x).
-  ∀ `constantly(value)`: public free function accepts exactly one argument ∧ captures or represents a copy of `value` in a bounded callable
-  ∧ ∀ invocation of the returned callable: accepts zero or more supplied invocation arguments ∧ ignores every supplied argument ∧ returns a copy of the same C++ type and value as `value`
+  ∀ `constantly(value)`: public higher-order function accepts exactly one argument ∧ captures or represents a copy of `value` for the function it returns
+  ∧ ∀ invocation of the returned function: accepts zero or more supplied invocation arguments ∧ ignores every supplied argument ∧ returns a copy of the same C++ type and value as `value`
   ∧ ∀ `value`: requires nothrow copy construction ∧ rejects throwing-copy values at compile time
-  ∧ ∀ `constantly(value)`: is constexpr when copy and storage support constant evaluation ∧ noexcept for copy and invocation when the stored value and bounded callable support nothrow copy construction and invocation ∧ non-mutating ∧ non-allocating
+  ∧   ∀ `constantly(value)`: is constexpr when copy and storage support constant evaluation ∧ noexcept for copy and invocation when the stored value and returned function support nothrow copy construction and invocation ∧ non-mutating ∧ non-allocating
   ∧ ∀ (`constantly()` ∨ `constantly(value₁, value₂, …)`): rejected at compile time
-  ∧ ∀ `constantly`: remains an ordinary callable operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
-  rationale: Clojure-compatible constantly creates a callable that returns the captured value for every invocation
+  ∧ ∀ `constantly`: remains an ordinary function operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  rationale: Clojure-compatible constantly is a higher-order function that returns a function that returns the captured value for every invocation
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 λ REQ-FN-025D(x).
-  ∀ `every_pred(p)` ∨ `every_pred(p₁, p₂, …, pₙ)`: accepts at least one predicate ∧ captures or represents copies of every predicate in a bounded callable
-  ∧ ∀ returned callable: accepts a common supplied invocation argument list ∧ forwards the complete argument list to each invoked predicate ∧ returns true exactly when every predicate returns a logical true bool result
+  ∀ `every_pred(p)` ∨ `every_pred(p₁, p₂, …, pₙ)`: accepts at least one predicate ∧ captures or represents copies of every predicate when it returns a function
+  ∧ ∀ returned function: accepts a common supplied invocation argument list ∧ forwards the complete argument list to each invoked predicate ∧ returns true exactly when every predicate returns a logical true bool result
   ∧ ∀ invocation: evaluates predicates from left to right ∧ short-circuits at the first predicate that returns false ∧ invokes no later predicate after that first false result
   ∧ ∀ predicate: copy-constructible without throwing ∧ invocable without throwing for the common invocation argument list ∧ returns exactly `bool`
   ∧ ∀ inspectable predicate parameter type: accepts each corresponding supplied invocation argument only through the existing safe implicit-conversion policy ∧ an uninspectable callable is admitted only when its common argument-list invocation is nothrow and returns exactly `bool`
   ∧ ∀ (`every_pred()` ∨ throwing-copy predicate ∨ incompatible invocation ∨ non-bool predicate result ∨ potentially throwing predicate invocation): rejected at compile time with a targeted diagnostic naming `every_pred`
-  ∧ ∀ `every_pred`: is constexpr when the predicates and invocation support constant evaluation ∧ noexcept for admitted invocation ∧ non-mutating ∧ non-allocating ∧ ordinary callable behavior
+  ∧ ∀ `every_pred`: is constexpr when the predicates and invocation support constant evaluation ∧ noexcept for admitted invocation ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior
   ∧ ∀ `every_pred`: ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
-  rationale: Clojure-compatible every_pred combines predicates into one callable that tests all supplied arguments against every predicate, left to right, and short-circuits after the first false predicate
+  rationale: Clojure-compatible every_pred combines predicates into one function that tests all supplied arguments against every predicate, left to right, and short-circuits after the first false predicate
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and callable builder adapters (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
+- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
 - **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025D`.

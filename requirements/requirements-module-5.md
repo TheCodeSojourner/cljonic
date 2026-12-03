@@ -25,12 +25,12 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
 
 λ REQ-FN-033(x).
   ∀ core free-function API inventory: includes `comp` as a binding, active entry
-  ∧ ∀ `comp`: accepts zero or more compatible element functions ∧ composes them into one callable value
-  ∧ ∀ zero functions: produces an identity callable whose result is the unchanged received argument
-  ∧ ∀ one function: produces an equivalent callable to that function
-  ∧ ∀ two or more functions supplied as `comp(f, g, h, ...)`: compile-time checking verifies from right to left that each function accepts the return type of the function to its right ∧ the composed callable accepts the rightmost function's input type and returns the leftmost function's result type
-  ∧ ∀ resulting callable: invokes functions from right to left ∧ for `comp(f, g, h)` the invocation is `f(g(h(value)))`
-  ∧ ∀ dynamic application context: a zero-length function sequence applied to `comp` produces the same identity callable produced by `comp()` ∧ a non-empty function sequence composes the supplied functions in the sequence's right-to-left Clojure-compatible order
+  ∧ ∀ `comp`: accepts zero or more compatible element functions ∧ composes them into one returned function
+  ∧ ∀ zero functions: produces an identity function whose result is the unchanged received argument
+  ∧ ∀ one function: produces an equivalent function to that function
+  ∧ ∀ two or more functions supplied as `comp(f, g, h, ...)`: compile-time checking verifies from right to left that each function accepts the return type of the function to its right ∧ the returned function accepts the rightmost function's input type and returns the leftmost function's result type
+  ∧ ∀ returned function: invokes functions from right to left ∧ for `comp(f, g, h)` the invocation is `f(g(h(value)))`
+  ∧ ∀ dynamic application context: a zero-length function sequence applied to `comp` produces the same identity function produced by `comp()` ∧ a non-empty function sequence composes the supplied functions in the sequence's right-to-left Clojure-compatible order
   ∧ ∀ incompatible parameter ∧ return types: rejected at compile time ∧ ∀ context: ¬∃ transducer composition ∨ destination-independent collection-processing semantics
   rationale: Clojure-compatible `comp` has identity behavior for no functions, preserves a single function, and composes multiple functions from right to left; transducers and destination-independent processing sit outside the bounded, materialization-first model of the library
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-27, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
