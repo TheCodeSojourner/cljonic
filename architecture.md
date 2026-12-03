@@ -642,6 +642,18 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_producer_state_copy_rules_and_collection_specific_projection_boundary)
   | traces_to(REQ-FN-002A1 ∧ REQ-DIAG-009)
 
+λ S2_ffirst_function_contract(x). ffirst(source) → coordinate_nested_first_composition_for_outer_and_inner_sequenceable_domains
+  | mechanism(x) → compose_one_fresh_outer_first_observation_with_one_inner_first_observation_of_the_outer_result)
+  | outer_traversal(x) → bound_by_the_existing_first_observation_window ∧ evaluate_only_the_outer_first_observable_value)
+  | inner_traversal(x) → use_the_existing_first_observation_policy ∧ no_exact_count_prepass_or_second_traversal)
+  | nested_admission(x) → gate_the_outer_collection_or_producer_domain_at_compile_time ∧ gate_the_inner_sequenceable_value_domain_from_the_outer_result_type)
+  | absence(x) → select_the_inner_element_type_DefaultElement_without_materialized_result_or_wrapper)
+  | repeated_observation(x) → copy_source_state_rules ∧ no_cross_call_cache ∧ preserve_nested_value_held_state)
+  | Map_or_Set(x) → retain_LogicalTraversalOrder_unordered_semantics ∧ no_first_element_significance)
+  | operation_boundary(x) → constexpr_when_nested_first_supports_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_outer_or_inner_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_ffirst_and_the_supported_nested_domains)
+  | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_map_function_contract(x). map(transform, sources...) → coordinate_multi_source_transform_traversal_and_materialization
   | mechanism(x) → share(source_admission_callback_storage_and_capacity_bound_services)
   | responsibility(x) → terminate_one_step_at_first_source_exhaustion_and_preserve_source_values)
@@ -808,6 +820,16 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | range_member_accessors(start ∧ end ∧ step) → classify_as(non_canonical)
   | bounded_collection_results(x) → require(explicit ProducerMaterialization)
   | implicit_unbounded_nested_materialization(x) → reject(x)
+
+λ S1_ffirst_operation(x). nested_first_pipeline(source) → perform_one_bounded_outer_observation_and_at_most_one_bounded_inner_observation
+  | outer_pipeline(x) → dispatch_through_the_existing_first_services_for_collections_producers_and_their_window_rules)
+  | inner_pipeline(x) → derive_the_inner_domain_at_compile_time_from_the_outer_observed_value_type ∧ dispatch_through_existing_first_services)
+  | traversal(x) → stop_at_the_outer_first_observable_value_or_its_absence ∧ stop_at_the_inner_first_observable_value_or_its_absence)
+  | result_type(x) → return_the_inner_element_type_value ∧ on_outer_or_inner_absence_return_its_DefaultElement)
+  | admission(x) → encode_outer_and_inner_closed_domains_with_named_capability_concepts ∧ use_a_strict_fallback_for_one_targeted_compile_time_diagnostic)
+  | resource_boundary(x) → constexpr_when_supported_by_nested_first ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | state_boundary(x) → fresh_traversal_each_call ∧ preserve_callback_source_copy_rules ∧ no_cache_materialization_or_advance_beyond_first)
+  | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ bounded_prefix_semantics(x). oversized_producer(x) → materialize_as(BoundedPrefixResult)
   | prefix_determinism(x) → preserve(source_traversal_order)
