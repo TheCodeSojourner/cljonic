@@ -4,7 +4,7 @@
 
 This module records higher-order sequence transformation requirements and specifies the collection-shaping/traversal inventory. The public `comp` free-function API is binding and active under `REQ-FN-033`. The `map`, `reduce`, `filter`, `filterv`, `take`, and `drop` free functions are binding under `REQ-FN-032`, `REQ-FN-034`, `REQ-FN-035`, `REQ-FN-036`, `REQ-FN-037`, and `REQ-FN-038`; `filterv` is an alias of `filter`.
 
-The `take_while` and `drop_while` producers are active under binding `REQ-FN-039` and `REQ-FN-040`, with shared integration under `REQ-FN-041`. The `take_last(count, source)` contract is binding under `REQ-FN-042`, `drop_last(count, source)` under `REQ-FN-043`, `butlast(source)` under `REQ-FN-044`, and `take_nth(n, source)` under `REQ-FN-045`; implementation, tests, and downstream specifications remain separate approval decisions. Each implementation was explicitly approved and independently verified; paired contract approval did not substitute for operation-level approval or verification.
+The `take_while` and `drop_while` producers are active under binding `REQ-FN-039` and `REQ-FN-040`, with shared integration under `REQ-FN-041`. The `take_last(count, source)` contract is binding under `REQ-FN-042`, `drop_last(count, source)` under `REQ-FN-043`, `butlast(source)` under `REQ-FN-044`, `take_nth(n, source)` under `REQ-FN-045`, and `ffirst(source)` under `REQ-FN-049`; implementation, tests, and downstream specifications remain separate approval decisions. Each implementation was explicitly approved and independently verified; paired contract approval did not substitute for operation-level approval or verification.
 
 ### Function Composition (`comp`) & Multi-Source `map`
 
@@ -306,6 +306,20 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
   rationale: the stakeholder approved `distinct(source)` as a named explicit producer that removes every repeated value across the source traversal, with no bounded owning collection return contract
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, compound_by_design: true}
 
+λ REQ-FN-049(x).
+  ∀ `ffirst(source)`: accepts exactly one source argument ∧ returns the result of `first(first(source))`
+  ∧ ∀ outer_source: requires a cljonic collection or producer admitted by `first` under `REQ-FN-002A1`
+  ∧ ∀ outer_source: traversal is bounded by its existing first-access observation policy ∧ evaluates only the outer source's first observable value when one exists
+  ∧ ∀ outer_result: requires a value admitted by `first` as an inner sequenceable value ∧ result is the inner value's first element under `REQ-FN-002A1`
+  ∧ ∀ absent_outer_value ∨ absent_inner_value: returns the inner element type's `DefaultElement` ∧ declares no collection or producer result wrapper
+  ∧ ∀ outer_or_inner `Map` ∨ `Set`: follows the existing unordered logical-traversal policy ∧ does not make which element appears first semantically significant
+  ∧ ∀ repeated traversal: preserves the source and any nested source value-held state ∧ callback-backed effects remain governed by the underlying `first` contract
+  ∧ ∀ `ffirst`: is constexpr when the nested `first` operations support constant evaluation ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ ¬∃ RTTI
+  ∧ ∀ wrong arity ∨ unsupported outer source ∨ unsupported inner value: fails compilation with one targeted diagnostic naming `ffirst` and its supported nested cljonic domains
+  ∧ ∀ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
+  rationale: Clojure-compatible `ffirst(source)` is the composition of `first(first(source))`, so it preserves the inner and outer first-element contracts without introducing a materialized nested result
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-03, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-SEQ-022(x).
   ∀ context: the first-pass collection-shaping and traversal family includes bounded operations corresponding to `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `take_nth`, `nth`, `nthnext`, `nthrest`, `butlast`, `last`, `map_indexed`, `rseq`, `second`, `ffirst`, `fnext`, `nfirst`, `nnext`, `some`, `is_every`, `not_any`, `not_every`, `distinct`, `dedupe`, `frequencies`, `reductions`, `split_at`, `split_with`, `mapcat`, `interleave`, `interpose`, `partition`, `partition_all`, `partition_by`, `partitionv`, `partitionv_all`, `group_by`, `flatten`, `tree_seq`, `keep`, `keep_indexed`, `remove`, `replace`, `mapv`, `filter`, `filterv`, `subvec`, `find`, `reduce`, `reduce_kv`, `sort`, and `sort_by`
   ∧ ∀ listed_operation: an individually named downstream behavioral specification exists before it is treated as implementation-ready
@@ -325,4 +339,4 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Free-function templates for sequence shaping, slicing, filtering, mapping, grouping, and ordering.
-- **Governed REQs**: `REQ-FN-032` (binding), `REQ-FN-033` (binding, active), `REQ-FN-034` (binding), `REQ-FN-035` (binding), `REQ-FN-036` (binding alias), `REQ-FN-037` (binding), `REQ-FN-038` (binding), `REQ-FN-039` (binding, active), `REQ-FN-040` (binding, active), `REQ-FN-041` (binding integration contract), `REQ-FN-042` (binding; implementation approval separate), `REQ-FN-043` (binding; implementation approval separate), `REQ-FN-044` (binding; implementation approval separate), `REQ-FN-045` (binding; implementation approval separate), `REQ-FN-046` (binding; implementation approval separate), `REQ-FN-047` (binding; implementation approval separate), `REQ-FN-048` (binding; implementation approval separate), `REQ-SEQ-022`.
+- **Governed REQs**: `REQ-FN-032` (binding), `REQ-FN-033` (binding, active), `REQ-FN-034` (binding), `REQ-FN-035` (binding), `REQ-FN-036` (binding alias), `REQ-FN-037` (binding), `REQ-FN-038` (binding), `REQ-FN-039` (binding, active), `REQ-FN-040` (binding, active), `REQ-FN-041` (binding integration contract), `REQ-FN-042` (binding; implementation approval separate), `REQ-FN-043` (binding; implementation approval separate), `REQ-FN-044` (binding; implementation approval separate), `REQ-FN-045` (binding; implementation approval separate), `REQ-FN-046` (binding; implementation approval separate), `REQ-FN-047` (binding; implementation approval separate), `REQ-FN-048` (binding; implementation approval separate), `REQ-FN-049` (binding; implementation approval separate), `REQ-SEQ-022`.
