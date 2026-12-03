@@ -1,0 +1,57 @@
+-- allium: 3
+
+-- REQ-FN-049 / REQ-SEQ-022: ffirst(source) returns first(first(source)).
+
+entity Ffirst {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    outer_source_admitted_by_first_compile_time: Boolean
+    inner_value_admitted_by_first_compile_time: Boolean
+    outer_traversal_is_bounded_one_needed: Boolean
+    inner_traversal_is_bounded_one_needed: Boolean
+    outer_absence_returns_inner_default_element: Boolean
+    inner_absence_returns_inner_default_element: Boolean
+    typed_default_absence_is_declared: Boolean
+    result_is_scalar_element_or_default: Boolean
+    no_result_wrapper_is_declared: Boolean
+    no_nested_result_materialization: Boolean
+    no_exact_count_prepass_or_cache: Boolean
+    map_and_set_outer_values_use_unordered_logical_traversal: Boolean
+    map_and_set_inner_values_use_unordered_logical_traversal: Boolean
+    repeated_traversal_preserves_source_and_nested_value_state: Boolean
+    callback_effects_follow_existing_first_contract: Boolean
+    unsupported_outer_and_inner_domains_have_targeted_diagnostics: Boolean
+    diagnostics_name_ffirst_and_supported_nested_domains: Boolean
+    wrong_arity_has_targeted_diagnostic: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+    preserves_input: Boolean
+
+    invariant PublicApiNameIsFfirst { this.public_api_name = "ffirst" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant OuterSourceAdmissionIsCompileTimeFirstDomain { this.outer_source_admitted_by_first_compile_time = true }
+    invariant InnerValueAdmissionIsCompileTimeFirstDomain { this.inner_value_admitted_by_first_compile_time = true }
+    invariant OuterTraversalIsBoundedOneNeeded { this.outer_traversal_is_bounded_one_needed = true }
+    invariant InnerTraversalIsBoundedOneNeeded { this.inner_traversal_is_bounded_one_needed = true }
+    invariant OuterAbsenceReturnsTypedInnerDefault { this.outer_absence_returns_inner_default_element = true }
+    invariant InnerAbsenceReturnsTypedInnerDefault { this.inner_absence_returns_inner_default_element = true }
+    invariant TypedDefaultAbsenceIsDeclared { this.typed_default_absence_is_declared = true }
+    invariant ResultIsScalarElementOrDefault { this.result_is_scalar_element_or_default = true }
+    invariant NoResultWrapperIsDeclared { this.no_result_wrapper_is_declared = true }
+    invariant NoNestedResultMaterialization { this.no_nested_result_materialization = true }
+    invariant NoExactCountPrepassOrCache { this.no_exact_count_prepass_or_cache = true }
+    invariant MapAndSetOuterValuesRemainUnordered { this.map_and_set_outer_values_use_unordered_logical_traversal = true }
+    invariant MapAndSetInnerValuesRemainUnordered { this.map_and_set_inner_values_use_unordered_logical_traversal = true }
+    invariant RepeatedTraversalPreservesState { this.repeated_traversal_preserves_source_and_nested_value_state = true }
+    invariant CallbackEffectsFollowFirst { this.callback_effects_follow_existing_first_contract = true }
+    invariant UnsupportedDomainsHaveTargetedDiagnostics { this.unsupported_outer_and_inner_domains_have_targeted_diagnostics = true }
+    invariant DiagnosticsNameFfirstAndSupportedDomains { this.diagnostics_name_ffirst_and_supported_nested_domains = true }
+    invariant WrongArityHasTargetedDiagnostic { this.wrong_arity_has_targeted_diagnostic = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+actor FfirstOperator { identified_by: Ffirst }

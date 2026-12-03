@@ -526,25 +526,6 @@ entity Second {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Ffirst {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    source_argument_position: Integer
-    returns_first_of_first_or_default: Boolean
-    uses_bounded_traversal: Boolean
-    result_is_scalar_element_or_default: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsOne { this.minimum_arity = 1 }
-    invariant MaximumArityIsOne { this.maximum_arity = 1 }
-    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant TypedAbsenceIsDeclared { this.returns_first_of_first_or_default = true }
-    invariant TraversalIsBounded { this.uses_bounded_traversal = true }
-    invariant ResultIsScalarElementOrDefault { this.result_is_scalar_element_or_default = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
 
 entity Fnext {
     minimum_arity: Integer
@@ -1205,7 +1186,6 @@ actor ButLastOperator { identified_by: ButLast }
 actor MapIndexedOperator { identified_by: MapIndexed }
 actor RseqOperator { identified_by: Rseq }
 actor SecondOperator { identified_by: Second }
-actor FfirstOperator { identified_by: Ffirst }
 actor FnextOperator { identified_by: Fnext }
 actor NfirstOperator { identified_by: Nfirst }
 actor NnextOperator { identified_by: Nnext }
