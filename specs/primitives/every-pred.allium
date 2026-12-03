@@ -1,0 +1,101 @@
+-- allium: 3
+
+entity EveryPred {
+    accepts_at_least_one_predicate: Boolean
+    captures_predicates_by_copy: Boolean
+    forwards_common_invocation_arguments: Boolean
+    evaluates_predicates_left_to_right: Boolean
+    short_circuits_after_first_false: Boolean
+    returns_exact_bool: Boolean
+    supports_compile_time_evaluation: Boolean
+    is_nothrow_for_admitted_invocation: Boolean
+    is_non_mutating: Boolean
+    is_non_allocating: Boolean
+    has_no_rtti: Boolean
+    has_no_exceptions: Boolean
+    uses_single_threaded_execution: Boolean
+    is_referentially_transparent: Boolean
+    rejects_zero_predicates: Boolean
+    rejects_throwing_copy_predicates: Boolean
+    rejects_incompatible_invocations: Boolean
+    rejects_non_bool_predicate_results: Boolean
+    rejects_throwing_predicate_invocations: Boolean
+
+    invariant EveryPredAcceptsAtLeastOnePredicate {
+        this.accepts_at_least_one_predicate = true
+    }
+
+    invariant EveryPredCapturesPredicatesByCopy {
+        this.captures_predicates_by_copy = true
+    }
+
+    invariant EveryPredForwardsCommonInvocationArguments {
+        this.forwards_common_invocation_arguments = true
+    }
+
+    invariant EveryPredEvaluatesLeftToRight {
+        this.evaluates_predicates_left_to_right = true
+    }
+
+    invariant EveryPredShortCircuitsAtFirstFalse {
+        this.short_circuits_after_first_false = true
+    }
+
+    invariant EveryPredReturnsExactBool {
+        this.returns_exact_bool = true
+    }
+
+    invariant EveryPredSupportsCompileTimeEvaluation {
+        this.supports_compile_time_evaluation = true
+    }
+
+    invariant EveryPredIsNothrowForAdmittedInvocation {
+        this.is_nothrow_for_admitted_invocation = true
+    }
+
+    invariant EveryPredIsNonMutating {
+        this.is_non_mutating = true
+    }
+
+    invariant EveryPredIsNonAllocating {
+        this.is_non_allocating = true
+    }
+
+    invariant EveryPredHasNoRtti {
+        this.has_no_rtti = true
+    }
+
+    invariant EveryPredHasNoExceptions {
+        this.has_no_exceptions = true
+    }
+
+    invariant EveryPredUsesSingleThreadedExecution {
+        this.uses_single_threaded_execution = true
+    }
+
+    invariant EveryPredIsReferentiallyTransparent {
+        this.is_referentially_transparent = true
+    }
+
+    invariant EveryPredRejectsZeroPredicates {
+        this.rejects_zero_predicates = true
+    }
+
+    invariant EveryPredRejectsThrowingCopyPredicates {
+        this.rejects_throwing_copy_predicates = true
+    }
+
+    invariant EveryPredRejectsIncompatibleInvocations {
+        this.rejects_incompatible_invocations = true
+    }
+
+    invariant EveryPredRejectsNonBoolPredicateResults {
+        this.rejects_non_bool_predicate_results = true
+    }
+
+    invariant EveryPredRejectsThrowingPredicateInvocations {
+        this.rejects_throwing_predicate_invocations = true
+    }
+}
+
+actor EveryPredOperator { identified_by: EveryPred }
