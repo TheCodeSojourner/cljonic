@@ -8,11 +8,11 @@ namespace {
            concepts_probe() && cycle_probe() && config_probe() && conj_probe() && contains_probe() &&
            conversion_probe() && max_count_probe() && arithmetic_probe() && core_probe() && count_probe() &&
            comp_probe() && compare_probe() && disj_probe() && dissoc_probe() && fits_into_probe() && get_probe() &&
-           into_probe() && identity_probe() && constantly_probe() && complement_probe() && iterate_probe() &&
-           empty_probe() && is_empty_probe() && first_probe() && has_first_probe() && has_next_probe() &&
-           has_rest_probe() && map_entry_probe() && map_probe() && equal_probe() && not_equal_probe() &&
-           is_distinct_probe() && map_function_probe() && reduce_function_probe() && filter_probe() &&
-           filterv_probe() && take_probe() && drop_probe() && take_last_probe() && take_nth_probe() &&
+           into_probe() && identity_probe() && constantly_probe() && complement_probe() && every_pred_probe() &&
+           iterate_probe() && empty_probe() && is_empty_probe() && first_probe() && has_first_probe() &&
+           has_next_probe() && has_rest_probe() && map_entry_probe() && map_probe() && equal_probe() &&
+           not_equal_probe() && is_distinct_probe() && map_function_probe() && reduce_function_probe() &&
+           filter_probe() && filterv_probe() && take_probe() && drop_probe() && take_last_probe() && take_nth_probe() &&
            drop_last_probe() && butlast_probe() && last_probe() && take_while_probe() && drop_while_probe() &&
            dedupe_probe() && distinct_probe() && not_empty_probe() && next_probe() && peek_probe() && pop_probe() &&
            queue_probe() && range_probe() && repeat_probe() && repeatedly_probe() && rest_probe() &&
