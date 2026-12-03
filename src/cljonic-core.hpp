@@ -72,7 +72,7 @@
  *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
- * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
+ * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
  * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
  * - \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches, \ref HasRest "has_rest", has_some,
@@ -179,6 +179,7 @@
 #include <cljonic-empty.hpp>
 #include <cljonic-equal.hpp>
 #include <cljonic-every-pred.hpp>
+#include <cljonic-ffirst.hpp>
 #include <cljonic-filter.hpp>
 #include <cljonic-first.hpp>
 #include <cljonic-fits-into.hpp>
