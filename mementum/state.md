@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: every-predicate-full-closeout
+- current_timestamp: 2026-12-03T14:31:26-07:00
+- session_complete: true
+- recover: Completed the full EveryPred propagation and closeout on branch gybis/new-version-test. Added canonical EveryPred vocabulary, mechanism-only architecture rules, the EveryPred Allium specification, modular and single-header implementation, runtime and no-heap tests, compile-failure evidence, public documentation, and strict traceability coverage. Corrected public terminology to "higher-order function" and "returns a function," removed implementation-oriented terminology, expanded and corrected the Doxygen example, and registered EveryPred in the diagnostic-coverage fallback registry. Ran Gybis check, refine, and architecture migration; the migration removed 24 approved duplicate architecture spans and preserved mechanism-only architecture. Fixed a compile-failure script entry-point defect and an inspectable-predicate safe-conversion admission defect.
+- task: Complete and verify EveryPred propagation, documentation, and architecture migration.
+- questions:
+  - No unresolved EveryPred contract, implementation, test, diagnostic, no-heap, documentation, or traceability question remains.
+  - The work remains on branch gybis/new-version-test and is pending normal human review and commit.
+- decisions:
+  - EveryPred is a higher-order function that accepts at least one predicate and returns a function.
+  - Public wording avoids "bounded callable" and "callable value."
+  - Every predicate receives the common invocation argument list and uses the existing safe implicit-conversion policy for inspectable parameters.
+  - Architecture retains mechanisms and responsibilities only; requirement behavior remains in requirements and specifications.
+- next:
+  1. Human reviews and commits the propagated EveryPred product, documentation, and migration changes.
+  2. Run the normal repository git gate after final source changes if the human requests it.
+- validation:
+  - Requirements structure PASS with 389 unique clauses.
+  - Vocabulary structure PASS with 231 terms.
+  - Allium check/analyse PASS with 77 specs.
+  - 458/458 test cases PASS.
+  - EveryPred compile-failure gate PASS.
+  - Diagnostic coverage PASS.
+  - No-heap source and symbol gates PASS.
+  - 111 Doxygen examples compiled and passed.
+  - Strict spec-to-code traceability PASS.
+  - Architecture migration verification PASS.
+  - git diff --check PASS.
+
 - last_session_id: every-predicate-propagation
 - current_timestamp: 2026-12-03T07:02:07-07:00
 - session_complete: true
