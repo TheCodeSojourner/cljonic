@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: every-predicate-propagation
+- current_timestamp: 2026-12-03T07:02:07-07:00
+- session_complete: true
+- recover: Initialized Gybis context, checked and refined every_pred requirements, ran the weed sequence in requirements-to-vocabulary-to-architecture-to-specs-to-tests/code order, and confirmed that no source files were changed. `REQ-FN-025D` remains binding and complete; downstream propagation remains pending through separately owned layers. The human selected full propagation through vocabulary, architecture, specs, tests, and implementation.
+- task: Resolve every_pred divergence boundaries and encode the session outcome.
+- questions:
+  - Propagation has not started: vocabulary, architecture, specifications, tests, implementation, and documentation require separate owner approval.
+  - The next owner actions are vocabulary propagation, architecture propagation, specification propagation, test propagation, implementation, and documentation.
+- decisions:
+  - The existing `REQ-FN-025D` contract requires no requirements change.
+  - The requirements check and refinement reports found no structural rewrite or requirement repair.
+  - The weed report identified missing EveryPred vocabulary, architecture, Allium specification, and test/implementation evidence.
+  - Propagation is permitted to proceed, but each owned layer must be handled and approved separately.
+- next:
+  1. Start `/gybis-vocab-tend` or `/gybis-vocab-propagate` for the EveryPred term.
+  2. Propagate approved vocabulary through architecture, specifications, tests, implementation, and documentation in project order.
+  3. Run each owning verification gate before advancing to the next layer.
+- validation:
+  - Gybis internal skill gate PASS.
+  - Requirements structure PASS with 389 unique clauses.
+  - Vocabulary structure PASS with 230 terms.
+  - Allium check and analyse PASS.
+  - Requirements and downstream weed passes changed no files.
+  - Worktree was clean before Mementum finalization.
+
 - last_session_id: atom-cheatsheet-example-link
 - current_timestamp: 2026-12-02T15:54:47-07:00
 - session_complete: true
