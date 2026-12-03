@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: ffirst-api-complete-and-skill-upsert
+- current_timestamp: 2026-12-03T16:57:40-07:00
+- session_complete: true
+- recover: Completed the Ffirst free-function API from REQ-FN-049 through requirements, vocabulary, architecture, Allium, implementation, tests, no-heap evidence, public Doxygen documentation, the amalgamation, and traceability. Upserted cljonic-api-complete to use a direct autonomous fixed-point pipeline without nested Gybis sessions or approval stalls. Created and then preserved the cljonic convergence-skill upsert plan and added the Gybis architecture-migration upsert plan. Ran gybis-arch-migrate and found no exact or high-confidence semantic stakeholder-requirement duplication in architecture.md. Removed the transient gybis-arch-migrate upsert-plan artifact. The work remains in the human-owned review and commit state.
+- task: Complete Ffirst propagation and upsert the cljonic API-complete skill.
+- questions:
+  - No unresolved Ffirst contract, implementation, test, no-heap, Doxygen, traceability, or architecture-boundary question remains.
+  - HTML documentation remains deferred to the human final git gate.
+  - Human review and commits remain required.
+- decisions:
+  - Ffirst is public lowercase ffirst(source), equivalent to first(first(source)).
+  - Outer and inner sources use compile-time admitted nested first domains with typed default absence.
+  - cljonic-api-complete now uses direct fixed-point owner semantics and stops only for true contract impossibility or undefined stakeholder semantics.
+  - Gybis architecture migration found no exact or semantic requirement duplication.
+- next:
+  1. Human reviews and commits the Ffirst product and skill-upsert changes.
+  2. Decide whether to implement the remaining convergence-skill upserts described in cljonic-skill-upsert-plan.md.
+  3. Regenerate and commit HTML documentation only through the normal human-owned git gate.
+- validation:
+  - Requirements structure PASS with 390 unique clauses.
+  - Vocabulary structure PASS with 232 terms.
+  - Allium check/analyse PASS for Ffirst and the full specification set.
+  - Modular and single-header Ffirst tests PASS with 21 assertions each.
+  - Ffirst compile-failure gate PASS.
+  - Ffirst no-heap modular and single-header execution PASS.
+  - Exact traceability PASS with 25 obligations and 25 traces.
+  - Doxygen docs-examples PASS with 112 compiled examples.
+  - Extracted Ffirst example linked and exited successfully.
+  - make upsert-gate-fast PASS.
+  - Architecture migration: NO_DUPLICATION_FOUND.
+  - git diff --check PASS.
+
 - last_session_id: every-predicate-full-closeout
 - current_timestamp: 2026-12-03T14:31:26-07:00
 - session_complete: true
