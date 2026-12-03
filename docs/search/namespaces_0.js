@@ -12,6 +12,7 @@ var searchData=
   ['cljonic_3a_3acore_3a_3aconstantly_5fdetail_9',['constantly_detail',['../namespacecljonic_1_1core_1_1constantly__detail.html',1,'cljonic::core']]],
   ['cljonic_3a_3acore_3a_3aconversion_10',['conversion',['../namespacecljonic_1_1core_1_1conversion.html',1,'cljonic::core']]],
   ['cljonic_3a_3acore_3a_3aconversion_5fdetail_11',['conversion_detail',['../namespacecljonic_1_1core_1_1conversion__detail.html',1,'cljonic::core']]],
-  ['cljonic_3a_3aequal_5fmatch_5fdetail_12',['equal_match_detail',['../namespacecljonic_1_1equal__match__detail.html',1,'cljonic']]],
-  ['cljonic_3a_3avariant_5fdetail_13',['variant_detail',['../namespacecljonic_1_1variant__detail.html',1,'cljonic']]]
+  ['cljonic_3a_3acore_3a_3aevery_5fpred_5fdetail_12',['every_pred_detail',['../namespacecljonic_1_1core_1_1every__pred__detail.html',1,'cljonic::core']]],
+  ['cljonic_3a_3aequal_5fmatch_5fdetail_13',['equal_match_detail',['../namespacecljonic_1_1equal__match__detail.html',1,'cljonic']]],
+  ['cljonic_3a_3avariant_5fdetail_14',['variant_detail',['../namespacecljonic_1_1variant__detail.html',1,'cljonic']]]
 ];

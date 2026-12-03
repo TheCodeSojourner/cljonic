@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Functions&gt;<br />
-class cljonic::core::Composed&lt; Functions &gt;</div><p><a class="anchor" id="Comp"></a> The <b>comp</b> free function creates a right-to-left callable composition.</p>
-<p>With no functions, <code><a class="el" href="namespacecljonic_1_1core.html#ac7dd483df554609c5acd21458cf95820">comp()</a></code> returns the identity callable. With one function, it returns an equivalent callable. With two or more functions, invocation executes the rightmost function first and the leftmost function last, so <code>comp(f, g, h)</code>(value) is <code>f</code>(g(h(value))).</p>
+class cljonic::core::Composed&lt; Functions &gt;</div><p><a class="anchor" id="Comp"></a> The <b>comp</b> higher-order function composes functions and returns a function.</p>
+<p>With no functions, <code><a class="el" href="namespacecljonic_1_1core.html#ac7dd483df554609c5acd21458cf95820">comp()</a></code> returns the identity function. With one function, it returns an equivalent function. With two or more functions, invocation executes the rightmost function first and the leftmost function last, so <code>comp(f, g, h)</code>(value) is <code>f</code>(g(h(value))).</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
