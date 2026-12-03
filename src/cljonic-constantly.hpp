@@ -27,7 +27,9 @@ struct ConstantlyCallable {
 } // namespace constantly_detail
 
 /** \anchor Constantly
- * The \b constantly free function creates a callable that returns the captured value for every invocation.
+ * The \b constantly higher-order function captures a value and returns a function.
+ *
+ * The returned function returns the captured value for every invocation.
  *
  * \b Examples
  ~~~~~{.cpp}

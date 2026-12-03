@@ -119,9 +119,9 @@ inline constexpr bool ComposesNothrowV = [] {
 } // namespace comp_detail
 
 /** \anchor Comp
- * The \b comp free function creates a right-to-left callable composition.
+ * The \b comp higher-order function composes functions and returns a function.
  *
- * With no functions, \c comp() returns the identity callable. With one function, it returns an equivalent callable.
+ * With no functions, \c comp() returns the identity function. With one function, it returns an equivalent function.
  * With two or more functions, invocation executes the rightmost function first and the leftmost function last, so \c
  * comp(f, g, h)(value) is \c f(g(h(value))).
  *

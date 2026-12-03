@@ -40,7 +40,9 @@ struct ComplementCallable {
 } // namespace complement_detail
 
 /** \anchor Complement
- * The \b complement free function creates a callable that negates the bool result of a predicate.
+ * The \b complement higher-order function captures a predicate and returns a function.
+ *
+ * The returned function negates the predicate's bool result.
  *
  * \b Examples
  ~~~~~{.cpp}

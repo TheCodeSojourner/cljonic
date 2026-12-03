@@ -82,7 +82,7 @@
  * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
  *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
- * - \ref Empty "empty", \ref Equal "equal", every_pred
+ * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
  * - ffirst, \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
  * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
@@ -8132,9 +8132,9 @@ inline constexpr bool ComposesNothrowV = [] {
 } // namespace comp_detail
 
 /** \anchor Comp
- * The \b comp free function creates a right-to-left callable composition.
+ * The \b comp higher-order function composes functions and returns a function.
  *
- * With no functions, \c comp() returns the identity callable. With one function, it returns an equivalent callable.
+ * With no functions, \c comp() returns the identity function. With one function, it returns an equivalent function.
  * With two or more functions, invocation executes the rightmost function first and the leftmost function last, so \c
  * comp(f, g, h)(value) is \c f(g(h(value))).
  *
@@ -8742,7 +8742,9 @@ struct ComplementCallable {
 } // namespace complement_detail
 
 /** \anchor Complement
- * The \b complement free function creates a callable that negates the bool result of a predicate.
+ * The \b complement higher-order function captures a predicate and returns a function.
+ *
+ * The returned function negates the predicate's bool result.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -9050,7 +9052,9 @@ struct ConstantlyCallable {
 } // namespace constantly_detail
 
 /** \anchor Constantly
- * The \b constantly free function creates a callable that returns the captured value for every invocation.
+ * The \b constantly higher-order function captures a value and returns a function.
+ *
+ * The returned function returns the captured value for every invocation.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -11766,6 +11770,169 @@ template <typename Lhs, typename Rhs, typename... Rest>
 
 } // namespace cljonic::core
 // End cljonic-equal.hpp
+// Begin cljonic-every-pred.hpp
+#pragma once
+
+
+#include <functional>
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
+namespace cljonic::core {
+
+namespace every_pred_detail {
+
+template <typename Predicate, typename ArgsTuple, std::size_t... Indices>
+struct EveryPredPredicateParametersSafe
+    : std::bool_constant<(std::tuple_size_v<ArgsTuple> ==
+                          std::tuple_size_v<concepts_detail::CallableParameterTypes<Predicate>>) &&
+                         ((concepts::SafeImplicitConversion<
+                              std::tuple_element_t<Indices, concepts_detail::CallableParameterTypes<Predicate>>,
+                              std::remove_cvref_t<std::tuple_element_t<Indices, ArgsTuple>>>) &&
+                          ...)> {};
+
+template <typename Predicate, typename ArgsTuple>
+inline constexpr bool every_pred_predicate_parameters_safe_v = [] constexpr {
+    if constexpr (!concepts_detail::CallableParameters<std::decay_t<Predicate>>::known) {
+        return true;
+    } else {
+        using Params = concepts_detail::CallableParameterTypes<Predicate>;
+        if constexpr (std::tuple_size_v<Params> != std::tuple_size_v<ArgsTuple>) {
+            return false;
+        } else {
+            return []<std::size_t... Indices>(std::index_sequence<Indices...>) constexpr {
+                return EveryPredPredicateParametersSafe<Predicate, ArgsTuple, Indices...>::value;
+            }(std::make_index_sequence<std::tuple_size_v<ArgsTuple>>{});
+        }
+    }
+}();
+
+template <typename Tuple, std::size_t Index, typename... Args>
+constexpr auto invoke_remaining(const Tuple& predicates, Args&&... args) -> bool {
+    constexpr std::size_t predicate_count = std::tuple_size_v<Tuple>;
+    if constexpr (Index < predicate_count) {
+        if (!static_cast<bool>(std::invoke(std::get<Index>(predicates), std::forward<Args>(args)...))) {
+            return false;
+        }
+        return invoke_remaining<Tuple, Index + 1U>(predicates, std::forward<Args>(args)...);
+    } else {
+        return true;
+    }
+}
+
+template <typename... Predicates>
+struct EveryPredCallable {
+    static_assert(sizeof...(Predicates) >= 1U);
+
+    std::tuple<Predicates...> predicates;
+
+    constexpr explicit EveryPredCallable(Predicates... predicate_values) noexcept(
+        (std::is_nothrow_move_constructible_v<Predicates> && ...))
+        : predicates(std::move(predicate_values)...) {
+    }
+
+    template <typename... Args>
+        requires((std::is_invocable_v<const Predicates&, Args&&...> && ...) &&
+                 (std::is_same_v<std::invoke_result_t<const Predicates&, Args&&...>, bool> && ...) &&
+                 (std::is_nothrow_invocable_v<const Predicates&, Args&&...> && ...) &&
+                 (every_pred_predicate_parameters_safe_v<Predicates, std::tuple<Args&&...>> && ...))
+    [[nodiscard]] constexpr auto operator()(Args&&... args) const
+        noexcept(((std::is_nothrow_invocable_v<const Predicates&, Args&&...>) && ...)) -> bool {
+        return invoke_remaining<std::tuple<Predicates...>, 0U>(predicates, std::forward<Args>(args)...);
+    }
+
+    template <typename... Args>
+        requires(!((std::is_invocable_v<const Predicates&, Args&&...> && ...) &&
+                   (std::is_same_v<std::invoke_result_t<const Predicates&, Args&&...>, bool> && ...) &&
+                   (std::is_nothrow_invocable_v<const Predicates&, Args&&...> && ...) &&
+                   (every_pred_predicate_parameters_safe_v<Predicates, std::tuple<Args&&...>> && ...)))
+    constexpr auto operator()([[maybe_unused]] Args&&... args) const -> void {
+        static_assert(concepts_detail::dependent_false<Predicates..., Args...>,
+                      "cljonic::every_pred: predicates must accept the common invocation arguments "
+                      "and return exactly bool.");
+    }
+};
+
+} // namespace every_pred_detail
+
+/** \anchor EveryPred
+ * The \b every_pred higher-order function combines predicates and returns a function.
+ *
+ * The returned function forwards the same invocation arguments to each predicate from left to right and returns \c
+ * true only when every predicate returns \c true. It stops after the first predicate that returns \c false.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+ constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+ constexpr auto in_range = [](int low, int high, int value) noexcept {
+   return low <= value && value <= high;
+ };
+ constexpr auto positive_value = [](int, int, int value) noexcept {
+   return value > 0;
+ };
+
+ int main() {
+   // constexpr construction and invocation are optional, not required.
+   constexpr auto positive_even = every_pred(is_positive, is_even);
+   static_assert(positive_even(4));
+   static_assert(!positive_even(3));
+
+   // Every predicate receives the same complete invocation argument list.
+   constexpr auto positive_and_in_range = every_pred(positive_value, in_range);
+   static_assert(positive_and_in_range(1, 10, 5));
+   static_assert(!positive_and_in_range(1, 10, -1));
+
+   // Predicates run left to right and stop after the first false result.
+   constexpr auto positive_short_circuit =
+       every_pred([](int value) noexcept { return value > 0; },
+                  [](int) noexcept { return false; });
+   static_assert(!positive_short_circuit(-1));
+   static_assert(!positive_short_circuit(1));
+
+   // Runtime construction is valid too.
+   const auto runtime_positive = [](int value) noexcept { return value > 0; };
+   const auto runtime_even = [](int value) noexcept { return value % 2 == 0; };
+   const auto runtime_positive_even = every_pred(runtime_positive, runtime_even);
+   const bool runtime_passed =
+       runtime_positive_even(4) && !runtime_positive_even(3);
+
+   return runtime_passed ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename... Predicates>
+    requires(sizeof...(Predicates) >= 1U &&
+             (std::is_nothrow_copy_constructible_v<std::remove_cvref_t<Predicates>> && ...))
+[[nodiscard]] constexpr auto every_pred(Predicates&&... predicates) noexcept(
+    (std::is_nothrow_move_constructible_v<std::remove_cvref_t<Predicates>> && ...))
+    -> every_pred_detail::EveryPredCallable<std::remove_cvref_t<Predicates>...> {
+    using Callable = every_pred_detail::EveryPredCallable<std::remove_cvref_t<Predicates>...>;
+    return Callable(static_cast<std::remove_cvref_t<Predicates>>(std::forward<Predicates>(predicates))...);
+}
+
+template <typename... Predicates>
+    requires(sizeof...(Predicates) == 0U)
+constexpr auto every_pred() noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Predicates...>,
+                  "cljonic::every_pred: expected at least one predicate.");
+}
+
+template <typename... Predicates>
+    requires(sizeof...(Predicates) >= 1U &&
+             !((std::is_nothrow_copy_constructible_v<std::remove_cvref_t<Predicates>> && ...)))
+constexpr auto every_pred([[maybe_unused]] Predicates&&... predicates) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Predicates...>,
+                  "cljonic::every_pred: predicates must be nothrow copy constructible.");
+}
+
+} // namespace cljonic::core
+// End cljonic-every-pred.hpp
 // Begin cljonic-filter.hpp
 #pragma once
 
