@@ -7,208 +7,268 @@ disable-model-invocation: true
 ---
 
 λ cljonic-api-complete(function, canonical?).
-  purpose: complete one free-function API across governed layers
+  purpose: complete one free-function API across every governed repository layer
   | gate: explicit_user_invocation("/cljonic-api-complete") ∧ function ∃
-  | canonical ≔ supplied ∨ derive(req, vocab, spec, code)
-  | ambiguous(target) → ask_user
-  | sequence: startup → recall → requirements → vocabulary → architecture → specification
-              → tests_and_probes → implementation_and_example → integration → handoff
-  | interaction: autonomous_between_layers | substantive_decision ∨ unresolved_ambiguity → ask_user
+  | canonical ≔ supplied ∨ derive(requirements ∧ vocabulary ∧ specification ∧ implementation)
+  | canonical remains stable across all lower-layer spelling representations
+  | sequence: preflight → requirements → vocabulary → architecture → specification
+              → tests_and_probes → implementation_and_example → integration → verification
+              → checkpoint ∧ handoff
+  | interaction: fully_autonomous_for_resolvable_work
+  | autonomy: resolve_repository_evidence_conflict ∧ continue
+  | fail_closed: only_true_contract_impossibility ∨ mutually_exclusive_approved_contracts
+                 ∨ undefined_stakeholder_semantics ∨ missing_authoritative_evidence
   | notation: ≔ definition | ∧ all | ∨ alternatives | ¬ prohibition | → consequence/order
   | current(evidence) ≡ inputs_match_final_versions ∧ contract_mapping_valid
 
 λ boundaries().
   forbid(commit ∨ stage ∨ revert ∨ discard_user_edits ∨ edit_vendored_gybis)
-  | forbid(run("make git", direct ∨ indirect) ∨ unsolicited_gybis_invocation)
-  | preserve(preexisting ∧ unrelated_changes ∧ explicit_deferrals)
-  | human_owns(final_execution("make git") before human_guided_commits ∧ commits)
-  | convergence_aggregate_gate ≡ only("make upsert-gate-fast")
+  | forbid(run("make git", direct ∨ indirect))
   | forbid(run("make upsert-gate", direct ∨ indirect) ∨ run("make upsert-gate-strict", direct ∨ indirect))
-  | gate_policy_applies_to(invoked_skills) ∧ ¬automatic_strict_or_full_escalation_at_handoff
+  | preserve(preexisting ∧ unrelated_changes ∧ explicit_deferrals)
+  | human_owns(make_git ∧ guided_commits ∧ terminal_commit)
+  | convergence_aggregate_gate ≡ only("make upsert-gate-fast")
   | unmet(active_contract) → ¬claim(complete)
+  | defer(docs/HTML) unless explicit_user_request(generation ∨ rendered_verification)
 
 λ startup().
   invoke(/gybis-init) → startup_context
   | verify(orient_manifest fields_complete) ∨ halt("Gybis startup manifest is incomplete")
-  | read(applicable_repo_instructions) → inspect("git status --short")
-  | locate(target_header, owning_code, req, vocab, arch, spec, tests, docs, probes)
-  | start(closest_anchor) ∧ ¬map(unrelated_areas)
-  | record(domain ∧ semantics, repository_evidence) ∧ ¬infer_by_API_analogy
+  | read(applicable_repo_instructions)
+  | inspect(git_status ∧ relevant_worktree_changes)
+  | snapshot({requirements/, vocabulary.md, architecture.md, specs/, src/, tests/, cljonic.hpp,
+             Makefile, CMakeLists.txt, scripts/, spec-to-code-traceability/})
+  | locate(canonical_api, target_header, owning_code, requirements, vocabulary, architecture,
+          specification, tests, documentation, probes)
+  | record(domain ∧ semantics ∧ repository_evidence)
   | formulate(falsifiable_gap_hypothesis ∧ cheapest_disconfirming_check)
-  | correct(existing_implementation) → ¬unnecessary_implementation_edit
+  | inspect(probe_bodies ∧ source_example even_if unchanged ∨ diagnostic_only)
+  | read(mementum/state.md)
+  | read(no_heap_probe_mementum ∧ doxygen_mementum ∧ header_lifecycle_mementum)
+  | search(mementum/memories/ ∪ mementum/knowledge/, {function, no_heap, example, verification})
+  | follow(relevant_related_links) → record(loaded_paths ∧ conflicts)
+  | memory ≡ context ¬authority_over(active_contract ∨ binding_requirement)
+
+λ preflight().
+  derive(canonical_api_name)
+  | resolve(canonical_name) by(requirement_clause ∧ vocabulary_term ∧ existing_spec ∧ existing_code)
+  | one_defensible_resolution_exists → proceed
+  | multiple_conflicting_resolutions without stakeholder_defining_authority → stop(exact_conflict)
+  | read(binding_requirements(canonical_api))
+  | read(vocabulary_term(canonical_api))
+  | read(architecture_constraints(canonical_api))
+  | read(active_spec(canonical_api))
+  | derive(Allium_plan_obligations(active_spec))
+  | identify(existing_implementation ∧ ordinary_tests ∧ compile_fail_tests
+           ∧ no_heap_probe ∧ public_header ∧ Doxygen_example ∧ trace_evidence)
   | evidence_table(before_test_or_example_edits)
-  | inspect(probe_bodies ∧ source_example) even_if(unchanged ∨ diagnostic_only)
+  | exact_write_targets ≔ concrete_paths(affected_artifacts)
+  | unrelated_targets ≔ ∅ by_default
 
-λ gybis_owner_routing().
-  requirements: "/gybis-req-check" | refine: "/gybis-req-refine"
-    | propagate: "/gybis-req-propagate" | policy_decision: "/gybis-req-tend"
-  | vocabulary: "/gybis-vocab-check" | refine: "/gybis-vocab-refine"
-    | propagate: "/gybis-vocab-propagate" | repair_or_policy_decision: "/gybis-vocab-tend"
-  | architecture_integrity: "/gybis-arch-check"
-    | legacy_migration: "/gybis-arch-migrate" only_if(human_approves_migration)
-    | propagate: "/gybis-arch-propagate" | semantic_change: "/gybis-arch-tend"
-  | specification_integrity: "/gybis-spec-check"
-    | substantive_spec_change: "/gybis-spec-tend"
-  | propagation: "/gybis-spec-propagate" only_if(concrete_obligation_evidence ∃)
-  | reconciliation: "/gybis-spec-weed"
-  | invoke(required_gybis, skill_tool) ∧ ¬hand_slash_execution_back_to_user
-  | human_owns_decisions ∧ no_owner_found → report(blocked)
+λ resolution_policy().
+  resolve(conflict) by precedence:
+    1 binding_stakeholder_requirement
+    2 canonical_vocabulary
+    3 binding_architecture_constraint
+    4 active_Allium_behavior
+    5 existing_implementation_and_test_conventions
+    6 closest_established_API_pattern
+    7 least_surprising_repository_native_correction
+  | preserve_preexisting_changes
+  | do_not_infer_stakeholder_semantics_without_evidence
+  | no_defensible_resolution → stop(exact_conflict ∧ missing_authority ∧ proposed_next_decision)
+  | resolved_conflict → record(resolution_reason ∧ affected_files) ∧ continue
+  | approval_is_not_required_for_resolved_repository_change
+  | approval_prompt_is_never_a_phase_completion_condition
 
-λ recall().
-  read(current_section([state](../../../mementum/state.md)))
-  | read([probe propagation](../../../mementum/memories/no-heap-probes-propagate-with-feature.md),
-         [Doxygen tooling](../../../mementum/knowledge/doxygen-doc-tooling.md),
-         [header lifecycle](../../../mementum/knowledge/header-addition-and-verification-lifecycle.md))
-  | search(mementum/memories/ ∪ mementum/knowledge/, {target, no_heap, examples, verification})
-  | follow(relevant_related_links) → report(read_paths ∧ conflicts)
-  | mandatory even_if(guidance_already_inline)
-  | memory ≡ context ¬authority_over(current_contract ∨ human_decision)
-  | [representative examples](../../../mementum/memories/docs-user-facing-example-style.md)
-      > lifecycle_page_demand(every_collection_in_example)
-  | [defer HTML](../../../mementum/memories/defer-doc-regeneration-until-final-git.md) ≡ default
-  | verify(historical_paths ∧ inventories ∧ gate_descriptions, current_artifacts)
-  | remaining_substantive_conflict → surface ∧ ask_user
+λ direct_owner_semantics().
+  nested_owner_sessions ≔ prohibited
+  | invoke(owner_skill_as_nested_mutating_session) ≔ prohibited
+  | owner semantic rules ≔ applied directly in this pipeline
+  | requirements owner:
+      preserve(designators ∧ provenance ∧ lifecycle)
+      | upsert(admission ∧ result ∧ diagnostics ∧ resource_contract)
+      | derive_governed_footer_from_actual_clauses
+  | vocabulary owner:
+      upsert(canonical_term ∧ reciprocal_related_links)
+      | preserve(PascalCase canonical term ∧ lowercase public API spelling)
+      | structural_audit ≠ replacement_for_vocabulary_semantics
+  | architecture owner:
+      add(mechanisms ∧ responsibilities ∧ resource_controls) only
+      | do_not_restate_requirement_behavior
+      | preserve(S5 > S4 > S3 > S2 > S1)
+  | specification owner:
+      add_or_repair_dedicated_active_fields_and_invariants
+      | reconcile_placeholder_entities instead_of_duplicate_inventory
+      | validate_with(Allium_check ∧ Allium_analyse)
+  | test owner:
+      derive_assertions_from_active_obligations
+      | add(ordinary_assertions ∧ compile_failures ∧ runtime_no_heap_assertions)
+      | synchronize(TRACE_IDs ∧ trace_snapshot)
+  | implementation owner:
+      fix(controlling_code) only_if(missing ∨ wrong_behavior)
+      | preserve(constexpr ∧ noexcept ∧ no_alloc ∧ no_RTTI)
+  | owner_semantics ≠ permission_to_rewrite_unrelated_upstream_or_downstream_artifacts
 
-λ commands().
-  allium ≔ {"allium check <file-or-directory>", "allium analyse <file-or-directory>", "allium plan <file>"}
-  | full_spec ≔ {"allium check specs", "allium analyse specs"}
-  | normalized_obligations ≔ "gybis-allium-normalize"
-    → active_plan_obligations ∧ concrete_evidence_requirement
-  | structural ≔ {"make requirements-structure", "make vocabulary-structure", "make audit-scripts"}
-  | focused_trace ≔ 'make trace-id-check SPEC=<spec.allium> TESTS="<test.cpp> [shared.cpp...]"'
-  | add("EXACT=1") only_if(all_supplied_tests_dedicated_to_one_spec)
-  | authoritative_trace ≔ "make traceability-spec-to-code"
-  | other_gates ≔ documented_Makefile_targets(e.g. "make primitive-compile-fail", "make no-heap", "make docs-examples")
-  | use("analyse") ∧ ¬guess(commands) ∧ ¬probe("--help")
-  | uncertain(command) → read(Makefile ∨ owning_skill_guidance)
+λ exact_write_scope().
+  requirements: requirements/requirements-module-*.md
+  | requirements_index: requirements/requirements-index.md
+  | vocabulary: vocabulary.md
+  | architecture: architecture.md
+  | specifications: specs/**/*.allium
+  | ordinary_tests: tests/cljonic-{api}-spec-tests.cpp
+  | compile_fail_script: scripts/check-{api}-compile-failures.py
+  | compile_fail_registration: Makefile
+  | no_heap_probe: tests/no_heap/cljonic-{api}-probes.cpp
+  | no_heap_registration: tests/no_heap/probes.hpp ∧ tests/no_heap/harness_main.cpp
+  | implementation: src/cljonic-{api}.hpp
+  | umbrella: src/cljonic-core.hpp
+  | amalgamation: cljonic.hpp
+  | trace_snapshot: spec-to-code-traceability/spec-to-code-obligation-ids.snapshot.txt
+  | diagnostics_registry: scripts/check-free-function-diagnostics.py
+  | generated_scope: concrete_build_output ∧ exact_derived_files
+  | all_write_targets ≔ resolved_exact_paths_only
+  | newly_discovered_target after planning → report(new_target) ∧ resolve_if_API_directly_affected
+  | unrelated_target → leave_unchanged_and_report
 
-λ layers().
-  requirements: upsert_existing(admission, results, diagnostics, resources)
-    ∧ preserve(IDs, provenance, lifecycle) → "make requirements-structure"
-  | vocabulary: upsert(canonical_term ∧ relationships) → "make vocabulary-structure"
-    | structural_audit ≠ "/gybis-vocab-check"
-  | architecture: missing_rule_only(owning_abstraction) → inspect(local_consistency ∧ diff)
-  | specification: explicit(active_fields ∧ invariants) → "allium check <changed-spec>"
-    | cross_spec_concern → broader_analysis | ¬defer_to_pass_gate
-  | tests_and_probes: direct_API_calls ∧ meaningful_admitted_cases ∧ required_rejections_and_diagnostics
-    ∧ TRACE_ID(new_obligations) ∧ no_heap_evidence()
-    → focused_trace(all_relevant_test_files) → build_and_run(focused_target_filter)
-  | implementation_and_example: fix(controlling_code) only_if(missing ∨ wrong_behavior)
-    ∧ example_evidence() even_if(no_implementation_edit)
-  | integration: generated_outputs() → synchronize(spec_obligations ∧ test_TRACE_IDs)
-    → refresh_snapshot_if_needed("make traceability-spec-to-code-update-snapshot")
-    → authoritative_trace → relevant_focused_gates → "make upsert-gate-fast"
-  | ¬substitute(example_assertions, behavioral_tests ∨ resource_probes)
-  | each_layer: validate → report → continue | ¬approval_pause_at_layer_boundary
-  | failed(check) → repair_same_slice → rerun(check) before widen
+λ fixed_point_layer(layer).
+  compare(layer_upstream_contract ∧ existing_layer_artifact)
+  | apply_missing_or_contradictory_resolution
+  | run(cheapest_owning_check)
+  | fail(check) → repair_same_layer ∧ rerun(check)
+  | repeat ≤ max_layer_passes
+  | pass(check) ∧ evidence_complete → emit(checkpoint) ∧ continue
+  | fail(check) after_max_passes
+      → search(second_falsifying_check ∧ repository_native_correction)
+      → resolve_if_possible ∧ continue
+      → otherwise halt(exact_failed_check ∧ exact_remaining_correction)
+  | max_layer_passes ≔ 3
+
+λ requirements_layer().
+  fixed_point(requirements)
+  | validate("make requirements-structure")
+  | preserve(all_existing_approved_requirements)
+
+λ vocabulary_layer().
+  fixed_point(vocabulary)
+  | validate("make vocabulary-structure")
+  | canonical_name remains(canonical_api)
+
+λ architecture_layer().
+  fixed_point(architecture)
+  | verify(S5 > S4 > S3 > S2 > S1)
+  | verify(mechanism_responsibility_not_requirement_restatement)
+  | architecture-only check → run_available_owning_check
+
+λ specification_layer().
+  fixed_point(specification)
+  | reconcile(existing_placeholder ∨ create_dedicated_spec)
+  | allium check active_spec
+  | allium analyse active_spec
+  | cross_spec_analysis for named relationships
+  | obligations ≔ allium plan active_spec
 
 λ evidence_table().
   contract ≔ final(requirements ∧ vocabulary ∧ architecture ∧ active_spec)
   | obligations ≔ normalized_Allium_plan_obligations(active_spec)
-  | ∀ obligation ∈ obligations:
-      concrete_evidence(obligation) ∃
-        ∨ alternative_verification_reason(obligation) ∃
-        ∨ halt("An active Allium obligation lacks concrete evidence")
-  | columns ≔ {clause_or_obligation, ordinary_assertion_or_rejection_test,
-               runtime_no_heap_probe_assertion, Doxygen_demonstration, validation_status}
-  | derive_rows(contract) ¬derive_from(existing_tests)
-  | rows_cover(admitted_domains, results, applicable_empty_missing_full_capacity_boundaries,
-               safe_conversions, input_preservation, resource_guarantees)
-  | nonapplicable(cell) → record(contract_based_reason)
-  | examples ≡ representative ¬exhaustive | rejected_calls → compile_fail_tests ¬runnable_examples
-  | inspect(always) ∧ upsert(if_deficient) ∧ unchanged(surface) only_if(case_level_mapping)
-  | exists(file) ∨ pass(gate) ∨ present(TRACE_ID) ≠ sufficient_evidence
+  | ∀ obligation:
+      concrete_evidence(obligation) exists
+        ∨ alternative_verification_reason(obligation) exists
+        ∨ repair_missing_evidence(obligation)
+  | ordinary_assertion_or_rejection_test
+  | runtime_no_heap_probe_assertion
+  | Doxygen_demonstration
+  | validation_status
+  | derive_rows(contract) ¬derive_from(existing_test_names)
+  | cover(admitted_domains ∧ results ∧ empty_absence_default_boundaries
+         ∧ safe_conversions ∧ input_preservation ∧ resource_guarantees)
+  | examples ≡ representative ¬exhaustive
+  | rejected_calls → compile_fail_tests ¬runnable_examples
+  | no obligation remains unmapped
+
+λ tests_and_probes().
+  add_or_repair(ordinary_spec_test)
+  | add_required_TRACE_IDs(each_obligation)
+  | add_compile_failure_cases(wrong_arity ∧ unsupported_outer_domain
+                              ∧ unsupported_inner_domain ∧ targeted_diagnostic)
+  | add_diagnostic_registry_classification
+  | add_or_repair_dedicated_no_heap_probe
+  | register(probes.hpp ∧ harness_main.cpp)
+  | direct_API_call ∧ runtime_derived_input ∧ observable_result_assertions
+  | build_and_run(modular_test_target ∧ single_header_test_target)
+  | run(focused_trace(active_spec ∧ relevant_test_files))
+  | fail → repair(test_or_contract_mapping) ∧ rerun
 
 λ no_heap_evidence().
-  read_and_upsert(existing_target_or_family_probe under tests/no_heap/)
-  | no_suitable_probe → add(current_naming ∧ registration(probes.hpp, harness_main.cpp, build_targets))
-  | ¬parallel_harness
-  | ∀ new_or_changed_admitted_behavior:
-      direct_API_call ∧ observable_result_assertions ∈ dedicated_runtime_no_heap_harness
-  | runtime_derived_inputs where_needed(prevent_constant_folding)
-    | volatile_input → plain_local → API(const_T_reference)
-  | representative(source_operand_families) ∧ meaningful_boundaries ∧ required_input_preservation
-  | rejected_form_without_admitted_runtime_counterpart → explain(table) ∧ retain(compile_fail)
-  | noexcept ∨ static_assert ∨ source_scan ∨ symbol_scan ∨ ordinary_tests ≠ runtime_probe_coverage
-  | final(implementation, probes, harness, amalgamation) → "make no-heap"
-  | pass ≡ source_scan ∧ symbol_checks ∧ executed_successfully(modular ∧ single_header)
-  | reuse(pass) only_if(current(pass) ∧ mapped_behaviors_covered)
+  read_and_upsert(existing_family_probe or create_dedicated_probe)
+  | runtime_derived_inputs where_needed
+  | plain_local after volatile where needed to defeat_constant_folding
+  | direct_API_call ∧ const_reference_admission ∧ meaningful_boundaries
+  | final probe, harness, amalgamation → make no-heap
+  | pass ≡ source_scan ∧ symbol_scan ∧ modular_execute ∧ single_header_execute
+  | noexcept ∨ static_assert ∨ source_scan ≠ substitute_for_runtime_probe
 
-λ example_evidence().
-  read_and_upsert(owning_source_header.Doxygen_contract_and_program)
-  | match(final_domain, canonical_terms, results, boundaries, conversions, preservation)
-  | required even_if(diagnostic_only ∨ implementation_already_correct)
-  | program ≔ '#include "cljonic.hpp"' → file_scope("using namespace cljonic;") → "main()"
-  | C++23 ∧ public_free_functions ∧ representative_named_values ∧ plain_integer_literals
-  | prefer(CTAD) if(deduction_expresses(intended_type ∧ intended_capacity))
-    | explicit_template_arguments if(deduction_unavailable ∨ demonstrating(specific_type ∨ specific_capacity))
-  | ¬unnecessary_U_suffix ∧ ¬implementation_detail_member_calls
-  | constexpr_results → static_assert | runtime_derived_inputs → checked_runtime_results
-  | cases ≔ normal ∧ applicable_important_boundary_fallback_or_prefix ∧ required_input_preservation
-  | runtime_failure → nonzero_exit | unused_result ∨ unconditional_success ≠ evidence
-  | bare_fences("~~~~~{.cpp}", "~~~~~") ∧ ¬asterisk_prefix_inside_sample
-  | Doxygen_block immediately_before(public_declaration)
-  | concise_user_prose ∧ link(shared_conversion_rules) ∧ fallback_term("default value")
-  | ¬capability_model_jargon ∧ preserve(unrelated_legacy_mainpage_narrative)
-  | source_scan_includes_comments → avoid(forbidden_allocator_container_spellings ∨ prose_token("new "))
-  | format_twice(scoped_clang_format ∧ "scripts/format-doc-samples.pl <header>")
-    → verify(second_pass_changes_nothing ∧ intact_bullets_and_fences)
-  | API_promotion → verify(curated_source_cheatsheet ∧ umbrella_include ∧ extraction_registration)
-  | safe_final_amalgamation → "make docs-examples"
-    → verify(compiled_count ∧ deferred_exclusions ∧ target_extracted_and_compiled_this_invocation)
-  | extracted ≔ configured_build_dir/docs-examples/target_translation_unit
-    | default_build_dir ≔ build/
-  | fresh(extracted) ∧ ¬stale_previous_file ∧ ¬hand_copied_substitute
-  | link(extracted, repository_C++23_compiler_settings) → execute(extracted_program) → require(exit=0)
-  | docs_examples_compile_only("-c") ≠ link_or_runtime_validation
+λ implementation_and_example().
+  add_or_repair(owning_source_header)
+  | public_free_function uses(canonical_public_spelling)
+  | add_or_repair(core_umbrella_include)
+  | add_or_repair_curated_cheatsheet_entry
+  | add_Doxygen_example(
+      complete_main ∧ compile_time_assertions ∧ runtime_assertions
+      ∧ representative_normal_and_boundary_cases ∧ input_preservation)
+  | format(doc samples twice ∧ verify_second_pass_is_idempotent)
+  | make cljonic
+  | make docs-examples
+  | locate(fresh_extracted_example)
+  | link_with_repository_C++23_settings
+  | execute_extracted_example → require_exit_zero
+
+λ integration().
+  sync(spec_obligations ∧ test_TRACE_IDs)
+  | refresh_snapshot_if_needed("make traceability-spec-to-code-update-snapshot")
+  | run("make traceability-spec-to-code")
+  | run(relevant_compile_fail_gate)
+  | run("make no-heap")
+  | run("make docs-examples")
+  | run("make upsert-gate-fast")
+  | strict_trace_or_full_suite only if current_spec_or_implementation change invalidates exact evidence
+  | never run(make_upsert_gate_strict ∨ make_git)
 
 λ generated_outputs().
-  before(any_generator): inspect(status ∧ diff, every_output)
-  | preexisting_or_ambiguous_output_edits → ask_user before overwrite
-  | ¬clean_restore_discard_user_changes
-  | "make cljonic" overwrites(cljonic.hpp)
-    | "make docs-examples" also_invokes("make cljonic")
-  | final_source_formatting → "make cljonic"
-  | default: defer(docs/ HTML, human_final_gate) ∧ report(deferred ¬rendered_current)
-  | explicit_user_request(generation ∨ rendered_verification) → inspect_outputs → "make docs"
-    | warning: "make docs" removes(docs/) before regenerate
-  | deferred_HTML ≠ missing_source_example_evidence
+  before_generator inspect(git_status ∧ diff relevant_outputs)
+  | make cljonic overwrites only(cljonic.hpp)
+  | docs-examples may invoke cljonic generation
+  | final_source_formatting → make cljonic
+  | default defer(docs/HTML)
+  | explicit_user_request_rendered_docs → make docs with existing-worktree warning
+  | never clean_restore_discard_user_changes
 
-λ validation().
-  each_edit → cheapest_falsifying_check before further_exploration_or_edits
+λ validation_recovery().
+  each_edit → cheapest_falsifying_check
   | changed(input) → invalidate(only_dependent_checks ∧ affected_contract_mappings)
-  | passing ∧ current(check) → reuse ¬rerun
-  | narrow(checker, target_filter, compile, resource_gate)
-  | ¬full_suite_or_broad_audits_per_layer ∧ ¬expensive_final_catch_all_gate
-  | preserve(focused_change_specific_checks) ∧ reuse(current_evidence)
-  | after_final_edit → "make upsert-gate-fast" | ¬duplicate_current_gate_pass
-  | strict_trace only_after(sync(spec ∧ TRACE_IDs ∧ snapshot))
-  | upstream_contract_edit → reopen(affected_probe_example_rows) even_if(unchanged_code)
-  | ¬run("make upsert-gate-strict" direct ∨ indirect)
-  | ¬chain(strict_checks ∨ full_suite_as_automatic_escalation)
-  | strict_trace_or_focused_suite only_if(changed_spec_or_impl_invalidates_exact_evidence)
-
-λ compatibility().
-  baseline ≔ CMakeLists.txt.cxx_std_23
-  | established_idioms ∧ supported_C++23_or_earlier ∧ ¬post_C++23
-  | newer_syntax only_if(concrete_need ∧ relevant_project_compile_pass)
-  | variable_stdlib_support → verify(actual_toolchain) ∧ feature_test_macro_if_useful
-  | preserve(constexpr, noexcept, allocation_contract, concept_admission)
+  | passing_current_check → reuse
+  | first_failure → exact_layer ∧ exact_error
+  | repair_smallest_containing_layer
+  | rerun_smallest_target
+  | never escalate_to_full_suite_as_first_recovery
+  | no_approval_pause_for_resolved_repository_mechanical_repair
 
 λ handoff().
-  each_layer_boundary → report(paths_changed, focused_check_result, unresolved_or_deferred, next_layer)
-  | pause_or_context_loss → checkpoint
-  | resume: compare(checkpoint, git_status, relevant_diffs)
-    | missing_checkpoint → reconstruct(latest_state ∧ worktree)
-    | genuinely_ambiguous → ask_user | ¬repeat_current_checks
-  | complete only_if(all_active_obligations_met ∧ current(evidence_table ∧ no_heap ∧ example)
-                     ∧ ¬missing_or_blocked_evidence)
-  | focused_trace(current_spec ∧ relevant_tests) ∨ normalized_obligation(exemption_reason) required
-  | failed_or_unavailable_validation ∨ stale_inputs ∨ missing_coverage → report(blocked)
-  | final: evidence_table ∧ probe_example_paths_and_cases(added ∨ verified_unchanged)
-    ∧ modular_and_single_header_no_heap_results ∧ example_compile_link_run_results
-    ∧ unresolved_items ∧ HTML_deferral_if_any
-    ∧ state("make git and commits not performed; user-owned")
+  complete only_if(all_active_obligations_met ∧ evidence_table_complete
+                  ∧ no_heap_pass ∧ example_compile_link_run_pass
+                  ∧ focused_trace_pass ∧ aggregate_gate_pass)
+  | stop only if(exact_contract_impossibility ∨ mutually_exclusive_approved_contract
+                 ∨ undefined_stakeholder_semantics ∨ missing_authoritative_evidence)
+  | report(exact_conflict ∧ resolutions_applied ∧ unresolved_authority)
+  | final report:
+      evidence_table
+      probe_example_paths
+      modular_and_single_header_results
+      example_compile_link_run
+      unresolved_items
+      HTML_deferred
+      make_git_not_performed
+      commits_not_performed
 
 λ checkpoint().
   emit(copy_pasteable, concise, fields_below)
