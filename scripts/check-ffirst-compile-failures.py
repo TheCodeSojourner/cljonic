@@ -23,6 +23,10 @@ DIAGNOSTIC_CASES = {
         "(void)cljonic::core::ffirst(cljonic::core::range(1, 3));",
         "cljonic::ffirst",
     ),
+    "map-entry-scalar-key": (
+        "(void)cljonic::core::ffirst(cljonic::core::map_entry(1, 2));",
+        "cljonic::ffirst",
+    ),
 }
 
 

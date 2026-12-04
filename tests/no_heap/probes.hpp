@@ -44,6 +44,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto first_probe() noexcept -> bool;
 [[nodiscard]] auto ffirst_probe() noexcept -> bool;
 [[nodiscard]] auto has_first_probe() noexcept -> bool;
+[[nodiscard]] auto has_ffirst_probe() noexcept -> bool;
 [[nodiscard]] auto has_next_probe() noexcept -> bool;
 [[nodiscard]] auto has_rest_probe() noexcept -> bool;
 [[nodiscard]] auto get_probe() noexcept -> bool;
