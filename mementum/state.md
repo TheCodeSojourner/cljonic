@@ -1,39 +1,39 @@
 ## Current Session State
 
 - last_session_id: 62bcf1c3-c479-4fad-9951-55a18e022b04
-- current_timestamp: 2026-12-04T15:43:05-07:00
+- current_timestamp: 2026-12-04T15:46:05-07:00
 - session_complete: true
-- recover: Continued Ffirst work on branch `add-can-ffirst`. Completed propagation of binding `REQ-FN-050` for `has_ffirst`: added the HasFfirst vocabulary term, S2/S1 architecture mechanisms, Allium spec, public function implementation and modular-header wiring, focused modular/single-header tests, no-heap probes, compile-failure checks, diagnostic registry entry, amalgamated header, and traceability snapshot. Confirmed an intermediate MapEntry path in the tests. Added runtime code to the HasFfirst Doxygen example without `volatile`. Investigated a 99.9% coverage failure: the uncovered statement was the empty producer branch in `has_ffirst`; added a zero-length producer runtime case and `make coverage-cli` passed at 100%. Ran vocabulary structure, requirements structure, architecture check, spec checks/analysis, traceability, compile-fail checks, no-heap and docs-example validation. The vocabulary check passed with 233 terms; architecture check passed. The change remains uncommitted. The prior upstream Ffirst edits remain in the same worktree, including generated HTML with a pre-existing-in-scope whitespace warning; an untracked `cljonic-skill-upsert-plan.md` is preserved. Worktree changes are human-owned; only `mementum/` may be committed during this fini invocation.
-- task: Propagate, document, test, and validate the `has_ffirst` API and close the previously reported coverage gap.
+- recover: Continued Ffirst work from the earlier `add-can-ffirst` branch. Completed propagation of binding `REQ-FN-050` for `has_ffirst`: added its vocabulary term, S2/S1 architecture mechanisms, Allium spec, public implementation and modular-header wiring, focused modular/single-header tests, no-heap probes, compile-failure checks, diagnostic registry entry, amalgamated header, and traceability snapshot. Tested intermediate MapEntry behavior. Added runtime demonstration code to the HasFfirst Doxygen example without `volatile`. Investigated 99.9% coverage: the uncovered branch handled empty producers; added a zero-length producer case and `make coverage-cli` passed at 100%. Validation included vocabulary/requirements structure, architecture, Allium, traceability, compile-fail, no-heap, docs examples, and focused tests. Vocabulary check passed with 233 terms and architecture check passed. A formal full `/gybis-weed` completion was not asserted because Docs Evidence disposition and final phase report/checkpoint remain outstanding. Generated `docs/namespacecljonic_1_1core.html` has a trailing-whitespace diff noted but not fixed. Fast-forwarded `main` to feature branch commit `d2ec7efc` and deleted `add-can-ffirst`; local `main` is ahead of `origin/main` by 9 commits. Preserved untracked `cljonic-skill-upsert-plan.md`. The feature is committed locally, not pushed.
+- task: Complete `has_ffirst` propagation and coverage repair, then merge the feature branch into `main` and delete the feature branch.
 - questions:
   - No blocking semantic questions remain for the implemented API.
-  - Formal `/gybis-weed` completion was not asserted; documentation disposition and a final weed report/checkpoint were not completed.
-  - Generated `docs/namespacecljonic_1_1core.html` has a trailing-whitespace diff after documentation regeneration; this file was left untouched in the coverage follow-up.
+  - Formal `/gybis-weed` completion remains open: documentation disposition and final weed phase report/checkpoint were not done.
+  - Generated Doxygen HTML trailing whitespace remains an unaddressed note.
 - decisions:
-  - `has_ffirst` returns true only when both nested first-access steps observe values; typed defaults do not count.
-  - Producer outer presence and value are obtained in one observation; zero-length producer has no callback invocation.
-  - MapEntry is admitted as an outer or intermediate first value where its key is First-admitted; the key is checked for inner presence.
-  - Do not use `volatile` in Doxygen examples.
-  - Do not commit product changes absent an explicit user request; fini only commits the durable mementum state.
+  - `has_ffirst` is true only when both nested first-access steps observe values; typed defaults do not count.
+  - Producer outer presence and value are obtained within one observation; zero-length producer invokes no callback.
+  - MapEntry is admitted as outer or intermediate First input when its key is admitted; inner presence is checked on that key.
+  - Doxygen sample runtime code must not use `volatile`.
+  - Merge was fast-forward only; `main` now contains the feature, and the local feature branch was deleted. No push was requested or performed.
 - next:
-  1. Human reviews and commits the uncommitted `add-can-ffirst` feature and existing related Ffirst changes.
-  2. Decide whether to perform a formal end-to-end `/gybis-weed` completion, including Docs Evidence and its phase report/checkpoints.
-  3. Consider reviewing or cleaning the generated Doxygen HTML trailing-whitespace finding as a separate explicit change.
+  1. Human reviews and pushes the 9 local commits on `main` if desired.
+  2. Decide whether to complete a formal end-to-end `/gybis-weed`, including Docs Evidence and final phase report/checkpoint.
+  3. Review/clean the generated Doxygen HTML trailing-whitespace issue as a separate change if needed.
 - validation:
   - `make coverage-cli`: PASS, 100.0% line coverage.
   - `ctest --test-dir build-coverage --output-on-failure -R has_ffirst`: PASS, modular and single-header cases.
-  - HasFfirst coverage report: no uncovered lines.
+  - HasFfirst coverage report: no uncovered implementation lines.
   - `make docs-examples`: PASS, 113 samples.
   - `make vocabulary-structure`: PASS, 233 terms.
   - `make requirements-structure`: PASS, 391 unique clauses.
-  - Allium check/analyse for sequence specs: PASS.
+  - Allium checks/analysis for sequence specs: PASS.
   - `make traceability-spec-to-code`: PASS.
   - `make has-ffirst-compile-fail`: PASS.
   - `make no-heap`: PASS.
   - `make diagnostic-coverage diagnostic-message-labels`: PASS.
   - Modular and single-header HasFfirst tests and no-heap binaries: PASS.
-  - `git diff --check` on the two HasFfirst source/test files: PASS; generated Doxygen HTML whitespace finding remains.
-  - No product files were committed; repository branch `add-can-ffirst`; only the pre-existing untracked skill-upsert plan is untracked outside the broader changes already committed on the branch.
+  - Focused `git diff --check` on HasFfirst source/test files: PASS; generated HTML whitespace note remains.
+  - Final branch state at closeout: `main`, ahead of `origin/main` by 9; `add-can-ffirst` deleted; `cljonic-skill-upsert-plan.md` remains untracked.
 
 - last_session_id: every-predicate-full-closeout
 - current_timestamp: 2026-12-03T14:31:26-07:00
