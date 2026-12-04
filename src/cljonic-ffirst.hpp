@@ -14,12 +14,13 @@ concept FirstAdmittedInner =
 } // namespace ffirst_detail
 
 /** \anchor Ffirst
- * The \b ffirst free function returns the first element of the first element of a cljonic collection or producer. It
- * is equivalent to applying `first` twice and introduces no materialized nested result.
+ * The \b ffirst free function applies `first` twice to one argument admitted by `first`, provided the result of the
+ * first call is also admitted by `first`. This includes a MapEntry argument when its key is admitted by `first`.
  *
- * The outer source must be admitted by `first`. The result of the outer `first` operation must also be admitted by
- * `first`. Unsupported outer or inner values and wrong arities are rejected at compile time with a diagnostic naming
- * `ffirst`. Empty outer or inner values return the inner element type's \ref DefaultElement "default value".
+ * Arguments not supported by `first`, or values returned by the first call that are not supported by `first`, are
+ * rejected at compile time with a diagnostic naming `ffirst`; wrong arities are rejected likewise. The value returned
+ * by the first call, including its default when its input is empty, is passed to the second `first` call, and `ffirst`
+ * returns that call's result.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -31,9 +32,13 @@ concept FirstAdmittedInner =
    constexpr auto nested = vector(vector(10, 20), vector(30, 40));
    constexpr auto empty_outer = Vector<Vector<int, 4>, 2>{};
    constexpr auto empty_inner = vector(Vector<int, 4>{});
+   constexpr auto entry_with_nested_key = map_entry(vector(10, 20), 30);
+   constexpr auto entry_with_producer_key = map_entry(range(4), 2);
    static_assert(ffirst(nested) == 10);
    static_assert(ffirst(empty_outer) == 0);
    static_assert(ffirst(empty_inner) == 0);
+   static_assert(ffirst(entry_with_nested_key) == 10);
+   static_assert(ffirst(entry_with_producer_key) == 0);
 
    const int runtime_value = 70;
    const auto runtime_nested = vector(vector(runtime_value, 80));
@@ -52,6 +57,14 @@ template <concepts::CljonicProducer P>
     requires ffirst_detail::FirstAdmittedInner<typename P::value_type>
 [[nodiscard]] constexpr auto ffirst(const P& source) noexcept -> decltype(first(first(source))) {
     return first(first(source));
+}
+
+/** Returns the first element of a MapEntry key admitted by first. */
+template <typename KeyType, typename ValueType>
+    requires ffirst_detail::FirstAdmittedInner<KeyType>
+[[nodiscard]] constexpr auto ffirst(const MapEntry<KeyType, ValueType>& entry) noexcept
+    -> decltype(first(first(entry))) {
+    return first(first(entry));
 }
 
 template <concepts::SequenceableCollection C>

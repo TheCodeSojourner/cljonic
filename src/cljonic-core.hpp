@@ -184,6 +184,7 @@
 #include <cljonic-first.hpp>
 #include <cljonic-fits-into.hpp>
 #include <cljonic-get.hpp>
+#include <cljonic-has-ffirst.hpp>
 #include <cljonic-has-first.hpp>
 #include <cljonic-has-next.hpp>
 #include <cljonic-has-rest.hpp>
