@@ -12065,8 +12065,7 @@ concept FirstAdmittedInner =
    static_assert(ffirst(empty_outer) == 0);
    static_assert(ffirst(empty_inner) == 0);
 
-   const volatile int raw = 70;
-   const int runtime_value = raw;
+   const int runtime_value = 70;
    const auto runtime_nested = vector(vector(runtime_value, 80));
    return ffirst(runtime_nested) == runtime_value ? 0 : 1;
  }
