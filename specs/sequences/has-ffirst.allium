@@ -1,0 +1,62 @@
+-- allium: 3
+
+-- REQ-FN-050: has_ffirst(argument) reports whether both successive first accesses have observable values.
+-- The outer producer value and its presence are obtained from one observation.
+
+entity HasFfirst {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    argument_admitted_by_first: Boolean
+    intermediate_admitted_by_first: Boolean
+    returns_boolean: Boolean
+    true_iff_both_first_accesses_observe_values: Boolean
+    absent_outer_returns_false: Boolean
+    absent_inner_returns_false: Boolean
+    typed_default_does_not_count_as_observed_value: Boolean
+    collection_outer_presence_and_value_share_one_access: Boolean
+    producer_outer_presence_and_value_share_one_observation: Boolean
+    map_entry_outer_key_is_present: Boolean
+    map_entry_key_presence_checked_when_admitted: Boolean
+    inner_presence_uses_has_first: Boolean
+    producer_callback_and_zero_limit_rules_follow_first: Boolean
+    no_exact_count_or_materialization: Boolean
+    map_and_set_keep_unordered_traversal_semantics: Boolean
+    preserves_input_and_nested_value_owned_state: Boolean
+    constexpr_when_underlying_observations_support_it: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    non_mutating: Boolean
+    unsupported_domains_have_targeted_diagnostic: Boolean
+    wrong_arity_has_targeted_diagnostic: Boolean
+
+    invariant PublicApiNameIsHasFfirst { this.public_api_name = "has_ffirst" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant ArgumentUsesFirstAdmission { this.argument_admitted_by_first = true }
+    invariant IntermediateUsesFirstAdmission { this.intermediate_admitted_by_first = true }
+    invariant ReturnsBoolean { this.returns_boolean = true }
+    invariant TrueOnlyWhenBothAccessesObserveValues { this.true_iff_both_first_accesses_observe_values = true }
+    invariant MissingOuterValueReturnsFalse { this.absent_outer_returns_false = true }
+    invariant MissingInnerValueReturnsFalse { this.absent_inner_returns_false = true }
+    invariant TypedDefaultIsNotAnObservation { this.typed_default_does_not_count_as_observed_value = true }
+    invariant CollectionCombinesOuterPresenceAndValueAccess { this.collection_outer_presence_and_value_share_one_access = true }
+    invariant ProducerCombinesOuterPresenceAndValueObservation { this.producer_outer_presence_and_value_share_one_observation = true }
+    invariant MapEntryKeyIsPresent { this.map_entry_outer_key_is_present = true }
+    invariant MapEntryKeyPresenceIsChecked { this.map_entry_key_presence_checked_when_admitted = true }
+    invariant InnerPresenceUsesHasFirst { this.inner_presence_uses_has_first = true }
+    invariant ProducerEffectsFollowFirst { this.producer_callback_and_zero_limit_rules_follow_first = true }
+    invariant NoCountOrMaterialization { this.no_exact_count_or_materialization = true }
+    invariant MapAndSetRemainUnordered { this.map_and_set_keep_unordered_traversal_semantics = true }
+    invariant PreservesOwnedState { this.preserves_input_and_nested_value_owned_state = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_underlying_observations_support_it = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NonMutating { this.non_mutating = true }
+    invariant UnsupportedDomainsHaveTargetedDiagnostic { this.unsupported_domains_have_targeted_diagnostic = true }
+    invariant WrongArityHasTargetedDiagnostic { this.wrong_arity_has_targeted_diagnostic = true }
+}
+
+actor HasFfirstOperator { identified_by: HasFfirst }
