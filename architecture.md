@@ -642,17 +642,26 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_producer_state_copy_rules_and_collection_specific_projection_boundary)
   | traces_to(REQ-FN-002A1 ∧ REQ-DIAG-009)
 
-λ S2_ffirst_function_contract(x). ffirst(source) → coordinate_nested_first_composition_for_outer_and_inner_sequenceable_domains
+λ S2_ffirst_function_contract(x). ffirst(argument) → coordinate_two_admitted_first_operations
   | mechanism(x) → compose_one_fresh_outer_first_observation_with_one_inner_first_observation_of_the_outer_result)
-  | outer_traversal(x) → bound_by_the_existing_first_observation_window ∧ evaluate_only_the_outer_first_observable_value)
-  | inner_traversal(x) → use_the_existing_first_observation_policy ∧ no_exact_count_prepass_or_second_traversal)
-  | nested_admission(x) → gate_the_outer_collection_or_producer_domain_at_compile_time ∧ gate_the_inner_sequenceable_value_domain_from_the_outer_result_type)
-  | absence(x) → select_the_inner_element_type_DefaultElement_without_materialized_result_or_wrapper)
-  | repeated_observation(x) → copy_source_state_rules ∧ no_cross_call_cache ∧ preserve_nested_value_held_state)
-  | Map_or_Set(x) → retain_LogicalTraversalOrder_unordered_semantics ∧ no_first_element_significance)
+  | outer_admission(x) → reuse_the_complete_first_API_admission_including_MapEntry)
+  | intermediate_admission(x) → derive_the_value_type_from_outer_first_and_require_it_to_be_admitted_by_first)
+  | traversal(x) → preserve_each_first_call_observation_policy_without_exact_count_prepass_or_cross_call_cache)
+  | absence(x) → preserve_the_typed_DefaultElement_behavior_of_each_nested_first_call_without_materialized_result_or_wrapper)
+  | unordered_traversal(x) → retain_Map_and_Set_LogicalTraversalOrder_semantics_at_either_first_call)
   | operation_boundary(x) → constexpr_when_nested_first_supports_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
-  | rejected_outer_or_inner_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_ffirst_and_the_supported_nested_domains)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_ffirst_and_the_unsupported_nested_first_admission)
   | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_has_ffirst_function_contract(x). has_ffirst(argument) → coordinate_one_outer_presence_and_value_observation_with_one_inner_presence_observation
+  | mechanism(x) → use_existing_first_and_has_first_services_without_independently_reobserving_a_producer_argument)
+  | outer_observation(x) → determine_presence_and_retain_the_first_value_within_the_same_observation)
+  | intermediate_admission(x) → derive_the_outer_result_type_and_require_first_admission_at_compile_time)
+  | inner_presence(x) → distinguish_an_observed_first_value_from_First_DefaultElement_absence)
+  | producer_effects(x) → preserve_existing_first_and_has_first_callback_and_zero_limit_rules_without_count_prepass)
+  | MapEntry(x) → treat_key_as_the_outer_first_result_and_check_its_presence_when_admitted)
+  | resource_boundary(x) → constexpr_when_underlying_observations_support_it ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | traces_to(REQ-FN-050 ∧ REQ-FN-002A1 ∧ REQ-FN-002A8 ∧ REQ-FN-049 ∧ REQ-DIAG-009)
 
 λ S2_map_function_contract(x). map(transform, sources...) → coordinate_multi_source_transform_traversal_and_materialization
   | mechanism(x) → share(source_admission_callback_storage_and_capacity_bound_services)
@@ -821,15 +830,27 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | bounded_collection_results(x) → require(explicit ProducerMaterialization)
   | implicit_unbounded_nested_materialization(x) → reject(x)
 
-λ S1_ffirst_operation(x). nested_first_pipeline(source) → perform_one_bounded_outer_observation_and_at_most_one_bounded_inner_observation
-  | outer_pipeline(x) → dispatch_through_the_existing_first_services_for_collections_producers_and_their_window_rules)
-  | inner_pipeline(x) → derive_the_inner_domain_at_compile_time_from_the_outer_observed_value_type ∧ dispatch_through_existing_first_services)
-  | traversal(x) → stop_at_the_outer_first_observable_value_or_its_absence ∧ stop_at_the_inner_first_observable_value_or_its_absence)
-  | result_type(x) → return_the_inner_element_type_value ∧ on_outer_or_inner_absence_return_its_DefaultElement)
-  | admission(x) → encode_outer_and_inner_closed_domains_with_named_capability_concepts ∧ use_a_strict_fallback_for_one_targeted_compile_time_diagnostic)
+λ S1_ffirst_operation(x). nested_first_pipeline(argument) → perform_two_sequential_first_calls_only_when_each_call_is_admitted
+  | outer_pipeline(x) → dispatch_through_the_existing_first_services_for_every_admitted_input_including_MapEntry)
+  | intermediate_pipeline(x) → derive_the_outer_first_result_type_at_compile_time_and_dispatch_through_existing_first_services_when_admitted)
+  | traversal(x) → preserve_each_first_call_observation_policy_and_typed_absence_behavior)
+  | result_type(x) → return_the_result_type_of_first(first(argument)) ∧ add_no_materialized_result_or_wrapper)
+  | admission(x) → express_outer_and_intermediate_first_API_admission_at_compile_time ∧ use_one_targeted_compile_time_diagnostic_for_unsupported_nesting)
+  | unordered_traversal(x) → preserve_Map_and_Set_LogicalTraversalOrder_semantics_at_either_stage)
   | resource_boundary(x) → constexpr_when_supported_by_nested_first ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | state_boundary(x) → fresh_traversal_each_call ∧ preserve_callback_source_copy_rules ∧ no_cache_materialization_or_advance_beyond_first)
   | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S1_has_ffirst_operation(x). nested_first_presence_pipeline(argument) → return_true_only_when_both_admitted_first_accesses_observe_values
+  | outer_pipeline(x) → capture_outer_presence_and_value_from_one_collection_or_producer_first_access)
+  | intermediate_pipeline(x) → check_the_captured_value_with_existing_has_first_service_when_admitted)
+  | MapEntry(x) → capture_key_as_present_outer_value_then_apply_inner_has_first)
+  | absence(x) → treat_DefaultElement_from_an_absent_outer_first_as_absence_not_as_an_observed_intermediate_value)
+  | admission(x) → reject_unsupported_argument_or_intermediate_domains_at_compile_time_with_one_targeted_diagnostic)
+  | traversal(x) → preserve_first_and_has_first_policies_without_exact_count_prepass_materialization_or_duplicate_outer_observation)
+  | resource_boundary(x) → constexpr_when_supported_by_nested_observations ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | state_boundary(x) → preserve_input_and_nested_value_owned_state ∧ only_existing_authorized_callback_effects)
+  | traces_to(REQ-FN-050 ∧ REQ-FN-002A1 ∧ REQ-FN-002A8 ∧ REQ-FN-049 ∧ REQ-DIAG-009)
 
 λ bounded_prefix_semantics(x). oversized_producer(x) → materialize_as(BoundedPrefixResult)
   | prefix_determinism(x) → preserve(source_traversal_order)
