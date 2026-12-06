@@ -75,7 +75,8 @@
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", find, \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
  * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
- * - \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches, \ref HasRest "has_rest", has_some,
+ * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches,
+ *   \ref HasRest "has_rest", has_some,
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
  *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
