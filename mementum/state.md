@@ -1,39 +1,22 @@
 ## Current Session State
 
-- last_session_id: 62bcf1c3-c479-4fad-9951-55a18e022b04
-- current_timestamp: 2026-12-04T15:46:05-07:00
+- last_session_id: 2bdce126-d580-43fe-911a-e432ce038ef6
+- current_timestamp: 2026-12-06T07:26:23-07:00
 - session_complete: true
-- recover: Continued Ffirst work from the earlier `add-can-ffirst` branch. Completed propagation of binding `REQ-FN-050` for `has_ffirst`: added its vocabulary term, S2/S1 architecture mechanisms, Allium spec, public implementation and modular-header wiring, focused modular/single-header tests, no-heap probes, compile-failure checks, diagnostic registry entry, amalgamated header, and traceability snapshot. Tested intermediate MapEntry behavior. Added runtime demonstration code to the HasFfirst Doxygen example without `volatile`. Investigated 99.9% coverage: the uncovered branch handled empty producers; added a zero-length producer case and `make coverage-cli` passed at 100%. Validation included vocabulary/requirements structure, architecture, Allium, traceability, compile-fail, no-heap, docs examples, and focused tests. Vocabulary check passed with 233 terms and architecture check passed. A formal full `/gybis-weed` completion was not asserted because Docs Evidence disposition and final phase report/checkpoint remain outstanding. Generated `docs/namespacecljonic_1_1core.html` has a trailing-whitespace diff noted but not fixed. Fast-forwarded `main` to feature branch commit `d2ec7efc` and deleted `add-can-ffirst`; local `main` is ahead of `origin/main` by 9 commits. Preserved untracked `cljonic-skill-upsert-plan.md`. The feature is committed locally, not pushed.
-- task: Complete `has_ffirst` propagation and coverage repair, then merge the feature branch into `main` and delete the feature branch.
+- recover: The `has_ffirst` API is implemented, tested, merged into `main`, and its documentation was complete except for the curated Core Functions cheatsheet index. Added the missing `HasFfirst` link in `src/cljonic-core.hpp`, regenerated `cljonic.hpp` and Doxygen docs, and verified the source entry and rendered `docs/index.html` link. The product/documentation correction is committed as `4716ca85`. Prior user confirmation still stands: the formal `/gybis-weed` documentation disposition and final report/checkpoint are addressed, and the generated HTML whitespace note is not an outstanding issue. The main branch has the existing feature commits; the untracked `cljonic-skill-upsert-plan.md` was preserved.
+- task: Add and verify the missing `has_ffirst` free-function link in the Core cheatsheet.
 - questions:
-  - No blocking semantic questions remain for the implemented API.
-  - Formal `/gybis-weed` completion remains open: documentation disposition and final weed phase report/checkpoint were not done.
-  - Generated Doxygen HTML trailing whitespace remains an unaddressed note.
+  - None; the source anchor and rendered destination were confirmed.
 - decisions:
-  - `has_ffirst` is true only when both nested first-access steps observe values; typed defaults do not count.
-  - Producer outer presence and value are obtained within one observation; zero-length producer invokes no callback.
-  - MapEntry is admitted as outer or intermediate First input when its key is admitted; inner presence is checked on that key.
-  - Doxygen sample runtime code must not use `volatile`.
-  - Merge was fast-forward only; `main` now contains the feature, and the local feature branch was deleted. No push was requested or performed.
+  - Place `HasFfirst` alphabetically before `HasFirst` and link it to the existing `HasFfirst` Doxygen anchor.
+  - Keep the API change limited to the curated cheatsheet and regenerated artifacts.
 - next:
-  1. Human reviews and pushes the 9 local commits on `main` if desired.
-  2. Decide whether to complete a formal end-to-end `/gybis-weed`, including Docs Evidence and final phase report/checkpoint.
-  3. Review/clean the generated Doxygen HTML trailing-whitespace issue as a separate change if needed.
+  1. No further work is pending for this cheatsheet correction.
 - validation:
-  - `make coverage-cli`: PASS, 100.0% line coverage.
-  - `ctest --test-dir build-coverage --output-on-failure -R has_ffirst`: PASS, modular and single-header cases.
-  - HasFfirst coverage report: no uncovered implementation lines.
-  - `make docs-examples`: PASS, 113 samples.
-  - `make vocabulary-structure`: PASS, 233 terms.
-  - `make requirements-structure`: PASS, 391 unique clauses.
-  - Allium checks/analysis for sequence specs: PASS.
-  - `make traceability-spec-to-code`: PASS.
-  - `make has-ffirst-compile-fail`: PASS.
-  - `make no-heap`: PASS.
-  - `make diagnostic-coverage diagnostic-message-labels`: PASS.
-  - Modular and single-header HasFfirst tests and no-heap binaries: PASS.
-  - Focused `git diff --check` on HasFfirst source/test files: PASS; generated HTML whitespace note remains.
-  - Final branch state at closeout: `main`, ahead of `origin/main` by 9; `add-can-ffirst` deleted; `cljonic-skill-upsert-plan.md` remains untracked.
+  - `make core-cheatsheet-format`: PASS.
+  - `make cljonic` and `make docs`: PASS; rendered `docs/index.html` links `has_ffirst` to the `HasFfirst` anchor.
+  - `git diff --check` for the cheatsheet change and state update: PASS.
+  - Product/documentation commit: `4716ca85`; state update is pending commit.
 
 - last_session_id: every-predicate-full-closeout
 - current_timestamp: 2026-12-03T14:31:26-07:00
