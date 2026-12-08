@@ -42,13 +42,13 @@ namespace cljonic {
 
    auto value_sum = 0;
    for (const auto &entry : m_runtime) {
-     value_sum += entry.value;
+     value_sum += last(entry);
    }
 
    const auto m_fuller = conj(m_runtime, map_entry(3, 300));
 
-   return (value_sum == 300 && m_fuller(3) == 300 && e_explicit.key == 1) ? 0
-                                                                          : 1;
+   return (value_sum == 300 && m_fuller(3) == 300 && first(e_explicit) == 1) ? 0
+                                                                             : 1;
  }
  ~~~~~
  */
