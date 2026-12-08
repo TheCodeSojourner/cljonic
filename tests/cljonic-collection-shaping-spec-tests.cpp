@@ -166,17 +166,6 @@ TEST_CASE("Collection shaping lookup and ordering contracts", "[collection-shapi
     TRACE_ID("invariant.Subvec.ResultCapacityIsSourceCapacityBound");
     TRACE_ID("invariant.Subvec.BoundsFailurePolicyIsTyped");
     TRACE_ID("invariant.Subvec.InputIsPreserved");
-    TRACE_ID("entity-fields.Find");
-    TRACE_ID("invariant.Find.MinimumArityIsTwo");
-    TRACE_ID("invariant.Find.MaximumArityIsTwo");
-    TRACE_ID("invariant.Find.MapIsFirstArgument");
-    TRACE_ID("invariant.Find.KeyIsSecondArgument");
-    TRACE_ID("invariant.Find.AssociativeAccessIsRequired");
-    TRACE_ID("invariant.Find.TypedAbsenceIsDeclared");
-    TRACE_ID("invariant.Find.ResultRepresentationIsOptionalMapEntry");
-    TRACE_ID("invariant.Find.MissingKeyIsTypedAbsence");
-    TRACE_ID("invariant.Find.FailurePolicyIsTyped");
-    TRACE_ID("invariant.Find.InputIsPreserved");
     TRACE_ID("entity-fields.ReduceKv");
     TRACE_ID("invariant.ReduceKv.MinimumArityIsThree");
     TRACE_ID("invariant.ReduceKv.MaximumArityIsThree");

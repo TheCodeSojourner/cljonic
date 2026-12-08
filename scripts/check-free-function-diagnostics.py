@@ -91,6 +91,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-into.hpp": "fallback",
     "cljonic-is-empty.hpp": "fallback",
     "cljonic-empty.hpp": "fallback",
+    "cljonic-find.hpp": "fallback",
     "cljonic-first.hpp": "fallback",
     "cljonic-ffirst.hpp": "fallback",
     "cljonic-last.hpp": "fallback",

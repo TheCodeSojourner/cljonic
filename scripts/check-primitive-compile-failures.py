@@ -540,6 +540,21 @@ PRIMITIVES = {
             "nested": "(void)cljonic::core::not_empty(cljonic::Vector{cljonic::Vector{1, 2}});",
         },
     },
+    "find": {
+        "diagnostic_anchor": "cljonic::find:",
+        "diagnostic_cases": {
+            "scalar-map": ("(void)cljonic::core::find(42, 1);", "the first argument must be a Map"),
+            "wrong-key-domain": ("(void)cljonic::core::find(cljonic::Map<int, int, 2>{}, 1.5);", "key must safely convert"),
+            "missing-arguments": ("(void)cljonic::core::find();", "expected exactly a Map and a key"),
+            "extra-argument": ("(void)cljonic::core::find(cljonic::Map<int, int, 2>{}, 1, 2);", "expected exactly a Map and a key"),
+            "set-map": ("(void)cljonic::core::find(cljonic::Set<int, 2>{}, 1);", "the first argument must be a Map"),
+        },
+        "pass_cases": {
+            "present": "static_assert(cljonic::core::find(cljonic::Map<int, int, 2>{cljonic::MapEntry<int, int>{1, 2}}, 1) == cljonic::MapEntry<int, int>{1, 2});",
+            "missing": "static_assert(cljonic::core::find(cljonic::Map<int, int, 2>{}, 1) == cljonic::MapEntry<int, int>{});",
+            "safe-key-widening": "(void)cljonic::core::find(cljonic::Map<long, int, 2>{}, short{1});",
+        },
+    },
     "first": {
         "diagnostic_anchor": "cljonic::first:",
         "diagnostic_cases": {
