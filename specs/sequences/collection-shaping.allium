@@ -228,30 +228,6 @@ entity Subvec {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Find {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    map_argument_position: Integer
-    key_argument_position: Integer
-    requires_associative_access: Boolean
-    returns_entry_or_typed_absence: Boolean
-    result_representation_is_optional_map_entry: Boolean
-    missing_key_is_typed_absence: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant MapIsFirstArgument { this.map_argument_position = 1 }
-    invariant KeyIsSecondArgument { this.key_argument_position = 2 }
-    invariant AssociativeAccessIsRequired { this.requires_associative_access = true }
-    invariant TypedAbsenceIsDeclared { this.returns_entry_or_typed_absence = true }
-    invariant ResultRepresentationIsOptionalMapEntry { this.result_representation_is_optional_map_entry = true }
-    invariant MissingKeyIsTypedAbsence { this.missing_key_is_typed_absence = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
 entity ReduceKv {
     minimum_arity: Integer
     maximum_arity: Integer

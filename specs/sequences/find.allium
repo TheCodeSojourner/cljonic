@@ -1,0 +1,50 @@
+-- allium: 3
+-- REQ-FN-051: find(map, key) returns the stored MapEntry or the map-specific default entry.
+
+entity Find {
+    supports_find_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    map_argument_position: Integer
+    key_argument_position: Integer
+    admits_only_maps: Boolean
+    requires_safe_map_key_conversion: Boolean
+    uses_stable_map_key_equality: Boolean
+    does_not_require_mapped_value_equality: Boolean
+    present_key_returns_stored_entry: Boolean
+    missing_key_returns_default_entry: Boolean
+    contains_distinguishes_missing_key: Boolean
+    result_is_direct_map_entry: Boolean
+    requires_default_map_entry: Boolean
+    rejects_unsupported_calls_with_targeted_diagnostic: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    single_threaded_execution_model: Boolean
+    referential_transparency: Boolean
+
+    invariant FindFreeFunctionSupported { this.supports_find_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant MapIsFirstArgument { this.map_argument_position = 1 }
+    invariant KeyIsSecondArgument { this.key_argument_position = 2 }
+    invariant AdmitsOnlyMaps { this.admits_only_maps = true }
+    invariant RequiresSafeMapKeyConversion { this.requires_safe_map_key_conversion = true }
+    invariant UsesStableMapKeyEquality { this.uses_stable_map_key_equality = true }
+    invariant DoesNotRequireMappedValueEquality { this.does_not_require_mapped_value_equality = true }
+    invariant PresentKeyReturnsStoredEntry { this.present_key_returns_stored_entry = true }
+    invariant MissingKeyReturnsDefaultEntry { this.missing_key_returns_default_entry = true }
+    invariant ContainsDistinguishesMissingKey { this.contains_distinguishes_missing_key = true }
+    invariant ResultIsDirectMapEntry { this.result_is_direct_map_entry = true }
+    invariant RequiresDefaultMapEntry { this.requires_default_map_entry = true }
+    invariant RejectsUnsupportedCallsWithTargetedDiagnostic { this.rejects_unsupported_calls_with_targeted_diagnostic = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant SingleThreadedExecutionModel { this.single_threaded_execution_model = true }
+    invariant ReferentialTransparency { this.referential_transparency = true }
+}
+
+actor FindOperator { identified_by: Find }
