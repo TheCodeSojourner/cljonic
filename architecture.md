@@ -708,6 +708,12 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_no_prepass_no_cache_and_no_input_mutation_boundaries)
   | traces_to(REQ-FN-046 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_find_function_contract(x). find(map, key) → coordinate(Map_key_access ∧ MapEntry_result_construction)
+  | mechanism(x) → reuse(Map_key_admission_and_stable_equality ∧ NothrowElementConstruction)
+  | responsibility(x) → integrate(direct_free_function_surface ∧ targeted_public_boundary_diagnostic)
+  | resource_boundary(x) → preserve(fixed_capacity_value_semantics ∧ no_heap ∧ no_throw ∧ no_RTTI)
+  | traces_to(REQ-FN-051 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_predicate_producer_contract(x). TakeWhile(x) ∨ DropWhile(x)
   | mechanism(x) → coordinate_owned_source_and_predicate_admission_with_fresh_bounded_traversal)
   | responsibility(x) → preserve_adapter_state_copy_effect_scope_and_consumer_integration_boundary)
