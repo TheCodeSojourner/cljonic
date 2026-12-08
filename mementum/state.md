@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: 867814db-87e9-4f0d-b0bd-f8521d8b9d36
+- current_timestamp: 2026-12-08T08:05:44-07:00
+- session_complete: true
+- recover: Completed the `find(map, key)` free function under the approved `REQ-FN-051` contract. It returns the stored `MapEntry<K, V>` for a matching key and the map-specific default `MapEntry<K, V>` when absent; callers use `contains` to distinguish absence from a real default-valued entry. Confirmed no mapped-value equality requirement, used safe key conversion and stable key equality, added targeted diagnostics, a dedicated active Allium spec/test, no-heap probe, umbrella/cheatsheet entry, Doxygen example, diagnostic classification, compile-fail target, and trace snapshot. Work and regenerated documentation were committed in `5e2990a5`, `1f033e2e`, `b5b3db60`, `55106845`, `d5e0e189`, `cb6fab12`, and `7530f9e4`.
+- task: Complete and verify the `find(map, key)` free-function API across requirements, vocabulary, architecture, specification, tests, implementation, public header, and documentation.
+- questions:
+  - None unresolved. Human confirmed default `MapEntry` on a missing key and that std::optional/std::expected are not allowed as free-function result types.
+- decisions:
+  - `find` accepts a cljonic Map and a key safely convertible to its declared key type.
+  - A present key returns its stored owning `MapEntry`; a missing key returns `MapEntry<K, V>{}`.
+  - Stable, non-throwing key equality is required; mapped values need no equality support.
+  - `contains(map, key)` distinguishes a missing key from a present default-valued entry.
+  - The shared collection-shaping placeholder was reconciled into a dedicated active Find specification and test.
+- next:
+  1. No Find implementation work remains. Human review/commit ownership remains in effect; the Find product and docs commits are present.
+  2. Preserve the pre-existing untracked `cljonic-skill-upsert-plan.md`.
+- validation:
+  - Requirements structure: PASS (392 unique clauses); vocabulary structure: PASS (234 terms).
+  - `allium check` and `allium analyse` for `specs/sequences/find.allium`: PASS; 22/22 Find obligations traced.
+  - Focused modular and single-header Find tests: PASS (17 assertions each).
+  - Find compile-fail diagnostics, diagnostic coverage/labels, and compile-fail registry: PASS.
+  - `make no-heap`: PASS for modular and single-header probes.
+  - `make docs-examples`: PASS (114 examples compiled and executed, including Find).
+  - `make upsert-gate-fast UPSERT_FAST_FILE=src/cljonic-find.hpp UPSERT_FAST_COMPLEXITY_PATH=src/cljonic-find.hpp`: PASS.
+  - `git diff --check`: PASS. Rendered documentation was generated and committed; no commit performed by this finalization.
+
 - last_session_id: 2bdce126-d580-43fe-911a-e432ce038ef6
 - current_timestamp: 2026-12-06T07:26:23-07:00
 - session_complete: true
