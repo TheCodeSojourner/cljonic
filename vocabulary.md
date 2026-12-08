@@ -499,7 +499,7 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 
 
 ### MapEntry
-- **Definition:** The bounded owning key-value pair representation used when a map association is explicitly constructed or exposed as an entry value, such as during map traversal. Its key and value are named fields; `first` returns the key, and typed `key` and `val` free functions remain planned user-facing accessors. A Map lookup returns its mapped value `V`, not a `MapEntry<K, V>`. Sequenceable behavior is the fixed two-element sequence contract of `REQ-SEQ-013` (`first` is the key, the value accessor is the value, count is two); `seq` rejects `MapEntry` input at compile time.
+- **Definition:** The bounded owning key-value pair representation used when a map association is explicitly constructed or exposed as an entry value, such as during map traversal. Its key and value are named fields; `first` returns the key, and typed `key` and `val` free functions remain planned user-facing accessors. The ordinary `get` Map lookup returns its mapped value `V`, not a `MapEntry<K, V>`; the dedicated `find` free function returns an entry. Sequenceable behavior is the fixed two-element sequence contract of `REQ-SEQ-013` (`first` is the key, the value accessor is the value, count is two); `seq` rejects `MapEntry` input at compile time.
 - **Deprecated Synonyms:** map entry, key-value entry
 - **Related:** Map, Lookup, Seqable, ConstRangeTraversal, LogicalTraversalOrder, Traversal, OwningValue, First, MapEntryFactory
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
@@ -951,6 +951,14 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** First, SequenceableCollection, Producer, DefaultElement, RejectionDiagnostic, LogicalTraversalOrder
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `ffirst(vector<vector<int, 4>, 2>{vector<int, 4>{10, 20}})` is `10`; `ffirst(vector<vector<int, 4>, 2>{})` is the default `int` value; `ffirst(vector<vector<int, 4>, 2>{vector<int, 4>{}})` is the default `int` value.
+
+
+### Find
+- **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
+- **Deprecated Synonyms:** None
+- **Related:** Map, MapEntry, Contains, Lookup, DefaultElement, FreeFunction
+- **Usage:** Requirements, specification, tests, implementation, and documentation
+- **Examples:** `find(m, key)` returns the matching `MapEntry`; if `key` is absent, it returns a default `MapEntry`.
 
 
 ### Last
