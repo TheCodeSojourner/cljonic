@@ -1,5 +1,36 @@
 ## Current Session State
 
+- last_session_id: 0babd72d-7039-4c2a-b300-0d09e1371598
+- current_timestamp: 2026-12-09T14:55:41-07:00
+- session_complete: true
+- recover: Completed the Fnext API full propagation and targeted convergence. Added binding REQ-FN-053, canonical Fnext vocabulary, S2/S1 architecture mechanisms, an active Fnext Allium spec, modular/single-header implementation and tests, no-heap probe coverage, compile-failure evidence, public amalgamation, a Doxygen example, and strict trace coverage. Convergence identified and repaired deficient cross-family evidence, extending the no-heap probe and Doxygen example across Queue, String, Map, Set, and Cycle alongside Vector and producer cases. Gybis check/refine passes found no unresolved structural divergence.
+- task: Complete and converge the Fnext free-function API across repository layers.
+- questions:
+  - None unresolved.
+- decisions:
+  - Keep Fnext as the exact composition first(next(argument)).
+  - Preserve existing Next and First admission, typed-default, ordering, callback, noexcept, no-heap, no-RTTI, and input-preservation behavior.
+  - Reconcile evidence by extending the dedicated no-heap probe and owning Doxygen example rather than changing upstream contracts.
+  - HTML documentation remains deferred under the repository workflow.
+- next:
+  1. Human reviews and commits the complete Fnext propagation and convergence changes.
+  2. Human runs the normal make git pre-commit gate and guided commit workflow.
+- validation:
+  - Requirements structure: PASS with 395 clauses and 395 unique designators.
+  - Vocabulary structure: PASS with 236 terms.
+  - Allium check and analyse: PASS.
+  - Fnext focused trace: PASS with 20/20 obligations and 20/20 test traces.
+  - Strict spec-to-code traceability: PASS.
+  - Modular and single-header Fnext tests: PASS with 29 assertions each.
+  - Full test suite at convergence time: PASS with 472/472 tests.
+  - Fnext compile-failure gate: PASS.
+  - No-heap modular/single-header source, symbol, and runtime gates: PASS.
+  - Doxygen extraction: PASS with 116 examples; extracted Fnext example linked and executed with exit 0.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+## Current Session State
+
 - last_session_id: 6b835df3-5665-4ed3-bf8c-a8d7bfd5f83f
 - current_timestamp: 2026-12-09T08:32:31-07:00
 - session_complete: true
