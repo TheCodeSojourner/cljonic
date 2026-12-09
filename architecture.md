@@ -653,6 +653,16 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_ffirst_and_the_unsupported_nested_first_admission)
   | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_fnext_function_contract(x). fnext(argument) → coordinate_one_next_tail_with_one_first_observation
+  | mechanism(x) → reuse_the_existing_next_and_first_admission_services_and_return_first(next(argument)))
+  | collection_tail(x) → preserve_the_existing_collection_kind_logical_tail_order_and_capacity_reduction)
+  | producer_tail(x) → reuse_the_existing_capability_admitted_next_producer_tail_and_first_observation_policy)
+  | absence(x) → return_the_tail_element_type_DefaultElement_with_no_result_wrapper)
+  | unordered_traversal(x) → retain_Map_and_Set_LogicalTraversalOrder_semantics)
+  | operation_boundary(x) → constexpr_when_next_and_first_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_fnext_and_supported_next_first_domains)
+  | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_has_ffirst_function_contract(x). has_ffirst(argument) → coordinate_one_outer_presence_and_value_observation_with_one_inner_presence_observation
   | mechanism(x) → use_existing_first_and_has_first_services_without_independently_reobserving_a_producer_argument)
   | outer_observation(x) → determine_presence_and_retain_the_first_value_within_the_same_observation)
@@ -846,6 +856,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | resource_boundary(x) → constexpr_when_supported_by_nested_first ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | state_boundary(x) → fresh_traversal_each_call ∧ preserve_callback_source_copy_rules ∧ no_cache_materialization_or_advance_beyond_first)
   | traces_to(REQ-FN-049 ∧ REQ-FN-002A1 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S1_fnext_operation(x). next_then_first_pipeline(argument) → perform_one_owned_tail_access_then_one_first_observation
+  | tail_pipeline(x) → dispatch_through_existing_next_collection_or_capability_admitted_producer_services)
+  | first_pipeline(x) → dispatch_through_existing_first_services_on_the_returned_tail)
+  | result_boundary(x) → return_the_first_result_of_the_next_result ∧ add_no_materialized_result_or_wrapper)
+  | resource_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S1_has_ffirst_operation(x). nested_first_presence_pipeline(argument) → return_true_only_when_both_admitted_first_accesses_observe_values
   | outer_pipeline(x) → capture_outer_presence_and_value_from_one_collection_or_producer_first_access)
