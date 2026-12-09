@@ -1,0 +1,47 @@
+-- allium: 3
+
+-- REQ-FN-053 / REQ-SEQ-022: fnext(argument) returns first(next(argument)).
+
+entity Fnext {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    argument_admitted_by_next_compile_time: Boolean
+    returned_tail_admitted_by_first_compile_time: Boolean
+    collection_tail_preserves_logical_order: Boolean
+    producer_tail_uses_next_and_first_policies: Boolean
+    typed_absence_uses_default_element: Boolean
+    map_and_set_tail_use_unordered_logical_traversal: Boolean
+    no_result_wrapper_is_declared: Boolean
+    no_nested_result_materialization: Boolean
+    repeated_traversal_preserves_source_state: Boolean
+    callback_effects_follow_next_and_first_contracts: Boolean
+    unsupported_calls_have_targeted_diagnostics: Boolean
+    diagnostics_name_fnext_and_supported_domains: Boolean
+    wrong_arity_has_targeted_diagnostic: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+    preserves_input: Boolean
+
+    invariant PublicApiNameIsFnext { this.public_api_name = "fnext" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant ArgumentAdmissionIsCompileTimeNextDomain { this.argument_admitted_by_next_compile_time = true }
+    invariant ReturnedTailAdmissionIsCompileTimeFirstDomain { this.returned_tail_admitted_by_first_compile_time = true }
+    invariant CollectionTailPreservesLogicalOrder { this.collection_tail_preserves_logical_order = true }
+    invariant ProducerTailUsesNextAndFirstPolicies { this.producer_tail_uses_next_and_first_policies = true }
+    invariant TypedAbsenceUsesDefaultElement { this.typed_absence_uses_default_element = true }
+    invariant MapAndSetTailRemainUnordered { this.map_and_set_tail_use_unordered_logical_traversal = true }
+    invariant NoResultWrapperIsDeclared { this.no_result_wrapper_is_declared = true }
+    invariant NoNestedResultMaterialization { this.no_nested_result_materialization = true }
+    invariant RepeatedTraversalPreservesSourceState { this.repeated_traversal_preserves_source_state = true }
+    invariant CallbackEffectsFollowNextAndFirst { this.callback_effects_follow_next_and_first_contracts = true }
+    invariant UnsupportedCallsHaveTargetedDiagnostics { this.unsupported_calls_have_targeted_diagnostics = true }
+    invariant DiagnosticsNameFnextAndSupportedDomains { this.diagnostics_name_fnext_and_supported_domains = true }
+    invariant WrongArityHasTargetedDiagnostic { this.wrong_arity_has_targeted_diagnostic = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+actor FnextOperator { identified_by: Fnext }
