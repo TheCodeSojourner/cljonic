@@ -1,0 +1,49 @@
+-- allium: 3
+
+-- REQ-FN-054 / REQ-SEQ-022: has_fnext(argument) reports whether fnext(argument) has an observable result.
+
+entity HasFnext {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    argument_admitted_by_next_compile_time: Boolean
+    returns_boolean: Boolean
+    collection_empty_or_singleton_returns_false: Boolean
+    producer_uses_next_tail_presence: Boolean
+    no_exact_count_prepass: Boolean
+    no_complete_materialization: Boolean
+    typed_absence_does_not_count_as_observation: Boolean
+    map_and_set_keep_unordered_traversal_semantics: Boolean
+    repeated_traversal_preserves_source_state: Boolean
+    callback_effects_follow_next_contract: Boolean
+    constexpr_when_supported: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    non_mutating: Boolean
+    unsupported_domains_have_targeted_diagnostic: Boolean
+    wrong_arity_has_targeted_diagnostic: Boolean
+
+    invariant PublicApiNameIsHasFnext { this.public_api_name = "has_fnext" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant ArgumentAdmissionIsCompileTimeNextDomain { this.argument_admitted_by_next_compile_time = true }
+    invariant ReturnsBoolean { this.returns_boolean = true }
+    invariant CollectionEmptyOrSingletonReturnsFalse { this.collection_empty_or_singleton_returns_false = true }
+    invariant ProducerUsesNextTailPresence { this.producer_uses_next_tail_presence = true }
+    invariant NoExactCountPrepass { this.no_exact_count_prepass = true }
+    invariant NoCompleteMaterialization { this.no_complete_materialization = true }
+    invariant TypedAbsenceIsNotObservation { this.typed_absence_does_not_count_as_observation = true }
+    invariant MapAndSetRemainUnordered { this.map_and_set_keep_unordered_traversal_semantics = true }
+    invariant RepeatedTraversalPreservesSourceState { this.repeated_traversal_preserves_source_state = true }
+    invariant CallbackEffectsFollowNext { this.callback_effects_follow_next_contract = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NonMutating { this.non_mutating = true }
+    invariant UnsupportedDomainsHaveTargetedDiagnostic { this.unsupported_domains_have_targeted_diagnostic = true }
+    invariant WrongArityHasTargetedDiagnostic { this.wrong_arity_has_targeted_diagnostic = true }
+}
+
+actor HasFnextOperator { identified_by: HasFnext }
