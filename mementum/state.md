@@ -1,5 +1,24 @@
 ## Current Session State
 
+- last_session_id: 21725c6d-e3f5-43be-8f56-d84a06816746
+- current_timestamp: 2026-12-08T17:07:37-07:00
+- session_complete: true
+- recover: Diagnosed and closed the `make coverage-cli` 99.9% line-coverage failure. The sole uncovered line was in `Flatten::const_iterator::initialize()` after a post-exhaustion increment. Added/reconfirmed the post-exhaustion increment assertions and null-iterator sentinel coverage in the committed Flatten spec test. Re-ran `make coverage-cli`; it passed with `coverage:lines=100.0%`.
+- task: Restore the project-wide 100% CLI line-coverage gate after the coverage report found one uncovered Flatten iterator line.
+- questions:
+  - None unresolved. The coverage failure was attributable to an uncovered iterator transition, not a threshold or lcov configuration defect.
+- decisions:
+  - Cover the iterator post-exhaustion transition with an explicit second increment and end-sentinel check.
+  - Preserve the 100% repository coverage threshold and do not weaken the gate.
+  - No memory synthesis is required because this session does not introduce a new recurring repository pattern beyond the existing coverage discipline.
+- next:
+  1. Human owns subsequent implementation and commit work outside this coverage-closeout session.
+  2. Preserve existing uncommitted product/documentation changes and the untracked `cljonic-skill-upsert-plan.md`.
+- validation:
+  - Initial `make coverage-cli`: FAIL at 99.9% (1992/1993 lines); uncovered line `src/cljonic-flatten.hpp:199`.
+  - Focused Flatten coverage test registration: PASS in both coverage test executables.
+  - Final `make coverage-cli`: PASS with `coverage:lines=100.0%`.
+
 - last_session_id: 867814db-87e9-4f0d-b0bd-f8521d8b9d36
 - current_timestamp: 2026-12-08T08:05:44-07:00
 - session_complete: true
