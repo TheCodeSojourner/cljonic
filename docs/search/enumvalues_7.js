@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['queue_0',['queue',['../namespacecljonic_1_1concepts__detail.html#a2e9b3e27bfcfd4e694144ca6f355b122aa9d1cbf71942327e98b40cf5ef38a960',1,'cljonic::concepts_detail']]]
+  ['precision_5floss_0',['precision_loss',['../namespacecljonic_1_1core.html#acbc01f7d5beec88712c8a83855efae0ea28032f21cf8676574c9e055c0e7583c1',1,'cljonic::core']]]
 ];

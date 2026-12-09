@@ -6,10 +6,10 @@ var indexSectionsWithContent =
   3: "c",
   4: "abcdefghilmnopqrstuv",
   5: "acdefiklmnoprstuvw",
-  6: "acdeghiklmpqrstuv",
+  6: "acdefghiklmpqrstuv",
   7: "cep",
-  8: "cdimnopqrstuv",
-  9: "acdopq",
+  8: "cdfimnopqrstuv",
+  9: "acdfopq",
   10: "c",
   11: "acdfilnoprstvw",
   12: "abcdefghilmnpqrstuv"

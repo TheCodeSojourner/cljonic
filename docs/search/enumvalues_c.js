@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['variant_0',['variant',['../namespacecljonic_1_1concepts__detail.html#a7d83ba6852ebd9e236d4e8098aa4938daaa7ac8cd5e0a6993a177746279cc00d2',1,'cljonic::concepts_detail']]],
-  ['vector_1',['vector',['../namespacecljonic_1_1concepts__detail.html#a2e9b3e27bfcfd4e694144ca6f355b122a6ba8844da718b4a65f60dbfd0d92d6ef',1,'cljonic::concepts_detail']]]
+  ['underflow_5fto_5fzero_0',['underflow_to_zero',['../namespacecljonic_1_1core.html#acbc01f7d5beec88712c8a83855efae0ea68189530f2d52c5a3c6ac2ab4cfffc92',1,'cljonic::core']]],
+  ['unsupported_5fsigned_5fzero_1',['unsupported_signed_zero',['../namespacecljonic_1_1core.html#acbc01f7d5beec88712c8a83855efae0eade8bcec8be2a85e971d762ba3743f003',1,'cljonic::core']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['get_5fresult_5ft_0',['get_result_t',['../namespacecljonic_1_1concepts__detail.html#ae46a50969fc7e3aa7ab58557eac0a098',1,'cljonic::concepts_detail']]]
+  ['flatten_0',['Flatten',['../namespacecljonic.html#a20c5da2166ecfd0eeffd886b26865084',1,'cljonic']]],
+  ['flattenleaftype_1',['FlattenLeafType',['../namespacecljonic_1_1concepts__detail.html#a862946af0af21e6260f890f824163b1b',1,'cljonic::concepts_detail']]]
 ];
