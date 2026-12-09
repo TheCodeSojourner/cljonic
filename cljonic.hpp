@@ -85,7 +85,7 @@
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
- *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", fnext, fnil, frequencies
+ *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext", fnil, frequencies
  * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", has_some,
@@ -13347,324 +13347,7 @@ constexpr auto flatten([[maybe_unused]] const Args&... args) noexcept -> concept
 
 } // namespace cljonic::core
 // End cljonic-flatten.hpp
-// Begin cljonic-get.hpp
-#pragma once
-
-#include <type_traits>
-#include <utility>
-
-namespace cljonic::core {} // namespace cljonic::core
-
-namespace cljonic::concepts_detail {
-
-template <typename C, typename K>
-concept GetKeyAdmissible =
-    (concepts::LookupCollection<C> && concepts::SafeImplicitConversion<typename C::lookup_type, K>) ||
-    (concepts::IndexedCollection<C> && IntegerIndexType<K>);
-
-template <typename C, typename K>
-using get_result_t = decltype(std::declval<const C&>()(std::declval<const K&>()));
-
-template <typename C, typename K, typename R>
-concept GetFallbackAdmissible = GetKeyAdmissible<C, K> && concepts::SafeImplicitConversion<get_result_t<C, K>, R>;
-
-template <typename C, typename K>
-constexpr auto diagnose_get_key() noexcept -> void {
-    if constexpr (!(concepts::LookupCollection<C> || concepts::IndexedCollection<C>)) {
-        static_assert(dependent_false<C>, "cljonic::get: the first argument must be a Map, Set, Vector, or String.");
-    } else if constexpr (concepts::IndexedCollection<C>) {
-        static_assert(dependent_false<C, K>,
-                      "cljonic::get: a Vector or String index must be a non-boolean, non-character integer type.");
-    } else {
-        static_assert(dependent_false<C, K>,
-                      "cljonic::get: the key must safely convert to the Map's key type or the Set's element type.");
-    }
-}
-
-template <typename C, typename K, typename R>
-constexpr auto diagnose_get_fallback() noexcept -> void {
-    if constexpr (!GetKeyAdmissible<C, K>) {
-        diagnose_get_key<C, K>();
-    } else {
-        static_assert(dependent_false<C, K, R>,
-                      "cljonic::get: the fallback must safely convert to the collection's lookup result type.");
-    }
-}
-
-} // namespace cljonic::concepts_detail
-
-namespace cljonic::core {
-
-/** \anchor Get
- * The \b get free function looks up a value in a \ref Map "Map", \ref Set "Set", \ref Vector "Vector", or \ref String
- * "String", returning the collection's default lookup result or a supplied fallback when no value is present.
- *
- * \ref Map "Map" keys and \ref Set "Set" values must safely convert to their declared lookup type. \ref Vector
- * "Vector" and \ref String "String" use integer indexes. The result has the same type as the collection's callable
- * lookup result; a supplied fallback must safely convert to that result type.
- *
- * \ref Queue "Queue" and producers do not provide lookup and are not accepted. Unsupported collections, keys, indexes,
- * or fallback types produce a targeted compile-time diagnostic. Use \ref Contains "contains" when presence or index
- * validity must be distinguished from a default-valued result.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   // Compile-time demonstration.
-   constexpr auto v_const = vector(10, 20);
-   constexpr auto m_const = hash_map(1, 100);
-   constexpr auto s_const = hash_set(5);
-   constexpr auto text_const = string("ab");
-   static_assert(get(v_const, 0) == 10);
-   static_assert(get(v_const, 9, -1) == -1);
-   static_assert(get(m_const, 1) == 100);
-   static_assert(get(m_const, 2, -1) == -1);
-   static_assert(get(s_const, 5) == 5);
-   static_assert(get(s_const, 8, -1) == -1);
-   static_assert(get(text_const, 0) == 'a');
-   static_assert(get(text_const, 9, 'x') == 'x');
-
-   // Runtime demonstration.
-   auto v_runtime = vector(10, 20);
-   const auto val = get(v_runtime, 0);
-
-   return (val == 10) ? 0 : 1;
- }
- ~~~~~
- */
-template <typename C, typename K, typename V = std::remove_cvref_t<concepts_detail::get_result_t<C, K>>>
-    requires concepts_detail::GetKeyAdmissible<C, K> && concepts_detail::GetFallbackAdmissible<C, K, V>
-[[nodiscard]] constexpr auto get(const C& collection, const K& key,
-                                 const V& fallback = V{}) noexcept(noexcept(collection(key, fallback)))
-    -> decltype(collection(key, fallback)) {
-    return collection(key, fallback);
-}
-
-template <typename C, typename K>
-    requires(!concepts_detail::GetKeyAdmissible<C, K>)
-constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
-    concepts_detail::diagnose_get_key<C, K>();
-}
-
-template <typename C, typename K, typename R>
-    requires(!concepts_detail::GetFallbackAdmissible<C, K, R>)
-constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key,
-                   [[maybe_unused]] const R& fallback) noexcept -> void {
-    concepts_detail::diagnose_get_fallback<C, K, R>();
-}
-
-} // namespace cljonic::core
-// End cljonic-get.hpp
-// Begin cljonic-has-ffirst.hpp
-#pragma once
-
-// Begin cljonic-has-first.hpp
-#pragma once
-
-
-#include <ranges>
-
-namespace cljonic::core {
-
-/** \anchor HasFirst
- * The \b has_first free function reports whether \ref First "first" has a result for a supported collection, producer,
- * or \ref MapEntry "MapEntry" value.
- *
- * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
- * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
- * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
- * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto values = vector(10, 20);
-   constexpr auto empty_values = vector<int, 0>();
-   constexpr auto no_produced_values = repeat(0, 7);
-   constexpr auto default_first_value = repeat(1, 7);
-   constexpr auto entry = map_entry(1, 100);
-   static_assert(has_first(values));
-   static_assert(!has_first(empty_values));
-   static_assert(!has_first(no_produced_values));
-   static_assert(has_first(default_first_value));
-   static_assert(has_first(entry));
-
-   const int value = 40;
-   const auto runtime_values = vector(value, value + 1);
-   auto callback_calls = 0;
-   const auto generated = repeatedly([&callback_calls, value]() noexcept {
-     ++callback_calls;
-     return value;
-   });
-   const bool has_generated_value = has_first(generated);
-   const bool callback_result =
-       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
-           ? !has_generated_value && callback_calls == 0
-           : has_generated_value && callback_calls == 1;
-   return has_first(runtime_values) && runtime_values(0) == value &&
-                  callback_result
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <typename KeyType, typename ValueType>
-[[nodiscard]] constexpr auto has_first([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
-    return true;
-}
-
-/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
-template <concepts::SequenceableCollection C>
-[[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
-    return collection.count() != 0U;
-}
-
-/** Reports whether a producer has a first observable element. */
-template <concepts::CljonicProducer P>
-[[nodiscard]] constexpr auto has_first(const P& producer) noexcept -> bool {
-    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
-        return false;
-    } else {
-        const auto current = std::ranges::begin(producer);
-        return current != std::ranges::end(producer);
-    }
-}
-
-template <typename C>
-    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
-             !concepts_detail::is_cljonic_map_entry_v<C>)
-constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
-}
-
-} // namespace cljonic::core
-// End cljonic-has-first.hpp
-
-namespace cljonic::core {
-
-/** \anchor HasFfirst
- * The \b has_ffirst free function reports whether both successive \ref First "first" accesses in `ffirst` have an
- * observable value. An empty outer collection or producer returns false; otherwise the observed first value is checked
- * with \ref HasFirst "has_first". For producers, the outer first value and its presence are determined by one
- * observation, so the producer is not traversed a second time to retrieve it. A `MapEntry` always has an outer first
- * value (its key), and that key is checked when admitted by `first`.
- *
- * Producer callbacks follow the existing `first` and `has_first` observation rules. A zero observation limit invokes
- * no callbacks. The operation does not count or materialize either input and preserves value-owned state.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto nested = vector(vector(10, 20));
-   constexpr auto empty_outer = Vector<Vector<int, 4>, 2>{};
-   constexpr auto empty_inner = vector(Vector<int, 0>{});
-   constexpr auto entry = map_entry(vector(10, 20), 30);
-   static_assert(has_ffirst(nested));
-   static_assert(!has_ffirst(empty_outer));
-   static_assert(!has_ffirst(empty_inner));
-   static_assert(has_ffirst(entry));
-
-   // Runtime demonstration.
-   const int runtime_value = 40;
-   const auto runtime_nested = vector(vector(runtime_value, runtime_value + 1));
-   const auto runtime_empty = Vector<Vector<int, 2>, 1>{};
-   auto callback_calls = 0;
-   const auto generated =
-       repeatedly(1, [&callback_calls, runtime_value]() noexcept {
-         ++callback_calls;
-         return vector(runtime_value, runtime_value + 1);
-       });
-   const bool generated_result = has_ffirst(generated);
-   const bool callback_result =
-       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
-           ? !generated_result && callback_calls == 0
-           : generated_result && callback_calls == 1;
-   return has_ffirst(runtime_nested) && !has_ffirst(runtime_empty) &&
-                  callback_result
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <concepts::SequenceableCollection C>
-    requires ffirst_detail::FirstAdmittedInner<typename C::value_type>
-[[nodiscard]] constexpr auto has_ffirst(const C& collection) noexcept -> bool {
-    const auto current = collection.begin();
-    if (current == collection.end()) {
-        return false;
-    }
-    return has_first(*current);
-}
-
-/** Reports whether the first observable producer value itself has a first observable value. */
-template <concepts::CljonicProducer P>
-    requires ffirst_detail::FirstAdmittedInner<typename P::value_type>
-[[nodiscard]] constexpr auto has_ffirst(const P& producer) noexcept -> bool {
-    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
-        return false;
-    } else {
-        const auto current = std::ranges::begin(producer);
-        if (current == std::ranges::end(producer)) {
-            return false;
-        }
-        return has_first(*current);
-    }
-}
-
-/** Reports whether a MapEntry key admitted by first has a first observable value. */
-template <typename KeyType, typename ValueType>
-    requires ffirst_detail::FirstAdmittedInner<KeyType>
-[[nodiscard]] constexpr auto has_ffirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
-    return has_first(entry.key);
-}
-
-template <concepts::SequenceableCollection C>
-    requires(!ffirst_detail::FirstAdmittedInner<typename C::value_type>)
-constexpr auto has_ffirst([[maybe_unused]] const C& collection) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_ffirst: expected a collection whose first value is admitted by first.");
-}
-
-template <concepts::CljonicProducer P>
-    requires(!ffirst_detail::FirstAdmittedInner<typename P::value_type>)
-constexpr auto has_ffirst([[maybe_unused]] const P& producer) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<P>,
-                  "cljonic::has_ffirst: expected a producer whose first value is admitted by first.");
-}
-
-template <typename KeyType, typename ValueType>
-    requires(!ffirst_detail::FirstAdmittedInner<KeyType>)
-constexpr auto has_ffirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<MapEntry<KeyType, ValueType>>,
-                  "cljonic::has_ffirst: expected a MapEntry key admitted by first.");
-}
-
-template <typename T>
-    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
-             !concepts_detail::is_cljonic_map_entry_v<T>)
-constexpr auto has_ffirst([[maybe_unused]] const T& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<T>,
-                  "cljonic::has_ffirst: expected one cljonic collection, producer, or MapEntry whose nested first "
-                  "value is admitted by first.");
-}
-
-} // namespace cljonic::core
-// End cljonic-has-ffirst.hpp
-// Begin cljonic-has-next.hpp
+// Begin cljonic-fnext.hpp
 #pragma once
 
 // Begin cljonic-next.hpp
@@ -15600,6 +15283,394 @@ constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-next.hpp
+
+namespace cljonic::core {
+
+/** \anchor Fnext
+ * The \b fnext free function is equivalent to `first(next(argument))`.
+ *
+ * It accepts exactly one argument admitted by `next`. Collection tails preserve their existing logical order, and
+ * producer tails follow the existing `next` and `first` observation policies. An empty tail follows `first`'s typed
+ * default-element behavior. `Map` and `Set` tail traversal remains semantically unordered.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto empty = Vector<int, 4>{};
+   constexpr auto singleton = vector(10);
+   constexpr auto repeated = repeat(3, 7);
+   constexpr auto ranged = range(10, 16, 2);
+   constexpr auto queue_values = queue(10, 20, 30);
+   constexpr auto text = string("ABC");
+   constexpr auto set_values = hash_set(10, 20, 30);
+   constexpr auto map_values = hash_map(1, 100, 2, 200);
+   constexpr auto cycled = cycle(vector(10, 20, 30));
+
+   static_assert(fnext(values) == 20);
+   static_assert(fnext(empty) == 0);
+   static_assert(fnext(singleton) == 0);
+   static_assert(fnext(repeated) == 7);
+   static_assert(fnext(ranged) == 12);
+   static_assert(fnext(queue_values) == 20);
+   static_assert(fnext(text) == 'B');
+   static_assert(contains(set_values, fnext(set_values)));
+   static_assert(contains(map_values, first(fnext(map_values))));
+   static_assert(fnext(cycled) == 20);
+   static_assert(count(values) == 3);
+
+   const int runtime_value = 70;
+   const auto runtime_values = vector(runtime_value, 80, 90);
+   return fnext(runtime_values) == 80 && count(runtime_values) == 3 &&
+                  runtime_values(0) == runtime_value
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <concepts_detail::NextSequenceableCollection C>
+[[nodiscard]] constexpr auto fnext(const C& source) noexcept -> decltype(first(next(source))) {
+    return first(next(source));
+}
+
+template <concepts_detail::NextSequenceableProducer P>
+[[nodiscard]] constexpr auto fnext(const P& source) noexcept -> decltype(first(next(source))) {
+    return first(next(source));
+}
+
+template <typename C>
+    requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
+constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+}
+
+} // namespace cljonic::core
+// End cljonic-fnext.hpp
+// Begin cljonic-get.hpp
+#pragma once
+
+#include <type_traits>
+#include <utility>
+
+namespace cljonic::core {} // namespace cljonic::core
+
+namespace cljonic::concepts_detail {
+
+template <typename C, typename K>
+concept GetKeyAdmissible =
+    (concepts::LookupCollection<C> && concepts::SafeImplicitConversion<typename C::lookup_type, K>) ||
+    (concepts::IndexedCollection<C> && IntegerIndexType<K>);
+
+template <typename C, typename K>
+using get_result_t = decltype(std::declval<const C&>()(std::declval<const K&>()));
+
+template <typename C, typename K, typename R>
+concept GetFallbackAdmissible = GetKeyAdmissible<C, K> && concepts::SafeImplicitConversion<get_result_t<C, K>, R>;
+
+template <typename C, typename K>
+constexpr auto diagnose_get_key() noexcept -> void {
+    if constexpr (!(concepts::LookupCollection<C> || concepts::IndexedCollection<C>)) {
+        static_assert(dependent_false<C>, "cljonic::get: the first argument must be a Map, Set, Vector, or String.");
+    } else if constexpr (concepts::IndexedCollection<C>) {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::get: a Vector or String index must be a non-boolean, non-character integer type.");
+    } else {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::get: the key must safely convert to the Map's key type or the Set's element type.");
+    }
+}
+
+template <typename C, typename K, typename R>
+constexpr auto diagnose_get_fallback() noexcept -> void {
+    if constexpr (!GetKeyAdmissible<C, K>) {
+        diagnose_get_key<C, K>();
+    } else {
+        static_assert(dependent_false<C, K, R>,
+                      "cljonic::get: the fallback must safely convert to the collection's lookup result type.");
+    }
+}
+
+} // namespace cljonic::concepts_detail
+
+namespace cljonic::core {
+
+/** \anchor Get
+ * The \b get free function looks up a value in a \ref Map "Map", \ref Set "Set", \ref Vector "Vector", or \ref String
+ * "String", returning the collection's default lookup result or a supplied fallback when no value is present.
+ *
+ * \ref Map "Map" keys and \ref Set "Set" values must safely convert to their declared lookup type. \ref Vector
+ * "Vector" and \ref String "String" use integer indexes. The result has the same type as the collection's callable
+ * lookup result; a supplied fallback must safely convert to that result type.
+ *
+ * \ref Queue "Queue" and producers do not provide lookup and are not accepted. Unsupported collections, keys, indexes,
+ * or fallback types produce a targeted compile-time diagnostic. Use \ref Contains "contains" when presence or index
+ * validity must be distinguished from a default-valued result.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   // Compile-time demonstration.
+   constexpr auto v_const = vector(10, 20);
+   constexpr auto m_const = hash_map(1, 100);
+   constexpr auto s_const = hash_set(5);
+   constexpr auto text_const = string("ab");
+   static_assert(get(v_const, 0) == 10);
+   static_assert(get(v_const, 9, -1) == -1);
+   static_assert(get(m_const, 1) == 100);
+   static_assert(get(m_const, 2, -1) == -1);
+   static_assert(get(s_const, 5) == 5);
+   static_assert(get(s_const, 8, -1) == -1);
+   static_assert(get(text_const, 0) == 'a');
+   static_assert(get(text_const, 9, 'x') == 'x');
+
+   // Runtime demonstration.
+   auto v_runtime = vector(10, 20);
+   const auto val = get(v_runtime, 0);
+
+   return (val == 10) ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename C, typename K, typename V = std::remove_cvref_t<concepts_detail::get_result_t<C, K>>>
+    requires concepts_detail::GetKeyAdmissible<C, K> && concepts_detail::GetFallbackAdmissible<C, K, V>
+[[nodiscard]] constexpr auto get(const C& collection, const K& key,
+                                 const V& fallback = V{}) noexcept(noexcept(collection(key, fallback)))
+    -> decltype(collection(key, fallback)) {
+    return collection(key, fallback);
+}
+
+template <typename C, typename K>
+    requires(!concepts_detail::GetKeyAdmissible<C, K>)
+constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
+    concepts_detail::diagnose_get_key<C, K>();
+}
+
+template <typename C, typename K, typename R>
+    requires(!concepts_detail::GetFallbackAdmissible<C, K, R>)
+constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key,
+                   [[maybe_unused]] const R& fallback) noexcept -> void {
+    concepts_detail::diagnose_get_fallback<C, K, R>();
+}
+
+} // namespace cljonic::core
+// End cljonic-get.hpp
+// Begin cljonic-has-ffirst.hpp
+#pragma once
+
+// Begin cljonic-has-first.hpp
+#pragma once
+
+
+#include <ranges>
+
+namespace cljonic::core {
+
+/** \anchor HasFirst
+ * The \b has_first free function reports whether \ref First "first" has a result for a supported collection, producer,
+ * or \ref MapEntry "MapEntry" value.
+ *
+ * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
+ * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
+ * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
+ * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty_values = vector<int, 0>();
+   constexpr auto no_produced_values = repeat(0, 7);
+   constexpr auto default_first_value = repeat(1, 7);
+   constexpr auto entry = map_entry(1, 100);
+   static_assert(has_first(values));
+   static_assert(!has_first(empty_values));
+   static_assert(!has_first(no_produced_values));
+   static_assert(has_first(default_first_value));
+   static_assert(has_first(entry));
+
+   const int value = 40;
+   const auto runtime_values = vector(value, value + 1);
+   auto callback_calls = 0;
+   const auto generated = repeatedly([&callback_calls, value]() noexcept {
+     ++callback_calls;
+     return value;
+   });
+   const bool has_generated_value = has_first(generated);
+   const bool callback_result =
+       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+           ? !has_generated_value && callback_calls == 0
+           : has_generated_value && callback_calls == 1;
+   return has_first(runtime_values) && runtime_values(0) == value &&
+                  callback_result
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto has_first([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
+    return true;
+}
+
+/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
+    return collection.count() != 0U;
+}
+
+/** Reports whether a producer has a first observable element. */
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto has_first(const P& producer) noexcept -> bool {
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return false;
+    } else {
+        const auto current = std::ranges::begin(producer);
+        return current != std::ranges::end(producer);
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
+                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-first.hpp
+
+namespace cljonic::core {
+
+/** \anchor HasFfirst
+ * The \b has_ffirst free function reports whether both successive \ref First "first" accesses in `ffirst` have an
+ * observable value. An empty outer collection or producer returns false; otherwise the observed first value is checked
+ * with \ref HasFirst "has_first". For producers, the outer first value and its presence are determined by one
+ * observation, so the producer is not traversed a second time to retrieve it. A `MapEntry` always has an outer first
+ * value (its key), and that key is checked when admitted by `first`.
+ *
+ * Producer callbacks follow the existing `first` and `has_first` observation rules. A zero observation limit invokes
+ * no callbacks. The operation does not count or materialize either input and preserves value-owned state.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector(vector(10, 20));
+   constexpr auto empty_outer = Vector<Vector<int, 4>, 2>{};
+   constexpr auto empty_inner = vector(Vector<int, 0>{});
+   constexpr auto entry = map_entry(vector(10, 20), 30);
+   static_assert(has_ffirst(nested));
+   static_assert(!has_ffirst(empty_outer));
+   static_assert(!has_ffirst(empty_inner));
+   static_assert(has_ffirst(entry));
+
+   // Runtime demonstration.
+   const int runtime_value = 40;
+   const auto runtime_nested = vector(vector(runtime_value, runtime_value + 1));
+   const auto runtime_empty = Vector<Vector<int, 2>, 1>{};
+   auto callback_calls = 0;
+   const auto generated =
+       repeatedly(1, [&callback_calls, runtime_value]() noexcept {
+         ++callback_calls;
+         return vector(runtime_value, runtime_value + 1);
+       });
+   const bool generated_result = has_ffirst(generated);
+   const bool callback_result =
+       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+           ? !generated_result && callback_calls == 0
+           : generated_result && callback_calls == 1;
+   return has_ffirst(runtime_nested) && !has_ffirst(runtime_empty) &&
+                  callback_result
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <concepts::SequenceableCollection C>
+    requires ffirst_detail::FirstAdmittedInner<typename C::value_type>
+[[nodiscard]] constexpr auto has_ffirst(const C& collection) noexcept -> bool {
+    const auto current = collection.begin();
+    if (current == collection.end()) {
+        return false;
+    }
+    return has_first(*current);
+}
+
+/** Reports whether the first observable producer value itself has a first observable value. */
+template <concepts::CljonicProducer P>
+    requires ffirst_detail::FirstAdmittedInner<typename P::value_type>
+[[nodiscard]] constexpr auto has_ffirst(const P& producer) noexcept -> bool {
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return false;
+    } else {
+        const auto current = std::ranges::begin(producer);
+        if (current == std::ranges::end(producer)) {
+            return false;
+        }
+        return has_first(*current);
+    }
+}
+
+/** Reports whether a MapEntry key admitted by first has a first observable value. */
+template <typename KeyType, typename ValueType>
+    requires ffirst_detail::FirstAdmittedInner<KeyType>
+[[nodiscard]] constexpr auto has_ffirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
+    return has_first(entry.key);
+}
+
+template <concepts::SequenceableCollection C>
+    requires(!ffirst_detail::FirstAdmittedInner<typename C::value_type>)
+constexpr auto has_ffirst([[maybe_unused]] const C& collection) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_ffirst: expected a collection whose first value is admitted by first.");
+}
+
+template <concepts::CljonicProducer P>
+    requires(!ffirst_detail::FirstAdmittedInner<typename P::value_type>)
+constexpr auto has_ffirst([[maybe_unused]] const P& producer) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<P>,
+                  "cljonic::has_ffirst: expected a producer whose first value is admitted by first.");
+}
+
+template <typename KeyType, typename ValueType>
+    requires(!ffirst_detail::FirstAdmittedInner<KeyType>)
+constexpr auto has_ffirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<MapEntry<KeyType, ValueType>>,
+                  "cljonic::has_ffirst: expected a MapEntry key admitted by first.");
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
+             !concepts_detail::is_cljonic_map_entry_v<T>)
+constexpr auto has_ffirst([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::has_ffirst: expected one cljonic collection, producer, or MapEntry whose nested first "
+                  "value is admitted by first.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-ffirst.hpp
+// Begin cljonic-has-next.hpp
+#pragma once
+
 
 namespace cljonic::core {
 
