@@ -1107,8 +1107,15 @@ concept SequenceableProducer =
   | maximum_output_count(flatten) ≤ CollectionMaximumElementCount ∨ targeted_compile_time_rejection
   | flatten(source) → incremental_emission ∧ no_eager_materialization ∧ no_heap ∧ no_dynamic_traversal_storage
   | source_owned_copy(flatten) ∧ independent_traversal(flatten) ∧ composition_with_producer_operations(flatten)
+  | Flatten → producer_tail_integration(next ∧ rest ∧ has_next ∧ has_rest)
   | Map ∨ Set ∨ MapEntry ∨ external_range ∨ container ∨ array ∨ unsupported_nested_type ∨ scalar_top_level ∨ wrong_arity
     → targeted_compile_time_diagnostic(flatten)
+
+λ S2_next_tail_capability(x).
+  producer_tail_admission(x) → producer_trait(supports_next_tail) ∧ SequenceableProducer(x) ∧ NothrowConstInputRange(x)
+  | admitted_next_tail(x) → producer_specific_next_tail(x) → same_owning_producer_type(x)
+  | rest(x) → next(x) ∧ has_next(x) → first_observable(next(x)) ∧ has_rest(x) → has_next(x)
+  | future_producer(x) → add_trait_capability ∧ add_tail_mechanism ∧ no_downstream_tail_whitelist
   | flatten(source) → constexpr_when_supported ∧ noexcept ∧ non_mutating ∧ no_RTTI
   → traces_to(REQ-FN-052 ∧ REQ-SEQ-022)
 
