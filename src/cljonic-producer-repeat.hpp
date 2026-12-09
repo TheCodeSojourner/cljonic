@@ -291,6 +291,7 @@ namespace cljonic::concepts_detail {
 template <concepts::NothrowCollectionElement T>
 struct producer_traits<Repeat<T>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::repeat;
 };
 

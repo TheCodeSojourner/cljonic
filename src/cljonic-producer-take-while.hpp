@@ -171,6 +171,7 @@ class PredicateProducer {
 template <typename Predicate, typename Source, bool DropPrefix>
 struct producer_traits<PredicateProducer<Predicate, Source, DropPrefix>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = DropPrefix ? producer_kind::drop_while : producer_kind::take_while;
 };
 

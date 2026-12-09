@@ -283,6 +283,8 @@ enum class producer_kind {
 template <typename T>
 struct producer_traits {
     static constexpr bool is_cljonic_producer = false;
+    // Producers opt into Next/Rest/HasNext/HasRest tail admission explicitly.
+    static constexpr bool supports_next_tail = false;
     static constexpr producer_kind kind = producer_kind::none;
 };
 

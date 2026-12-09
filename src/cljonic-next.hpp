@@ -31,39 +31,8 @@ concept NextSequenceableCollection =
      concepts::CljonicString<C>);
 
 template <typename P>
-struct NextProducerDomain : std::false_type {};
-
-template <typename T>
-struct NextProducerDomain<Range<T>> : std::true_type {};
-
-template <typename T>
-struct NextProducerDomain<Repeat<T>> : std::true_type {};
-
-template <typename T, typename Step>
-struct NextProducerDomain<Iterate<T, Step>> : std::true_type {};
-
-template <typename T, typename Step>
-struct NextProducerDomain<Repeatedly<T, Step>> : std::true_type {};
-
-template <typename Predicate, typename Source, bool DropPrefix>
-struct NextProducerDomain<PredicateProducer<Predicate, Source, DropPrefix>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Dedupe<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Distinct<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Flatten<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<Cycle<Source>>
-    : std::bool_constant<NextSequenceableCollection<Source> || NextProducerDomain<Source>::value> {};
-
-template <typename P>
 concept NextSequenceableProducer = concepts::SequenceableProducer<P> && concepts::NothrowConstInputRange<P> &&
-                                   NextProducerDomain<std::remove_cvref_t<P>>::value;
+                                   producer_traits<std::remove_cvref_t<P>>::supports_next_tail;
 
 template <typename T>
 concept NextSequenceable = NextSequenceableCollection<T> || NextSequenceableProducer<T>;
@@ -249,6 +218,11 @@ namespace cljonic::core {
  * every logical element after the first in the source's traversal order. An empty or singleton input returns an empty
  * value of the result type.
  *
+ * Supported producers are \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref
+ * Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe "Dedupe", \ref Distinct
+ * "Distinct", and \ref Flatten "Flatten". Each producer-specific tail retains that producer type, source ownership,
+ * and observation policy.
+ *
  * A map's elements remain value-semantic \ref MapEntryFactory "map_entry" values. Map and Set traversal order is not
  * semantically significant, while Queue retains FIFO order.
  *
@@ -272,6 +246,13 @@ namespace cljonic::core {
  * you observe the result. Skipping values does not extend the original source window or cross a TakeWhile stopping
  * point. Repeated calls eventually give an empty result, which stays empty. These rules also apply to nested
  * producers.
+ *
+ * For \ref Flatten "Flatten", `next` removes the first observable flattened leaf and returns the same owning Flatten
+ * producer type. The source, recursive leaf traversal, and observation policy are preserved.
+ *
+ * For \ref Dedupe "Dedupe", `next` removes the first observable consecutive-duplicate-free output and returns the same
+ * owning Dedupe producer type. For \ref Distinct "Distinct", `next` removes the first observable first-occurrence
+ * output and returns the same owning Distinct producer type. Both retain their source and observation policy.
  *
  * For an \ref Iterate "Iterate", `next` invokes the step once and uses its result as the returned producer's initial
  * value while preserving the observation cap. A zero observation cap does not invoke the step.
@@ -465,10 +446,9 @@ namespace cljonic::core {
 template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(
-        concepts_detail::dependent_false<C>,
-        "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, TakeWhile, "
-        "DropWhile, or supported Cycle value.");
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core

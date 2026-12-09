@@ -42,8 +42,8 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_rest([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, or supported Cycle value.");
+                  "cljonic::has_rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core

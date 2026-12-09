@@ -14,10 +14,8 @@ namespace cljonic::core {
  * Map and Set traversal order is not semantically significant, while Queue retains FIFO order. Unlike \ref Pop "pop",
  * `rest` follows logical traversal order rather than the collection-specific removal end.
  *
- * For producers, `rest` preserves all of `next`'s producer-specific tail behavior, including the eager callback timing
- * of \ref Iterate "Iterate" and \ref Repeatedly "Repeatedly", deferred callback-free \ref TakeWhile "TakeWhile", \ref
- * DropWhile "DropWhile", \ref Dedupe "Dedupe", and \ref Distinct "Distinct" tail creation, and eager bounded length
- * determination for finite adapter-source Cycles.
+ * For producers, `rest` accepts exactly the producer domain admitted by \ref Next "next" and preserves `next`'s exact
+ * producer tail type, observation policy, callback timing, and effects.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -79,8 +77,8 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, or supported Cycle value.");
+                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core

@@ -217,6 +217,7 @@ struct DistinctNextAccess {
 template <typename Source>
 struct producer_traits<Distinct<Source>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::distinct;
 };
 

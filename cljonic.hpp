@@ -2372,6 +2372,8 @@ enum class producer_kind {
 template <typename T>
 struct producer_traits {
     static constexpr bool is_cljonic_producer = false;
+    // Producers opt into Next/Rest/HasNext/HasRest tail admission explicitly.
+    static constexpr bool supports_next_tail = false;
     static constexpr producer_kind kind = producer_kind::none;
 };
 
@@ -10517,6 +10519,7 @@ struct DedupeNextAccess {
 template <typename Source>
 struct producer_traits<Dedupe<Source>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::dedupe;
 };
 
@@ -11008,6 +11011,7 @@ struct DistinctNextAccess {
 template <typename Source>
 struct producer_traits<Distinct<Source>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::distinct;
 };
 
@@ -12840,6 +12844,7 @@ namespace cljonic::concepts_detail {
 template <typename T>
 struct producer_traits<Range<T>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::range;
 };
 
@@ -13266,6 +13271,7 @@ struct FlattenNextAccess {
 template <typename Source>
 struct producer_traits<Flatten<Source>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::flatten;
 };
 
@@ -13933,6 +13939,7 @@ namespace cljonic::concepts_detail {
 template <typename Source>
 struct producer_traits<Cycle<Source>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::cycle;
 };
 
@@ -14185,6 +14192,7 @@ template <concepts::NothrowCollectionElement T, typename Step>
     requires concepts::IterateStep<T, Step>
 struct producer_traits<Iterate<T, Step>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::iterate;
 };
 
@@ -14505,6 +14513,7 @@ namespace cljonic::concepts_detail {
 template <concepts::NothrowCollectionElement T>
 struct producer_traits<Repeat<T>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::repeat;
 };
 
@@ -14846,6 +14855,7 @@ template <concepts::NothrowCollectionElement T, typename Step>
     requires concepts::RepeatedlyStep<T, Step>
 struct producer_traits<Repeatedly<T, Step>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::repeatedly;
 };
 
@@ -15047,6 +15057,7 @@ class PredicateProducer {
 template <typename Predicate, typename Source, bool DropPrefix>
 struct producer_traits<PredicateProducer<Predicate, Source, DropPrefix>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = DropPrefix ? producer_kind::drop_while : producer_kind::take_while;
 };
 
@@ -15167,39 +15178,8 @@ concept NextSequenceableCollection =
      concepts::CljonicString<C>);
 
 template <typename P>
-struct NextProducerDomain : std::false_type {};
-
-template <typename T>
-struct NextProducerDomain<Range<T>> : std::true_type {};
-
-template <typename T>
-struct NextProducerDomain<Repeat<T>> : std::true_type {};
-
-template <typename T, typename Step>
-struct NextProducerDomain<Iterate<T, Step>> : std::true_type {};
-
-template <typename T, typename Step>
-struct NextProducerDomain<Repeatedly<T, Step>> : std::true_type {};
-
-template <typename Predicate, typename Source, bool DropPrefix>
-struct NextProducerDomain<PredicateProducer<Predicate, Source, DropPrefix>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Dedupe<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Distinct<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<cljonic::Flatten<Source>> : std::true_type {};
-
-template <typename Source>
-struct NextProducerDomain<Cycle<Source>>
-    : std::bool_constant<NextSequenceableCollection<Source> || NextProducerDomain<Source>::value> {};
-
-template <typename P>
 concept NextSequenceableProducer = concepts::SequenceableProducer<P> && concepts::NothrowConstInputRange<P> &&
-                                   NextProducerDomain<std::remove_cvref_t<P>>::value;
+                                   producer_traits<std::remove_cvref_t<P>>::supports_next_tail;
 
 template <typename T>
 concept NextSequenceable = NextSequenceableCollection<T> || NextSequenceableProducer<T>;
@@ -15385,6 +15365,11 @@ namespace cljonic::core {
  * every logical element after the first in the source's traversal order. An empty or singleton input returns an empty
  * value of the result type.
  *
+ * Supported producers are \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref
+ * Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe "Dedupe", \ref Distinct
+ * "Distinct", and \ref Flatten "Flatten". Each producer-specific tail retains that producer type, source ownership,
+ * and observation policy.
+ *
  * A map's elements remain value-semantic \ref MapEntryFactory "map_entry" values. Map and Set traversal order is not
  * semantically significant, while Queue retains FIFO order.
  *
@@ -15408,6 +15393,13 @@ namespace cljonic::core {
  * you observe the result. Skipping values does not extend the original source window or cross a TakeWhile stopping
  * point. Repeated calls eventually give an empty result, which stays empty. These rules also apply to nested
  * producers.
+ *
+ * For \ref Flatten "Flatten", `next` removes the first observable flattened leaf and returns the same owning Flatten
+ * producer type. The source, recursive leaf traversal, and observation policy are preserved.
+ *
+ * For \ref Dedupe "Dedupe", `next` removes the first observable consecutive-duplicate-free output and returns the same
+ * owning Dedupe producer type. For \ref Distinct "Distinct", `next` removes the first observable first-occurrence
+ * output and returns the same owning Distinct producer type. Both retain their source and observation policy.
  *
  * For an \ref Iterate "Iterate", `next` invokes the step once and uses its result as the returned producer's initial
  * value while preserving the observation cap. A zero observation cap does not invoke the step.
@@ -15601,10 +15593,9 @@ namespace cljonic::core {
 template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(
-        concepts_detail::dependent_false<C>,
-        "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, TakeWhile, "
-        "DropWhile, or supported Cycle value.");
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core
@@ -15618,9 +15609,9 @@ namespace cljonic::core {
  * For a supported \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String",
  * it returns true when more than one logical element is present, without constructing the result of \ref Next "next".
  * For any producer supported by \ref Next, it constructs the producer tail and checks whether its first observable
- * element exists. This follows the producer's observation policy and callback rules, so callback-backed producers may
- * be traversed. Map and Set traversal order does not affect the result. Unsupported inputs are rejected at compile
- * time.
+ * element exists, including for \ref Dedupe "Dedupe", \ref Distinct "Distinct", and \ref Flatten "Flatten" producers.
+ * This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed.
+ * Map and Set traversal order does not affect the result. Unsupported inputs are rejected at compile time.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -15674,8 +15665,8 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_next([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, or supported Cycle value.");
+                  "cljonic::has_next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core
@@ -15724,8 +15715,8 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_rest([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, or supported Cycle value.");
+                  "cljonic::has_rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core
@@ -17136,10 +17127,8 @@ namespace cljonic::core {
  * Map and Set traversal order is not semantically significant, while Queue retains FIFO order. Unlike \ref Pop "pop",
  * `rest` follows logical traversal order rather than the collection-specific removal end.
  *
- * For producers, `rest` preserves all of `next`'s producer-specific tail behavior, including the eager callback timing
- * of \ref Iterate "Iterate" and \ref Repeatedly "Repeatedly", deferred callback-free \ref TakeWhile "TakeWhile", \ref
- * DropWhile "DropWhile", \ref Dedupe "Dedupe", and \ref Distinct "Distinct" tail creation, and eager bounded length
- * determination for finite adapter-source Cycles.
+ * For producers, `rest` accepts exactly the producer domain admitted by \ref Next "next" and preserves `next`'s exact
+ * producer tail type, observation policy, callback timing, and effects.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -17201,8 +17190,8 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, or supported Cycle value.");
+                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
 }
 
 } // namespace cljonic::core

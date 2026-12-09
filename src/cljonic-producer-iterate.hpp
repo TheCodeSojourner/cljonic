@@ -230,6 +230,7 @@ template <concepts::NothrowCollectionElement T, typename Step>
     requires concepts::IterateStep<T, Step>
 struct producer_traits<Iterate<T, Step>> {
     static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::iterate;
 };
 
