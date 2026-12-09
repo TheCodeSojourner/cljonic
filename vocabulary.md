@@ -961,6 +961,14 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `fnext(vector<int, 4>{10, 20, 30})` is `20`; `fnext(vector<int, 4>{10})` is the default `int` value; `fnext(repeat(3, 7))` is `7`.
 
 
+### HasFnext
+- **Definition:** The stakeholder-facing free-function preflight `has_fnext(argument)`, reporting whether `fnext(argument)` has an observable result. It admits exactly the collection and producer inputs admitted by `Next`; the result is true exactly when the existing `Next` tail has at least one observable element. Collection presence follows logical element count, while producer presence follows the existing `Next` tail and observation policy without an exact-count prepass or complete materialization. Typed absence and typed default values do not count as observed tail values. `Map` and `Set` tails retain unordered logical traversal semantics. The operation preserves input-owned state, is `constexpr` when supported by the nested observation operations, and is non-throwing, non-allocating, non-mutating, and uses no RTTI. Wrong arities and unsupported inputs are rejected at compile time with one targeted `RejectionDiagnostic` naming `has_fnext` and its supported collection and producer domains.
+- **Deprecated Synonyms:** has second
+- **Related:** Fnext, Next, HasNext, First, SequenceableCollection, Producer, DefaultElement, RejectionDiagnostic, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_fnext(vector<int, 4>{10, 20, 30})` is true; `has_fnext(vector<int, 4>{10})` is false; `has_fnext(repeat(3, 7))` is true.
+
+
 ### Find
 - **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
 - **Deprecated Synonyms:** None
