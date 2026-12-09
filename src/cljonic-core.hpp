@@ -28,6 +28,7 @@
  * - \ref Dedupe "Dedupe"
  * - \ref Distinct "Distinct"
  * - \ref DropWhile "DropWhile"
+ * - \ref Flatten "Flatten"
  * - \ref Iterate "Iterate"
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
@@ -73,7 +74,7 @@
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
- *   \ref FitsInto "fits_into", fits_print, flatten, fnext, fnil, frequencies
+ *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", fnext, fnil, frequencies
  * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasNext "has_next", has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", has_some,
@@ -185,6 +186,7 @@
 #include <cljonic-find.hpp>
 #include <cljonic-first.hpp>
 #include <cljonic-fits-into.hpp>
+#include <cljonic-flatten.hpp>
 #include <cljonic-get.hpp>
 #include <cljonic-has-ffirst.hpp>
 #include <cljonic-has-first.hpp>

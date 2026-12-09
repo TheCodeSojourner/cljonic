@@ -8,6 +8,7 @@
 #include <cljonic-concepts.hpp>
 #include <cljonic-dedupe.hpp>
 #include <cljonic-distinct.hpp>
+#include <cljonic-flatten.hpp>
 #include <cljonic-producer-cycle.hpp>
 #include <cljonic-producer-iterate.hpp>
 #include <cljonic-producer-range.hpp>
@@ -52,6 +53,9 @@ struct NextProducerDomain<cljonic::Dedupe<Source>> : std::true_type {};
 
 template <typename Source>
 struct NextProducerDomain<cljonic::Distinct<Source>> : std::true_type {};
+
+template <typename Source>
+struct NextProducerDomain<cljonic::Flatten<Source>> : std::true_type {};
 
 template <typename Source>
 struct NextProducerDomain<Cycle<Source>>
@@ -196,6 +200,12 @@ template <typename Source>
 [[nodiscard]] constexpr auto next_producer_tail(const cljonic::Distinct<Source>& producer) noexcept
     -> cljonic::Distinct<Source> {
     return DistinctNextAccess::tail(producer);
+}
+
+template <typename Source>
+[[nodiscard]] constexpr auto next_producer_tail(const cljonic::Flatten<Source>& producer) noexcept
+    -> cljonic::Flatten<Source> {
+    return FlattenNextAccess::tail(producer);
 }
 
 template <typename C>
