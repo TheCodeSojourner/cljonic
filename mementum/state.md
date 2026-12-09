@@ -1,5 +1,91 @@
 ## Current Session State
 
+- last_session_id: 6b835df3-5665-4ed3-bf8c-a8d7bfd5f83f
+- current_timestamp: 2026-12-09T08:32:31-07:00
+- session_complete: true
+- recover: Replaced implementation-oriented next-tail diagnostic wording with concrete supported collection and producer names. Updated primitive compile-fail harness expectations for Next, Rest, HasNext, and HasRest so source text and harness content remain synchronized. The individual affected primitive harnesses and the aggregate primitive compile-fail gate pass.
+- task: Correct public tail diagnostics and synchronize compile-fail expectations.
+- questions:
+  - None unresolved.
+- decisions:
+  - Public diagnostics name concrete supported types instead of capability or admission terminology.
+  - Diagnostic fallback message changes and compile-fail harness substrings change together.
+  - Preserve the 9-worker build/validation budget established earlier in the session context.
+- next:
+  1. Human reviews and commits the complete propagated tail-diagnostic and parallelism changes.
+- validation:
+  - Individual Rest, HasNext, HasRest, and Next primitive compile-fail harnesses: PASS.
+  - Aggregate `make primitive-compile-fail`: PASS.
+  - `make test`: PASS, 470/470.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+- last_session_id: 6b835df3-5665-4ed3-bf8c-a8d7bfd5f83f
+- current_timestamp: 2026-12-09T07:26:11-07:00
+- session_complete: true
+- recover: Reduced repository build and validation parallelism to lower peak memory pressure. The validation budget is now 75% of CPU count, capped at 9 workers, and Make CMake builds default BUILD_JOBS to the same budget instead of allowing CMake to use native CPU count.
+- task: Reduce build and validation memory utilization by about 25%.
+- questions:
+  - None unresolved.
+- decisions:
+  - Default validation workers: 75% of CPU count, capped at 9.
+  - Default CMake build and CTest workers: the same VALIDATION_JOBS budget.
+  - Keep explicit VALIDATION_JOBS and BUILD_JOBS overrides available.
+- next:
+  1. Human reviews the parallelism and tooling test changes.
+- validation:
+  - Validation budget calculation: PASS, current budget 9 workers.
+  - Validation tooling tests: PASS, 33 tests.
+  - `make test`: PASS under `--parallel 9` and `ctest --parallel 9`.
+
+- last_session_id: 6b835df3-5665-4ed3-bf8c-a8d7bfd5f83f
+- current_timestamp: 2026-12-09T07:21:17-07:00
+- session_complete: true
+- recover: Resumed the interrupted Flatten tail-domain propagation session. The full requirements-to-vocabulary-to-architecture-to-specs-to-tests-to-source-to-documentation slice was already present; recovered and completed closeout work: synchronized the strict traceability snapshot, regenerated the public single header and Doxygen documentation, corrected `REQ-FN-002A9` source attribution, and verified all downstream gates.
+- task: Finish and verify the Flatten tail-domain propagation across the repository.
+- questions:
+  - None unresolved. Commit ownership remains with the human under the repository workflow.
+- decisions:
+  - Preserve capability-based producer tail admission through `supports_next_tail`.
+  - Keep Rest as exact Next forwarding and HasRest as exact HasNext forwarding.
+  - Synchronize the traceability snapshot with capability-based producer-domain invariants.
+  - Regenerate `cljonic.hpp` and rendered documentation after the source propagation.
+- next:
+  1. Human reviews and commits the propagated Flatten tail-domain work through the normal repository workflow.
+  2. Preserve the untracked `cljonic-skill-upsert-plan.md`.
+- validation:
+  - Allium check: PASS.
+  - Allium analyse: PASS.
+  - `make test`: PASS.
+  - Traceability snapshot update and strict traceability: PASS.
+  - Public header generation: PASS.
+  - Doxygen documentation generation: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+- last_session_id: flatten-tail-api-upserts
+- current_timestamp: 2026-12-08T17:16:34-07:00
+- session_complete: true
+- recover: Added explicit Flatten producer-tail propagation coverage for next, rest, has_next, and has_rest. Updated requirements, architecture, Allium specs, vocabulary, public Doxygen text, modular source diagnostics, tests, and the spec-to-code obligation snapshot. Added nonempty, singleton, and empty Flatten cases, including rest forwarding and has_next/has_rest preflight parity.
+- task: Explicitly upsert Flatten tail-domain traceability across Next, Rest, HasNext, and HasRest.
+- questions:
+  - None unresolved. The implementation already forwarded correctly through Next and its aliases; the missing work was explicit specification, trace, test, documentation, and diagnostic propagation.
+- decisions:
+  - Keep rest as an exact forwarding alias of next.
+  - Keep has_rest as an exact forwarding alias of has_next.
+  - Cover Flatten as nonempty, singleton, and empty tail behavior.
+  - Synchronize the strict spec-to-code obligation snapshot with the new trace IDs.
+- next:
+  1. Human reviews the Flatten tail upserts and commits through the normal repository workflow.
+  2. Preserve the untracked cljonic-skill-upsert-plan.md.
+- validation:
+  - allium check specs: PASS.
+  - allium analyse specs: PASS.
+  - make test: PASS.
+  - traceability snapshot synchronization: PASS.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: 21725c6d-e3f5-43be-8f56-d84a06816746
 - current_timestamp: 2026-12-08T17:07:37-07:00
 - session_complete: true
