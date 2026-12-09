@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: 0efdc801-86e4-4dbe-b0f2-3a10a26f8b4c
+- current_timestamp: 2026-12-09T15:30:09-07:00
+- session_complete: true
+- recover: Completed the `has_fnext` API full propagation and then corrected stakeholder-facing terminology. The API is binding under `REQ-FN-054`, canonicalized as `HasFnext` in the vocabulary and mechanism architecture, specified by an active Allium entity, implemented by forwarding `has_next`, covered by modular/single-header tests and compile-failure evidence, registered in no-heap probes, amalgamated, documented, and traced. The corrected meaning is that `has_fnext(argument)` reports whether `fnext(argument)` has an observable result. `next` remains appropriate for admission and implementation terminology, and `first` remains appropriate for describing `fnext`'s `first(next(argument))` implementation.
+- task: Complete and converge the `has_fnext` free-function API across repository layers.
+- questions:
+  - None unresolved.
+- decisions:
+  - Implement `has_fnext(argument)` through the existing `has_next(argument)` tail-presence behavior.
+  - Define the contract semantically as observable presence of `fnext(argument)`, not as a separate result or tail model.
+  - Keep `next` in admission and implementation terminology and `first` in `fnext` composition terminology.
+  - HTML documentation remains deferred under the repository workflow.
+- next:
+  1. Human performs final review and runs `make git` before the guided commit workflow.
+  2. Commit ownership remains with the human.
+- validation:
+  - Requirements structure: PASS with 396 clauses and 396 unique designators.
+  - Vocabulary structure: PASS with 237 terms.
+  - Allium check, analyse, and plan: PASS.
+  - Full modular and single-header test suite: PASS with 474/474 tests.
+  - `has-fnext-compile-fail`: PASS.
+  - Strict spec-to-code traceability: PASS.
+  - No-heap source, symbol, modular, and single-header runtime gates: PASS.
+  - Doxygen extraction: PASS with 117 examples; HasFnext example compiled and executed with exit 0.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+## Current Session State
+
 - last_session_id: 0babd72d-7039-4c2a-b300-0d09e1371598
 - current_timestamp: 2026-12-09T14:55:41-07:00
 - session_complete: true
