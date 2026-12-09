@@ -1099,29 +1099,6 @@ entity GroupBy {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Flatten {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    source_argument_position: Integer
-    flattens_nested_sequences: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_nested_source_cardinality_bound: Boolean
-    result_element_type_is_leaf_element_type: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsOne { this.minimum_arity = 1 }
-    invariant MaximumArityIsOne { this.maximum_arity = 1 }
-    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant NestedSequenceFlatteningIsDeclared { this.flattens_nested_sequences = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsNestedSourceCardinalityBound { this.result_capacity_is_nested_source_cardinality_bound = true }
-    invariant ResultElementTypeIsLeafElementType { this.result_element_type_is_leaf_element_type = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
 
 entity TreeSeq {
     minimum_arity: Integer
@@ -1184,7 +1161,6 @@ actor PartitionByOperator { identified_by: PartitionBy }
 actor PartitionvOperator { identified_by: Partitionv }
 actor PartitionvAllOperator { identified_by: PartitionvAll }
 actor GroupByOperator { identified_by: GroupBy }
-actor FlattenOperator { identified_by: Flatten }
 actor TreeSeqOperator { identified_by: TreeSeq }
 actor KeepOperator { identified_by: Keep }
 actor KeepIndexedOperator { identified_by: KeepIndexed }

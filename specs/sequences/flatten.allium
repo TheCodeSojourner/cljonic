@@ -1,0 +1,52 @@
+-- allium: 3
+-- REQ-FN-052: flatten(source) recursively emits admitted nested leaf values from an owning finite producer.
+
+entity Flatten {
+    supports_flatten_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    admits_vector_queue_string_and_supported_producers: Boolean
+    rejects_map_set_map_entry_external_ranges_containers_arrays: Boolean
+    recursively_traverses_depth_first_left_to_right: Boolean
+    strings_contribute_characters: Boolean
+    scalar_values_are_atomic_leaves: Boolean
+    deduces_one_common_leaf_type: Boolean
+    deduces_maximum_output_count: Boolean
+    maximum_output_count_is_bounded_by_collection_limit: Boolean
+    returns_owning_finite_producer: Boolean
+    emits_incrementally_without_eager_materialization: Boolean
+    supports_independent_traversal: Boolean
+    composes_with_producer_operations_and_into: Boolean
+    rejects_wrong_arity_and_invalid_common_leaf_type: Boolean
+    no_heap_allocation: Boolean
+    no_dynamic_traversal_state: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    preserves_input: Boolean
+
+    invariant FlattenFreeFunctionSupported { this.supports_flatten_free_function = true }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant SupportedSourcesAdmitted { this.admits_vector_queue_string_and_supported_producers = true }
+    invariant UnsupportedSourcesRejected { this.rejects_map_set_map_entry_external_ranges_containers_arrays = true }
+    invariant DepthFirstTraversal { this.recursively_traverses_depth_first_left_to_right = true }
+    invariant StringsAreCharacterSequences { this.strings_contribute_characters = true }
+    invariant ScalarsAreAtomicLeaves { this.scalar_values_are_atomic_leaves = true }
+    invariant CommonLeafTypeDeduced { this.deduces_one_common_leaf_type = true }
+    invariant MaximumOutputCountDeduced { this.deduces_maximum_output_count = true }
+    invariant MaximumOutputCountBounded { this.maximum_output_count_is_bounded_by_collection_limit = true }
+    invariant OwningFiniteProducerReturned { this.returns_owning_finite_producer = true }
+    invariant IncrementalEmission { this.emits_incrementally_without_eager_materialization = true }
+    invariant IndependentTraversalSupported { this.supports_independent_traversal = true }
+    invariant ProducerCompositionSupported { this.composes_with_producer_operations_and_into = true }
+    invariant InvalidCallsRejected { this.rejects_wrong_arity_and_invalid_common_leaf_type = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoDynamicTraversalState { this.no_dynamic_traversal_state = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+actor FlattenOperator { identified_by: Flatten }
