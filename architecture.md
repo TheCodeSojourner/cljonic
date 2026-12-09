@@ -1097,6 +1097,21 @@ concept SequenceableProducer =
   | set_algebra_identifier(x) → prepend(set_, snake_case(x)) when(x ∈ {union, intersection, difference})
   | set_relation_predicate(x) → preserve(is_subset ∨ is_superset)
 
+λ S2_flatten_free_producer(x).
+  flatten(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
+  | source ∈ {Vector ∨ Queue ∨ String ∨ supported_Producer}
+  | nested_source ∈ {same_admitted_sequence_types} ∧ scalar_nested_value → atomic_leaf
+  | traversal(flatten) → depth_first_left_to_right ∧ String_as_char_sequence
+  | result(flatten) → owning_finite_Producer(Flatten) ∧ common_deduced_leaf_type
+  | maximum_output_count(flatten) → recursive_compile_time_bound(source_capacities ∧ producer_bounds)
+  | maximum_output_count(flatten) ≤ CollectionMaximumElementCount ∨ targeted_compile_time_rejection
+  | flatten(source) → incremental_emission ∧ no_eager_materialization ∧ no_heap ∧ no_dynamic_traversal_storage
+  | source_owned_copy(flatten) ∧ independent_traversal(flatten) ∧ composition_with_producer_operations(flatten)
+  | Map ∨ Set ∨ MapEntry ∨ external_range ∨ container ∨ array ∨ unsupported_nested_type ∨ scalar_top_level ∨ wrong_arity
+    → targeted_compile_time_diagnostic(flatten)
+  | flatten(source) → constexpr_when_supported ∧ noexcept ∧ non_mutating ∧ no_RTTI
+  → traces_to(REQ-FN-052 ∧ REQ-SEQ-022)
+
 λ S2_dedupe_free_producer(x).
   dedupe(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
   | source ∈ {Collection ∨ Producer} ∧ ¬source(MapEntry ∨ external_Cpp_range ∨ container ∨ array)
