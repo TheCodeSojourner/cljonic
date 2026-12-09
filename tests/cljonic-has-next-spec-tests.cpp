@@ -24,6 +24,7 @@ TEST_CASE("has_next reports whether next has an observable result", "[has_next]"
     using cljonic::core::count;
     using cljonic::core::cycle;
     using cljonic::core::drop_while;
+    using cljonic::core::flatten;
     using cljonic::core::has_next;
     using cljonic::core::hash_map;
     using cljonic::core::hash_set;
@@ -38,6 +39,8 @@ TEST_CASE("has_next reports whether next has an observable result", "[has_next]"
     TRACE_ID("invariant.HasNext.SupportsNextCollectionDomain");
     TRACE_ID("invariant.HasNext.SupportsNextProducerDomain");
     TRACE_ID("invariant.Next.HasNextDomainMatchesNextProducerDomain");
+    TRACE_ID("invariant.HasNext.FlattenTailPreflightMatchesNext");
+    TRACE_ID("invariant.HasNext.CapabilityBasedProducerDomain");
     STATIC_REQUIRE(cljonic::concepts::SequenceableCollection<Vector<int, 4>>);
     STATIC_REQUIRE(cljonic::concepts::SequenceableCollection<Map<int, int, 4>>);
     STATIC_REQUIRE(cljonic::concepts::SequenceableCollection<Set<int, 4>>);
@@ -73,6 +76,9 @@ TEST_CASE("has_next reports whether next has an observable result", "[has_next]"
     constexpr auto unordered_set_dropped = drop_while([](int) noexcept { return false; }, unordered_set_source);
     constexpr auto unordered_set_empty_drop = drop_while([](int) noexcept { return true; }, unordered_set_source);
     constexpr auto repeated_cycle = cycle(Vector<int, 1>{10});
+    constexpr auto flattened = flatten(Vector<Vector<int, 2>, 2>{Vector<int, 2>{1, 2}, Vector<int, 2>{3}});
+    constexpr auto singleton_flattened = flatten(Vector<Vector<int, 1>, 1>{Vector<int, 1>{1}});
+    constexpr auto empty_flattened = flatten(Vector<Vector<int, 2>, 2>{});
     STATIC_REQUIRE(has_next(vector));
     STATIC_REQUIRE(has_next(map));
     STATIC_REQUIRE(has_next(set));
@@ -92,6 +98,9 @@ TEST_CASE("has_next reports whether next has an observable result", "[has_next]"
     STATIC_REQUIRE(has_next(unordered_set_dropped));
     STATIC_REQUIRE_FALSE(has_next(unordered_set_empty_drop));
     STATIC_REQUIRE(has_next(repeated_cycle) == (cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE > 0U));
+    STATIC_REQUIRE(has_next(flattened));
+    STATIC_REQUIRE_FALSE(has_next(singleton_flattened));
+    STATIC_REQUIRE_FALSE(has_next(empty_flattened));
 
     TRACE_ID("invariant.HasNext.ReturnsFalseForEmptyOrSingletonCollection");
     STATIC_REQUIRE_FALSE(has_next(Vector<int, 4>{}));

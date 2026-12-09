@@ -236,6 +236,7 @@ TEST_CASE("Rest forwards to Next for every supported producer", "[rest]") {
     using cljonic::Vector;
     using cljonic::core::count;
     using cljonic::core::cycle;
+    using cljonic::core::flatten;
     using cljonic::core::into;
     using cljonic::core::iterate;
     using cljonic::core::next;
@@ -248,6 +249,8 @@ TEST_CASE("Rest forwards to Next for every supported producer", "[rest]") {
     TRACE_ID("invariant.Rest.ReturnsNextResultForSameProducer");
     TRACE_ID("invariant.Rest.ProducerTailBehaviorMatchesNext");
     TRACE_ID("invariant.Rest.ProducerCallbackTimingAndEffectsMatchNext");
+    TRACE_ID("invariant.Rest.FlattenTailMatchesNext");
+    TRACE_ID("invariant.Rest.CapabilityAdmittedNextDomain");
     TRACE_ID("invariant.Rest.PreservesInput");
     TRACE_ID("invariant.Rest.NoHeapAllocation");
     TRACE_ID("invariant.Rest.NoRtti");
@@ -279,6 +282,15 @@ TEST_CASE("Rest forwards to Next for every supported producer", "[rest]") {
         (std::same_as<std::remove_cv_t<decltype(cycle_tail)>, std::remove_cv_t<decltype(next(cycle_source))>>));
     STATIC_REQUIRE((into(Vector<int, 5>{}, cycle_tail) == Vector<int, 5>{20, 30, 10, 20, 30}));
     STATIC_REQUIRE(count(cycle_source) == count(cycle_tail));
+
+    constexpr auto nested = Vector<Vector<int, 2>, 2>{Vector<int, 2>{1, 2}, Vector<int, 2>{3, 4}};
+    constexpr auto flattened = flatten(nested);
+    constexpr auto flattened_tail = rest(flattened);
+    STATIC_REQUIRE(
+        (std::same_as<std::remove_cv_t<decltype(flattened_tail)>, std::remove_cv_t<decltype(next(flattened))>>));
+    STATIC_REQUIRE((into(Vector<int, 3>{}, flattened_tail) == Vector<int, 3>{2, 3, 4}));
+    STATIC_REQUIRE(count(flattened) == 4U);
+    STATIC_REQUIRE(noexcept(rest(flattened)));
 
     constexpr auto increment = [](int value) noexcept { return value + 1; };
     constexpr auto iterate_source = iterate(increment, 0);

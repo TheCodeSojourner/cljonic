@@ -4,7 +4,7 @@ ifndef VALIDATION_JOBS
 VALIDATION_JOBS := $(shell python3 scripts/validation_jobs.py)
 endif
 export VALIDATION_JOBS
-BUILD_JOBS ?=
+BUILD_JOBS ?= $(VALIDATION_JOBS)
 BUILD_DIR ?= build
 COVERAGE_BUILD_DIR ?= build-coverage
 SANITIZER_BUILD_DIR ?= build-sanitizers

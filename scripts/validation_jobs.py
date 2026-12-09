@@ -11,7 +11,7 @@ GIB = 1024 ** 3
 def job_budget(cpus: int, available_bytes: int) -> int:
     if cpus < 1 or available_bytes < 0:
         raise ValueError("CPU count must be positive and available memory nonnegative")
-    return max(1, min(cpus * 4 // 5, 12, available_bytes // GIB))
+    return max(1, min(cpus * 3 // 4, 9, available_bytes // GIB))
 
 
 def available_memory() -> int:

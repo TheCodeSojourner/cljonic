@@ -44,8 +44,8 @@ class ValidationBudgetTests(unittest.TestCase):
 
     def test_cpu_ceiling_measured_cap_and_memory_headroom(self):
         for cpus, gib, expected in (
-            (1, 16, 1), (2, 16, 1), (8, 16, 6), (22, 16, 12),
-            (128, 128, 12), (22, 5, 5), (22, 0, 1),
+            (1, 16, 1), (2, 16, 1), (8, 16, 6), (22, 16, 9),
+            (128, 128, 9), (22, 5, 5), (22, 0, 1),
         ):
             with self.subTest(cpus=cpus, gib=gib):
                 self.assertEqual(job_budget(cpus, gib * GIB), expected)

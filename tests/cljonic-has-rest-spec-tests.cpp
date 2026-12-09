@@ -37,6 +37,8 @@ TEST_CASE("has_rest exactly forwards has_next across its domain", "[has_rest]") 
     TRACE_ID("invariant.HasRest.ConstexprCapable");
     TRACE_ID("invariant.HasRest.RejectsUnsupportedDomainWithTargetedDiagnostic");
     TRACE_ID("invariant.HasRest.DiagnosticNamesSupportedDomains");
+    TRACE_ID("invariant.HasRest.FlattenDomainMatchesHasNext");
+    TRACE_ID("invariant.HasRest.CapabilityAdmittedHasNextDomain");
 
     constexpr auto values = cljonic::Vector<int, 4>{10, 20, 30};
     constexpr auto map = cljonic::Map<int, int, 4>{cljonic::MapEntry{1, 100}};
@@ -51,18 +53,24 @@ TEST_CASE("has_rest exactly forwards has_next across its domain", "[has_rest]") 
     constexpr auto dropped =
         cljonic::core::drop_while([](int value) noexcept { return value < 2; }, cljonic::Vector<int, 4>{1, 2, 3});
     constexpr auto cycled_adapter = cljonic::core::cycle(taken);
+    constexpr auto flattened = cljonic::core::flatten(
+        cljonic::Vector<cljonic::Vector<int, 2>, 2>{cljonic::Vector<int, 2>{1, 2}, cljonic::Vector<int, 2>{3}});
+    constexpr auto singleton_flattened =
+        cljonic::core::flatten(cljonic::Vector<cljonic::Vector<int, 1>, 1>{cljonic::Vector<int, 1>{1}});
+    constexpr auto empty_flattened = cljonic::core::flatten(cljonic::Vector<cljonic::Vector<int, 2>, 2>{});
 
     STATIC_REQUIRE(
         AllHaveAdmittedHasRest<decltype(values), decltype(map), decltype(set), decltype(queue), decltype(text),
                                decltype(range), decltype(repeated), decltype(iterated), decltype(generated),
-                               decltype(taken), decltype(dropped), decltype(cycled_adapter)>);
+                               decltype(taken), decltype(dropped), decltype(cycled_adapter), decltype(flattened)>);
     STATIC_REQUIRE(NoneHaveAdmittedHasRest<int, cljonic::MapEntry<int, int>, int[2]>);
-    STATIC_REQUIRE((has_rest(values) == has_next(values) && has_rest(map) == has_next(map) &&
-                    has_rest(set) == has_next(set) && has_rest(queue) == has_next(queue) &&
-                    has_rest(text) == has_next(text) && has_rest(range) == has_next(range) &&
-                    has_rest(repeated) == has_next(repeated) && has_rest(iterated) == has_next(iterated) &&
-                    has_rest(generated) == has_next(generated) && has_rest(taken) == has_next(taken) &&
-                    has_rest(dropped) == has_next(dropped) && has_rest(cycled_adapter) == has_next(cycled_adapter)));
+    STATIC_REQUIRE(
+        (has_rest(values) == has_next(values) && has_rest(map) == has_next(map) && has_rest(set) == has_next(set) &&
+         has_rest(queue) == has_next(queue) && has_rest(text) == has_next(text) && has_rest(range) == has_next(range) &&
+         has_rest(repeated) == has_next(repeated) && has_rest(iterated) == has_next(iterated) &&
+         has_rest(generated) == has_next(generated) && has_rest(taken) == has_next(taken) &&
+         has_rest(dropped) == has_next(dropped) && has_rest(cycled_adapter) == has_next(cycled_adapter) &&
+         has_rest(flattened) == has_next(flattened) && !has_rest(singleton_flattened) && !has_rest(empty_flattened)));
     STATIC_REQUIRE(noexcept(has_rest(values)) && noexcept(has_rest(iterated)));
 
     const auto original_values = values;

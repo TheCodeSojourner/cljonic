@@ -15,6 +15,37 @@ concept HasAdmittedNext =
     requires(const T& value) { requires(!std::same_as<decltype(cljonic::core::next(value)), void>); };
 } // namespace
 
+TEST_CASE("Next producer admission uses the shared tail capability", "[next][producer-capability]") {
+    using cljonic::Cycle;
+    using cljonic::Range;
+    using cljonic::Repeat;
+    using cljonic::Vector;
+    using cljonic::core::dedupe;
+    using cljonic::core::distinct;
+    using cljonic::core::flatten;
+    using cljonic::core::iterate;
+    using cljonic::core::repeatedly;
+    using cljonic::core::take_while;
+
+    TRACE_ID("invariant.Next.ProducerTailAdmissionIsCapabilityBased");
+
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<Range<int>>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<Repeat<int>>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<Cycle<Vector<int, 2>>>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<decltype(iterate(
+                       [](int value) noexcept { return value + 1; }, 0))>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<decltype(repeatedly(
+                       3, []() noexcept { return 7; }))>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<decltype(take_while(
+                       [](int value) noexcept { return value < 3; }, Vector<int, 4>{1, 2}))>::supports_next_tail);
+    STATIC_REQUIRE(
+        cljonic::concepts_detail::producer_traits<decltype(dedupe(Vector<int, 4>{1, 1, 2}))>::supports_next_tail);
+    STATIC_REQUIRE(
+        cljonic::concepts_detail::producer_traits<decltype(distinct(Vector<int, 4>{1, 2, 1}))>::supports_next_tail);
+    STATIC_REQUIRE(cljonic::concepts_detail::producer_traits<decltype(flatten(
+                       Vector<Vector<int, 2>, 2>{Vector<int, 2>{1, 2}}))>::supports_next_tail);
+}
+
 TEST_CASE("Next returns the logical tail as the same collection kind with reduced capacity", "[next]") {
     using cljonic::Map;
     using cljonic::MapEntry;
@@ -531,6 +562,47 @@ TEST_CASE("Next returns the logical tail of Cycle producers", "[next]") {
     const auto runtime_empty_tail = next(runtime_empty_cycle);
     REQUIRE(runtime_empty_tail == runtime_empty_cycle);
     REQUIRE(is_empty(into(Vector<int, 2>{}, runtime_empty_tail)));
+}
+
+TEST_CASE("Next returns the logical tail of Flatten producers", "[next][flatten]") {
+    using cljonic::Vector;
+    using cljonic::core::count;
+    using cljonic::core::flatten;
+    using cljonic::core::into;
+    using cljonic::core::is_empty;
+    using cljonic::core::next;
+
+    TRACE_ID("entity-fields.Next");
+    TRACE_ID("invariant.Next.SupportsProducerTailDomain");
+    TRACE_ID("invariant.Next.ProducerTailDomainIncludesFlatten");
+    TRACE_ID("invariant.Next.ReturnsSameProducerKindAsSource");
+    TRACE_ID("invariant.Next.ReturnsElementsAfterFirstOfProducerResult");
+    TRACE_ID("invariant.Next.ProducerTailResultIsSelfContainedAndOwning");
+    TRACE_ID("invariant.Next.ProducerTailDoesNotMaterializeProducerResults");
+    TRACE_ID("invariant.Next.FlattenTailPreservesSourceAndObservationPolicy");
+    TRACE_ID("entity-fields.Flatten");
+    TRACE_ID("invariant.Flatten.IndependentTraversalSupported");
+    TRACE_ID("invariant.Flatten.ProducerCompositionSupported");
+
+    constexpr auto nested = Vector<Vector<int, 2>, 2>{Vector<int, 2>{1, 2}, Vector<int, 2>{3, 4}};
+    constexpr auto flattened = flatten(nested);
+    constexpr auto flattened_tail = next(flattened);
+    STATIC_REQUIRE((std::same_as<std::remove_cv_t<decltype(flattened_tail)>, std::remove_cv_t<decltype(flattened)>>));
+    constexpr auto flattened_tail_values = into(Vector<int, 3>{}, flattened_tail);
+    STATIC_REQUIRE(flattened_tail_values == Vector<int, 3>{2, 3, 4});
+    STATIC_REQUIRE(count(flattened) == 4U);
+
+    constexpr auto singleton = Vector<Vector<int, 1>, 1>{Vector<int, 1>{7}};
+    constexpr auto singleton_flattened = flatten(singleton);
+    constexpr auto singleton_tail = next(singleton_flattened);
+    STATIC_REQUIRE(is_empty(singleton_tail));
+    STATIC_REQUIRE(count(singleton_tail) == 0U);
+
+    constexpr auto empty = Vector<Vector<int, 2>, 2>{};
+    constexpr auto empty_flattened = flatten(empty);
+    constexpr auto empty_tail = next(empty_flattened);
+    STATIC_REQUIRE(is_empty(empty_tail));
+    STATIC_REQUIRE(noexcept(next(flattened)));
 }
 
 TEST_CASE("Next eagerly advances callback-backed producers once", "[next]") {
