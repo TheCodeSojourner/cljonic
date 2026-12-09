@@ -585,6 +585,17 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
 
+λ REQ-FN-002A9(x).
+  ∀ producer tail capability: admission is capability-based through the cljonic producer trait protocol
+  ∧ ∀ cljonic producer `P`: `P` participates in `next`, `rest`, `has_next`, and `has_rest` when `P` exposes `supports_next_tail = true`
+  ∧ ∀ admitted producer: `P` also satisfies sequenceable producer and nothrow const-input-range requirements
+  ∧ ∀ tail implementation: belongs to the producer-specific next-tail mechanism and returns the same owning producer type
+  ∧ ∀ future producer: adding the capability and tail mechanism is sufficient for shared Next-domain admission
+  ∧ ∀ rest: delegates to next for every capability-admitted producer
+  ∧ ∀ has_next and has_rest: derive their domain from the same capability-admitted Next producer domain
+  ∧ ∀ unsupported producer or absent tail capability: rejected at compile time with a targeted diagnostic naming next, rest, has_next, or has_rest
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-08, compound_by_design: true}
+
 ### Map and Entry Sequence Access (Deferred, Non-binding)
 
 > **Deferred future work — non-binding.** `REQ-FN-002A`–`002B` record future map/entry behavior for `last`, `key`, and `val`; the `last` portion is promoted into binding `REQ-FN-046`, and `key` and `val` remain deferred with no current API support.

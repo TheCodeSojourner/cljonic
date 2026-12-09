@@ -349,6 +349,9 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
 
 λ REQ-FN-052(x).
   ∀ `flatten(source)`: accepts exactly one source ∧ returns an owning finite Flatten Producer that incrementally emits all admitted leaf values
+  ∧ ∀ Flatten Producer tail: is admitted by `next`, `rest`, `has_next`, and `has_rest` under the existing producer-tail forwarding contract
+  ∧ ∀ `next(flattened)` ∨ `rest(flattened)`: removes the first observable flattened leaf and preserves the Flatten Producer type and source ownership
+  ∧ ∀ `has_next(flattened)` ∨ `has_rest(flattened)`: reports whether the corresponding Flatten tail has an observable leaf
   ∧ ∀ top-level source: admitted only when it is a cljonic `Vector`, `Queue`, `String`, or supported Producer under the existing source and producer conventions
   ∧ ∀ nested source: admitted only when it is one of those nested sequence types ∧ scalar values other than a nested `String` are atomic leaf values
   ∧ ∀ traversal: recursively follows admitted nested sequences in depth-first left-to-right order ∧ emits each leaf once ∧ preserves `Vector` order, `Queue` FIFO order, `String` character order, and each admitted Producer's defined observation semantics
