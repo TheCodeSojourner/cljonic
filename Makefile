@@ -34,6 +34,7 @@ COMPILE_FAIL_TARGETS = \
 	find-compile-fail \
 	flatten-compile-fail \
 	ffirst-compile-fail \
+	fnext-compile-fail \
 	has-ffirst-compile-fail \
 	constantly-compile-fail \
 	complement-compile-fail \
@@ -68,10 +69,10 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .DEFAULT_GOAL := help
 
 .PHONY: compile-fail compile-fail-registry
-.PHONY: identity-compile-fail find-compile-fail flatten-compile-fail ffirst-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail compare-compile-fail
+.PHONY: identity-compile-fail find-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail compare-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-sanitizer _git-coverage _git-no-heap _git-probe
-.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap range-compile-fail find-compile-fail flatten-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
+.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap range-compile-fail find-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
 
 help:
 	@printf '%-12s %s\n' 'all' 'Incremental parallel build and test run'
@@ -92,6 +93,9 @@ help:
 	@printf '%-12s %s\n' 'identity-compile-fail' 'Verify identity arity and copy-construction rejection diagnostics'
 	@printf '%-12s %s\n' 'find-compile-fail' 'Verify Find Map/key domain and arity rejection diagnostics'
 	@printf '%-12s %s\n' 'flatten-compile-fail' 'Verify flatten source domain, nested type, and arity rejection diagnostics'
+	@printf '%-12s %s\n' 'fnext-compile-fail' 'Verify fnext source-domain and arity rejection diagnostics'
+	@printf '%-12s %s\n' 'ffirst-compile-fail' 'Verify ffirst nested-domain and arity rejection diagnostics'
+	@printf '%-12s %s\n' 'fnext-compile-fail' 'Verify fnext source-domain and arity rejection diagnostics'
 	@printf '%-12s %s\n' 'has-ffirst-compile-fail' 'Verify has_ffirst arity and unsupported nested-domain rejection diagnostics'
 	@printf '%-12s %s\n' 'complement-compile-fail' 'Verify complement arity, copy, and predicate-result rejection diagnostics'
 	@printf '%-12s %s\n' 'every-pred-compile-fail' 'Verify EveryPred arity, copy, invocation, result, and throwing predicate rejection diagnostics'
@@ -284,6 +288,9 @@ flatten-compile-fail: cljonic scripts/check-flatten-compile-failures.py
 
 ffirst-compile-fail: cljonic scripts/check-ffirst-compile-failures.py
 	@python3 scripts/check-ffirst-compile-failures.py
+
+fnext-compile-fail: cljonic scripts/check-fnext-compile-failures.py
+	@python3 scripts/check-fnext-compile-failures.py
 
 has-ffirst-compile-fail: cljonic scripts/check-has-ffirst-compile-failures.py
 	@python3 scripts/check-has-ffirst-compile-failures.py
