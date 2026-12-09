@@ -5,6 +5,8 @@
 -- policies, and callback timing/effects match Next exactly.
 -- Adapter/dependent Cycle tail extension is active after separate explicit
 -- implementation approval and verification under REQ-FN-002A4/002A6.
+-- REQ-FN-052: Flatten participates through Rest's exact forwarding to Next.
+-- REQ-FN-002A9: Rest uses the shared capability-admitted Next producer domain.
 
 entity Rest {
     supports_rest_free_function: Boolean
@@ -31,6 +33,8 @@ entity Rest {
     admits_nested_adapters_and_dependent_cycles_with_exact_next_result_type: Boolean
     adapter_tail_creation_matches_next_deferred_callback_free_behavior: Boolean
     dependent_cycle_tail_matches_next_eager_bounded_count_and_compact_rotation: Boolean
+    flatten_tail_matches_next_exact_type_and_elements: Boolean
+    producer_domain_matches_capability_admitted_next: Boolean
 
     invariant RestFreeFunctionSupported {
         this.supports_rest_free_function = true
@@ -118,6 +122,10 @@ entity Rest {
     invariant AdapterAndDependentCycleExactNextType { this.admits_nested_adapters_and_dependent_cycles_with_exact_next_result_type = true }
     invariant AdapterTailsMatchDeferredNext { this.adapter_tail_creation_matches_next_deferred_callback_free_behavior = true }
     invariant DependentCycleTailsMatchEagerCompactNext { this.dependent_cycle_tail_matches_next_eager_bounded_count_and_compact_rotation = true }
+    invariant CapabilityAdmittedNextDomain {
+        this.producer_domain_matches_capability_admitted_next = true
+    }
+    invariant FlattenTailMatchesNext { this.flatten_tail_matches_next_exact_type_and_elements = true }
 }
 
 actor RestOperator { identified_by: Rest }

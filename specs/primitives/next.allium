@@ -15,6 +15,9 @@
 -- generated value and retains the advanced callback state in the tail.
 -- REQ-FN-002A4/002A6: adapter and dependent Cycle tails below are approved
 -- active after separate explicit implementation approval and verification.
+-- REQ-FN-052: Flatten is an owning finite producer tail domain. next(flattened)
+-- removes one observable flattened leaf and returns the same Flatten type.
+-- REQ-FN-002A9: producer tail admission is capability-based through producer_traits.
 
 entity Next {
     supports_next_free_function: Boolean
@@ -24,6 +27,7 @@ entity Next {
     producer_tail_domain_includes_cycle: Boolean
     producer_tail_domain_includes_iterate: Boolean
     producer_tail_domain_includes_repeatedly: Boolean
+    producer_tail_domain_includes_flatten: Boolean
     returns_same_producer_kind_as_source: Boolean
     returns_elements_after_first_of_producer_result: Boolean
     unbounded_producer_tail_remains_unbounded: Boolean
@@ -78,6 +82,8 @@ entity Next {
     constexpr_capable: Boolean
     rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     diagnostic_names_supported_domains: Boolean
+    flatten_tail_preserves_source_and_observation_policy: Boolean
+    producer_tail_admission_is_capability_based: Boolean
 
     invariant NextFreeFunctionSupported {
         this.supports_next_free_function = true
@@ -137,6 +143,18 @@ entity Next {
 
     invariant SupportsProducerTailDomain {
         this.supports_producer_tail_domain = true
+    }
+
+    invariant ProducerTailAdmissionIsCapabilityBased {
+        this.producer_tail_admission_is_capability_based = true
+    }
+
+    invariant ProducerTailDomainIncludesFlatten {
+        this.producer_tail_domain_includes_flatten = true
+    }
+
+    invariant FlattenTailPreservesSourceAndObservationPolicy {
+        this.flatten_tail_preserves_source_and_observation_policy = true
     }
 
     invariant ProducerTailDomainIncludesRange {

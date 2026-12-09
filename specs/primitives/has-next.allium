@@ -1,4 +1,6 @@
 -- allium: 3
+-- REQ-FN-052: HasNext constructs the Flatten tail and checks its first observable leaf.
+-- REQ-FN-002A9: HasNext derives its producer domain from capability-admitted Next tails.
 
 entity HasNext {
     supports_has_next_free_function: Boolean
@@ -19,6 +21,8 @@ entity HasNext {
     constexpr_capable: Boolean
     rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     diagnostic_names_supported_domains: Boolean
+    flatten_tail_preflight_matches_next: Boolean
+    producer_domain_is_capability_based: Boolean
 
     invariant HasNextFreeFunctionSupported {
         this.supports_has_next_free_function = true
@@ -90,6 +94,12 @@ entity HasNext {
 
     invariant DiagnosticNamesSupportedDomains {
         this.diagnostic_names_supported_domains = true
+    }
+    invariant CapabilityBasedProducerDomain {
+        this.producer_domain_is_capability_based = true
+    }
+    invariant FlattenTailPreflightMatchesNext {
+        this.flatten_tail_preflight_matches_next = true
     }
 }
 

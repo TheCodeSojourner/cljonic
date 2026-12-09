@@ -1,5 +1,7 @@
 -- allium: 3
 -- REQ-FN-002A3: has_rest is an exact forwarding alias for has_next.
+-- REQ-FN-052: Flatten follows the exact HasRest-to-HasNext forwarding contract.
+-- REQ-FN-002A9: HasRest forwards the capability-admitted HasNext producer domain.
 
 entity HasRest {
     supports_has_rest_free_function: Boolean
@@ -14,6 +16,8 @@ entity HasRest {
     constexpr_capable: Boolean
     rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     diagnostic_names_supported_domains: Boolean
+    flatten_domain_matches_has_next: Boolean
+    producer_domain_matches_capability_admitted_has_next: Boolean
 
     invariant HasRestFreeFunctionSupported {
         this.supports_has_rest_free_function = true
@@ -61,6 +65,12 @@ entity HasRest {
 
     invariant DiagnosticNamesSupportedDomains {
         this.diagnostic_names_supported_domains = true
+    }
+    invariant CapabilityAdmittedHasNextDomain {
+        this.producer_domain_matches_capability_admitted_has_next = true
+    }
+    invariant FlattenDomainMatchesHasNext {
+        this.flatten_domain_matches_has_next = true
     }
 }
 
