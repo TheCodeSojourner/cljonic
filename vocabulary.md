@@ -953,6 +953,14 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `ffirst(vector<vector<int, 4>, 2>{vector<int, 4>{10, 20}})` is `10`; `ffirst(vector<vector<int, 4>, 2>{})` is the default `int` value; `ffirst(vector<vector<int, 4>, 2>{vector<int, 4>{}})` is the default `int` value.
 
 
+### Fnext
+- **Definition:** The stakeholder-facing free function `fnext(argument)`, defined as `first(next(argument))` with exactly one argument admitted by the `Next` free-function API. The returned tail must be admitted by `First`. Collection tails preserve existing logical tail order, and producer tails follow the existing `Next` and `First` observation policies. Empty tails follow the typed `DefaultElement` behavior of `First`. `Map` and `Set` tails follow existing `LogicalTraversalOrder` semantics. The operation adds no result wrapper or nested materialization, preserves input value-owned state, and is `constexpr` when the nested operations support constant evaluation, and is non-throwing, non-allocating, non-mutating, and uses no RTTI. Wrong arities and arguments unsupported by `Next` or whose returned tail is unsupported by `First` are rejected at compile time with one targeted `RejectionDiagnostic` naming `fnext` and its supported collection and producer domains.
+- **Deprecated Synonyms:** first of next
+- **Related:** First, Next, Rest, SequenceableCollection, Producer, DefaultElement, RejectionDiagnostic, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `fnext(vector<int, 4>{10, 20, 30})` is `20`; `fnext(vector<int, 4>{10})` is the default `int` value; `fnext(repeat(3, 7))` is `7`.
+
+
 ### Find
 - **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
 - **Deprecated Synonyms:** None
