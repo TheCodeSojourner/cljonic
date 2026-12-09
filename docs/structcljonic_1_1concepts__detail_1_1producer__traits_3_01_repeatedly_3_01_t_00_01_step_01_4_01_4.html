@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a70b55e19b672604183f03b4ab23a22e6" id="r_a70b55e19b672604183f03b4ab23a22e6"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a70b55e19b672604183f03b4ab23a22e6">is_cljonic_producer</a> = true</td></tr>
+<tr class="memitem:a85759474f162746ab62aefa03d37ffa1" id="r_a85759474f162746ab62aefa03d37ffa1"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a85759474f162746ab62aefa03d37ffa1">supports_next_tail</a> = true</td></tr>
 <tr class="memitem:abf28ba90a956fbbeb50325a8c68a1a4e" id="r_abf28ba90a956fbbeb50325a8c68a1a4e"><td class="memItemLeft">static constexpr <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74c">producer_kind</a>&#160;</td><td class="memItemRight"><a class="el" href="#abf28ba90a956fbbeb50325a8c68a1a4e">kind</a> = <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca806d8370a72f4ed8a7a60da812dac8b2">producer_kind::repeatedly</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -159,6 +160,32 @@ template&lt;concepts::NothrowCollectionElement T, typename Step&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74c">producer_kind</a> <a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits.html">cljonic::concepts_detail::producer_traits</a>&lt; <a class="el" href="classcljonic_1_1_repeatedly.html">Repeatedly</a>&lt; T, Step &gt; &gt;::kind = <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca806d8370a72f4ed8a7a60da812dac8b2">producer_kind::repeatedly</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00323">323</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a85759474f162746ab62aefa03d37ffa1" name="a85759474f162746ab62aefa03d37ffa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85759474f162746ab62aefa03d37ffa1">&#9670;&#160;</a></span>supports_next_tail</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::NothrowCollectionElement T, typename Step&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits.html">cljonic::concepts_detail::producer_traits</a>&lt; <a class="el" href="classcljonic_1_1_repeatedly.html">Repeatedly</a>&lt; T, Step &gt; &gt;::supports_next_tail = true</td>
         </tr>
       </table>
   </td>

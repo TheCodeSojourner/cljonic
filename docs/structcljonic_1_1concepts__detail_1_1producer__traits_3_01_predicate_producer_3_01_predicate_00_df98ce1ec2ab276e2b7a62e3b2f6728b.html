@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a47b03efbb7c88dd9b6f2c517d6369b00" id="r_a47b03efbb7c88dd9b6f2c517d6369b00"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a47b03efbb7c88dd9b6f2c517d6369b00">is_cljonic_producer</a> = true</td></tr>
+<tr class="memitem:ae8aed52036e27d362e494b3cdb9fd179" id="r_ae8aed52036e27d362e494b3cdb9fd179"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ae8aed52036e27d362e494b3cdb9fd179">supports_next_tail</a> = true</td></tr>
 <tr class="memitem:aec6725893314c72a74f60fb53ce62023" id="r_aec6725893314c72a74f60fb53ce62023"><td class="memItemLeft">static constexpr <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74c">producer_kind</a>&#160;</td><td class="memItemRight"><a class="el" href="#aec6725893314c72a74f60fb53ce62023">kind</a> = DropPrefix ? <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca755893c56b632da513112d3865ee5237">producer_kind::drop_while</a> : <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca520866e4330a3f36c0a459e7300aeea0">producer_kind::take_while</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -158,6 +159,32 @@ template&lt;typename Predicate, typename Source, bool DropPrefix&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74c">producer_kind</a> <a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits.html">cljonic::concepts_detail::producer_traits</a>&lt; <a class="el" href="classcljonic_1_1concepts__detail_1_1_predicate_producer.html">PredicateProducer</a>&lt; Predicate, Source, DropPrefix &gt; &gt;::kind = DropPrefix ? <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca755893c56b632da513112d3865ee5237">producer_kind::drop_while</a> : <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca520866e4330a3f36c0a459e7300aeea0">producer_kind::take_while</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-take-while_8hpp_source.html#l00175">175</a> of file <a class="el" href="cljonic-producer-take-while_8hpp_source.html">cljonic-producer-take-while.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae8aed52036e27d362e494b3cdb9fd179" name="ae8aed52036e27d362e494b3cdb9fd179"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8aed52036e27d362e494b3cdb9fd179">&#9670;&#160;</a></span>supports_next_tail</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Predicate, typename Source, bool DropPrefix&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits.html">cljonic::concepts_detail::producer_traits</a>&lt; <a class="el" href="classcljonic_1_1concepts__detail_1_1_predicate_producer.html">PredicateProducer</a>&lt; Predicate, Source, DropPrefix &gt; &gt;::supports_next_tail = true</td>
         </tr>
       </table>
   </td>
