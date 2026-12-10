@@ -1036,6 +1036,52 @@ requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5" id="r_a94b0ec222dcf78f3fb15a492a04c1ac5"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename R&gt; <br />
 requires (!concepts_detail::GetFallbackAdmissible&lt;C, K, R&gt;)</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a94b0ec222dcf78f3fb15a492a04c1ac5">get</a> (const C &amp;collection, const K &amp;key, const R &amp;fallback) noexcept -&gt; void</td></tr>
+<tr class="memitem:a8094b1a396250a0dc737445c6e73c386" id="r_a8094b1a396250a0dc737445c6e73c386"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</td></tr>
+<tr class="memitem:a8094b1a396250a0dc737445c6e73c386 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a> (const T &amp;) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a4e6696cda7b117b4a79cbd4e9c26c0e8" id="r_a4e6696cda7b117b4a79cbd4e9c26c0e8"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a4e6696cda7b117b4a79cbd4e9c26c0e8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4e6696cda7b117b4a79cbd4e9c26c0e8">greater_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a597cb22f93bd9504411e6cefc9d0a1e4" id="r_a597cb22f93bd9504411e6cefc9d0a1e4"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</td></tr>
+<tr class="memitem:a597cb22f93bd9504411e6cefc9d0a1e4 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a597cb22f93bd9504411e6cefc9d0a1e4">greater_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ab9aae39e20b4f6f28906d69f423d0f21" id="r_ab9aae39e20b4f6f28906d69f423d0f21"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:ab9aae39e20b4f6f28906d69f423d0f21 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab9aae39e20b4f6f28906d69f423d0f21">greater_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third, const Fourth &amp;fourth, const Rest &amp;... rest) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a7f9cb9fd2ddfe930c4fdd7fca55b5032" id="r_a7f9cb9fd2ddfe930c4fdd7fca55b5032"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a7f9cb9fd2ddfe930c4fdd7fca55b5032 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7f9cb9fd2ddfe930c4fdd7fca55b5032">greater_equal</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a89fcab6a061af0c9255260bc74f530c8" id="r_a89fcab6a061af0c9255260bc74f530c8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a89fcab6a061af0c9255260bc74f530c8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a89fcab6a061af0c9255260bc74f530c8">greater_equal</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2d38e21e89825dbc3c7299301861b82c" id="r_a2d38e21e89825dbc3c7299301861b82c"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:a2d38e21e89825dbc3c7299301861b82c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2d38e21e89825dbc3c7299301861b82c">greater_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:a8e38335c0eaf92ec9b9a4f30b93ec93e" id="r_a8e38335c0eaf92ec9b9a4f30b93ec93e"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</td></tr>
+<tr class="memitem:a8e38335c0eaf92ec9b9a4f30b93ec93e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8e38335c0eaf92ec9b9a4f30b93ec93e">greater_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; void</td></tr>
+<tr class="memitem:a456fde42a2ee4783ef2f69b6d00ff9a3" id="r_a456fde42a2ee4783ef2f69b6d00ff9a3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</td></tr>
+<tr class="memitem:a456fde42a2ee4783ef2f69b6d00ff9a3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a> (const T &amp;) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a5d7ecc999e4d6040b26d5ffd1e19a5f7" id="r_a5d7ecc999e4d6040b26d5ffd1e19a5f7"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a5d7ecc999e4d6040b26d5ffd1e19a5f7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5d7ecc999e4d6040b26d5ffd1e19a5f7">greater</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a09180f60dd9493d100e988d51339fc1f" id="r_a09180f60dd9493d100e988d51339fc1f"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</td></tr>
+<tr class="memitem:a09180f60dd9493d100e988d51339fc1f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a09180f60dd9493d100e988d51339fc1f">greater</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a98275977d69b61f701d44146942c5dc8" id="r_a98275977d69b61f701d44146942c5dc8"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a98275977d69b61f701d44146942c5dc8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a98275977d69b61f701d44146942c5dc8">greater</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third, const Fourth &amp;fourth, const Rest &amp;... rest) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ab1da09a8a1cc924a807ef93dc9ef32de" id="r_ab1da09a8a1cc924a807ef93dc9ef32de"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:ab1da09a8a1cc924a807ef93dc9ef32de template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab1da09a8a1cc924a807ef93dc9ef32de">greater</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a0ed4e93aaebcd75a3aafeb182bac26a9" id="r_a0ed4e93aaebcd75a3aafeb182bac26a9"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a0ed4e93aaebcd75a3aafeb182bac26a9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0ed4e93aaebcd75a3aafeb182bac26a9">greater</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac50e46b7f0f75f22f16e54f8d707c560" id="r_ac50e46b7f0f75f22f16e54f8d707c560"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:ac50e46b7f0f75f22f16e54f8d707c560 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac50e46b7f0f75f22f16e54f8d707c560">greater</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:a8977b812dcb97fc3590f7e316679efc1" id="r_a8977b812dcb97fc3590f7e316679efc1"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</td></tr>
+<tr class="memitem:a8977b812dcb97fc3590f7e316679efc1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8977b812dcb97fc3590f7e316679efc1">greater</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; void</td></tr>
 <tr class="memitem:a39b1d7d7439581f2688e3abcb590d691" id="r_a39b1d7d7439581f2688e3abcb590d691"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
 requires ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;</td></tr>
 <tr class="memitem:a39b1d7d7439581f2688e3abcb590d691 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a39b1d7d7439581f2688e3abcb590d691">has_ffirst</a> (const C &amp;collection) noexcept -&gt; bool</td></tr>
@@ -1163,6 +1209,52 @@ requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
 <tr class="memitem:a3e604d86953fbd5b33ef0005334719ed" id="r_a3e604d86953fbd5b33ef0005334719ed"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts::SequenceableCollection&lt;C&gt; &amp;&amp; !concepts::CljonicProducer&lt;C&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;C&gt;)</td></tr>
 <tr class="memitem:a3e604d86953fbd5b33ef0005334719ed template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3e604d86953fbd5b33ef0005334719ed">last</a> (const C &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4795b6324d47ec4f9e79b11eaeb9e962" id="r_a4795b6324d47ec4f9e79b11eaeb9e962"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</td></tr>
+<tr class="memitem:a4795b6324d47ec4f9e79b11eaeb9e962 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a> (const T &amp;) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a45252905958acbcf2580d0f8d904806a" id="r_a45252905958acbcf2580d0f8d904806a"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a45252905958acbcf2580d0f8d904806a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a45252905958acbcf2580d0f8d904806a">less_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a7e413b9cd27c33a9d6f0ab0120ebd61e" id="r_a7e413b9cd27c33a9d6f0ab0120ebd61e"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</td></tr>
+<tr class="memitem:a7e413b9cd27c33a9d6f0ab0120ebd61e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7e413b9cd27c33a9d6f0ab0120ebd61e">less_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ad7cbaf393221ed2f1a93df657663ebc9" id="r_ad7cbaf393221ed2f1a93df657663ebc9"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:ad7cbaf393221ed2f1a93df657663ebc9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad7cbaf393221ed2f1a93df657663ebc9">less_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third, const Fourth &amp;fourth, const Rest &amp;... rest) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a2bffba11e69d3d612c1145d6cb3848a3" id="r_a2bffba11e69d3d612c1145d6cb3848a3"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a2bffba11e69d3d612c1145d6cb3848a3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2bffba11e69d3d612c1145d6cb3848a3">less_equal</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a184680b91e2687210af5c5f99d80d534" id="r_a184680b91e2687210af5c5f99d80d534"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a184680b91e2687210af5c5f99d80d534 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a184680b91e2687210af5c5f99d80d534">less_equal</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a7e3772cc21d2e28d3667fdf9a4319955" id="r_a7e3772cc21d2e28d3667fdf9a4319955"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:a7e3772cc21d2e28d3667fdf9a4319955 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7e3772cc21d2e28d3667fdf9a4319955">less_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa54509f48888e39ddb858f4110e0b688" id="r_aa54509f48888e39ddb858f4110e0b688"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</td></tr>
+<tr class="memitem:aa54509f48888e39ddb858f4110e0b688 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa54509f48888e39ddb858f4110e0b688">less_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; void</td></tr>
+<tr class="memitem:a97cadfb7fb53b5d2d5a1b4794fb84b7a" id="r_a97cadfb7fb53b5d2d5a1b4794fb84b7a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</td></tr>
+<tr class="memitem:a97cadfb7fb53b5d2d5a1b4794fb84b7a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a> (const T &amp;) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a4e4824a02e29192e657b5763db6513eb" id="r_a4e4824a02e29192e657b5763db6513eb"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a4e4824a02e29192e657b5763db6513eb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4e4824a02e29192e657b5763db6513eb">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a14b662544c2fc5213ffa024d1fb07558" id="r_a14b662544c2fc5213ffa024d1fb07558"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</td></tr>
+<tr class="memitem:a14b662544c2fc5213ffa024d1fb07558 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a14b662544c2fc5213ffa024d1fb07558">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; bool</td></tr>
+<tr class="memitem:abcb6598ac0a91ee70c1629b3ea14fa34" id="r_abcb6598ac0a91ee70c1629b3ea14fa34"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:abcb6598ac0a91ee70c1629b3ea14fa34 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abcb6598ac0a91ee70c1629b3ea14fa34">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third, const Fourth &amp;fourth, const Rest &amp;... rest) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a2a3018e1e3d8385cedfe771bfeb55ea5" id="r_a2a3018e1e3d8385cedfe771bfeb55ea5"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a2a3018e1e3d8385cedfe771bfeb55ea5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2a3018e1e3d8385cedfe771bfeb55ea5">less</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a0ca8939a09754b36598c8da50b1a6b8a" id="r_a0ca8939a09754b36598c8da50b1a6b8a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a0ca8939a09754b36598c8da50b1a6b8a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0ca8939a09754b36598c8da50b1a6b8a">less</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a31bf7e95974265b3cf181617b99547a2" id="r_a31bf7e95974265b3cf181617b99547a2"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:a31bf7e95974265b3cf181617b99547a2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a31bf7e95974265b3cf181617b99547a2">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac871a4ec8271e0879837568fe2ca7325" id="r_ac871a4ec8271e0879837568fe2ca7325"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</td></tr>
+<tr class="memitem:ac871a4ec8271e0879837568fe2ca7325 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac871a4ec8271e0879837568fe2ca7325">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; void</td></tr>
 <tr class="memitem:afffebdb7c4aed74fb782f1b796d9c1c4" id="r_afffebdb7c4aed74fb782f1b796d9c1c4"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
 requires concepts_detail::MapCallable&lt;F, Sources...&gt;</td></tr>
 <tr class="memitem:afffebdb7c4aed74fb782f1b796d9c1c4 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#afffebdb7c4aed74fb782f1b796d9c1c4">map</a> (const F &amp;function, const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; <a class="el" href="namespacecljonic_1_1concepts__detail.html#acd03078ebbd961d98d7a20eccc2fec71">concepts_detail::MapResultType</a>&lt; F, Sources... &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a7170435d41687410eef0a49fdcd5be4c">concepts_detail::MapResultCapacity</a>&lt; Sources... &gt; &gt;</td></tr>
@@ -10137,6 +10229,608 @@ template&lt;typename C, typename P, typename... Args&gt; </div>
 
 </div>
 </div>
+<a id="ab1da09a8a1cc924a807ef93dc9ef32de" name="ab1da09a8a1cc924a807ef93dc9ef32de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1da09a8a1cc924a807ef93dc9ef32de">&#9670;&#160;</a></span>greater() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5d7ecc999e4d6040b26d5ffd1e19a5f7" name="a5d7ecc999e4d6040b26d5ffd1e19a5f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d7ecc999e4d6040b26d5ffd1e19a5f7">&#9670;&#160;</a></span>greater() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00041">41</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac50e46b7f0f75f22f16e54f8d707c560" name="ac50e46b7f0f75f22f16e54f8d707c560"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac50e46b7f0f75f22f16e54f8d707c560">&#9670;&#160;</a></span>greater() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00074">74</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a09180f60dd9493d100e988d51339fc1f" name="a09180f60dd9493d100e988d51339fc1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09180f60dd9493d100e988d51339fc1f">&#9670;&#160;</a></span>greater() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00048">48</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8977b812dcb97fc3590f7e316679efc1" name="a8977b812dcb97fc3590f7e316679efc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8977b812dcb97fc3590f7e316679efc1">&#9670;&#160;</a></span>greater() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00082">82</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a98275977d69b61f701d44146942c5dc8" name="a98275977d69b61f701d44146942c5dc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98275977d69b61f701d44146942c5dc8">&#9670;&#160;</a></span>greater() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fourth &amp;</td>          <td class="paramname"><span class="paramname"><em>fourth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00054">54</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a456fde42a2ee4783ef2f69b6d00ff9a3" name="a456fde42a2ee4783ef2f69b6d00ff9a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a456fde42a2ee4783ef2f69b6d00ff9a3">&#9670;&#160;</a></span>greater() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Greater"></a> The <b>greater</b> free function reports whether operands are in strictly decreasing order.</p>
+<p>Unary <code>greater(x)</code> returns true. Binary and variadic calls reuse the <a class="el" href="#Compare" title="Compare">Compare</a> admission and total-order domain and evaluate adjacent operands left to right.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a>(3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a>(3, 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a>(3, 2, 1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a>(1, 2));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 3;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> runtime_result = <a class="code hl_function" href="#a456fde42a2ee4783ef2f69b6d00ff9a3">greater</a>(runtime_value, 2, 1);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a456fde42a2ee4783ef2f69b6d00ff9a3"><div class="ttname"><a href="#a456fde42a2ee4783ef2f69b6d00ff9a3">cljonic::core::greater</a></div><div class="ttdeci">constexpr auto greater(const T &amp;) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-greater_8hpp_source.html#l00035">cljonic-greater.hpp:35</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0ed4e93aaebcd75a3aafeb182bac26a9" name="a0ed4e93aaebcd75a3aafeb182bac26a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ed4e93aaebcd75a3aafeb182bac26a9">&#9670;&#160;</a></span>greater() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater_8hpp_source.html#l00067">67</a> of file <a class="el" href="cljonic-greater_8hpp_source.html">cljonic-greater.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7f9cb9fd2ddfe930c4fdd7fca55b5032" name="a7f9cb9fd2ddfe930c4fdd7fca55b5032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f9cb9fd2ddfe930c4fdd7fca55b5032">&#9670;&#160;</a></span>greater_equal() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00059">59</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4e6696cda7b117b4a79cbd4e9c26c0e8" name="a4e6696cda7b117b4a79cbd4e9c26c0e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e6696cda7b117b4a79cbd4e9c26c0e8">&#9670;&#160;</a></span>greater_equal() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00039">39</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2d38e21e89825dbc3c7299301861b82c" name="a2d38e21e89825dbc3c7299301861b82c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d38e21e89825dbc3c7299301861b82c">&#9670;&#160;</a></span>greater_equal() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00073">73</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a597cb22f93bd9504411e6cefc9d0a1e4" name="a597cb22f93bd9504411e6cefc9d0a1e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a597cb22f93bd9504411e6cefc9d0a1e4">&#9670;&#160;</a></span>greater_equal() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00046">46</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8e38335c0eaf92ec9b9a4f30b93ec93e" name="a8e38335c0eaf92ec9b9a4f30b93ec93e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e38335c0eaf92ec9b9a4f30b93ec93e">&#9670;&#160;</a></span>greater_equal() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00081">81</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab9aae39e20b4f6f28906d69f423d0f21" name="ab9aae39e20b4f6f28906d69f423d0f21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9aae39e20b4f6f28906d69f423d0f21">&#9670;&#160;</a></span>greater_equal() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fourth &amp;</td>          <td class="paramname"><span class="paramname"><em>fourth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8094b1a396250a0dc737445c6e73c386" name="a8094b1a396250a0dc737445c6e73c386"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8094b1a396250a0dc737445c6e73c386">&#9670;&#160;</a></span>greater_equal() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="GreaterEqual"></a> The <b>greater_equal</b> free function reports whether operands are in non-increasing order.</p>
+<p>Unary <code>greater_equal(x)</code> returns true. Binary and variadic calls reuse the <a class="el" href="#Compare" title="Compare">Compare</a> admission and total-order domain and evaluate adjacent operands left to right.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a>(3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a>(3, 3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a>(3, 2, 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a>(1, 2));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 3;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> runtime_result = <a class="code hl_function" href="#a8094b1a396250a0dc737445c6e73c386">greater_equal</a>(runtime_value, runtime_value, 1);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a8094b1a396250a0dc737445c6e73c386"><div class="ttname"><a href="#a8094b1a396250a0dc737445c6e73c386">cljonic::core::greater_equal</a></div><div class="ttdeci">constexpr auto greater_equal(const T &amp;) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-greater-equal_8hpp_source.html#l00033">cljonic-greater-equal.hpp:33</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00033">33</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a89fcab6a061af0c9255260bc74f530c8" name="a89fcab6a061af0c9255260bc74f530c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89fcab6a061af0c9255260bc74f530c8">&#9670;&#160;</a></span>greater_equal() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::greater_equal </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-greater-equal_8hpp_source.html#l00066">66</a> of file <a class="el" href="cljonic-greater-equal_8hpp_source.html">cljonic-greater-equal.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a39b1d7d7439581f2688e3abcb590d691" name="a39b1d7d7439581f2688e3abcb590d691"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39b1d7d7439581f2688e3abcb590d691">&#9670;&#160;</a></span>has_ffirst() <span class="overload">[1/7]</span></h2>
 
@@ -13071,6 +13765,608 @@ template&lt;concepts::CljonicProducer P&gt; </div>
 <p>Returns the last observable producer element, or its default value when empty. </p>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-last_8hpp_source.html#l00085">85</a> of file <a class="el" href="cljonic-last_8hpp_source.html">cljonic-last.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2a3018e1e3d8385cedfe771bfeb55ea5" name="a2a3018e1e3d8385cedfe771bfeb55ea5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a3018e1e3d8385cedfe771bfeb55ea5">&#9670;&#160;</a></span>less() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00059">59</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4e4824a02e29192e657b5763db6513eb" name="a4e4824a02e29192e657b5763db6513eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e4824a02e29192e657b5763db6513eb">&#9670;&#160;</a></span>less() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00039">39</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a31bf7e95974265b3cf181617b99547a2" name="a31bf7e95974265b3cf181617b99547a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31bf7e95974265b3cf181617b99547a2">&#9670;&#160;</a></span>less() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00072">72</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a14b662544c2fc5213ffa024d1fb07558" name="a14b662544c2fc5213ffa024d1fb07558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14b662544c2fc5213ffa024d1fb07558">&#9670;&#160;</a></span>less() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00046">46</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac871a4ec8271e0879837568fe2ca7325" name="ac871a4ec8271e0879837568fe2ca7325"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac871a4ec8271e0879837568fe2ca7325">&#9670;&#160;</a></span>less() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00080">80</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abcb6598ac0a91ee70c1629b3ea14fa34" name="abcb6598ac0a91ee70c1629b3ea14fa34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcb6598ac0a91ee70c1629b3ea14fa34">&#9670;&#160;</a></span>less() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fourth &amp;</td>          <td class="paramname"><span class="paramname"><em>fourth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a97cadfb7fb53b5d2d5a1b4794fb84b7a" name="a97cadfb7fb53b5d2d5a1b4794fb84b7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">&#9670;&#160;</a></span>less() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Less"></a> The <b>less</b> free function reports whether operands are in strictly increasing order.</p>
+<p>Unary <code>less(x)</code> returns true. Binary and variadic calls reuse the <a class="el" href="#Compare" title="Compare">Compare</a> admission and total-order domain and evaluate adjacent operands left to right.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a>(1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a>(1, 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a>(1, 2, 3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a>(3, 2));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 1;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> runtime_result = <a class="code hl_function" href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">less</a>(runtime_value, 2, 3);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a97cadfb7fb53b5d2d5a1b4794fb84b7a"><div class="ttname"><a href="#a97cadfb7fb53b5d2d5a1b4794fb84b7a">cljonic::core::less</a></div><div class="ttdeci">constexpr auto less(const T &amp;) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-less_8hpp_source.html#l00033">cljonic-less.hpp:33</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00033">33</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0ca8939a09754b36598c8da50b1a6b8a" name="a0ca8939a09754b36598c8da50b1a6b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ca8939a09754b36598c8da50b1a6b8a">&#9670;&#160;</a></span>less() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less_8hpp_source.html#l00065">65</a> of file <a class="el" href="cljonic-less_8hpp_source.html">cljonic-less.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2bffba11e69d3d612c1145d6cb3848a3" name="a2bffba11e69d3d612c1145d6cb3848a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bffba11e69d3d612c1145d6cb3848a3">&#9670;&#160;</a></span>less_equal() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00059">59</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a45252905958acbcf2580d0f8d904806a" name="a45252905958acbcf2580d0f8d904806a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45252905958acbcf2580d0f8d904806a">&#9670;&#160;</a></span>less_equal() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00039">39</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7e3772cc21d2e28d3667fdf9a4319955" name="a7e3772cc21d2e28d3667fdf9a4319955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e3772cc21d2e28d3667fdf9a4319955">&#9670;&#160;</a></span>less_equal() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00073">73</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7e413b9cd27c33a9d6f0ab0120ebd61e" name="a7e413b9cd27c33a9d6f0ab0120ebd61e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e413b9cd27c33a9d6f0ab0120ebd61e">&#9670;&#160;</a></span>less_equal() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; &amp;&amp; <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00046">46</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa54509f48888e39ddb858f4110e0b688" name="aa54509f48888e39ddb858f4110e0b688"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa54509f48888e39ddb858f4110e0b688">&#9670;&#160;</a></span>less_equal() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00081">81</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad7cbaf393221ed2f1a93df657663ebc9" name="ad7cbaf393221ed2f1a93df657663ebc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7cbaf393221ed2f1a93df657663ebc9">&#9670;&#160;</a></span>less_equal() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fourth &amp;</td>          <td class="paramname"><span class="paramname"><em>fourth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4795b6324d47ec4f9e79b11eaeb9e962" name="a4795b6324d47ec4f9e79b11eaeb9e962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4795b6324d47ec4f9e79b11eaeb9e962">&#9670;&#160;</a></span>less_equal() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires <a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;T, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="LessEqual"></a> The <b>less_equal</b> free function reports whether operands are in non-decreasing order.</p>
+<p>Unary <code>less_equal(x)</code> returns true. Binary and variadic calls reuse the <a class="el" href="#Compare" title="Compare">Compare</a> admission and total-order domain and evaluate adjacent operands left to right.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a>(1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a>(1, 1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a>(1, 1, 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a>(3, 2));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 1;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> runtime_result = <a class="code hl_function" href="#a4795b6324d47ec4f9e79b11eaeb9e962">less_equal</a>(runtime_value, runtime_value, 2);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a4795b6324d47ec4f9e79b11eaeb9e962"><div class="ttname"><a href="#a4795b6324d47ec4f9e79b11eaeb9e962">cljonic::core::less_equal</a></div><div class="ttdeci">constexpr auto less_equal(const T &amp;) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-less-equal_8hpp_source.html#l00033">cljonic-less-equal.hpp:33</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00033">33</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a184680b91e2687210af5c5f99d80d534" name="a184680b91e2687210af5c5f99d80d534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a184680b91e2687210af5c5f99d80d534">&#9670;&#160;</a></span>less_equal() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::less_equal </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-less-equal_8hpp_source.html#l00066">66</a> of file <a class="el" href="cljonic-less-equal_8hpp_source.html">cljonic-less-equal.hpp</a>.</p>
 
 </div>
 </div>
