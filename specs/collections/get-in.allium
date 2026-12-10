@@ -1,0 +1,48 @@
+-- allium: 3
+-- REQ-FN-029I: get_in performs nested lookup through exact Map, Vector, Set, and String shapes.
+
+entity GetIn {
+    supports_get_in_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    path_is_vector: Boolean
+    empty_path_returns_root: Boolean
+    admits_map: Boolean
+    admits_vector: Boolean
+    admits_set: Boolean
+    admits_string: Boolean
+    requires_safe_path_elements: Boolean
+    requires_safe_fallback_conversion: Boolean
+    missing_lookup_returns_not_found: Boolean
+    invalid_index_returns_not_found: Boolean
+    rejects_unsupported_calls_with_targeted_diagnostic: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    single_threaded_execution_model: Boolean
+    referential_transparency: Boolean
+
+    invariant GetInFreeFunctionSupported { this.supports_get_in_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsThree { this.maximum_arity = 3 }
+    invariant PathIsVector { this.path_is_vector = true }
+    invariant EmptyPathReturnsRoot { this.empty_path_returns_root = true }
+    invariant AdmitsMap { this.admits_map = true }
+    invariant AdmitsVector { this.admits_vector = true }
+    invariant AdmitsSet { this.admits_set = true }
+    invariant AdmitsString { this.admits_string = true }
+    invariant RequiresSafePathElements { this.requires_safe_path_elements = true }
+    invariant RequiresSafeFallbackConversion { this.requires_safe_fallback_conversion = true }
+    invariant MissingLookupReturnsNotFound { this.missing_lookup_returns_not_found = true }
+    invariant InvalidIndexReturnsNotFound { this.invalid_index_returns_not_found = true }
+    invariant RejectsUnsupportedCallsWithTargetedDiagnostic { this.rejects_unsupported_calls_with_targeted_diagnostic = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant SingleThreadedExecutionModel { this.single_threaded_execution_model = true }
+    invariant ReferentialTransparency { this.referential_transparency = true }
+}
+
+actor GetInOperator { identified_by: GetIn }
