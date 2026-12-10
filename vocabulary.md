@@ -230,6 +230,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `compare(false, true)` is negative and `compare(true, false)` is positive; direct and sequential `char` values compare by unsigned plain-character byte codes; `compare(vector(1, 2), range(1, 4))` compares the first differing logical element; `compare(prefix, longer_vector)` is negative after equal corresponding elements.
 
+### BooleanOrdering
+- **Definition:** The family of boolean ordering predicates `cljonic::core::greater`, `cljonic::core::greater_equal`, `cljonic::core::less`, and `cljonic::core::less_equal`. Each accepts Clojure-style unary, binary, and variadic arities and returns `bool`: unary always returns true, binary evaluates the direct relation, and variadic evaluates adjacent operands left to right and short-circuits at the first false relation. Each predicate uses the admitted scalar, sequential, producer, String, and Variant ordering domain of `Compare` and never materializes producers.
+- **Deprecated Synonyms:** relational predicates, Clojure ordering predicates
+- **Related:** FreeFunction, Compare, TotalOrder, TotallyOrdered, SafeImplicitConversion, SequentialEquality, Variant
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `greater(3, 2, 1)` is true, `greater_equal(2, 2, 1)` is true, `less(1, 2, 3)` is true, and `less_equal(1, 1, 2)` is true.
+
 ### BoundedStorage
 - **Definition:** Storage with a finite, statically knowable bound that does not require dynamic allocation for supported operations.
 - **Deprecated Synonyms:** bounded storage, fixed storage
