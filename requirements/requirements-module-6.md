@@ -496,7 +496,22 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible every_pred combines predicates into one function that tests all supplied arguments against every predicate, left to right, and short-circuits after the first false predicate
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-025E(x).
+  ∀ `fnil(f, x₁, …, xₙ)` with `n ≥ 1`: public higher-order function captures or represents a copy of `f` and copies each replacement `x₁, …, xₙ` ∧ rejects throwing-copy functions or replacements at compile time
+  ∧ ∀ `fnil(f)` ∨ replacement count exceeding the fixed parameter count of `f`: rejected at compile time
+  ∧ ∀ returned callable: has the same fixed parameter count as `f`, or the same variadic callable capacity as `f`; for fixed callables, call argument count must exactly match `f`; for variadic callables, concrete variadic argument packs may be checked and invoked
+  ∧ ∀ argument supplied to a patchable position `i ∈ 1…n`: replace it only when it is exactly equal to the position's C++ default value `T{}` under cljonic's `NothrowStableEqualityComparable` rules ∧ pass any non-default argument unchanged
+  ∧ ∀ argument at an unpatched fixed position ∨ extra variadic argument: pass it unchanged
+  ∧ ∀ replacement for a patchable parameter type `T`: admit only an exact `T` value or a value-preserving implicit conversion to `T` under cljonic's existing safe-conversion policy ∧ reject narrowing, unsafe, and incompatible conversions at compile time
+  ∧ ∀ callable parameter type inspectable from a fixed or concrete generic invocation: perform parameter-count, replacement-conversion, and invocability checks at compile time ∧ admit a generic callable only when each concrete common invocation can be checked as nothrow and compatible
+  ∧ ∀ concrete invocation: replace default arguments by copy before invoking `f` ∧ forward non-default arguments and unpatched arguments unchanged ∧ return the exact result of `f`
+  ∧ ∀ `fnil(f, …)`: is constexpr when `f`, replacements, equality, conversion, and invocation support constant evaluation ∧ returned invocation is noexcept when `f` and concrete invocation are nothrow ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior
+  ∧ ∀ (`throwing-copy f` ∨ `throwing-copy replacement` ∨ throwing or incompatible callable invocation ∨ types outside the stable-equality patch domain ∨ incompatible replacement/argument/return forwarding): rejected at compile time with a targeted diagnostic naming `fnil`
+  ∧ ∀ `fnil`: ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  rationale: Clojure-compatible fnil patches default/nil argument positions while cljonic uses the typed `T{}` DefaultElement and stable, nothrow equality as the C++ absence representation
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-09, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025D`.
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
