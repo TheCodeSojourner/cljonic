@@ -4,8 +4,8 @@
 namespace cljonic::no_heap::probes {
 
 [[nodiscard]] auto complement_probe() noexcept -> bool {
-    constexpr auto is_positive = [](int value) noexcept { return value > 0; };
-    constexpr auto is_not_positive = cljonic::core::complement(is_positive);
+    constexpr auto positive_value = [](int value) noexcept { return value > 0; };
+    constexpr auto is_not_positive = cljonic::core::complement(positive_value);
 
     const auto runtime_zero = 0;
     const auto runtime_positive = 3;

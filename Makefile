@@ -30,6 +30,12 @@ COMPILE_FAIL_TARGETS = \
 	implicit-conversion-compile-fail \
 	range-compile-fail \
 	variant-compile-fail \
+	numeric-predicates-compile-fail \
+	is-zero-compile-fail \
+	is-positive-compile-fail \
+	is-negative-compile-fail \
+	is-even-compile-fail \
+	is-odd-compile-fail \
 	identity-compile-fail \
 	find-compile-fail \
 	get-in-compile-fail \
@@ -73,7 +79,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .DEFAULT_GOAL := help
 
 .PHONY: compile-fail compile-fail-registry
-.PHONY: identity-compile-fail find-compile-fail get-in-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail
+.PHONY: identity-compile-fail find-compile-fail get-in-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail numeric-predicates-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
 .PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
@@ -287,6 +293,24 @@ character-is-valid-compile-fail: cljonic scripts/check-character-is-valid-compil
 
 identity-compile-fail: cljonic scripts/check-identity-compile-failures.py
 	@python3 scripts/check-identity-compile-failures.py
+
+numeric-predicates-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py
+
+is-zero-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py is_zero
+
+is-positive-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py is_positive
+
+is-negative-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py is_negative
+
+is-even-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py is_even
+
+is-odd-compile-fail: cljonic scripts/check-numeric-predicates-compile-failures.py
+	@python3 scripts/check-numeric-predicates-compile-failures.py is_odd
 
 find-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive find

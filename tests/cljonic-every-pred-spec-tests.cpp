@@ -29,9 +29,9 @@ TEST_CASE("EveryPred callable adapter operations", "[every-pred]") {
     TRACE_ID("invariant.EveryPred.EveryPredRejectsNonBoolPredicateResults");
     TRACE_ID("invariant.EveryPred.EveryPredRejectsThrowingPredicateInvocations");
 
-    constexpr auto is_positive = [](int value) noexcept { return value > 0; };
-    constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
-    constexpr auto positive_even = every_pred(is_positive, is_even);
+    constexpr auto positive_value = [](int value) noexcept { return value > 0; };
+    constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
+    constexpr auto positive_even = every_pred(positive_value, even_value);
 
     STATIC_REQUIRE(positive_even(4));
     STATIC_REQUIRE(!positive_even(3));

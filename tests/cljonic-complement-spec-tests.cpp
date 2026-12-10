@@ -24,8 +24,8 @@ TEST_CASE("Complement callable adapter operations", "[complement]") {
     TRACE_ID("invariant.Complement.ComplementRejectsThrowingCopyPredicates");
     TRACE_ID("invariant.Complement.ComplementRejectsIncompatibleInvocations");
 
-    constexpr auto is_positive = [](int value) noexcept { return value > 0; };
-    constexpr auto is_not_positive = complement(is_positive);
+    constexpr auto positive_value = [](int value) noexcept { return value > 0; };
+    constexpr auto is_not_positive = complement(positive_value);
     STATIC_REQUIRE(is_not_positive(0));
     STATIC_REQUIRE(!is_not_positive(3));
     STATIC_REQUIRE(noexcept(is_not_positive(0)));
