@@ -1261,6 +1261,48 @@ requires concepts_detail::MapCallable&lt;F, Sources...&gt;</td></tr>
 <tr class="memitem:a4d9dc52b6a85b699bc86782bd9cb7553" id="r_a4d9dc52b6a85b699bc86782bd9cb7553"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
 requires (!concepts_detail::MapCallable&lt;F, Sources...&gt;)</td></tr>
 <tr class="memitem:a4d9dc52b6a85b699bc86782bd9cb7553 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4d9dc52b6a85b699bc86782bd9cb7553">map</a> (const F &amp;function, const Sources &amp;... sources) noexcept -&gt; void</td></tr>
+<tr class="memitem:aefbd20bea2a53693a3c9dc946ee8dbb8" id="r_aefbd20bea2a53693a3c9dc946ee8dbb8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:aefbd20bea2a53693a3c9dc946ee8dbb8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a> (const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</td></tr>
+<tr class="memitem:a33bc7afd819ef64d6e1bb99edb4b3453" id="r_a33bc7afd819ef64d6e1bb99edb4b3453"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:a33bc7afd819ef64d6e1bb99edb4b3453 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a33bc7afd819ef64d6e1bb99edb4b3453">max</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; Lhs, Rhs &gt;</td></tr>
+<tr class="memitem:a1fdd85913e49fea31bc1975b99b34870" id="r_a1fdd85913e49fea31bc1975b99b34870"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;</td></tr>
+<tr class="memitem:a1fdd85913e49fea31bc1975b99b34870 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1fdd85913e49fea31bc1975b99b34870">max</a> (const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; First, Second, Third, Rest... &gt;</td></tr>
+<tr class="memitem:a2229b0806202d2255efcee233bbaa991" id="r_a2229b0806202d2255efcee233bbaa991"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a2229b0806202d2255efcee233bbaa991 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2229b0806202d2255efcee233bbaa991">max</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a0ddfcd24b4c7066bdb7212cc34a1b895" id="r_a0ddfcd24b4c7066bdb7212cc34a1b895"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SupportedIntegralScalar&lt;T&gt;)</td></tr>
+<tr class="memitem:a0ddfcd24b4c7066bdb7212cc34a1b895 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0ddfcd24b4c7066bdb7212cc34a1b895">max</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:af8fc4624c8c1af5637bbdc489d7a4341" id="r_af8fc4624c8c1af5637bbdc489d7a4341"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:af8fc4624c8c1af5637bbdc489d7a4341 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af8fc4624c8c1af5637bbdc489d7a4341">max</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:a862e41500a6a8846ef8057c6a4657925" id="r_a862e41500a6a8846ef8057c6a4657925"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;)</td></tr>
+<tr class="memitem:a862e41500a6a8846ef8057c6a4657925 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a862e41500a6a8846ef8057c6a4657925">max</a> (const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa91269ec554bb400a071040b45a43690" id="r_aa91269ec554bb400a071040b45a43690"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:aa91269ec554bb400a071040b45a43690 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa91269ec554bb400a071040b45a43690">min</a> (const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</td></tr>
+<tr class="memitem:acaa1b840477f0df0e62460a31f5eea13" id="r_acaa1b840477f0df0e62460a31f5eea13"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:acaa1b840477f0df0e62460a31f5eea13 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acaa1b840477f0df0e62460a31f5eea13">min</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; Lhs, Rhs &gt;</td></tr>
+<tr class="memitem:abceb841bc79a8758fe7dcd52c3541297" id="r_abceb841bc79a8758fe7dcd52c3541297"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;</td></tr>
+<tr class="memitem:abceb841bc79a8758fe7dcd52c3541297 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abceb841bc79a8758fe7dcd52c3541297">min</a> (const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; First, Second, Third, Rest... &gt;</td></tr>
+<tr class="memitem:aa6560cdb038632a0e7b05482025a07bd" id="r_aa6560cdb038632a0e7b05482025a07bd"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:aa6560cdb038632a0e7b05482025a07bd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa6560cdb038632a0e7b05482025a07bd">min</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a09ac3d9dbd83c31f64b0c66fb5126bf9" id="r_a09ac3d9dbd83c31f64b0c66fb5126bf9"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SupportedIntegralScalar&lt;T&gt;)</td></tr>
+<tr class="memitem:a09ac3d9dbd83c31f64b0c66fb5126bf9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a09ac3d9dbd83c31f64b0c66fb5126bf9">min</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:af740640f9539629d1a834cc81e6b980b" id="r_af740640f9539629d1a834cc81e6b980b"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:af740640f9539629d1a834cc81e6b980b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af740640f9539629d1a834cc81e6b980b">min</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:af4c834c30d4e7d8df358c97c041e61c0" id="r_af4c834c30d4e7d8df358c97c041e61c0"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;)</td></tr>
+<tr class="memitem:af4c834c30d4e7d8df358c97c041e61c0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af4c834c30d4e7d8df358c97c041e61c0">min</a> (const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; void</td></tr>
 <tr class="memitem:a20b0b81c9b3ef50e83d0aa271dab097a" id="r_a20b0b81c9b3ef50e83d0aa271dab097a"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableCollection C&gt; </td></tr>
 <tr class="memitem:a20b0b81c9b3ef50e83d0aa271dab097a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a20b0b81c9b3ef50e83d0aa271dab097a">next</a> (const C &amp;collection) noexcept -&gt; <a class="el" href="structcljonic_1_1concepts__detail_1_1_next_result.html">concepts_detail::NextResult</a>&lt; C &gt;<a class="el" href="structcljonic_1_1core_1_1alternative__impl.html">::type</a></td></tr>
 <tr class="memitem:ae33c58ae6e7d79ae2aaaeacd29f87312" id="r_ae33c58ae6e7d79ae2aaaeacd29f87312"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableProducer P&gt; </td></tr>
@@ -14623,6 +14665,532 @@ requires (sizeof...(Args) != 2U)</div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-collection-map-entry_8hpp_source.html#l00186">186</a> of file <a class="el" href="cljonic-collection-map-entry_8hpp_source.html">cljonic-collection-map-entry.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2229b0806202d2255efcee233bbaa991" name="a2229b0806202d2255efcee233bbaa991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2229b0806202d2255efcee233bbaa991">&#9670;&#160;</a></span>max() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00072">72</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1fdd85913e49fea31bc1975b99b34870" name="a1fdd85913e49fea31bc1975b99b34870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fdd85913e49fea31bc1975b99b34870">&#9670;&#160;</a></span>max() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; First, Second, Third, Rest... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a862e41500a6a8846ef8057c6a4657925" name="a862e41500a6a8846ef8057c6a4657925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a862e41500a6a8846ef8057c6a4657925">&#9670;&#160;</a></span>max() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a33bc7afd819ef64d6e1bb99edb4b3453" name="a33bc7afd819ef64d6e1bb99edb4b3453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33bc7afd819ef64d6e1bb99edb4b3453">&#9670;&#160;</a></span>max() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; Lhs, Rhs &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00042">42</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af8fc4624c8c1af5637bbdc489d7a4341" name="af8fc4624c8c1af5637bbdc489d7a4341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8fc4624c8c1af5637bbdc489d7a4341">&#9670;&#160;</a></span>max() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aefbd20bea2a53693a3c9dc946ee8dbb8" name="aefbd20bea2a53693a3c9dc946ee8dbb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefbd20bea2a53693a3c9dc946ee8dbb8">&#9670;&#160;</a></span>max() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; std::remove_cvref_t&lt; T &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Max"></a> The <b>max</b> free function selects the greatest admitted integral scalar operand.</p>
+<p>Unary <code>max(x)</code> returns <code>x</code> unchanged. Binary and variadic calls use one lossless common integral type selected from the complete operand type list. Tied values return the earliest operand converted to that common type.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a>(7) == 7);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a>(7, 3) == 7);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a>(5, 1, 4) == 5);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a>(1, 1L, 2) == 2L);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a>(runtime_value, 5, 3);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result == 5 ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aefbd20bea2a53693a3c9dc946ee8dbb8"><div class="ttname"><a href="#aefbd20bea2a53693a3c9dc946ee8dbb8">cljonic::core::max</a></div><div class="ttdeci">constexpr auto max(const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-max_8hpp_source.html#l00036">cljonic-max.hpp:36</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00036">36</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0ddfcd24b4c7066bdb7212cc34a1b895" name="a0ddfcd24b4c7066bdb7212cc34a1b895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ddfcd24b4c7066bdb7212cc34a1b895">&#9670;&#160;</a></span>max() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SupportedIntegralScalar&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::max </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-max_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-max_8hpp_source.html">cljonic-max.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa6560cdb038632a0e7b05482025a07bd" name="aa6560cdb038632a0e7b05482025a07bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6560cdb038632a0e7b05482025a07bd">&#9670;&#160;</a></span>min() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00072">72</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abceb841bc79a8758fe7dcd52c3541297" name="abceb841bc79a8758fe7dcd52c3541297"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abceb841bc79a8758fe7dcd52c3541297">&#9670;&#160;</a></span>min() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; First, Second, Third, Rest... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af4c834c30d4e7d8df358c97c041e61c0" name="af4c834c30d4e7d8df358c97c041e61c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c834c30d4e7d8df358c97c041e61c0">&#9670;&#160;</a></span>min() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acaa1b840477f0df0e62460a31f5eea13" name="acaa1b840477f0df0e62460a31f5eea13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaa1b840477f0df0e62460a31f5eea13">&#9670;&#160;</a></span>min() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1arithmetic__detail.html#ae14ec05e4301dd069db1c71441b1de5c">arithmetic_detail::arithmetic_pack_result_t</a>&lt; Lhs, Rhs &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00042">42</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af740640f9539629d1a834cc81e6b980b" name="af740640f9539629d1a834cc81e6b980b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af740640f9539629d1a834cc81e6b980b">&#9670;&#160;</a></span>min() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Lhs, typename Rhs&gt; <br />
+requires (!arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa91269ec554bb400a071040b45a43690" name="aa91269ec554bb400a071040b45a43690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa91269ec554bb400a071040b45a43690">&#9670;&#160;</a></span>min() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; std::remove_cvref_t&lt; T &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Min"></a> The <b>min</b> free function selects the least admitted integral scalar operand.</p>
+<p>Unary <code>min(x)</code> returns <code>x</code> unchanged. Binary and variadic calls use one lossless common integral type selected from the complete operand type list. Tied values return the earliest operand converted to that common type.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aa91269ec554bb400a071040b45a43690">min</a>(7) == 7);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aa91269ec554bb400a071040b45a43690">min</a>(7, 3) == 3);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aa91269ec554bb400a071040b45a43690">min</a>(5, 1, 4) == 1);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aa91269ec554bb400a071040b45a43690">min</a>(1, 1L, 2) == 1L);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#aa91269ec554bb400a071040b45a43690">min</a>(runtime_value, 5, 3);</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result == 2 ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aa91269ec554bb400a071040b45a43690"><div class="ttname"><a href="#aa91269ec554bb400a071040b45a43690">cljonic::core::min</a></div><div class="ttdeci">constexpr auto min(const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-min_8hpp_source.html#l00036">cljonic-min.hpp:36</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00036">36</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a09ac3d9dbd83c31f64b0c66fb5126bf9" name="a09ac3d9dbd83c31f64b0c66fb5126bf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09ac3d9dbd83c31f64b0c66fb5126bf9">&#9670;&#160;</a></span>min() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SupportedIntegralScalar&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
 
 </div>
 </div>
