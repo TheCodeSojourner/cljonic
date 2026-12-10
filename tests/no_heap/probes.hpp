@@ -53,6 +53,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto has_next_probe() noexcept -> bool;
 [[nodiscard]] auto has_rest_probe() noexcept -> bool;
 [[nodiscard]] auto get_probe() noexcept -> bool;
+[[nodiscard]] auto get_in_probe() noexcept -> bool;
 [[nodiscard]] auto into_probe() noexcept -> bool;
 [[nodiscard]] auto identity_probe() noexcept -> bool;
 [[nodiscard]] auto constantly_probe() noexcept -> bool;
