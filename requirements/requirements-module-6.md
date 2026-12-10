@@ -441,12 +441,52 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible is_odd identifies integral parity without admitting implicit conversion or floating-point parity semantics
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-NUM-015S(x).
+  ∀ `greater(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities ∧ returns exactly `bool`
+  ∧ ∀ unary `greater(x)`: returns true
+  ∧ ∀ binary `greater(x₁, x₂)`: returns true exactly when `x₁` is greater than `x₂`
+  ∧ ∀ variadic `greater(x₁, …, xₙ)`: returns true exactly when every adjacent pair is strictly decreasing in the admitted order, evaluated left to right and short-circuited at the first false pair
+  ∧ ∀ operand pair: uses the admitted scalar, collection, producer, String, and Variant ordering domain and cross-type conversion policy established by `REQ-NUM-015M` ∧ unsupported combinations are rejected at compile time
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ never materializes a producer ∧ provides no runtime preflight
+  rationale: Clojure-compatible greater provides a boolean strict-decreasing predicate while cljonic reuses its established total-order domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015T(x).
+  ∀ `greater_equal(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities ∧ returns exactly `bool`
+  ∧ ∀ unary `greater_equal(x)`: returns true
+  ∧ ∀ binary `greater_equal(x₁, x₂)`: returns true exactly when `x₁` is greater than or equal to `x₂`
+  ∧ ∀ variadic `greater_equal(x₁, …, xₙ)`: returns true exactly when every adjacent pair is decreasing or equal in the admitted order, evaluated left to right and short-circuited at the first false pair
+  ∧ ∀ operand pair: uses the admitted scalar, collection, producer, String, and Variant ordering domain and cross-type conversion policy established by `REQ-NUM-015M` ∧ unsupported combinations are rejected at compile time
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ never materializes a producer ∧ provides no runtime preflight
+  rationale: Clojure-compatible greater_equal provides a boolean non-increasing predicate while cljonic reuses its established total-order domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015U(x).
+  ∀ `less(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities ∧ returns exactly `bool`
+  ∧ ∀ unary `less(x)`: returns true
+  ∧ ∀ binary `less(x₁, x₂)`: returns true exactly when `x₁` is less than `x₂`
+  ∧ ∀ variadic `less(x₁, …, xₙ)`: returns true exactly when every adjacent pair is strictly increasing in the admitted order, evaluated left to right and short-circuited at the first false pair
+  ∧ ∀ operand pair: uses the admitted scalar, collection, producer, String, and Variant ordering domain and cross-type conversion policy established by `REQ-NUM-015M` ∧ unsupported combinations are rejected at compile time
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ never materializes a producer ∧ provides no runtime preflight
+  rationale: Clojure-compatible less provides a boolean strict-increasing predicate while cljonic reuses its established total-order domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015V(x).
+  ∀ `less_equal(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities ∧ returns exactly `bool`
+  ∧ ∀ unary `less_equal(x)`: returns true
+  ∧ ∀ binary `less_equal(x₁, x₂)`: returns true exactly when `x₁` is less than or equal to `x₂`
+  ∧ ∀ variadic `less_equal(x₁, …, xₙ)`: returns true exactly when every adjacent pair is increasing or equal in the admitted order, evaluated left to right and short-circuited at the first false pair
+  ∧ ∀ operand pair: uses the admitted scalar, collection, producer, String, and Variant ordering domain and cross-type conversion policy established by `REQ-NUM-015M` ∧ unsupported combinations are rejected at compile time
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ never materializes a producer ∧ provides no runtime preflight
+  rationale: Clojure-compatible less_equal provides a boolean non-decreasing predicate while cljonic reuses its established total-order domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-NUM-016(x).
   ∃ permitted_path: wrapping and saturating arithmetic provided ∧ ∀ such_operation: separately named ∧ ¬∃ implicit behavior of the default arithmetic operations
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-NUM-017(x).
-  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, plus scalar selection corresponding to `min`, `max`, `min_key`, and `max_key`; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero` under REQ-NUM-015N, `is_positive` under REQ-NUM-015O, `is_negative` under REQ-NUM-015P, `is_even` under REQ-NUM-015Q, and `is_odd` under REQ-NUM-015R; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
+  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, boolean ordering corresponding to `greater`, `greater_equal`, `less`, and `less_equal` under REQ-NUM-015S–015V, plus scalar selection corresponding to `min`, `max`, `min_key`, and `max_key`; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero` under REQ-NUM-015N, `is_positive` under REQ-NUM-015O, `is_negative` under REQ-NUM-015P, `is_even` under REQ-NUM-015Q, and `is_odd` under REQ-NUM-015R; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
   ∧ ∀ such_operation: obeys the applicable compile-time capability, representability, overflow, division-by-zero, shift-count, floating-point, and preflight requirements
   ∧ ∀ raw floating-point value: remains excluded from operations that require the stable equality, identity, or total-order capabilities defined by this document
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
@@ -550,5 +590,5 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
 
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015R`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
+- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, boolean ordering functions (`greater`, `greater_equal`, `less`, `less_equal`), and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015V`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
