@@ -1,5 +1,36 @@
 ## Current Session State
 
+- last_session_id: 9fb3ae85-1261-47b8-9f47-984b3254a1dc
+- current_timestamp: 2026-12-10T13:22:17-07:00
+- session_complete: true
+- recover: Completed the `greater`, `greater_equal`, `less`, and `less_equal` free-function APIs across requirements, vocabulary, architecture, Allium specs, implementation, tests, compile-failure diagnostics, no-heap probes, public header, traceability, and Doxygen examples. All four APIs use unary, binary, and variadic boolean ordering behavior derived from `compare`. Corrected the four Doxygen examples to use ordinary runtime variables and removed `volatile`.
+- task: Complete and verify the four remaining boolean ordering free-function APIs and correct their Doxygen examples.
+- questions:
+  - None unresolved for the four API requirements or implementation.
+- decisions:
+  - Reuse the admitted `compare` ordering domain for scalar, collection, producer, String, and Variant operands.
+  - Return exactly `bool` for unary, binary, and variadic arities; unary returns true and variadic calls evaluate adjacent pairs left to right with short-circuiting.
+  - Keep the APIs constexpr-capable, noexcept, non-mutating, non-allocating, and without runtime preflights or producer materialization.
+  - Keep Doxygen examples free of `volatile`; ordinary runtime variables are sufficient for runnable runtime assertions.
+- next:
+  1. Human reviews the complete four-API propagation and generated public header.
+  2. Human decides when to commit the product changes and this mementum-only commit.
+  3. HTML documentation remains human-deferred.
+- validation:
+  - Requirements structure: PASS, 408 clauses and 408 unique designators.
+  - Vocabulary and architecture: PASS.
+  - Allium check and analyse for the four dedicated specs: PASS.
+  - Modular and single-header test suites: PASS, 498/498 CTest cases.
+  - `compare-compile-fail`: PASS, including the boolean ordering rejection cases.
+  - No-heap modular and single-header gates: PASS.
+  - Doxygen examples: PASS, 129 examples compiled and executed.
+  - Strict traceability: PASS after snapshot refresh.
+  - Diagnostic coverage: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - Final Doxygen correction: no `volatile` in `cljonic-greater.hpp`, `cljonic-greater-equal.hpp`, `cljonic-less.hpp`, or `cljonic-less-equal.hpp`; `make docs-examples` remained PASS.
+
+## Current Session State
+
 - last_session_id: d4aec678-bc0b-4c80-bb94-7f996a1f7543
 - current_timestamp: 2026-12-10T12:40:18-07:00
 - session_complete: true
