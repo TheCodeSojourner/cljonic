@@ -10,5 +10,6 @@ var searchData=
   ['flattensupportedproducer_7',['FlattenSupportedProducer',['../conceptcljonic_1_1concepts__detail_1_1_flatten_supported_producer.html',1,'cljonic::concepts_detail']]],
   ['floating_8',['Floating',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_floating.html',1,'cljonic::core::conversion_detail']]],
   ['floatingarithmeticpack_9',['FloatingArithmeticPack',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_floating_arithmetic_pack.html',1,'cljonic::core::arithmetic_detail']]],
-  ['floatingarithmeticpair_10',['FloatingArithmeticPair',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_floating_arithmetic_pair.html',1,'cljonic::core::arithmetic_detail']]]
+  ['floatingarithmeticpair_10',['FloatingArithmeticPair',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_floating_arithmetic_pair.html',1,'cljonic::core::arithmetic_detail']]],
+  ['frequenciessource_11',['FrequenciesSource',['../conceptcljonic_1_1core_1_1frequencies__detail_1_1_frequencies_source.html',1,'cljonic::core::frequencies_detail']]]
 ];
