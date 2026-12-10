@@ -674,6 +674,17 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_has_fnext_and_supported_Next_domains)
   | traces_to(REQ-FN-054 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_frequencies_function_contract(x). frequencies(source) → build_distinct_element_occurrence_map
+  | mechanism(x) → traverse_one_admitted_cljonic_source_once_and_associate_each_key_with_an_incremented_std_size_t_count)
+  | source_admission(x) → admit_supported_Vector_Map_Set_Queue_String_collections_and_admitted_sequence_producers)
+  | element_admission(x) → require_stable_nonththrow_element_equality_and_nothrow_storage_for_Map_keys)
+  | result_shape(x) → return_owning_Map<Element,std_size_t,SourceResultCapacity>)
+  | result_capacity(x) → use_collection_Capacity_or_producer_observation_bound_saturated_at_collection_maximum)
+  | traversal(x) → preserve_source_observation_order_and_unordered_Map_Set_semantics)
+  | boundary(x) → empty_source_or_zero_capacity_returns_empty_typed_Map ∧ no_heap ∧ no_throw ∧ no_RTTI)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_frequencies_for_external_scalar_or_unsupported_sources)
+  | traces_to(REQ-FN-055 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_has_ffirst_function_contract(x). has_ffirst(argument) → coordinate_one_outer_presence_and_value_observation_with_one_inner_presence_observation
   | mechanism(x) → use_existing_first_and_has_first_services_without_independently_reobserving_a_producer_argument)
   | outer_observation(x) → determine_presence_and_retain_the_first_value_within_the_same_observation)
