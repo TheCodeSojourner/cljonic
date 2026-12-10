@@ -335,6 +335,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
     → retain(CanPredicatePrefix ∨ HasPredicatePrefix ∨ ValidPredicatePrefix)
   | api_surface_status(x) → enforce(LifecycleClassification)
 
+λ S2_integral_state_predicates(x). is_zero(x) ∨ is_positive(x) ∨ is_negative(x) ∨ is_even(x) ∨ is_odd(x)
+  → require(exactly_one_supported_integral_scalar_operand)
+  | supported_integral_scalar(x) ≡ integral(x) ∧ ¬Boolean(x) ∧ ¬character(x) ∧ ¬byte(x) ∧ ¬enum(x)
+  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ ordinary_function_behavior)
+  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
+  | no_runtime_preflight(x) → true
+  | traces_to(REQ-NUM-015N ∧ REQ-NUM-015O ∧ REQ-NUM-015P ∧ REQ-NUM-015Q ∧ REQ-NUM-015R)
+
 λ S2_modular_header_taxonomy(x). collection_type_header(x) → name(cljonic-collection-<name>.hpp)
   | producer_type_header(x) → name(cljonic-producer-<name>.hpp)
   | standalone_FreeFunction_header(x) → name(cljonic-<operation>.hpp) ∧ ¬suffix(-function)
