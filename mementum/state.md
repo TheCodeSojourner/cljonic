@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: d4aec678-bc0b-4c80-bb94-7f996a1f7543
+- current_timestamp: 2026-12-10T12:40:18-07:00
+- session_complete: true
+- recover: Completed the five integral numeric predicate APIs (`is_zero`, `is_positive`, `is_negative`, `is_even`, and `is_odd`) across requirements, vocabulary, architecture, Allium specs, implementation, tests, compile-failure diagnostics, no-heap probes, public header, traceability, and Doxygen examples. Corrected the Doxygen examples to use `static_assert` for compile-time results and ordinary runtime variables instead of `volatile`.
+- task: Complete and verify the integral numeric predicate free-function APIs and document their compile-time and runtime behavior.
+- questions:
+  - None unresolved for the five API requirements or implementation.
+- decisions:
+  - Admit only supported integral scalar operands: reject Boolean, character, byte, enum, floating-point, pointer, unsupported numeric, and user-defined operands.
+  - Keep the predicates constexpr, noexcept, non-mutating, non-allocating, and ordinary functions with no runtime preflight.
+  - Add dedicated implementation headers and Allium specs; add ordinary tests, compile-failure coverage, no-heap probes, Doxygen examples, and trace evidence for all five APIs.
+  - In user-facing Doxygen examples, use `static_assert` for compile-time checks and ordinary variables for runtime checks; do not use `volatile` to demonstrate the APIs.
+- next:
+  1. Human reviews the complete API propagation and generated public header.
+  2. Human runs the guided commit workflow for product and Mementum changes.
+  3. HTML documentation remains human-deferred.
+- validation:
+  - Modular and single-header predicate tests: PASS, 34 assertions in 5 focused test cases.
+  - Complete CTest suite: PASS, 490/490.
+  - Numeric predicate compile-failure gate: PASS.
+  - No-heap source, symbol, build, modular, and single-header gates: PASS.
+  - Allium check and analyse: PASS.
+  - Requirements structure: PASS, 404 clauses and 404 unique designators.
+  - Vocabulary structure: PASS, 245 terms.
+  - Traceability snapshot and strict focused validation: PASS.
+  - Doxygen examples: PASS, 125 examples compiled and executed.
+  - `make upsert-gate-fast`: PASS.
+  - Corrected extracted predicate examples contain `static_assert` checks and no `volatile` usage.
+  - `git diff --check`: PASS.
+
+## Current Session State
+
 - last_session_id: f4e90511-c6ee-4e33-a367-cb005a656d76
 - current_timestamp: 2026-12-10T11:57:21-07:00
 - session_complete: true
