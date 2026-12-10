@@ -343,6 +343,17 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | no_runtime_preflight(x) → true
   | traces_to(REQ-NUM-015N ∧ REQ-NUM-015O ∧ REQ-NUM-015P ∧ REQ-NUM-015Q ∧ REQ-NUM-015R)
 
+λ S2_boolean_ordering_predicates(x). BooleanOrdering(greater ∨ greater_equal ∨ less ∨ less_equal)
+  → require(unary_binary_and_variadic_arity)
+  | unary_operand(x) → return(true) ∧ still_require(admitted_compare_domain(x))
+  | binary_operands(lhs, rhs) → return(direct_relation(compare(lhs, rhs)))
+  | variadic_operands(head, next, rest...) → evaluate_adjacent_pairs(left_to_right) ∧ short_circuit_at_first_false_pair
+  | admitted_pair(lhs, rhs) → reuse(REQ-NUM-015M_compare_domain ∧ SafeImplicitConversion)
+  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ never_materialize_producer)
+  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
+  | no_runtime_preflight(x) → true
+  | traces_to(REQ-NUM-015S ∧ REQ-NUM-015T ∧ REQ-NUM-015U ∧ REQ-NUM-015V)
+
 λ S2_modular_header_taxonomy(x). collection_type_header(x) → name(cljonic-collection-<name>.hpp)
   | producer_type_header(x) → name(cljonic-producer-<name>.hpp)
   | standalone_FreeFunction_header(x) → name(cljonic-<operation>.hpp) ∧ ¬suffix(-function)
