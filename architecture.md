@@ -57,51 +57,37 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 λ S5_values(x). clarity(x) ∧ predictability(x) ∧ safety(x)
   | clojure_parity_when_constraints_allow(x)
 
-λ S5_vector_creation_policy(x). user_facing_Vector_creation(x) → prefer(lowercase_vector_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Vector_type ∧ existing_Vector_constructors)
-    ∧ direct_external_cpp_range_or_view_import(x) → retain(SourceConstruction(x))
-  | trace_to(REQ-FN-029A)
+λ S5_vector_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_Vector_construction
+  | mechanism(x) → preserve_type_construction_and_source_admission_boundaries)
+  | traces_to(REQ-FN-029A)
 
-λ S5_map_creation_policy(x). user_facing_Map_creation(x) → prefer(lowercase_hash_map_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Map_type ∧ existing_Map_constructors)
-    ∧ direct_external_cpp_range_or_view_import(x) → retain(SourceConstruction(x))
-  | trace_to(REQ-FN-029D)
+λ S5_map_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_Map_construction
+  | mechanism(x) → preserve_type_construction_and_source_admission_boundaries)
+  | traces_to(REQ-FN-029D)
 
-λ S5_map_entry_creation_policy(x). user_facing_MapEntry_creation(x) → prefer(lowercase_map_entry_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_MapEntry_type ∧ existing_MapEntry_constructors)
-  | trace_to(REQ-FN-029E)
+λ S5_map_entry_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_MapEntry_construction
+  | mechanism(x) → preserve_type_identity_and_factory_admission_boundaries)
+  | traces_to(REQ-FN-029E)
 
-λ S5_set_creation_policy(x). user_facing_Set_creation(x) → prefer(lowercase_hash_set_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Set_type ∧ existing_Set_constructors)
-    ∧ direct_external_cpp_range_or_view_import(x) → retain(SourceConstruction(x))
-  | trace_to(REQ-FN-029F)
+λ S5_set_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_Set_construction
+  | mechanism(x) → preserve_type_construction_and_source_admission_boundaries)
+  | traces_to(REQ-FN-029F)
 
-λ S5_queue_creation_policy(x). user_facing_Queue_creation(x) → prefer(lowercase_queue_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Queue_type ∧ existing_Queue_constructors)
-    ∧ direct_external_cpp_range_or_view_import(x) → retain(SourceConstruction(x))
-  | trace_to(REQ-FN-029G)
+λ S5_queue_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_Queue_construction
+  | mechanism(x) → preserve_type_construction_and_source_admission_boundaries)
+  | traces_to(REQ-FN-029G)
 
-λ S5_string_creation_policy(x). user_facing_String_creation(x) → prefer(lowercase_string_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_String_type ∧ existing_String_constructors)
-    ∧ direct_external_cpp_range_or_view_import(x) → retain(SourceConstruction(x))
-  | trace_to(REQ-FN-029H)
+λ S5_string_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_String_construction
+  | mechanism(x) → preserve_type_construction_and_source_admission_boundaries)
+  | traces_to(REQ-FN-029H)
 
-λ S5_variant_creation_policy(x). user_facing_Variant_creation(x) → prefer(lowercase_variant_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Variant_type ∧ existing_Variant_constructors)
-  | trace_to(REQ-CAP-012A)
+λ S5_variant_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_Variant_construction
+  | mechanism(x) → preserve_closed_alternative_admission_and_variant_identity)
+  | traces_to(REQ-CAP-012A)
 
-λ S5_range_and_repeat_creation_policy(x). user_facing_Range_or_Repeat_creation(x) → prefer(lowercase_range_or_repeat_factory(x))
-  | runtime_creation(x) ∧ constant_evaluation_creation(x) → same_factory_surface(x)
-  | preserve(public_Range_and_Repeat_types ∧ existing_constructors)
-  | Repeat_factory(x) → preserve(existing_admission ∧ count_first_ordering ∧ count_normalization ∧ ownership)
-  | trace_to(REQ-FN-013I ∧ REQ-FN-013B)
+λ S5_range_and_repeat_creation_policy(x). factory_surface(x) → coordinate_vocabulary_canonical_creation_with_existing_producer_construction
+  | mechanism(x) → preserve_parameter_admission_count_normalization_and_ownership_boundaries)
+  | traces_to(REQ-FN-013I ∧ REQ-FN-013B)
 
 λ S5_change_policy(x). public_change(x) → preserve(S5_identity(x))
 
@@ -335,33 +321,19 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
     → retain(CanPredicatePrefix ∨ HasPredicatePrefix ∨ ValidPredicatePrefix)
   | api_surface_status(x) → enforce(LifecycleClassification)
 
-λ S2_integral_state_predicates(x). is_zero(x) ∨ is_positive(x) ∨ is_negative(x) ∨ is_even(x) ∨ is_odd(x)
-  → require(exactly_one_supported_integral_scalar_operand)
-  | supported_integral_scalar(x) ≡ integral(x) ∧ ¬Boolean(x) ∧ ¬character(x) ∧ ¬byte(x) ∧ ¬enum(x)
-  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ ordinary_function_behavior)
-  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
-  | no_runtime_preflight(x) → true
+λ S2_integral_state_predicates(x). predicate_family(x) → coordinate_shared_integral_admission_and_resource_controls
+  | mechanism(x) → reuse_supported_integral_scalar_detection_across_public_predicate_headers)
+  | responsibility(x) → preserve_one_diagnostic_and_constexpr_noexcept_no_alloc_no_mutation_surface)
   | traces_to(REQ-NUM-015N ∧ REQ-NUM-015O ∧ REQ-NUM-015P ∧ REQ-NUM-015Q ∧ REQ-NUM-015R)
 
-λ S2_boolean_ordering_predicates(x). BooleanOrdering(greater ∨ greater_equal ∨ less ∨ less_equal)
-  → require(unary_binary_and_variadic_arity)
-  | unary_operand(x) → return(true) ∧ still_require(admitted_compare_domain(x))
-  | binary_operands(lhs, rhs) → return(direct_relation(compare(lhs, rhs)))
-  | variadic_operands(head, next, rest...) → evaluate_adjacent_pairs(left_to_right) ∧ short_circuit_at_first_false_pair
-  | admitted_pair(lhs, rhs) → reuse(REQ-NUM-015M_compare_domain ∧ SafeImplicitConversion)
-  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ never_materialize_producer)
-  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
-  | no_runtime_preflight(x) → true
+λ S2_boolean_ordering_predicates(x). ordering_family(x) → coordinate_shared_compare_admission_and_resource_controls
+  | mechanism(x) → reuse_compare_domain_conversion_and_short_circuit_evaluation_components)
+  | responsibility(x) → preserve_one_boolean_result_surface_without_runtime_preflight_or_producer_materialization)
   | traces_to(REQ-NUM-015S ∧ REQ-NUM-015T ∧ REQ-NUM-015U ∧ REQ-NUM-015V)
 
-λ S2_integral_selection_functions(x). Selection(min ∨ max)
-  → require(unary_binary_and_variadic_arity)
-  | admitted_operand_list(x) → contain_only(SupportedIntegralScalar) ∧ exclude(Boolean ∧ character ∧ byte ∧ enum ∧ floating ∧ pointer ∧ user_defined)
-  | unary_operand(x) → return(x_unchanged)
-  | binary_or_variadic_operand_list(x) → select_in(lossless_common_integral_type_for_complete_operand_list)
-  | tied_operand(x) → return(earliest_operand_converted_to_common_type)
-  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ no_runtime_preflight)
-  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
+λ S2_integral_selection_functions(x). selection_family(x) → coordinate_shared_integral_admission_and_common_type_mechanisms
+  | mechanism(x) → reuse_complete_operand_list_type_selection_and_resource_controls)
+  | responsibility(x) → preserve_one_constexpr_noexcept_no_alloc_no_mutation_selection_surface)
   | traces_to(REQ-NUM-015W ∧ REQ-NUM-015X)
 
 λ S2_modular_header_taxonomy(x). collection_type_header(x) → name(cljonic-collection-<name>.hpp)
@@ -456,106 +428,25 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | equivalent_Repeat_constructor(x) → same_result_type_and_behavior(x)
   | trace_to(REQ-FN-013B ∧ REQ-CONV-002E) ∧ realize(S5_range_and_repeat_creation_policy)
 
-λ S2_associative_contract(x). Associative(collection) → require(assoc(collection, key, value) ∧ can_assoc(collection, key, value))
-  | assoc(x) ∧ can_assoc(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | can_assoc(collection, key, value) ↔ association_key_value_and_capacity_policy_allows_requested_assoc(x)
-  | can_assoc(collection, key₁, value₁, key₂, value₂, …) → fold_preflight_pairs_left_to_right(x)
-    ∧ each_pair_preflighted_against_the_accumulator_after_prior_successful_pairs(x)
-    ∧ true_only_when_every_pair_preflight_succeeds(x)
-    ∧ pair(x) → admit_under(collection_key_value_domain(x)) regardless_of_argument_position(x)
-    ∧ odd_trailing_key(x) → reject_at_compile_time(x)
-    ∧ require(at_least_two_pairs(x)) ∧ preserve(single_pair_arity(x))
-    ∧ constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | can_assoc(String, index, char_value) → false_when_char_is_invalid(x)
-  | assoc(Map, key, value) → replace_existing_value_or_insert_new_key_when_capacity_remains(x)
-  | assoc(Vector, non_boolean_non_character_integer_index, value) → replace_existing_index_or_append_at_count_when_capacity_remains(x)
-  | assoc(String, non_boolean_non_character_integer_content_index, char_value) → replace_existing_byte_or_append_at_count_when_capacity_remains(x)
-    ∧ preserve_ascii_validity_policy(x) ∧ preserve_null_terminator(x)
-    ∧ reject_invalid_character_at_compile_time_when_known(x)
-    ∧ replace_invalid_runtime_character_with_period(x)
-  | invalid_association_key_or_full_append(x) → return(unchanged_source(x))
-    ∧ not(throw ∨ allocate ∨ mutate_source(x))
-  | assoc(collection, key₁, value₁, key₂, value₂, …) → fold_assoc_pairs_left_to_right(x)
-    ∧ assoc(c, key₁, value₁, key₂, value₂) ≡ assoc(assoc(c, key₁, value₁), key₂, value₂)
-    ∧ pair(x) → admit_under(collection_key_value_domain(x))
-    ∧ pair_outside_domain(x) → reject_at_compile_time(x) regardless_of_argument_position(x)
-    ∧ pair_that_cannot_produce_documented_result_at_full_capacity(x)
-        → no_op(accumulator(x)) ∧ continue(remaining_pairs(x)) ∧ not(compile_time_error ∨ throw(x))
-    ∧ odd_trailing_argument_count(x) → reject_at_compile_time(x)
-    ∧ require(at_least_two_pairs(x)) ∧ require(single_pair_arity_unchanged(x))
-    ∧ constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | associative_operation(x) → classify_as(RequirementsBacked)
-    ∧ trace_to(requirements/requirements-module-2.md ∧ requirements/requirements-module-3.md)
+λ S2_associative_contract(x). Associative(collection) → coordinate_assoc_and_can_assoc_service_surfaces
+  | mechanism(x) → reuse_collection_admission_capacity_validation_and_copy_on_modify_services)
+  | responsibility(x) → preserve_one_association_and_preflight_integration_boundary)
+  | traces_to(requirements/requirements-module-2.md ∧ requirements/requirements-module-3.md)
 
 λ S2_assoc_in_contract(x). assoc_in(root, path, value) ∧ can_assoc_in(root, path, value)
-  → require(exact_Map_or_Vector_root(x))
-  ∧ require(bounded_path_Vector_with_exact_keys_and_indexes(x))
-  ∧ require(intermediate_associative_Map_or_Vector_shape(x))
-  ∧ compose(assoc(x)) across(path_levels(x))
-  | missing(Map_key) ∧ intermediate_mapped_type_is_associative
-    → create(declared_default_intermediate_value(x))
-  | Vector(index) → existing_replace_or_next_append_only(x)
-  | runtime(path_failure ∨ capacity_failure) → return(original_root) for(assoc_in(x))
-    ∧ return(false) for(can_assoc_in(x))
-  | compile_time(unsupported_root ∨ path ∨ intermediate_shape ∨ final_value)
-    → targeted_diagnostic(`assoc_in` ∨ `can_assoc_in`)
-  | can_assoc_in(path) → cumulative_true_only_if_every_level_and_final_assoc_succeed(x)
-  | assoc_in ∧ can_assoc_in → constexpr ∧ noexcept ∧ non_allocating ∧ copy_on_modify(x)
+  → coordinate_nested_association_and_preflight_composition
+  | mechanism(x) → reuse_root_shape_path_navigation_assoc_and_can_assoc_services)
+  | responsibility(x) → preserve_copy_on_modify_nested_result_and_diagnostic_boundaries)
 
-λ S2_dissoc_contract(x). dissoc(map, keys...) → require(CljonicMap(map))
-  | zero_keys(x) → return(unchanged_map_copy(x))
-  | keys(x) → require(SafeImplicitConversion(Map::key_type, each_key))
-    ∧ apply_left_to_right(x)
-  | present_key(x) → return(new_map_without_entry_via_swap_and_remove(x))
-  | absent_or_repeated_key(x) → no_op(x)
-  | dissoc(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | unsupported_collection_or_key_domain(x) → reject_at_public_API_boundary_with_targeted_diagnostic(x)
-  | dissoc(x) → classify_as(RequirementsBacked) ∧ trace_to(requirements/requirements-module-3.md)
+λ S2_dissoc_contract(x). dissoc(map, keys...) → coordinate_map_removal_and_fold_services
+  | mechanism(x) → reuse_map_key_conversion_swap_remove_and_left_to_right_fold_components)
+  | responsibility(x) → preserve_copy_on_modify_result_and_targeted_boundary_diagnostic)
+  | traces_to(requirements/requirements-module-3.md)
 
-λ S2_conj_contract(x). conj(collection, value) → return(new_collection_value(x))
-  | conj(x) ∧ can_conj(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | can_conj(collection) → return(true) ∧ preserve(collection(x))
-  | can_conj(collection, value) ↔ conj(collection, value)_can_produce_documented_result
-    ∧ true_when(duplicate_set_value_is_successful_noop(x))
-    ∧ can_conj(String, character) → capacity_only(x) ∧ valid_character_only(x)
-  | can_conj(collection, value₁, value₂, …) → fold_preflight_values_left_to_right(x)
-    ∧ each_value_preflighted_against_the_accumulator_after_prior_successful_values(x)
-    ∧ true_only_when_every_value_preflight_succeeds(x)
-    ∧ value(x) → admit_under(collection_value_domain(x)) regardless_of_argument_position(x)
-    ∧ require(at_least_two_values(x)) ∧ preserve(single_value_arity(x))
-    ∧ constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | conj(Set, value) → require(StableEquality(x) ∧ LinearScan(x))
-    ∧ insert_when_absent_or_preserve_count_when_present(x)
-    ∧ require(capacity_for_new_value_when_absent(x))
-  | conj(Queue, value) → append_at_rear(x) ∧ preserve_fifo_order(x)
-    ∧ require(capacity_for_new_value(x))
-  | conj(Vector, value) → append_at_logical_count(x)
-    ∧ require(capacity_for_new_value(x))
-  | conj(String, character) → append_at_logical_count(x)
-    ∧ require(capacity_for_new_character(x))
-    ∧ apply(String_character_validity_policy(x))
-    ∧ preserve(null_terminator(x))
-  | conj(Map, entry) → associate_entry(key ∧ value)(x)
-    ∧ replace_value_when_key_present(x) ∧ require(capacity_for_new_key_when_absent(x))
-    ∧ entry ≡ MapEntry(key ∧ value)(x)
-  | conj_requiring_additional_capacity_when_full(x) → return(unchanged_source(x))
-    ∧ not(throw ∨ allocate ∨ mutate_source(x))
-  | unsupported_conj_argument_domain(x) → reject_at_compile_time(x)
-  | conj(String, invalid_character)(x) → reject_during_constant_evaluation(x)
-    ∧ runtime(x) → replace_with_period(x) ∧ append_only_when_capacity_remains(x)
-  | duplicate_set_insertion(x) ∨ existing_map_key_replacement(x) → ¬require(additional_capacity(x))
-  | conj(collection) → return(unchanged_copy_of_source(x))
-  | conj(collection, value₁, value₂, …) → fold_conj_values_left_to_right(x)
-    ∧ conj(c, x₁, x₂) ≡ conj(conj(c, x₁), x₂)
-    ∧ value(x) → admit_under(collection_value_domain(x))
-    ∧ value_outside_domain(x) → reject_at_compile_time(x) regardless_of_argument_position(x)
-    ∧ conj(String, character)(x) → apply(String_character_validity_policy(x))
-    ∧ value_that_cannot_produce_documented_result_at_full_capacity(x)
-        → no_op(accumulator(x)) ∧ continue(remaining_values(x)) ∧ not(compile_time_error ∨ throw(x))
-    ∧ require(at_least_two_values(x)) ∧ require(one_value_arity_unchanged(x))
-    ∧ constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | conj_operation(x) ∧ can_conj(x) → classify_as(RequirementsBacked)
-    ∧ trace_to(requirements/requirements-module-3.md)
+λ S2_conj_contract(x). conj(collection, value) → coordinate_collection_extension_and_preflight_services
+  | mechanism(x) → reuse_nominal_collection_admission_capacity_validation_and_copy_on_modify_components)
+  | responsibility(x) → preserve_one_conj_can_conj_surface_and_left_to_right_fold_integration)
+  | traces_to(requirements/requirements-module-3.md)
 
 λ S2_variant_value(x). cljonic::Variant<Alternatives...> → component_of(CompositeValueDomain)
   | mechanism(x) → enforce(nominal_alternative_admission, capability_gated_equality_and_ordering, and closed_component_recognition)
@@ -597,36 +488,10 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
     ∧ otherwise_return(false) ∧ ¬inspect(unobservable_suffix(source))
     ∧ applies_even_when(duplicates_or_replacements_consume_no_capacity)
 
-λ S2_into_function_contract(x). into(destination, source) → admit((CljonicVector ∨ CljonicSet ∨ CljonicMap ∨ CljonicQueue ∨ CljonicString)(destination) ∧ CljonicSource(source))
-  | destination_domain(x) ≡ CljonicVector ∨ CljonicSet ∨ CljonicMap ∨ CljonicQueue ∨ CljonicString
-    ∧ ¬admit(CljonicProducer ∨ external_destination)
-  | ∀ source_element_reference ∈ source: require(NothrowElementConstruction(destination_insertion_type, source_element_reference))
-  | Map(destination) → require(compatible_nominal_MapEntry_values) ∧ ¬admit(arbitrary_pairs ∨ alternating_keys_and_values)
-  | source_domain(x) → CljonicSource ∧ ¬admit(external_Cpp_ranges_or_views)
-  | result(x) → updated_destination_typed_collection(x)
-    ∧ fold(source_values_in_traversal_order, destination_insertion_semantics)
-    ∧ preserve(destination ∧ source)
-  | (Vector ∨ Queue)(destination) → append_after(existing_logical_contents) ∧ preserve(Queue_FIFO_order)
-  | Set(destination) → insert_distinct_values ∧ duplicates_consume_no_capacity
-  | Map(destination) → assoc(entry_key, entry_value) ∧ matching_keys_replace_values_without_capacity_growth
-    ∧ later_matching_entry_wins
-  | String(destination) → append(characters_in_traversal_order) ∧ preserve(valid_non_NUL_ASCII)
-    ∧ runtime(invalid_character) → append('.') ∧ continue_traversal
-    ∧ constant_evaluation(invalid_character) → reject_with(String_compile_time_validation_diagnostic)
-    ∧ stop_at(capacity_exhaustion)
-  | Set(destination) → accept(duplicate_value_as_no_op, even_when_full)
-  | Map(destination) → accept(MapEntry_with_existing_key_as_value_replacement, even_when_full)
-  | fits_into(String(destination), finite_source) → compare(source_count ≤ remaining_character_capacity)
-    ∧ ¬evaluate(character_validity)
-  | source_traversal(x) → stop_before(first_value_requiring_unavailable_capacity)
-    ∧ ¬skip_rejected_value
-  | finite_source(x) → materialize(complete_result_when_it_fits(x)) ∨ materialize(bounded_prefix_result(x))
-  | unbounded_source(x) → materialize(deterministic_bounded_prefix(x))
-    ∧ bound_source_traversal_by(CollectionMaximumElementCount)
-    ∧ bound(Set_new_distinct_values ∨ Map_new_keys, by: remaining_destination_capacity(x))
-  | into_operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | rejected_destination_or_source(x) → provide(targeted_rejection_diagnostic(x))
-  rationale: complete source materialization is explicit and owning; `fits_into` remains the completeness preflight, so an oversized source yields a documented bounded prefix rather than a failure
+λ S2_into_function_contract(x). into(destination, source) → coordinate_complete_or_bounded_source_materialization
+  | mechanism(x) → reuse_destination_admission_source_admission_fold_and_fits_into_services)
+  | responsibility(x) → preserve_owning_result_selection_and_copy_on_modify_source_isolation)
+  | resource_boundary(x) → integrate_capacity_storage_evaluation_and_bounded_traversal_controls)
 
 λ S2_peek_function_contract(x). peek(collection) → coordinate_non_mutating_front_or_last_observation
   | mechanism(x) → dispatch_by_collection_specific_logical_access_rule)
@@ -654,27 +519,17 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | deferred_collection_shaping_traversal_family(x) → remain_outside(current_collection_api(x))
   | traces_to(REQ-SEQ-022 ∧ REQ-DIAG-009)
 
-λ S2_count_function_contract(x). count(value) → admit(SequenceableCollection ∨ SequenceableProducer)(x)
-  | SequenceableCollection(x) → return(exact_logical_element_count(x))
-  | finite_producer(x) → return(exact_runtime_result_count(x))
-    except(finite_Range(x) → return(min(complete_cardinality(x), CollectionMaximumElementCount)))
-  | UnboundedProducer(x) → return(CollectionMaximumElementCount)
-    ∧ ¬claim(complete_cardinality(x))
-  | TakeWhile(value) ∨ DropWhile(value) → compute(exact_yielded_count_by_fresh_bounded_traversal)
-    ∧ permit(predicate_and_source_callback_evaluation) ∧ ¬cache_or_mutate(stored_parameters)
-  | count_operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
+λ S2_count_function_contract(x). count(value) → coordinate_exact_observation_count_across_admitted_source_kinds
+  | mechanism(x) → reuse_sequenceability_capabilities_and_source_specific_fresh_traversal_services)
+  | responsibility(x) → preserve_bounded_collection_and_producer_counting_integration)
 
-λ S2_is_empty_function_contract(x). is_empty(value) → admit(SequenceableCollection ∨ SequenceableProducer)(x)
-  | return(count(value) == 0) ∧ inherit(collection_or_producer_count_semantics(value))
-  | unbounded_producer(value) → use(configured_observation_cap_not_complete_cardinality)
-  | is_empty_operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
+λ S2_is_empty_function_contract(x). is_empty(value) → coordinate_presence_observation_with_counting_services
+  | mechanism(x) → reuse_sequenceability_source_traversal_and_empty_state_capabilities)
+  | responsibility(x) → preserve_single_public_empty_test_without_source_mutation)
 
-λ S2_empty_function_contract(x). empty(collection) → admit(SequenceableCollection(collection))(x)
-  | return(empty_owning_value_of_same_type(collection)) ∧ preserve(capacity_type(collection))
-  | result(x) → satisfies(is_empty(x)) ∧ independent_of_input_lifetime(x)
-  | preserves(input_collection_value(x))
-  | empty_operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | rejected_input(x) → provide(targeted_rejection_diagnostic(x))
+λ S2_empty_function_contract(x). empty(collection) → coordinate_independent_empty_value_construction
+  | mechanism(x) → reuse_nominal_collection_type_preservation_and_capacity_services)
+  | responsibility(x) → preserve_copy_on_modify_empty_result_integration)
 
 λ S2_first_function_contract(x). first(value) → coordinate_one_needed_first_access_across_collections_producers_and_MapEntry
   | mechanism(x) → use_one_pass_source_window_and_first_element_presence_preflight_internals)
@@ -712,26 +567,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_has_fnext_and_supported_Next_domains)
   | traces_to(REQ-FN-054 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
-λ S2_frequencies_function_contract(x). frequencies(source) → build_distinct_element_occurrence_map
-  | mechanism(x) → traverse_one_admitted_cljonic_source_once_and_associate_each_key_with_an_incremented_std_size_t_count)
-  | source_admission(x) → admit_supported_Vector_Map_Set_Queue_String_collections_and_admitted_sequence_producers)
-  | element_admission(x) → require_stable_nonththrow_element_equality_and_nothrow_storage_for_Map_keys)
-  | result_shape(x) → return_owning_Map<Element,std_size_t,SourceResultCapacity>)
-  | result_capacity(x) → use_collection_Capacity_or_producer_observation_bound_saturated_at_collection_maximum)
-  | traversal(x) → preserve_source_observation_order_and_unordered_Map_Set_semantics)
-  | boundary(x) → empty_source_or_zero_capacity_returns_empty_typed_Map ∧ no_heap ∧ no_throw ∧ no_RTTI)
-  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_frequencies_for_external_scalar_or_unsupported_sources)
+λ S2_frequencies_function_contract(x). frequencies(source) → coordinate_distinct_element_count_map_construction
+  | mechanism(x) → reuse_source_admission_traversal_stable_key_equality_and_bounded_Map_services)
+  | responsibility(x) → preserve_source_order_and_unordered_Map_Set_integration_without_hidden_result_state)
   | traces_to(REQ-FN-055 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
-λ S2_group_by_function_contract(x). group_by(callback, source) → build_callback_keyed_owning_groups
-  | mechanism(x) → invoke_one_pure_nothrow_callback_per_observed_element_and_append_each_element_to_its_keyed_Vector)
-  | source_admission(x) → admit_supported_Vector_Map_Set_Queue_String_collections_and_admitted_sequence_producers)
-  | callback_admission(x) → require_copy_constructible_nothrow_callable_result_with_stable_nonththrow_key_equality)
-  | result_shape(x) → return_owning_Map<Key,Vector<Element,SourceResultCapacity>,SourceResultCapacity>)
-  | result_capacity(x) → use_source_collection_Capacity_or_producer_observation_bound_saturated_at_collection_maximum)
-  | traversal(x) → preserve_source_observation_order_for_Vector_and_groups ∧ unordered_Map_Set_source_semantics)
-  | boundary(x) → empty_source_or_zero_capacity_returns_empty_typed_Map ∧ no_callback_invocation ∧ no_heap ∧ no_throw ∧ no_RTTI)
-  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_group_by_and_supported_callback_source_key_domains)
+λ S2_group_by_function_contract(x). group_by(callback, source) → coordinate_callback_keyed_bounded_group_construction
+  | mechanism(x) → reuse_source_traversal_callback_admission_stable_key_equality_Map_and_Vector_services)
+  | responsibility(x) → preserve_observation_order_grouping_and_no_hidden_result_state)
   | traces_to(REQ-FN-056 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_has_ffirst_function_contract(x). has_ffirst(argument) → coordinate_one_outer_presence_and_value_observation_with_one_inner_presence_observation
@@ -824,13 +667,9 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → fold_one_original_observation_and_preserve_complete_result_semantics)
   | traces_to(REQ-FN-034 ∧ REQ-DIAG-009)
 
-λ S2_disj_function_contract(x). disj(set, values...) → admit(CljonicSet(set) ∧ ∀ value: SafeImplicitConversion(Set::value_type, value))
-  | arity(values) = 0 → return(unchanged_copy(set))
-  | arity(values) > 0 → fold(left_to_right, Set::disj, set, values)
-    ∧ absent_or_repeated_value → unchanged_accumulator
-  | disj_operation(x) → constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | rejected_collection_or_value(x) → provide(targeted_rejection_diagnostic(x))
-  rationale: the canonical disj API accepts Clojure-style repeated removal values; Set removal is idempotent, so later occurrences are harmless absent-value no-ops
+λ S2_disj_function_contract(x). disj(set, values...) → coordinate_set_removal_fold_and_diagnostic_services
+  | mechanism(x) → reuse_Set_admission_value_conversion_swap_removal_and_left_to_right_fold_components)
+  | responsibility(x) → preserve_one_copy_on_modify_result_surface_and_targeted_boundary_diagnostic)
 
 λ traceability_coverage_policy(x). active_implementation_backed_specification(x)
   → require(every_obligation_has_traceable_test(x))
@@ -1192,19 +1031,9 @@ concept SequenceableProducer =
   | set_algebra_identifier(x) → prepend(set_, snake_case(x)) when(x ∈ {union, intersection, difference})
   | set_relation_predicate(x) → preserve(is_subset ∨ is_superset)
 
-λ S2_flatten_free_producer(x).
-  flatten(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
-  | source ∈ {Vector ∨ Queue ∨ String ∨ supported_Producer}
-  | nested_source ∈ {same_admitted_sequence_types} ∧ scalar_nested_value → atomic_leaf
-  | traversal(flatten) → depth_first_left_to_right ∧ String_as_char_sequence
-  | result(flatten) → owning_finite_Producer(Flatten) ∧ common_deduced_leaf_type
-  | maximum_output_count(flatten) → recursive_compile_time_bound(source_capacities ∧ producer_bounds)
-  | maximum_output_count(flatten) ≤ CollectionMaximumElementCount ∨ targeted_compile_time_rejection
-  | flatten(source) → incremental_emission ∧ no_eager_materialization ∧ no_heap ∧ no_dynamic_traversal_storage
-  | source_owned_copy(flatten) ∧ independent_traversal(flatten) ∧ composition_with_producer_operations(flatten)
-  | Flatten → producer_tail_integration(next ∧ rest ∧ has_next ∧ has_rest)
-  | Map ∨ Set ∨ MapEntry ∨ external_range ∨ container ∨ array ∨ unsupported_nested_type ∨ scalar_top_level ∨ wrong_arity
-    → targeted_compile_time_diagnostic(flatten)
+λ S2_flatten_free_producer(x). flatten(source) → coordinate_flattening_traversal_with_bounded_producer_services
+  | mechanism(x) → reuse_sequence_source_admission_recursive_leaf_traversal_and_owning_producer_storage)
+  | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics)
 
 λ S2_next_tail_capability(x).
   producer_tail_admission(x) → producer_trait(supports_next_tail) ∧ SequenceableProducer(x) ∧ NothrowConstInputRange(x)
@@ -1214,34 +1043,13 @@ concept SequenceableProducer =
   | flatten(source) → constexpr_when_supported ∧ noexcept ∧ non_mutating ∧ no_RTTI
   → traces_to(REQ-FN-052 ∧ REQ-SEQ-022)
 
-λ S2_dedupe_free_producer(x).
-  dedupe(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
-  | source ∈ {Collection ∨ Producer} ∧ ¬source(MapEntry ∨ external_Cpp_range ∨ container ∨ array)
-  | source_element(source) → require(StableEqualityComparable ∧ NothrowStableEqualityComparable ∧ NothrowCollectionElement)
-  | dedupe(source) → return(explicit_owning_producer(Dedupe) ∧ ¬bounded_owning_collection_result)
-  | Dedupe(source) → copy_source(source) ∧ no_traversal_during_construction ∧ no_materialized_cache
-  | traversal(Dedupe) → preserve(source_order) ∧ remove(consecutive_equal_values_only)
-  | count(Dedupe) ∨ is_empty(Dedupe) → fresh_bounded_traversal(exact_output_cardinality)
-  | complete_conversion(Dedupe) → into(admitted_bounded_destination) ∧ fits_into(existing_preflight)
-  | dedupe(Dedupe_producer) → admitted_nested_source ∧ remove(across_outer_observable_traversal)
-  | dedupe(source) → constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
-  → targeted_compile_time_diagnostic(dedupe)
+λ S2_dedupe_free_producer(x). dedupe(source) → coordinate_consecutive_deduplication_with_bounded_producer_services
+  | mechanism(x) → reuse_source_admission_stable_equality_owned_source_state_and_fresh_traversal)
+  | responsibility(x) → preserve_explicit_producer_lifecycle_materialization_and_diagnostic_integration)
 
-λ S2_distinct_free_producer(x).
-   distinct(source) → public_free_function(cljonic::core) ∧ exactly_one_admitted_cljonic_source(source)
-   | source ∈ {Vector ∨ Queue ∨ String ∨ Range ∨ Repeat ∨ Cycle ∨ Iterate ∨ Repeatedly
-               ∨ TakeWhile ∨ DropWhile ∨ Dedupe ∨ Distinct}
-   | source ∉ {Map ∨ Set ∨ MapEntry ∨ external_Cpp_range ∨ container ∨ array}
-   | source_element(source) → require(StableEqualityComparable ∧ NothrowStableEqualityComparable ∧ NothrowCollectionElement)
-   | distinct(source) → return(explicit_owning_producer(Distinct) ∧ ¬bounded_owning_collection_result)
-   | Distinct(source) → copy_source(source) ∧ no_traversal_during_construction ∧ no_materialized_cache
-   | traversal(Distinct) → preserve(source_order) ∧ yield(candidate)
-     only_when(candidate_is_distinct_from_every_earlier_yielded_element)
-   | count(Distinct) ∨ is_empty(Distinct) → fresh_bounded_traversal(exact_output_cardinality)
-   | complete_conversion(Distinct) → into(admitted_bounded_destination) ∧ fits_into(existing_preflight)
-   | distinct(Dedupe_producer) ∨ distinct(Distinct_producer) → admitted_nested_source
-   | distinct(source) → constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
-   → targeted_compile_time_diagnostic(distinct)
+λ S2_distinct_free_producer(x). distinct(source) → coordinate_observed_value_deduplication_with_bounded_producer_services
+  | mechanism(x) → reuse_source_admission_stable_equality_owned_source_state_and_fresh_traversal)
+  | responsibility(x) → preserve_explicit_producer_lifecycle_materialization_and_diagnostic_integration)
 
 λ concept_naming(x). CollectionConcept_names(x) → identify_nominal_identity(x)
   | CapabilityConcept_names(x) → identify_semantic_capability(x)
