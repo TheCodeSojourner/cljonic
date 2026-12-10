@@ -208,6 +208,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `every_pred(is_positive, is_even)(4)` is `true`; `every_pred(is_positive, is_even)(3)` is `false` after evaluating `is_positive` and before invoking `is_even`.
 
+### Fnil
+- **Definition:** The Clojure-compatible public `cljonic::core::fnil(f, replacements...)` higher-order function. It requires at least one replacement and returns a function that copies the callable and replacements. It patches the first corresponding arguments by value when an argument exactly equals its typed `T{}` default under cljonic stable, non-throwing equality. Non-default arguments and unpatched variadic arguments are forwarded unchanged. Fixed callables require exact invocation arity; generic callables are checked for concrete invocations. Replacements require exact parameter types or cljonic safe implicit conversions. Throwing-copy callables or replacements, incompatible invocations, and replacement counts beyond a fixed callable's parameter count are rejected at compile time.
+- **Deprecated Synonyms:** fnil function, default-patching function
+- **Related:** FreeFunction, Identity, Constantly, Complement, EveryPred, DefaultElement, StableEquality
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `fnil(safe_sum, 10, 20)(0, 0)` equals `30`; `fnil(safe_sum, 10)(3, 4)` equals `7`.
+
 
 ### Comp
 - **Definition:** The Clojure-compatible public `cljonic::core::comp(...)` higher-order function. Zero functions return an identity function; one function returns an equivalent function; two or more functions return a function that invokes the supplied functions from right to left. The returned function is `constexpr`, non-throwing, non-allocating, non-mutating, and referentially transparent where its copied functions and result types satisfy those properties. Incompatible parameter and return types are rejected at compile time.
