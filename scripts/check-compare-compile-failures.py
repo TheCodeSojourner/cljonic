@@ -26,6 +26,16 @@ CASES = {
     "float": ("(void)cljonic::core::compare(1.0, 2.0);", "cljonic::compare"),
     "pointer": ("int x = 1, y = 2; (void)cljonic::core::compare(&x, &y);", "cljonic::compare"),
     "std-variant": ("std::variant<int, long> x{1}, y{2L}; (void)cljonic::core::compare(x, y);", "cljonic::compare"),
+    "greater-zero-arguments": ("cljonic::core::greater();", "cljonic::greater"),
+    "greater-float": ("(void)cljonic::core::greater(1.0, 2.0);", "cljonic::greater"),
+    "greater-incompatible-variadic": ("(void)cljonic::core::greater(3, 2, 1.0);", "cljonic::greater"),
+    "greater_equal-zero-arguments": ("cljonic::core::greater_equal();", "cljonic::greater_equal"),
+    "greater_equal-float": ("(void)cljonic::core::greater_equal(1.0, 2.0);", "cljonic::greater_equal"),
+    "less-zero-arguments": ("cljonic::core::less();", "cljonic::less"),
+    "less-float": ("(void)cljonic::core::less(1.0, 2.0);", "cljonic::less"),
+    "less-incompatible-variadic": ("(void)cljonic::core::less(1, 2, 3.0);", "cljonic::less"),
+    "less_equal-zero-arguments": ("cljonic::core::less_equal();", "cljonic::less_equal"),
+    "less_equal-float": ("(void)cljonic::core::less_equal(1.0, 2.0);", "cljonic::less_equal"),
 }
 
 

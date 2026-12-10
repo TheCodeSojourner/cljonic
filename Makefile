@@ -113,7 +113,7 @@ help:
 	@printf '%-12s %s\n' 'complement-compile-fail' 'Verify complement arity, copy, and predicate-result rejection diagnostics'
 	@printf '%-12s %s\n' 'every-pred-compile-fail' 'Verify EveryPred arity, copy, invocation, result, and throwing predicate rejection diagnostics'
 	@printf '%-12s %s\n' 'fnil-compile-fail' 'Verify Fnil arity, copy, conversion, and invocation rejection diagnostics'
-	@printf '%-12s %s\n' 'compare-compile-fail' 'Verify compare operand-domain rejection diagnostics'
+	@printf '%-12s %s\n' 'compare-compile-fail' 'Verify compare and boolean-ordering operand-domain rejection diagnostics'
 	@printf '%-12s %s\n' 'diagnostic-message-labels' 'Verify every src/ diagnostic message opens with a cljonic::<entity>: label (REQ-DIAG-011)'
 	@printf '%-12s %s\n' 'requirements-structure' 'Audit requirement IDs, declared domains, attribution, and rationale provenance'
 	@printf '%-12s %s\n' 'vocabulary-structure' 'Audit term metadata and Related links in vocabulary.md'
