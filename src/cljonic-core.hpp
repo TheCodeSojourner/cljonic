@@ -76,7 +76,7 @@
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext", \ref Fnil "fnil",
  *   \ref Frequencies "frequencies"
- * - \ref Get "get", \ref GetVariant "get(variant)", get_in, greater, greater_equal, group_by
+ * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", greater, greater_equal, group_by
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", has_some,
@@ -192,6 +192,7 @@
 #include <cljonic-fnext.hpp>
 #include <cljonic-fnil.hpp>
 #include <cljonic-frequencies.hpp>
+#include <cljonic-get-in.hpp>
 #include <cljonic-get.hpp>
 #include <cljonic-has-ffirst.hpp>
 #include <cljonic-has-first.hpp>
