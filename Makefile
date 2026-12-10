@@ -75,8 +75,8 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: compile-fail compile-fail-registry
 .PHONY: identity-compile-fail find-compile-fail get-in-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail
 .PHONY: distclean
-.PHONY: _git-preflight _git-prepare _git-checks _git-sanitizer _git-coverage _git-no-heap _git-probe
-.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap range-compile-fail find-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
+.PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
+.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
 
 help:
 	@printf '%-12s %s\n' 'all' 'Incremental parallel build and test run'
@@ -399,7 +399,7 @@ format:
 format-doc-samples:
 	@command -v clang-format > /dev/null 2>&1 || (echo "missing required tool: clang-format" >&2; exit 1)
 	@find src -type f \( -name '*.hpp' -o -name '*.h' \) -print0 | \
-		xargs -0 -r scripts/format-doc-samples.pl
+		xargs -0 -r -n 1 -P "$(VALIDATION_JOBS)" scripts/format-doc-samples.pl
 	@$(MAKE) --no-print-directory -s core-cheatsheet-format
 	@echo "format-doc-samples:ok"
 
@@ -485,14 +485,16 @@ no-heap-symbols:
 	@echo "no-heap-symbols:ok"
 
 no-heap:
-	@$(MAKE) --no-print-directory -s no-heap-src
-	@$(MAKE) --no-print-directory -s single-threaded-src
+	+@python3 scripts/run-no-heap.py --jobs "$(VALIDATION_JOBS)" --make "$(MAKE)" --build-jobs "$(BUILD_JOBS)"
+
+no-heap-build:
 	@$(CMAKE) -S . -B $(BUILD_DIR) > /dev/null
 	@$(CMAKE) --build $(BUILD_DIR) --target cljonic_no_heap_probe cljonic_single_header_no_heap_probe --parallel $(BUILD_JOBS) > /dev/null
+
+no-heap-runtime:
 	@$(MAKE) --no-print-directory -s no-heap-symbols
 	@$(BUILD_DIR)/cljonic_no_heap_probe
 	@$(BUILD_DIR)/cljonic_single_header_no_heap_probe
-	@echo "no-heap:ok"
 
 traceability-spec-to-code-update-snapshot:
 	@mkdir -p $(TRACEABILITY_DIR)
@@ -666,7 +668,7 @@ validate:
 
 _git-preflight:
 	@PYTHONPATH=scripts python3 -c 'import sys; from validation_commands import positive_jobs; positive_jobs(sys.argv[1])' "$(VALIDATION_JOBS)"
-	@$(MAKE) --no-print-directory -s -j1 requirements-structure vocabulary-structure audit-scripts compile-fail-registry
+	@$(MAKE) --no-print-directory -s -j"$(VALIDATION_JOBS)" requirements-structure vocabulary-structure audit-scripts compile-fail-registry
 
 _git-prepare: _git-preflight
 	@$(MAKE) --no-print-directory -s -j1 format
@@ -677,16 +679,10 @@ GIT_QUIET ?= 1
 _git-checks: _git-prepare
 	+@python3 scripts/run-compile-fail.py $(if $(filter 1,$(GIT_QUIET)),--quiet,) --jobs "$(VALIDATION_JOBS)" --make "$(MAKE)" --targets $(COMPILE_FAIL_TARGETS) --checks $(GIT_INDEPENDENT_CHECKS)
 
-_git-sanitizer: _git-checks
-	@$(MAKE) --no-print-directory -s -j1 sanitizer-cli BUILD_JOBS="$(VALIDATION_JOBS)"
+_git-resource-checks: _git-checks
+	+@python3 scripts/run-git-resource-checks.py --jobs "$(VALIDATION_JOBS)" --make "$(MAKE)"
 
-_git-coverage: _git-sanitizer
-	@$(MAKE) --no-print-directory -s -j1 coverage-cli BUILD_JOBS="$(VALIDATION_JOBS)"
-
-_git-no-heap: _git-coverage
-	@$(MAKE) --no-print-directory -s -j1 no-heap BUILD_JOBS="$(VALIDATION_JOBS)"
-
-_git-probe: _git-no-heap
+_git-probe: _git-resource-checks
 	@$(MAKE) --no-print-directory -s -j1 cljonic-test
 
 git: _git-probe

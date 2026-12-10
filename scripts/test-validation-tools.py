@@ -464,11 +464,13 @@ class GitGateSchedulingTests(unittest.TestCase):
             self.assertLess(names.index("format"), names.index(name))
             self.assertLess(names.index("cljonic"), names.index(name))
         profiles = ["sanitizer-cli", "coverage-cli", "no-heap", "cljonic-test"]
-        exclusive = [name for name in names[names.index("sanitizer-cli"):] if name != "cljonic"]
-        self.assertEqual(exclusive, profiles)
+        self.assertTrue({"sanitizer-cli", "coverage-cli", "no-heap"}.issubset(set(names)))
+        self.assertLess(names.index("coverage-cli"), names.index("cljonic-test"))
+        self.assertLess(names.index("sanitizer-cli"), names.index("cljonic-test"))
+        self.assertLess(names.index("no-heap"), names.index("cljonic-test"))
         for name, jobs in events:
             if name in profiles[:-1]:
-                self.assertEqual(jobs, "2")
+                self.assertEqual(jobs, "1")
             if name in ("lint-check", "docs-examples"):
                 self.assertEqual(jobs, "1")
         self.assertIn("git:ok", result.stdout)
@@ -480,8 +482,8 @@ class GitGateSchedulingTests(unittest.TestCase):
             ("lint-check", "sanitizer-cli"),
             ("map-entry-factory-compile-fail", "sanitizer-cli"),
             ("docs-examples", "sanitizer-cli"),
-            ("sanitizer-cli", "coverage-cli"),
-            ("coverage-cli", "no-heap"),
+            ("sanitizer-cli", "cljonic-test"),
+            ("coverage-cli", "cljonic-test"),
             ("no-heap", "cljonic-test"),
             ("cljonic-test", "must-not-run"),
         ):
