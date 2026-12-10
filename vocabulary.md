@@ -1455,6 +1455,22 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `is_odd(3)` is true; `is_odd(4)` is false.
 
 
+### Min
+- **Definition:** The public `min(x₁, …, xₙ)` integral scalar selection free function. Unary calls return the operand unchanged; binary and variadic calls select the least value in the lossless common integral comparison type for the complete operand type list. Ties return the earliest operand's value.
+- **Deprecated Synonyms:** minimum, scalar minimum
+- **Related:** Max, ArithmeticOperandDomain, ArithmeticResultType, SafeImplicitConversion, FreeFunction
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `min(3)` is `3`; `min(3, 1, 2)` is `1`; `min(1, 1L, 2)` returns the earliest `1` converted to the statically selected common type.
+
+
+### Max
+- **Definition:** The public `max(x₁, …, xₙ)` integral scalar selection free function. Unary calls return the operand unchanged; binary and variadic calls select the greatest value in the lossless common integral comparison type for the complete operand type list. Ties return the earliest operand's value.
+- **Deprecated Synonyms:** maximum, scalar maximum
+- **Related:** Min, ArithmeticOperandDomain, ArithmeticResultType, SafeImplicitConversion, FreeFunction
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `max(3)` is `3`; `max(3, 1, 2)` is `3`; `max(1, 1L, 2)` returns the earliest `1` converted to the statically selected common type.
+
+
 ### VerbPredicate
 - **Definition:** A readable direct-verb predicate name used when the predicate naturally expresses an action-like test.
 - **Deprecated Synonyms:** direct-verb predicate
