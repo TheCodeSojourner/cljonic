@@ -1,0 +1,95 @@
+-- allium: 3
+
+entity Fnil {
+    requires_at_least_one_replacement: Boolean
+    copies_callable_and_replacements: Boolean
+    patches_typed_default_arguments: Boolean
+    forwards_non_default_arguments: Boolean
+    forwards_unpatched_arguments: Boolean
+    supports_fixed_callable_arity: Boolean
+    supports_generic_callable_invocations: Boolean
+    supports_variadic_callable_arguments: Boolean
+    uses_safe_replacement_conversions: Boolean
+    supports_compile_time_evaluation: Boolean
+    is_nothrow_for_admitted_invocation: Boolean
+    is_non_mutating: Boolean
+    is_non_allocating: Boolean
+    has_no_rtti: Boolean
+    has_no_exceptions: Boolean
+    uses_single_threaded_execution: Boolean
+    is_referentially_transparent: Boolean
+    rejects_zero_replacements: Boolean
+    rejects_replacement_overflow_for_fixed_callables: Boolean
+    rejects_throwing_copy_callable_or_replacements: Boolean
+    rejects_incompatible_invocations: Boolean
+    rejects_types_outside_stable_equality_domain: Boolean
+
+    invariant FnilRequiresAtLeastOneReplacement {
+        this.requires_at_least_one_replacement = true
+    }
+    invariant FnilCopiesCallableAndReplacements {
+        this.copies_callable_and_replacements = true
+    }
+    invariant FnilPatchesTypedDefaultArguments {
+        this.patches_typed_default_arguments = true
+    }
+    invariant FnilForwardsNonDefaultArguments {
+        this.forwards_non_default_arguments = true
+    }
+    invariant FnilForwardsUnpatchedArguments {
+        this.forwards_unpatched_arguments = true
+    }
+    invariant FnilSupportsFixedCallableArity {
+        this.supports_fixed_callable_arity = true
+    }
+    invariant FnilSupportsGenericCallableInvocations {
+        this.supports_generic_callable_invocations = true
+    }
+    invariant FnilSupportsVariadicCallableArguments {
+        this.supports_variadic_callable_arguments = true
+    }
+    invariant FnilUsesSafeReplacementConversions {
+        this.uses_safe_replacement_conversions = true
+    }
+    invariant FnilSupportsCompileTimeEvaluation {
+        this.supports_compile_time_evaluation = true
+    }
+    invariant FnilIsNothrowForAdmittedInvocation {
+        this.is_nothrow_for_admitted_invocation = true
+    }
+    invariant FnilIsNonMutating {
+        this.is_non_mutating = true
+    }
+    invariant FnilIsNonAllocating {
+        this.is_non_allocating = true
+    }
+    invariant FnilHasNoRtti {
+        this.has_no_rtti = true
+    }
+    invariant FnilHasNoExceptions {
+        this.has_no_exceptions = true
+    }
+    invariant FnilUsesSingleThreadedExecution {
+        this.uses_single_threaded_execution = true
+    }
+    invariant FnilIsReferentiallyTransparent {
+        this.is_referentially_transparent = true
+    }
+    invariant FnilRejectsZeroReplacements {
+        this.rejects_zero_replacements = true
+    }
+    invariant FnilRejectsReplacementOverflowForFixedCallables {
+        this.rejects_replacement_overflow_for_fixed_callables = true
+    }
+    invariant FnilRejectsThrowingCopyCallableOrReplacements {
+        this.rejects_throwing_copy_callable_or_replacements = true
+    }
+    invariant FnilRejectsIncompatibleInvocations {
+        this.rejects_incompatible_invocations = true
+    }
+    invariant FnilRejectsTypesOutsideStableEqualityDomain {
+        this.rejects_types_outside_stable_equality_domain = true
+    }
+}
+
+actor FnilOperator { identified_by: Fnil }
