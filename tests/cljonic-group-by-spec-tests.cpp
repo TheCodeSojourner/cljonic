@@ -71,7 +71,7 @@ TEST_CASE("GroupBy groups callback keys with source elements in observation orde
 
     constexpr auto set_groups =
         group_by([](int value) noexcept { return value % 2; }, cljonic::core::hash_set(1, 2, 3));
-    STATIC_REQUIRE(set_groups.count() == 1 || set_groups.count() == 2);
+    STATIC_REQUIRE(set_groups.count() == 2);
 
     constexpr auto map_groups = group_by([](const cljonic::MapEntry<int, int>& entry) noexcept { return entry.key; },
                                          cljonic::core::hash_map(1, 10, 2, 20));
