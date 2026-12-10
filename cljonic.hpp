@@ -87,7 +87,8 @@
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext", \ref Fnil "fnil",
  *   \ref Frequencies "frequencies"
- * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", greater, greater_equal, group_by
+ * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", \ref Greater "greater",
+ *   \ref GreaterEqual "greater_equal", group_by
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", has_some,
@@ -98,7 +99,7 @@
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - juxt
  * - keep, keep_indexed, keys
- * - \ref Last "last", less, less_equal
+ * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv, max, max_key,
  *   merge, merge_with, min, min_key, \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
@@ -16330,6 +16331,183 @@ constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const 
 
 } // namespace cljonic::core
 // End cljonic-get.hpp
+// Begin cljonic-greater-equal.hpp
+#pragma once
+
+
+namespace cljonic::core {
+
+/** \anchor GreaterEqual
+ * The \b greater_equal free function reports whether operands are in non-increasing order.
+ *
+ * Unary \c greater_equal(x) returns true. Binary and variadic calls reuse the \ref Compare admission and total-order
+ * domain and evaluate adjacent operands left to right.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(greater_equal(3));
+   static_assert(greater_equal(3, 3));
+   static_assert(greater_equal(3, 2, 2));
+   static_assert(!greater_equal(1, 2));
+
+   const int runtime_value = 3;
+   const bool runtime_result = greater_equal(runtime_value, runtime_value, 1);
+   return runtime_result ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires cljonic::concepts_detail::ComparePairAdmissible<T, T>
+[[nodiscard]] constexpr auto greater_equal(const T& /* unused */) noexcept -> bool {
+    return true;
+}
+
+template <typename Lhs, typename Rhs>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto greater_equal(const Lhs& lhs, const Rhs& rhs) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) >= 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> &&
+             cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>
+[[nodiscard]] constexpr auto greater_equal(const Lhs& lhs, const Rhs& rhs, const Third& third) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) >= 0 && cljonic::core::compare(rhs, third) >= 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto greater_equal(const Lhs& lhs, const Rhs& rhs, const Third& third, const Fourth& fourth,
+                                           const Rest&... rest) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) >= 0 && greater_equal(rhs, third, fourth, rest...);
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) == 0U)
+constexpr auto greater_equal([[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(
+        cljonic::concepts_detail::dependent_false<Args...>,
+        "cljonic::greater_equal: requires at least one admitted scalar, sequential, String, or Variant operand.");
+}
+
+template <typename T>
+constexpr auto greater_equal([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<T>,
+                  "cljonic::greater_equal: unary operand must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>)
+constexpr auto greater_equal([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::greater_equal: binary operands must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> ||
+             !cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>)
+constexpr auto greater_equal([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs,
+                             [[maybe_unused]] const Third& third) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::greater_equal: variadic operands must satisfy adjacent admitted Compare ordering pairs.");
+}
+
+} // namespace cljonic::core
+// End cljonic-greater-equal.hpp
+// Begin cljonic-greater.hpp
+#pragma once
+
+
+#include <concepts>
+
+namespace cljonic::core {
+
+/** \anchor Greater
+ * The \b greater free function reports whether operands are in strictly decreasing order.
+ *
+ * Unary \c greater(x) returns true. Binary and variadic calls reuse the \ref Compare admission and total-order domain
+ * and evaluate adjacent operands left to right.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(greater(3));
+   static_assert(greater(3, 2));
+   static_assert(greater(3, 2, 1));
+   static_assert(!greater(1, 2));
+
+   const int runtime_value = 3;
+   const bool runtime_result = greater(runtime_value, 2, 1);
+   return runtime_result ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires cljonic::concepts_detail::ComparePairAdmissible<T, T>
+[[nodiscard]] constexpr auto greater(const T& /* unused */) noexcept -> bool {
+    return true;
+}
+
+template <typename Lhs, typename Rhs>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto greater(const Lhs& lhs, const Rhs& rhs) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) > 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> &&
+             cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>
+[[nodiscard]] constexpr auto greater(const Lhs& lhs, const Rhs& rhs, const Third& third) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) > 0 && cljonic::core::compare(rhs, third) > 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto greater(const Lhs& lhs, const Rhs& rhs, const Third& third, const Fourth& fourth,
+                                     const Rest&... rest) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) > 0 && greater(rhs, third, fourth, rest...);
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) == 0U)
+constexpr auto greater([[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Args...>,
+                  "cljonic::greater: requires at least one admitted scalar, sequential, String, or Variant operand.");
+}
+
+template <typename T>
+constexpr auto greater([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<T>,
+                  "cljonic::greater: unary operand must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>)
+constexpr auto greater([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::greater: binary operands must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> ||
+             !cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>)
+constexpr auto greater([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs,
+                       [[maybe_unused]] const Third& third) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::greater: variadic operands must satisfy adjacent admitted Compare ordering pairs.");
+}
+
+} // namespace cljonic::core
+// End cljonic-greater.hpp
 // Begin cljonic-has-ffirst.hpp
 #pragma once
 
@@ -17423,6 +17601,181 @@ constexpr auto last([[maybe_unused]] const C& value) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-last.hpp
+// Begin cljonic-less-equal.hpp
+#pragma once
+
+
+namespace cljonic::core {
+
+/** \anchor LessEqual
+ * The \b less_equal free function reports whether operands are in non-decreasing order.
+ *
+ * Unary \c less_equal(x) returns true. Binary and variadic calls reuse the \ref Compare admission and total-order
+ * domain and evaluate adjacent operands left to right.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(less_equal(1));
+   static_assert(less_equal(1, 1));
+   static_assert(less_equal(1, 1, 2));
+   static_assert(!less_equal(3, 2));
+
+   const int runtime_value = 1;
+   const bool runtime_result = less_equal(runtime_value, runtime_value, 2);
+   return runtime_result ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires cljonic::concepts_detail::ComparePairAdmissible<T, T>
+[[nodiscard]] constexpr auto less_equal(const T& /* unused */) noexcept -> bool {
+    return true;
+}
+
+template <typename Lhs, typename Rhs>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto less_equal(const Lhs& lhs, const Rhs& rhs) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) <= 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> &&
+             cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>
+[[nodiscard]] constexpr auto less_equal(const Lhs& lhs, const Rhs& rhs, const Third& third) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) <= 0 && cljonic::core::compare(rhs, third) <= 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto less_equal(const Lhs& lhs, const Rhs& rhs, const Third& third, const Fourth& fourth,
+                                        const Rest&... rest) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) <= 0 && less_equal(rhs, third, fourth, rest...);
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) == 0U)
+constexpr auto less_equal([[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(
+        cljonic::concepts_detail::dependent_false<Args...>,
+        "cljonic::less_equal: requires at least one admitted scalar, sequential, String, or Variant operand.");
+}
+
+template <typename T>
+constexpr auto less_equal([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<T>,
+                  "cljonic::less_equal: unary operand must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>)
+constexpr auto less_equal([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::less_equal: binary operands must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> ||
+             !cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>)
+constexpr auto less_equal([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs,
+                          [[maybe_unused]] const Third& third) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::less_equal: variadic operands must satisfy adjacent admitted Compare ordering pairs.");
+}
+
+} // namespace cljonic::core
+// End cljonic-less-equal.hpp
+// Begin cljonic-less.hpp
+#pragma once
+
+
+namespace cljonic::core {
+
+/** \anchor Less
+ * The \b less free function reports whether operands are in strictly increasing order.
+ *
+ * Unary \c less(x) returns true. Binary and variadic calls reuse the \ref Compare admission and total-order domain and
+ * evaluate adjacent operands left to right.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(less(1));
+   static_assert(less(1, 2));
+   static_assert(less(1, 2, 3));
+   static_assert(!less(3, 2));
+
+   const int runtime_value = 1;
+   const bool runtime_result = less(runtime_value, 2, 3);
+   return runtime_result ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires cljonic::concepts_detail::ComparePairAdmissible<T, T>
+[[nodiscard]] constexpr auto less(const T& /* unused */) noexcept -> bool {
+    return true;
+}
+
+template <typename Lhs, typename Rhs>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto less(const Lhs& lhs, const Rhs& rhs) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) < 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> &&
+             cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>
+[[nodiscard]] constexpr auto less(const Lhs& lhs, const Rhs& rhs, const Third& third) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) < 0 && cljonic::core::compare(rhs, third) < 0;
+}
+
+template <typename Lhs, typename Rhs, typename Third, typename Fourth, typename... Rest>
+    requires cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>
+[[nodiscard]] constexpr auto less(const Lhs& lhs, const Rhs& rhs, const Third& third, const Fourth& fourth,
+                                  const Rest&... rest) noexcept -> bool {
+    return cljonic::core::compare(lhs, rhs) < 0 && less(rhs, third, fourth, rest...);
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) == 0U)
+constexpr auto less([[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Args...>,
+                  "cljonic::less: requires at least one admitted scalar, sequential, String, or Variant operand.");
+}
+
+template <typename T>
+constexpr auto less([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<T>,
+                  "cljonic::less: unary operand must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs>)
+constexpr auto less([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::less: binary operands must satisfy the admitted Compare ordering domain.");
+}
+
+template <typename Lhs, typename Rhs, typename Third>
+    requires(!cljonic::concepts_detail::ComparePairAdmissible<Lhs, Rhs> ||
+             !cljonic::concepts_detail::ComparePairAdmissible<Rhs, Third>)
+constexpr auto less([[maybe_unused]] const Lhs& lhs, [[maybe_unused]] const Rhs& rhs,
+                    [[maybe_unused]] const Third& third) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Lhs, Rhs>,
+                  "cljonic::less: variadic operands must satisfy adjacent admitted Compare ordering pairs.");
+}
+
+} // namespace cljonic::core
+// End cljonic-less.hpp
 // Begin cljonic-map.hpp
 #pragma once
 

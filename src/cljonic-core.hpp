@@ -76,7 +76,8 @@
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
  *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext", \ref Fnil "fnil",
  *   \ref Frequencies "frequencies"
- * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", greater, greater_equal, group_by
+ * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", \ref Greater "greater",
+ *   \ref GreaterEqual "greater_equal", group_by
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", has_some,
@@ -87,7 +88,7 @@
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - juxt
  * - keep, keep_indexed, keys
- * - \ref Last "last", less, less_equal
+ * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv, max, max_key,
  *   merge, merge_with, min, min_key, \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
@@ -195,6 +196,8 @@
 #include <cljonic-frequencies.hpp>
 #include <cljonic-get-in.hpp>
 #include <cljonic-get.hpp>
+#include <cljonic-greater-equal.hpp>
+#include <cljonic-greater.hpp>
 #include <cljonic-has-ffirst.hpp>
 #include <cljonic-has-first.hpp>
 #include <cljonic-has-fnext.hpp>
@@ -210,6 +213,8 @@
 #include <cljonic-is-positive.hpp>
 #include <cljonic-is-zero.hpp>
 #include <cljonic-last.hpp>
+#include <cljonic-less-equal.hpp>
+#include <cljonic-less.hpp>
 #include <cljonic-map.hpp>
 #include <cljonic-next.hpp>
 #include <cljonic-not-empty.hpp>
