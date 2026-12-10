@@ -1,5 +1,39 @@
 ## Current Session State
 
+- last_session_id: a1dc45ec-fd7f-41a1-b6c6-b91ada64e6c4
+- current_timestamp: 2026-12-10T10:03:53-07:00
+- session_complete: true
+- recover: Completed the `frequencies(source)` API from the approved REQ-FN-055 contract across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, public header, traceability, and documentation examples. Repaired its initial namespace-kind admission, zero-capacity type handling, compile-failure cases, Doxygen capacity and runtime example, compile-fail registry, and coverage break coverage. The full suite passes 478/478; modular and single-header Frequencies tests pass 20 assertions; Allium check/analyse/plan pass; no-heap and docs-examples pass; strict traceability and the fast gate pass; `make coverage-cli` reports 100.0% line coverage. Removed `volatile` only from the Doxygen example; probe and test sources retain runtime-derived `volatile` inputs where coverage needs them.
+- task: Complete and verify the Frequencies free-function API and close out the session.
+- questions:
+  - None unresolved for Frequencies implementation or verification.
+  - CPU choice remains a machine-selection question; the repository uses 75% of `nproc`, capped at 9 jobs and available GiB.
+- decisions:
+  - Return an owning `Map<Element, std::size_t, SourceResultCapacity<Source>>`.
+  - Admit the approved Vector, Map, Set, Queue, String, and listed producer sources; reject external ranges, arrays, MapEntry, scalars, floating-point and unsupported equality domains.
+  - Preserve source values and use source observation order; Map and Set entry order remains unordered.
+  - Use runtime-derived inputs in probes/tests where needed to defeat constant folding, but keep the public Doxygen example free of `volatile`.
+  - HTML documentation remains deferred.
+- next:
+  1. Human reviews the complete Frequencies product and regenerated artifacts.
+  2. Human runs the normal commit workflow for all product changes.
+  3. For CPU selection, benchmark the Intel and AMD machines with the same clean build and current 9-job repository policy.
+- validation:
+  - Requirements structure: PASS with 398 clauses and 398 unique designators.
+  - Vocabulary structure: PASS with 239 terms.
+  - Allium check, analyse, and plan: PASS with 20 Frequencies obligations.
+  - Modular and single-header Frequencies tests: PASS with 20 assertions each.
+  - Full suite: PASS 478/478.
+  - Frequencies compile-failure gate: PASS.
+  - No-heap source, symbol, modular, and single-header gates: PASS.
+  - Documentation extraction: PASS with 119 examples; Frequencies example compiled and executed.
+  - Strict spec-to-code traceability: PASS.
+  - `make coverage-cli`: PASS with 100.0% line coverage.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+## Previous Session State
+
 - last_session_id: 0efdc801-86e4-4dbe-b0f2-3a10a51368
 - current_timestamp: 2026-12-10T07:32:52-07:00
 - session_complete: true
