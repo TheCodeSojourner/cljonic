@@ -1,5 +1,36 @@
 ## Current Session State
 
+- last_session_id: 9c3d1aff-16c2-45c4-8e78-61013a9d94f3
+- current_timestamp: 2026-12-10T14:05:24-07:00
+- session_complete: true
+- recover: Completed the `min` and `max` integral scalar free-function APIs across requirements, vocabulary, architecture, Allium specs, implementation, tests, compile-failure diagnostics, no-heap probes, public header, Doxygen examples, and strict traceability. Both APIs accept unary, binary, and variadic operands; unary returns the operand unchanged; binary and variadic calls use the complete-list lossless common integral type and return the earliest operand on ties. Unsupported domains reject at compile time; operations are constexpr-capable and noexcept, with no runtime preflight or allocation.
+- task: Complete and verify the `min` and `max` free-function APIs.
+- questions:
+  - None unresolved for the `min`/`max` contract or implementation.
+- decisions:
+  - Add the public APIs in dedicated modular headers `src/cljonic-min.hpp` and `src/cljonic-max.hpp`, included through `src/cljonic-core.hpp` and regenerated `cljonic.hpp`.
+  - Reuse the arithmetic pack result machinery for complete-list lossless common integral type selection.
+  - Add dedicated Allium entities `MinFunction` and `MaxFunction`, ordinary modular/single-header tests, no-heap probes, compile-failure coverage, and Doxygen examples.
+  - Refresh the traceability snapshot and keep HTML documentation deferred.
+- next:
+  1. Human reviews the complete `min`/`max` product and Mementum changes.
+  2. Human runs the guided `make git` and commit workflow.
+  3. HTML documentation remains human-deferred.
+- validation:
+  - Requirements structure: PASS, 410 clauses and 410 unique designators.
+  - Vocabulary structure: PASS, 248 terms.
+  - Allium check and analyse for `min` and `max`: PASS with 0 findings.
+  - Modular and single-header focused tests: PASS, 8 assertions each.
+  - `make min-max-compile-fail`: PASS.
+  - `make no-heap`: PASS.
+  - `make traceability-spec-to-code`: PASS.
+  - `make docs-examples`: PASS, 131 examples compiled and executed.
+  - `make cljonic-test`: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+## Current Session State
+
 - last_session_id: c86a106a-19b4-4f6f-9fd4-6d3b3b9cb448
 - current_timestamp: 2026-12-10T13:33:45-07:00
 - session_complete: true
