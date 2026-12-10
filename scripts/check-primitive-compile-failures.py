@@ -571,6 +571,26 @@ PRIMITIVES = {
             "repeat": "static_assert(cljonic::core::frequencies(cljonic::core::repeat(3, 7))(7) == 3U);",
         },
     },
+    "group_by": {
+        "diagnostic_anchor": "cljonic::group_by:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, 42);", "expected a callback followed by exactly one"),
+            "map-entry-source": ("(void)cljonic::core::group_by([](auto) noexcept { return 0; }, cljonic::MapEntry<int, int>{1, 2});", "expected a callback followed by exactly one"),
+            "external-range": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, std::array<int, 2>{1, 2});", "expected a callback followed by exactly one"),
+            "throwing-callback": ("(void)cljonic::core::group_by([](int n) { return n % 2; }, cljonic::core::vector(1, 2));", "stable, non-throwing equality"),
+            "narrowing-parameter": ("(void)cljonic::core::group_by([](short) noexcept { return 0; }, cljonic::core::vector(1L, 2L));", "stable, non-throwing equality"),
+            "floating-key": ("(void)cljonic::core::group_by([](int n) noexcept { return n * 0.5; }, cljonic::core::vector(1, 2));", "stable, non-throwing equality"),
+            "missing-source": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; });", "expected exactly a callback and one cljonic source"),
+            "missing-callback": ("(void)cljonic::core::group_by();", "expected exactly a callback and one cljonic source"),
+            "extra-source": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::core::vector(1), cljonic::core::vector(2));", "expected exactly a callback and one cljonic source"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::core::vector(1, 2, 3))(1)(1) == 3);",
+            "empty-vector": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::Vector<int, 0>{}).count() == 0);",
+            "string": "static_assert(cljonic::core::group_by([](char c) noexcept { return c == 'a' ? 0 : 1; }, cljonic::core::string<4>(\"aba\"))(0)(1) == 'a');",
+            "repeat": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::core::repeat(3, 7))(1).count() == 3);",
+        },
+    },
     "first": {
         "diagnostic_anchor": "cljonic::first:",
         "diagnostic_cases": {
