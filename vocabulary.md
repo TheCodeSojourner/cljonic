@@ -903,6 +903,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `assoc_in(root_map, vector("a","b"),42)`, `assoc_in(root_vector, vector(1,0),42)`
 
+### GetIn
+- **Definition:** The nested lookup free function for exact `Map`, `Vector`, `Set`, and `String` shapes. `get_in(root, path)` follows a bounded `Vector` path through successive levels and returns the default or supplied not-found value when a key, value, or index is missing or invalid. An empty path returns the unchanged root value.
+- **Deprecated Synonyms:** nested get
+- **Related:** Lookup, Indexed, Map, Set, Vector, String, SafeImplicitConversion
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `get_in(root_map, vector("name"))`, `get_in(root_vector, vector(1,0), -1)`, `get_in(root_set, vector(element))`
+
 
 ### Dissoc
 - **Definition:** The primitive associative free function supported only for `Map`; zero keys return an unchanged copy, while one or more keys are removed left-to-right. Every key argument, in every variadic position, must satisfy SafeImplicitConversion to the Map's declared key type together with the operation-specific constraints. Present keys are removed via swap-and-remove; absent or repeated keys are no-ops.
