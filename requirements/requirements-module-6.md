@@ -481,12 +481,32 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible less_equal provides a boolean non-decreasing predicate while cljonic reuses its established total-order domain
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-NUM-015W(x).
+  ∀ `min(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities
+  ∧ ∀ unary `min(x)`: returns `x` unchanged
+  ∧ ∀ binary ∨ variadic `min(x₁, …, xₙ)`: returns the least operand value under the admitted integral comparison order, converted to the statically selected lossless common comparison type for the complete operand list
+  ∧ ∀ operand list: contains only supported integral scalar operands ∧ excludes Boolean, character, byte, enumeration, raw floating-point, pointer, and user-defined operands ∧ each adjacent operand pair is admitted by the lossless common comparison domain and `SafeImplicitConversion` policy of `REQ-NUM-015M` ∧ incompatible pairs are rejected at compile time ∧ no value-dependent result-type selection occurs
+  ∧ ∀ tied least operands: returns the earliest operand's value converted to the common comparison type
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ provides no runtime preflight
+  rationale: Clojure-compatible min selects the least admitted numeric value while returning it in the statically determined common comparison type
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015X(x).
+  ∀ `max(x₁, …, xₙ)` with `n ≥ 1`: public free function accepts Clojure-style unary, binary, and variadic arities
+  ∧ ∀ unary `max(x)`: returns `x` unchanged
+  ∧ ∀ binary ∨ variadic `max(x₁, …, xₙ)`: returns the greatest operand value under the admitted integral comparison order, converted to the statically selected lossless common comparison type for the complete operand list
+  ∧ ∀ operand list: contains only supported integral scalar operands ∧ excludes Boolean, character, byte, enumeration, raw floating-point, pointer, and user-defined operands ∧ each adjacent operand pair is admitted by the lossless common comparison domain and `SafeImplicitConversion` policy of `REQ-NUM-015M` ∧ incompatible pairs are rejected at compile time ∧ no value-dependent result-type selection occurs
+  ∧ ∀ tied greatest operands: returns the earliest operand's value converted to the common comparison type
+  ∧ ∀ operation: is constexpr-capable ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ never throws ∧ provides no runtime preflight
+  rationale: Clojure-compatible max selects the greatest admitted numeric value while returning it in the statically determined common comparison type
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-NUM-016(x).
   ∃ permitted_path: wrapping and saturating arithmetic provided ∧ ∀ such_operation: separately named ∧ ¬∃ implicit behavior of the default arithmetic operations
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-NUM-017(x).
-  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, boolean ordering corresponding to `greater`, `greater_equal`, `less`, and `less_equal` under REQ-NUM-015S–015V, plus scalar selection corresponding to `min`, `max`, `min_key`, and `max_key`; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero` under REQ-NUM-015N, `is_positive` under REQ-NUM-015O, `is_negative` under REQ-NUM-015P, `is_even` under REQ-NUM-015Q, and `is_odd` under REQ-NUM-015R; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
+  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, boolean ordering corresponding to `greater`, `greater_equal`, `less`, and `less_equal` under REQ-NUM-015S–015V, plus integral scalar selection corresponding to `min` under REQ-NUM-015W and `max` under REQ-NUM-015X, and separate deferred `min_key` and `max_key` selection operations; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero` under REQ-NUM-015N, `is_positive` under REQ-NUM-015O, `is_negative` under REQ-NUM-015P, `is_even` under REQ-NUM-015Q, and `is_odd` under REQ-NUM-015R; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
   ∧ ∀ such_operation: obeys the applicable compile-time capability, representability, overflow, division-by-zero, shift-count, floating-point, and preflight requirements
   ∧ ∀ raw floating-point value: remains excluded from operations that require the stable equality, identity, or total-order capabilities defined by this document
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
@@ -590,5 +610,5 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
 
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, boolean ordering functions (`greater`, `greater_equal`, `less`, `less_equal`), and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015V`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
+- **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, boolean ordering functions (`greater`, `greater_equal`, `less`, `less_equal`), integral scalar selection functions (`min`, `max`), and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015X`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
