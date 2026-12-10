@@ -555,6 +555,22 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "frequencies": {
+        "diagnostic_anchor": "cljonic::frequencies:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::frequencies(42);", "expected exactly one cljonic source"),
+            "map-entry-source": ("(void)cljonic::core::frequencies(cljonic::MapEntry<int, int>{1, 2});", "expected exactly one cljonic source"),
+            "external-range": ("(void)cljonic::core::frequencies(std::array<int, 2>{1, 2});", "expected exactly one cljonic source"),
+            "missing-argument": ("(void)cljonic::core::frequencies();", "expected exactly one cljonic source"),
+            "extra-argument": ("(void)cljonic::core::frequencies(cljonic::core::vector(1), 2);", "expected exactly one cljonic source"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::frequencies(cljonic::core::vector(1, 2, 1))(1) == 2U);",
+            "empty-vector": "static_assert(cljonic::core::frequencies(cljonic::Vector<int, 0>{}).count() == 0U);",
+            "string": "static_assert(cljonic::core::frequencies(cljonic::core::string<4>(\"aba\"))('a') == 2U);",
+            "repeat": "static_assert(cljonic::core::frequencies(cljonic::core::repeat(3, 7))(7) == 3U);",
+        },
+    },
     "first": {
         "diagnostic_anchor": "cljonic::first:",
         "diagnostic_cases": {
