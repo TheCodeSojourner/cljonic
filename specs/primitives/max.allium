@@ -1,0 +1,33 @@
+-- allium: 3
+
+-- Integral scalar maximum selection (REQ-NUM-015X).
+
+entity MaxFunction {
+    accepts_unary_binary_and_variadic_arities: Boolean
+    unary_returns_operand_unchanged: Boolean
+    binary_and_variadic_select_greatest_in_complete_common_type: Boolean
+    earliest_operand_wins_ties: Boolean
+    rejects_unsupported_integral_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant MaxAcceptsUnaryBinaryAndVariadic {
+        this.accepts_unary_binary_and_variadic_arities = true
+    }
+    invariant MaxUnaryIdentity {
+        this.unary_returns_operand_unchanged = true
+    }
+    invariant MaxGreatestCommonTypeSelection {
+        this.binary_and_variadic_select_greatest_in_complete_common_type = true
+        this.earliest_operand_wins_ties = true
+    }
+    invariant MaxRejectsUnsupportedDomains {
+        this.rejects_unsupported_integral_domains = true
+    }
+    invariant MaxResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor MaxFunctionOperator { identified_by: MaxFunction }
