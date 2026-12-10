@@ -193,6 +193,18 @@ This module specifies specialized domain conveniences built on top of lower modu
   rationale: assoc_in mirrors Clojure's nested associative update while preserving cljonic's exact, bounded Map/Vector value model and assoc/can_assoc policies
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-25, rationale_source: origin_artifact, compound_by_design: true}
 
+λ REQ-FN-029I(x).
+  ∀ `get_in(root, path)` ∧ `get_in(root, path, not_found)`: performs nested lookup through one bounded `Vector` path whose elements address successive levels of an exact root or nested associative shape
+  ∧ root ∧ each intermediate shape: admitted only as `Map`, `Vector`, `Set`, or `String` ∧ `Map` uses exact key lookup, `Set` uses exact element lookup, `Vector` and `String` use non-Boolean, non-character integer indexes
+  ∧ path: one non-materializing, unchanged `Vector<PathElement, PathCapacity>` ∧ every `PathElement`: exact or safely convertible to the corresponding level's Map-key, Set-element, Vector-index, or String-index domain
+  ∧ empty path: returns the unchanged root value
+  ∧ missing Map key, missing Set value, invalid Vector or String index, or any missing or invalid intermediate level: returns `not_found` when supplied ∧ otherwise returns the default lookup result for the statically determined final level
+  ∧ supplied `not_found`: must safely convert to the statically determined final lookup-result type under `REQ-CONV-001`
+  ∧ root type, nested value types, and path position: determine a statically known result type ∧ unsupported shape, path, key, index, fallback, `Queue`, producer, `MapEntry`, scalar, or external range: rejected at compile time with a targeted `get_in` diagnostic
+  ∧ operation: constexpr ∧ noexcept ∧ non-allocating ∧ non-mutating ∧ source-preserving ∧ independent of heap state, RTTI, exceptions, and hidden mutable state
+  ∧ `Set` lookup preserves its unordered value semantics ∧ Map and Set lookup do not mutate or insert values ∧ `String` index lookup preserves its valid-character and not-found policies
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10}
+
 ## String Factory
 
 λ REQ-FN-029H(x).
@@ -328,5 +340,5 @@ This module specifies specialized domain conveniences built on top of lower modu
 
 ## Traceability and Related Requirements
 
-- **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, and the test suite (`REQ-TEST-*`).
-- **Governed REQs**: `REQ-FN-002I`–`002I1`, `REQ-FN-002J`–`002K`, `REQ-FN-002O`, `REQ-FN-015`–`024`, `REQ-FN-028`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029D`–`029H`, `REQ-FN-030`–`031`, `REQ-PLAT-024`–`035`, `REQ-PLAT-038`–`042`, `REQ-VAL-022`, `REQ-TEST-001`–`005`.
+- **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, nested `get_in` lookup, and the test suite (`REQ-TEST-*`).
+- **Governed REQs**: `REQ-FN-002I`–`002I1`, `REQ-FN-002J`–`002K`, `REQ-FN-002O`, `REQ-FN-015`–`024`, `REQ-FN-028`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029D`–`029I`, `REQ-FN-030`–`031`, `REQ-PLAT-024`–`035`, `REQ-PLAT-038`–`042`, `REQ-VAL-022`, `REQ-TEST-001`–`005`.
