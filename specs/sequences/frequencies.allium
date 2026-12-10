@@ -1,0 +1,48 @@
+-- allium: 3
+-- REQ-FN-055: frequencies(source) maps distinct observed elements to exact occurrence counts.
+
+entity Frequencies {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    admits_collections_and_producers: Boolean
+    result_is_owning_map: Boolean
+    result_capacity_uses_source_bound: Boolean
+    result_key_is_source_element: Boolean
+    result_value_is_exact_occurrence_count: Boolean
+    count_type_is_size_t: Boolean
+    requires_stable_key_equality: Boolean
+    rejects_external_ranges_arrays_and_map_entries: Boolean
+    empty_source_returns_empty_typed_map: Boolean
+    map_set_traversal_is_unordered: Boolean
+    string_yields_character_keys: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    constexpr_when_supported: Boolean
+    rejects_unsupported_calls_with_targeted_diagnostic: Boolean
+
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
+    invariant ResultIsOwningMap { this.result_is_owning_map = true }
+    invariant ResultCapacityUsesSourceBound { this.result_capacity_uses_source_bound = true }
+    invariant ResultKeyIsSourceElement { this.result_key_is_source_element = true }
+    invariant ResultValueIsExactOccurrenceCount { this.result_value_is_exact_occurrence_count = true }
+    invariant CountTypeIsSizeT { this.count_type_is_size_t = true }
+    invariant StableKeyEqualityIsRequired { this.requires_stable_key_equality = true }
+    invariant ExternalRangesArraysAndMapEntriesAreRejected { this.rejects_external_ranges_arrays_and_map_entries = true }
+    invariant EmptySourceReturnsEmptyTypedMap { this.empty_source_returns_empty_typed_map = true }
+    invariant MapSetTraversalIsUnordered { this.map_set_traversal_is_unordered = true }
+    invariant StringYieldsCharacterKeys { this.string_yields_character_keys = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant RejectionPolicyIsTyped { this.rejects_unsupported_calls_with_targeted_diagnostic = true }
+}
+
+actor FrequenciesOperator { identified_by: Frequencies }
