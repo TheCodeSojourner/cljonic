@@ -1408,6 +1408,46 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `is_empty`, `is_zero`, and `is_subset` are state predicates.
 
 
+### IsZero
+- **Definition:** The public `is_zero(x)` state predicate that accepts exactly one supported integral scalar and returns true exactly when the value is zero.
+- **Deprecated Synonyms:** zero predicate, numeric zero check
+- **Related:** StatePredicate, IsPositive, IsNegative, IsEven, IsOdd, ArithmeticOperandDomain
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `is_zero(0)` is true; `is_zero(1)` is false.
+
+
+### IsPositive
+- **Definition:** The public `is_positive(x)` state predicate that accepts exactly one supported integral scalar and returns true exactly when the value is greater than zero.
+- **Deprecated Synonyms:** positive predicate, numeric positive check
+- **Related:** StatePredicate, IsZero, IsNegative, IsEven, IsOdd, ArithmeticOperandDomain
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `is_positive(1)` is true; `is_positive(0)` is false.
+
+
+### IsNegative
+- **Definition:** The public `is_negative(x)` state predicate that accepts exactly one supported integral scalar and returns true exactly when the value is less than zero.
+- **Deprecated Synonyms:** negative predicate, numeric negative check
+- **Related:** StatePredicate, IsZero, IsPositive, IsEven, IsOdd, ArithmeticOperandDomain
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `is_negative(-1)` is true; `is_negative(0)` is false.
+
+
+### IsEven
+- **Definition:** The public `is_even(x)` state predicate that accepts exactly one supported integral scalar and returns true exactly when the value is divisible by two.
+- **Deprecated Synonyms:** even predicate, numeric parity check
+- **Related:** StatePredicate, IsZero, IsPositive, IsNegative, IsOdd, ArithmeticOperandDomain
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `is_even(4)` is true; `is_even(3)` is false.
+
+
+### IsOdd
+- **Definition:** The public `is_odd(x)` state predicate that accepts exactly one supported integral scalar and returns true exactly when the value is not divisible by two.
+- **Deprecated Synonyms:** odd predicate, numeric parity check
+- **Related:** StatePredicate, IsZero, IsPositive, IsNegative, IsEven, ArithmeticOperandDomain
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `is_odd(3)` is true; `is_odd(4)` is false.
+
+
 ### VerbPredicate
 - **Definition:** A readable direct-verb predicate name used when the predicate naturally expresses an action-like test.
 - **Deprecated Synonyms:** direct-verb predicate
