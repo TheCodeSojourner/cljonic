@@ -404,12 +404,49 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure's sign-only comparison contract is represented without unrestricted Clojure dispatch or C++ implicit conversions; cljonic admits only explicitly bounded scalar, collection, producer, and Variant domains with stable ordering
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-28, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-NUM-015N(x).
+  ∀ `is_zero(x)`: public free function accepts exactly one supported integral scalar operand ∧ returns true exactly when `x` equals the value-initialized zero of its type
+  ∧ ∀ operation: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ provides no runtime preflight
+  ∧ ∀ (Boolean ∨ character ∨ byte ∨ enum ∨ raw floating-point ∨ pointer ∨ unsupported_numeric_type ∨ user-defined_type): rejected at compile time
+  rationale: Clojure-compatible is_zero identifies the integral scalar value zero without admitting equality categories that use separate stable-identity or numeric policies
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015O(x).
+  ∀ `is_positive(x)`: public free function accepts exactly one supported integral scalar operand ∧ returns true exactly when `x > 0`
+  ∧ ∀ unsigned integral operand: all values satisfy `x >= 0`, so the result is true when `x` is nonzero and false when `x` is zero
+  ∧ ∀ operation: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ provides no runtime preflight
+  ∧ ∀ (Boolean ∨ character ∨ byte ∨ enum ∨ raw floating-point ∨ pointer ∨ unsupported_numeric_type ∨ user-defined_type): rejected at compile time
+  rationale: Clojure-compatible is_positive identifies positive integral scalar values while preserving the fixed integer domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015P(x).
+  ∀ `is_negative(x)`: public free function accepts exactly one supported integral scalar operand ∧ returns true exactly when `x < 0`
+  ∧ ∀ unsigned integral operand: returns false because every admitted unsigned value is nonnegative
+  ∧ ∀ operation: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ provides no runtime preflight
+  ∧ ∀ (Boolean ∨ character ∨ byte ∨ enum ∨ raw floating-point ∨ pointer ∨ unsupported_numeric_type ∨ user-defined_type): rejected at compile time
+  rationale: Clojure-compatible is_negative identifies negative integral scalar values while preserving the fixed integer domain
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015Q(x).
+  ∀ `is_even(x)`: public free function accepts exactly one supported integral scalar operand ∧ returns true exactly when `x` is divisible by two
+  ∧ ∀ operation: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ provides no runtime preflight
+  ∧ ∀ (Boolean ∨ character ∨ byte ∨ enum ∨ raw floating-point ∨ pointer ∨ unsupported_numeric_type ∨ user-defined_type): rejected at compile time
+  rationale: Clojure-compatible is_even identifies integral parity without admitting implicit conversion or floating-point parity semantics
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
+λ REQ-NUM-015R(x).
+  ∀ `is_odd(x)`: public free function accepts exactly one supported integral scalar operand ∧ returns true exactly when `x` is not divisible by two
+  ∧ ∀ operation: is constexpr ∧ noexcept ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior ∧ provides no runtime preflight
+  ∧ ∀ (Boolean ∨ character ∨ byte ∨ enum ∨ raw floating-point ∨ pointer ∨ unsupported_numeric_type ∨ user-defined_type): rejected at compile time
+  rationale: Clojure-compatible is_odd identifies integral parity without admitting implicit conversion or floating-point parity semantics
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-NUM-016(x).
   ∃ permitted_path: wrapping and saturating arithmetic provided ∧ ∀ such_operation: separately named ∧ ¬∃ implicit behavior of the default arithmetic operations
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-NUM-017(x).
-  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, plus scalar selection corresponding to `min`, `max`, `min_key`, and `max_key`; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero`, `is_positive`, `is_negative`, `is_even`, and `is_odd`; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
+  ∀ context: the first-pass numeric convenience family includes checked fixed-width arithmetic corresponding to `add`, `sub`, `mult`, `div`, `quot`, `rem`, and `mod`, with Clojure-compatible `add` arities under REQ-NUM-015I, `sub` arities under REQ-NUM-015J, `mult` arities under REQ-NUM-015K, `div` arities under REQ-NUM-015L, and matching `can_add`, `can_sub`, `can_mult`, and `can_div` preflights; scalar, collection, producer, and Variant comparison corresponding to `compare` under REQ-NUM-015M, plus scalar selection corresponding to `min`, `max`, `min_key`, and `max_key`; integer-step operations corresponding to `inc`, `dec`, and `negate`; constrained numeric predicates corresponding to `is_zero` under REQ-NUM-015N, `is_positive` under REQ-NUM-015O, `is_negative` under REQ-NUM-015P, `is_even` under REQ-NUM-015Q, and `is_odd` under REQ-NUM-015R; explicit conversions corresponding to `to_byte`, `to_char`, `to_count`, `to_double`, `to_float`, `to_index`, `to_int`, `to_long`, `to_long_double`, `to_long_long`, `to_short`, `to_size`, `to_uint`, `to_ulong`, `to_ulong_long`, `to_ushort`, and `to<T>` under REQ-NUM-008; and fixed-width bitwise operations `bit_not`, `bit_and`, `bit_or`, `bit_xor`, `bit_and_not`, `bit_clear`, `bit_set`, `bit_flip`, `bit_test`, `bit_shift_left`, `bit_shift_right`, and `unsigned_bit_shift_right`
   ∧ ∀ such_operation: obeys the applicable compile-time capability, representability, overflow, division-by-zero, shift-count, floating-point, and preflight requirements
   ∧ ∀ raw floating-point value: remains excluded from operations that require the stable equality, identity, or total-order capabilities defined by this document
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
@@ -514,4 +551,4 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015M`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015R`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
