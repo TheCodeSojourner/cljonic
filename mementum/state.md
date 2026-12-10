@@ -1,5 +1,38 @@
 ## Current Session State
 
+- last_session_id: f4e90511-c6ee-4e33-a367-cb005a656d76
+- current_timestamp: 2026-12-10T11:57:21-07:00
+- session_complete: true
+- recover: Completed the Get-In API, restored 100% coverage, removed `volatile` from the Doxygen example, and optimized `make git` parallelism. Get-In now spans the approved requirements, vocabulary, architecture, Allium spec, implementation, tests, compile-fail gate, no-heap probe, public header, traceability, coverage, and Doxygen examples. The full suite passes 480/480; Get-In passes 19 assertions in modular and single-header tests; `make coverage-cli` reports 100.0%; docs examples compile 120/120; the aggregate fast gate passes. Optimized formatting to run Perl Doxygen formatting per header under `VALIDATION_JOBS`. Parallelized `_git-preflight`, `_git-resource-checks`, no-heap source/build phases, and compile-fail/resource Python dispatch. Updated validation scheduling tests for sibling resource profiles.
+- task: Complete Get-In propagation and optimize the `make git` validation graph.
+- questions:
+  - None unresolved for Get-In or the approved `make git` parallel scheduling.
+- decisions:
+  - Keep sanitizer, coverage, and no-heap as independent sibling resource checks in `_git-resource-checks`.
+  - Keep source/multi-thread source scans and no-heap probe build independent inside `run-no-heap.py`; retain symbol scan and runtime execution as the post-build stage.
+  - Use `VALIDATION_JOBS` as the shared bounded pool budget, with 1-job execution for lint/docs or independent Make children where the pool already owns concurrency.
+  - Preserve ordered failure reporting and stop queued work after a bounded-pool failure.
+- next:
+  1. Human reviews the Get-In product and `make git` optimization changes.
+  2. Human runs final `make git` and guided commits for product and Mementum changes.
+  3. HTML documentation remains human-deferred.
+- validation:
+  - Full suite: PASS 480/480.
+  - Get-In modular/single-header tests: PASS 19 assertions each.
+  - Get-In compile-failure gate: PASS.
+  - Allium check and analyse: PASS.
+  - Strict traceability: PASS.
+  - No-heap: PASS.
+  - `make coverage-cli`: PASS 100.0% line coverage.
+  - Doxygen examples: PASS 120/120.
+  - `make upsert-gate-fast`: PASS.
+  - Validation scheduling tests: PASS 33/33.
+  - `_git-resource-checks`: PASS sanitizer, coverage, and no-heap.
+  - `make cljonic-test`: PASS.
+  - `git diff --check`: PASS.
+
+## Current Session State
+
 - last_session_id: a1dc45ec-fd7f-41a1-b6c6-b91ada64e6c4
 - current_timestamp: 2026-12-10T10:03:53-07:00
 - session_complete: true
