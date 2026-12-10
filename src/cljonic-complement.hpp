@@ -50,10 +50,10 @@ struct ComplementCallable {
  using namespace cljonic;
  using namespace cljonic::core;
 
- constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+ constexpr auto positive_value = [](int value) noexcept { return value > 0; };
 
  int main() {
-   constexpr auto is_not_positive = complement(is_positive);
+   constexpr auto is_not_positive = complement(positive_value);
    static_assert(is_not_positive(0));
    static_assert(!is_not_positive(3));
 
@@ -64,13 +64,13 @@ struct ComplementCallable {
    static_assert(is_out_of_range(12, 0, 10));
    static_assert(!is_out_of_range(7, 0, 10));
 
-   constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
-   constexpr auto is_odd = complement(is_even);
+   constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
+   constexpr auto odd_value = complement(even_value);
 
    constexpr auto numbers = vector(1, 2, 3, 4);
-   static_assert(is_odd(numbers(0)));
-   static_assert(!is_odd(numbers(1)));
-   static_assert(is_odd(numbers(2)));
+   static_assert(odd_value(numbers(0)));
+   static_assert(!odd_value(numbers(1)));
+   static_assert(odd_value(numbers(2)));
 
    constexpr auto selected = hash_set<int, 4>(2, 4, 6);
    constexpr auto is_missing =
@@ -87,7 +87,7 @@ struct ComplementCallable {
    static_assert(is_not_three(count(take(2, observed))));
 
    const auto runtime_value = 5;
-   const auto runtime_result = is_odd(runtime_value);
+   const auto runtime_result = odd_value(runtime_value);
    const auto runtime_numbers =
        vector(runtime_value, runtime_value + 1, runtime_value + 2);
    const auto runtime_selected =
@@ -98,8 +98,8 @@ struct ComplementCallable {
        });
    const auto runtime_observed = range(runtime_value, runtime_value + 4);
 
-   return runtime_result && is_odd(runtime_numbers(0)) &&
-                  !is_odd(runtime_numbers(1)) &&
+   return runtime_result && odd_value(runtime_numbers(0)) &&
+                  !odd_value(runtime_numbers(1)) &&
                   runtime_missing(runtime_selected, runtime_value + 1) &&
                   !runtime_missing(runtime_selected, runtime_value) &&
                   count(runtime_observed) == 4U

@@ -95,31 +95,31 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+  constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
   constexpr auto values = vector(1, 2, 3, 4);
-  constexpr auto evens = filter(is_even, values);
+  constexpr auto evens = filter(even_value, values);
   static_assert(equal(evens, vector(2, 4)));
   constexpr auto entry_is_even = [](const auto &entry) noexcept {
     return entry.value % 2 == 0;
   };
-  static_assert(count(filter(is_even, hash_set(1, 2, 3))) == 1);
+  static_assert(count(filter(even_value, hash_set(1, 2, 3))) == 1);
   static_assert(count(filter(entry_is_even, hash_map(1, 2, 2, 4))) == 2);
-  static_assert(equal(filter(is_even, queue(1, 2, 3)), vector(2)));
+  static_assert(equal(filter(even_value, queue(1, 2, 3)), vector(2)));
   static_assert(count(filter([](char value) noexcept { return value == 'b'; },
                              string<4>("abc"))) == 1);
-  static_assert(equal(filter(is_even, range(1, 5, 1)), vector(2, 4)));
-  static_assert(count(filter(is_even, repeat(3, 2))) == 3);
+  static_assert(equal(filter(even_value, range(1, 5, 1)), vector(2, 4)));
+  static_assert(count(filter(even_value, repeat(3, 2))) == 3);
   static_assert(count(filter([](int) noexcept { return true; },
                              cycle(vector(1, 2)))) > 0);
   static_assert(
-      count(filter(is_even, iterate([](int n) noexcept { return n + 1; }, 0))) >
-      0);
-  static_assert(
-      count(filter(is_even, repeatedly(3, []() noexcept { return 2; }))) == 3);
+      count(filter(even_value,
+                   iterate([](int n) noexcept { return n + 1; }, 0))) > 0);
+  static_assert(count(filter(even_value,
+                             repeatedly(3, []() noexcept { return 2; }))) == 3);
 
   const auto base = 1;
   const auto runtime_values = vector(base, base + 1, base + 2, base + 3);
-  const auto runtime_evens = filter(is_even, runtime_values);
+  const auto runtime_evens = filter(even_value, runtime_values);
   return count(runtime_evens) == 2 && runtime_evens(0) == 2 &&
                  runtime_evens(1) == 4
              ? 0
@@ -183,15 +183,15 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+  constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
   constexpr auto values = vector(1, 2, 3, 4);
-  constexpr auto filtered = filterv(is_even, values);
-  static_assert(equal(filtered, filter(is_even, values)));
+  constexpr auto filtered = filterv(even_value, values);
+  static_assert(equal(filtered, filter(even_value, values)));
 
   const auto base = 1;
   const auto runtime_values = vector(base, base + 1, base + 2, base + 3);
-  const auto alias_result = filterv(is_even, runtime_values);
-  const auto filter_result = filter(is_even, runtime_values);
+  const auto alias_result = filterv(even_value, runtime_values);
+  const auto filter_result = filter(even_value, runtime_values);
   return equal(alias_result, filter_result) &&
                  equal(runtime_values,
                        vector(base, base + 1, base + 2, base + 3))

@@ -93,8 +93,9 @@
  *   \ref HasRest "has_rest", has_some,
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
- *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
- *   is_negative, is_odd, is_positive, is_zero, \ref Iterate "iterate"
+ *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", is_every,
+ *   \ref IsNegative "is_negative", \ref IsOdd "is_odd", \ref IsPositive "is_positive",
+ *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - juxt
  * - keep, keep_indexed, keys
  * - \ref Last "last", less, less_equal
@@ -2494,6 +2495,14 @@ namespace concepts {
 // ============================================================================
 // Storage & Element Capability Concepts
 // ============================================================================
+
+template <typename T>
+concept SupportedIntegralScalar =
+    std::integral<std::remove_cvref_t<T>> && !std::same_as<std::remove_cvref_t<T>, bool> &&
+    !std::same_as<std::remove_cvref_t<T>, char> && !std::same_as<std::remove_cvref_t<T>, signed char> &&
+    !std::same_as<std::remove_cvref_t<T>, unsigned char> && !std::same_as<std::remove_cvref_t<T>, wchar_t> &&
+    !std::same_as<std::remove_cvref_t<T>, char8_t> && !std::same_as<std::remove_cvref_t<T>, char16_t> &&
+    !std::same_as<std::remove_cvref_t<T>, char32_t>;
 
 /** Requires that \p T has a default value and is copyable. */
 template <typename T>
@@ -8770,10 +8779,10 @@ struct ComplementCallable {
  using namespace cljonic;
  using namespace cljonic::core;
 
- constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+ constexpr auto positive_value = [](int value) noexcept { return value > 0; };
 
  int main() {
-   constexpr auto is_not_positive = complement(is_positive);
+   constexpr auto is_not_positive = complement(positive_value);
    static_assert(is_not_positive(0));
    static_assert(!is_not_positive(3));
 
@@ -8784,13 +8793,13 @@ struct ComplementCallable {
    static_assert(is_out_of_range(12, 0, 10));
    static_assert(!is_out_of_range(7, 0, 10));
 
-   constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
-   constexpr auto is_odd = complement(is_even);
+   constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
+   constexpr auto odd_value = complement(even_value);
 
    constexpr auto numbers = vector(1, 2, 3, 4);
-   static_assert(is_odd(numbers(0)));
-   static_assert(!is_odd(numbers(1)));
-   static_assert(is_odd(numbers(2)));
+   static_assert(odd_value(numbers(0)));
+   static_assert(!odd_value(numbers(1)));
+   static_assert(odd_value(numbers(2)));
 
    constexpr auto selected = hash_set<int, 4>(2, 4, 6);
    constexpr auto is_missing =
@@ -8807,7 +8816,7 @@ struct ComplementCallable {
    static_assert(is_not_three(count(take(2, observed))));
 
    const auto runtime_value = 5;
-   const auto runtime_result = is_odd(runtime_value);
+   const auto runtime_result = odd_value(runtime_value);
    const auto runtime_numbers =
        vector(runtime_value, runtime_value + 1, runtime_value + 2);
    const auto runtime_selected =
@@ -8818,8 +8827,8 @@ struct ComplementCallable {
        });
    const auto runtime_observed = range(runtime_value, runtime_value + 4);
 
-   return runtime_result && is_odd(runtime_numbers(0)) &&
-                  !is_odd(runtime_numbers(1)) &&
+   return runtime_result && odd_value(runtime_numbers(0)) &&
+                  !odd_value(runtime_numbers(1)) &&
                   runtime_missing(runtime_selected, runtime_value + 1) &&
                   !runtime_missing(runtime_selected, runtime_value) &&
                   count(runtime_observed) == 4U
@@ -11888,23 +11897,24 @@ struct EveryPredCallable {
  using namespace cljonic;
  using namespace cljonic::core;
 
- constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
- constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+ constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
+ constexpr auto positive_value = [](int value) noexcept { return value > 0; };
  constexpr auto in_range = [](int low, int high, int value) noexcept {
    return low <= value && value <= high;
  };
- constexpr auto positive_value = [](int, int, int value) noexcept {
+ constexpr auto ternary_positive_value = [](int, int, int value) noexcept {
    return value > 0;
  };
 
  int main() {
    // constexpr construction and invocation are optional, not required.
-   constexpr auto positive_even = every_pred(is_positive, is_even);
+   constexpr auto positive_even = every_pred(positive_value, even_value);
    static_assert(positive_even(4));
    static_assert(!positive_even(3));
 
    // Every predicate receives the same complete invocation argument list.
-   constexpr auto positive_and_in_range = every_pred(positive_value, in_range);
+   constexpr auto positive_and_in_range =
+       every_pred(ternary_positive_value, in_range);
    static_assert(positive_and_in_range(1, 10, 5));
    static_assert(!positive_and_in_range(1, 10, -1));
 
@@ -12235,31 +12245,31 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+  constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
   constexpr auto values = vector(1, 2, 3, 4);
-  constexpr auto evens = filter(is_even, values);
+  constexpr auto evens = filter(even_value, values);
   static_assert(equal(evens, vector(2, 4)));
   constexpr auto entry_is_even = [](const auto &entry) noexcept {
     return entry.value % 2 == 0;
   };
-  static_assert(count(filter(is_even, hash_set(1, 2, 3))) == 1);
+  static_assert(count(filter(even_value, hash_set(1, 2, 3))) == 1);
   static_assert(count(filter(entry_is_even, hash_map(1, 2, 2, 4))) == 2);
-  static_assert(equal(filter(is_even, queue(1, 2, 3)), vector(2)));
+  static_assert(equal(filter(even_value, queue(1, 2, 3)), vector(2)));
   static_assert(count(filter([](char value) noexcept { return value == 'b'; },
                              string<4>("abc"))) == 1);
-  static_assert(equal(filter(is_even, range(1, 5, 1)), vector(2, 4)));
-  static_assert(count(filter(is_even, repeat(3, 2))) == 3);
+  static_assert(equal(filter(even_value, range(1, 5, 1)), vector(2, 4)));
+  static_assert(count(filter(even_value, repeat(3, 2))) == 3);
   static_assert(count(filter([](int) noexcept { return true; },
                              cycle(vector(1, 2)))) > 0);
   static_assert(
-      count(filter(is_even, iterate([](int n) noexcept { return n + 1; }, 0))) >
-      0);
-  static_assert(
-      count(filter(is_even, repeatedly(3, []() noexcept { return 2; }))) == 3);
+      count(filter(even_value,
+                   iterate([](int n) noexcept { return n + 1; }, 0))) > 0);
+  static_assert(count(filter(even_value,
+                             repeatedly(3, []() noexcept { return 2; }))) == 3);
 
   const auto base = 1;
   const auto runtime_values = vector(base, base + 1, base + 2, base + 3);
-  const auto runtime_evens = filter(is_even, runtime_values);
+  const auto runtime_evens = filter(even_value, runtime_values);
   return count(runtime_evens) == 2 && runtime_evens(0) == 2 &&
                  runtime_evens(1) == 4
              ? 0
@@ -12323,15 +12333,15 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
+  constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
   constexpr auto values = vector(1, 2, 3, 4);
-  constexpr auto filtered = filterv(is_even, values);
-  static_assert(equal(filtered, filter(is_even, values)));
+  constexpr auto filtered = filterv(even_value, values);
+  static_assert(equal(filtered, filter(even_value, values)));
 
   const auto base = 1;
   const auto runtime_values = vector(base, base + 1, base + 2, base + 3);
-  const auto alias_result = filterv(is_even, runtime_values);
-  const auto filter_result = filter(is_even, runtime_values);
+  const auto alias_result = filterv(even_value, runtime_values);
+  const auto filter_result = filter(even_value, runtime_values);
   return equal(alias_result, filter_result) &&
                  equal(runtime_values,
                        vector(base, base + 1, base + 2, base + 3))
@@ -17099,6 +17109,208 @@ constexpr auto is_empty([[maybe_unused]] const C& collection) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-is-empty.hpp
+// Begin cljonic-is-even.hpp
+#pragma once
+
+
+#include <concepts>
+#include <type_traits>
+
+namespace cljonic::core {
+
+/** \anchor IsEven
+ * The \b is_even free function reports whether a supported integral scalar value is divisible by two.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(is_even(4));
+   static_assert(!is_even(3));
+   int runtime_value = 6;
+   const bool at_runtime = is_even(runtime_value);
+   return at_runtime ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires concepts::SupportedIntegralScalar<T>
+[[nodiscard]] constexpr auto is_even(const T& value) noexcept -> bool {
+    return value % T{2} == T{};
+}
+
+template <typename T>
+constexpr auto is_even([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::is_even: supported integral scalar operand required.");
+}
+
+} // namespace cljonic::core
+// End cljonic-is-even.hpp
+// Begin cljonic-is-negative.hpp
+#pragma once
+
+
+#include <concepts>
+#include <type_traits>
+
+namespace cljonic::core {
+
+/** \anchor IsNegative
+ * The \b is_negative free function reports whether a supported integral scalar value is less than zero.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(is_negative(-1));
+   static_assert(!is_negative(0));
+   int runtime_value = -2;
+   const bool at_runtime = is_negative(runtime_value);
+   return at_runtime ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires concepts::SupportedIntegralScalar<T>
+[[nodiscard]] constexpr auto is_negative(const T& value) noexcept -> bool {
+    return value < T{};
+}
+
+template <typename T>
+constexpr auto is_negative([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::is_negative: supported integral scalar operand required.");
+}
+
+} // namespace cljonic::core
+// End cljonic-is-negative.hpp
+// Begin cljonic-is-odd.hpp
+#pragma once
+
+
+#include <concepts>
+#include <type_traits>
+
+namespace cljonic::core {
+
+/** \anchor IsOdd
+ * The \b is_odd free function reports whether a supported integral scalar value is not divisible by two.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(is_odd(3));
+   static_assert(!is_odd(4));
+   int runtime_value = 7;
+   const bool at_runtime = is_odd(runtime_value);
+   return at_runtime ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires concepts::SupportedIntegralScalar<T>
+[[nodiscard]] constexpr auto is_odd(const T& value) noexcept -> bool {
+    return value % T{2} != T{};
+}
+
+template <typename T>
+constexpr auto is_odd([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::is_odd: supported integral scalar operand required.");
+}
+
+} // namespace cljonic::core
+// End cljonic-is-odd.hpp
+// Begin cljonic-is-positive.hpp
+#pragma once
+
+
+#include <concepts>
+#include <type_traits>
+
+namespace cljonic::core {
+
+/** \anchor IsPositive
+ * The \b is_positive free function reports whether a supported integral scalar value is greater than zero.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(is_positive(1));
+   static_assert(!is_positive(0));
+   int runtime_value = 2;
+   const bool at_runtime = is_positive(runtime_value);
+   return at_runtime ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires concepts::SupportedIntegralScalar<T>
+[[nodiscard]] constexpr auto is_positive(const T& value) noexcept -> bool {
+    return value > T{};
+}
+
+template <typename T>
+constexpr auto is_positive([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::is_positive: supported integral scalar operand required.");
+}
+
+} // namespace cljonic::core
+// End cljonic-is-positive.hpp
+// Begin cljonic-is-zero.hpp
+#pragma once
+
+
+#include <concepts>
+#include <type_traits>
+
+namespace cljonic::core {
+
+/** \anchor IsZero
+ * The \b is_zero free function reports whether a supported integral scalar value is zero.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   static_assert(is_zero(0));
+   static_assert(!is_zero(1));
+   int runtime_value = 0;
+   const bool at_runtime = is_zero(runtime_value);
+   return at_runtime ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+    requires concepts::SupportedIntegralScalar<T>
+[[nodiscard]] constexpr auto is_zero(const T& value) noexcept -> bool {
+    return value == T{};
+}
+
+template <typename T>
+constexpr auto is_zero([[maybe_unused]] const T& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>, "cljonic::is_zero: supported integral scalar operand required.");
+}
+
+} // namespace cljonic::core
+// End cljonic-is-zero.hpp
 // Begin cljonic-last.hpp
 #pragma once
 

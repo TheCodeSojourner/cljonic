@@ -82,8 +82,9 @@
  *   \ref HasRest "has_rest", has_some,
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
- *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", is_even, is_every,
- *   is_negative, is_odd, is_positive, is_zero, \ref Iterate "iterate"
+ *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", is_every,
+ *   \ref IsNegative "is_negative", \ref IsOdd "is_odd", \ref IsPositive "is_positive",
+ *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - juxt
  * - keep, keep_indexed, keys
  * - \ref Last "last", less, less_equal
@@ -203,6 +204,11 @@
 #include <cljonic-into.hpp>
 #include <cljonic-is-distinct.hpp>
 #include <cljonic-is-empty.hpp>
+#include <cljonic-is-even.hpp>
+#include <cljonic-is-negative.hpp>
+#include <cljonic-is-odd.hpp>
+#include <cljonic-is-positive.hpp>
+#include <cljonic-is-zero.hpp>
 #include <cljonic-last.hpp>
 #include <cljonic-map.hpp>
 #include <cljonic-next.hpp>

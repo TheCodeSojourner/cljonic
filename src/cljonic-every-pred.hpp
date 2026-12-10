@@ -96,23 +96,24 @@ struct EveryPredCallable {
  using namespace cljonic;
  using namespace cljonic::core;
 
- constexpr auto is_even = [](int value) noexcept { return value % 2 == 0; };
- constexpr auto is_positive = [](int value) noexcept { return value > 0; };
+ constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
+ constexpr auto positive_value = [](int value) noexcept { return value > 0; };
  constexpr auto in_range = [](int low, int high, int value) noexcept {
    return low <= value && value <= high;
  };
- constexpr auto positive_value = [](int, int, int value) noexcept {
+ constexpr auto ternary_positive_value = [](int, int, int value) noexcept {
    return value > 0;
  };
 
  int main() {
    // constexpr construction and invocation are optional, not required.
-   constexpr auto positive_even = every_pred(is_positive, is_even);
+   constexpr auto positive_even = every_pred(positive_value, even_value);
    static_assert(positive_even(4));
    static_assert(!positive_even(3));
 
    // Every predicate receives the same complete invocation argument list.
-   constexpr auto positive_and_in_range = every_pred(positive_value, in_range);
+   constexpr auto positive_and_in_range =
+       every_pred(ternary_positive_value, in_range);
    static_assert(positive_and_in_range(1, 10, 5));
    static_assert(!positive_and_in_range(1, 10, -1));
 

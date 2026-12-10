@@ -404,6 +404,14 @@ namespace concepts {
 // Storage & Element Capability Concepts
 // ============================================================================
 
+template <typename T>
+concept SupportedIntegralScalar =
+    std::integral<std::remove_cvref_t<T>> && !std::same_as<std::remove_cvref_t<T>, bool> &&
+    !std::same_as<std::remove_cvref_t<T>, char> && !std::same_as<std::remove_cvref_t<T>, signed char> &&
+    !std::same_as<std::remove_cvref_t<T>, unsigned char> && !std::same_as<std::remove_cvref_t<T>, wchar_t> &&
+    !std::same_as<std::remove_cvref_t<T>, char8_t> && !std::same_as<std::remove_cvref_t<T>, char16_t> &&
+    !std::same_as<std::remove_cvref_t<T>, char32_t>;
+
 /** Requires that \p T has a default value and is copyable. */
 template <typename T>
 concept CopyableElement = std::default_initializable<T> && std::copyable<T>;
