@@ -723,6 +723,17 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_frequencies_for_external_scalar_or_unsupported_sources)
   | traces_to(REQ-FN-055 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_group_by_function_contract(x). group_by(callback, source) → build_callback_keyed_owning_groups
+  | mechanism(x) → invoke_one_pure_nothrow_callback_per_observed_element_and_append_each_element_to_its_keyed_Vector)
+  | source_admission(x) → admit_supported_Vector_Map_Set_Queue_String_collections_and_admitted_sequence_producers)
+  | callback_admission(x) → require_copy_constructible_nothrow_callable_result_with_stable_nonththrow_key_equality)
+  | result_shape(x) → return_owning_Map<Key,Vector<Element,SourceResultCapacity>,SourceResultCapacity>)
+  | result_capacity(x) → use_source_collection_Capacity_or_producer_observation_bound_saturated_at_collection_maximum)
+  | traversal(x) → preserve_source_observation_order_for_Vector_and_groups ∧ unordered_Map_Set_source_semantics)
+  | boundary(x) → empty_source_or_zero_capacity_returns_empty_typed_Map ∧ no_callback_invocation ∧ no_heap ∧ no_throw ∧ no_RTTI)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_group_by_and_supported_callback_source_key_domains)
+  | traces_to(REQ-FN-056 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_has_ffirst_function_contract(x). has_ffirst(argument) → coordinate_one_outer_presence_and_value_observation_with_one_inner_presence_observation
   | mechanism(x) → use_existing_first_and_has_first_services_without_independently_reobserving_a_producer_argument)
   | outer_observation(x) → determine_presence_and_retain_the_first_value_within_the_same_observation)
