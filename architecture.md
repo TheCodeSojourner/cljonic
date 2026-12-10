@@ -368,6 +368,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 
 λ S2_higher_order_function_surface(x). public_higher_order_function(function) → coordinate_with(function_representation ∧ concept_constrained_admission)
   | EveryPred(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
+  | Fnil(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
   | public_surface_change(function) → preserve(canonical_vocabulary_governs ∧ approved_requirement_authority)
   | mechanism_only(x) → architecture_coordinates(function_integration) ∧ ¬restates(operation_contract)
 
