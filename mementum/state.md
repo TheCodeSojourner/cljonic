@@ -1,5 +1,63 @@
 ## Current Session State
 
+- last_session_id: current
+- current_timestamp: 2026-12-10T15:31:12-07:00
+- session_complete: true
+- recover: Completed `group_by` targeted convergence and repository architecture/migration follow-up. Tightened the Set test to require exactly two parity groups. Corrected the Doxygen example to use `is_even`, `count`, ordinary runtime values, and no volatile. Verified the API across requirements, vocabulary, Allium, modular/single-header tests, compile-failure, no-heap, Doxygen examples, traceability, and the fast aggregate gate. Ran `/gybis-arch-migrate`, which removed legacy stakeholder restatements in `architecture.md` and preserved complementary mechanisms and valid requirement links. Ran `/gybis-arch-check`, which passed. Added `/gybis-arch-migrate` to the architecture routing and ordered checks for `/cljonic-api-converge` and `/cljonic-full-converge-auto`. The later targeted `/cljonic-api-converge group_by` pass did not invoke `/gybis-arch-migrate`.
+- task: Finalize `group_by` convergence and Mementum session state.
+- questions:
+  - None unresolved for `group_by` behavior or implementation.
+  - Commit workflow remains user-owned; this session committed only Mementum after state encoding.
+- decisions:
+  - Keep architecture changes mechanism/responsibility-oriented and preserve valid `REQ-*` trace links.
+  - Run `/gybis-arch-migrate` only when the invoking workflow explicitly includes it; targeted `/cljonic-api-converge` now can include it for changed architecture and rerun `/gybis-arch-check`.
+  - Keep HTML generation deferred.
+- next:
+  1. Human reviews the durable session state and workflow edits.
+  2. Human runs the guided `make git` and commit workflow for product changes.
+- validation:
+  - GroupBy modular and single-header tests: PASS, 32 assertions each.
+  - `make group-by-compile-fail`: PASS.
+  - `make no-heap`: PASS.
+  - `make docs-examples`: PASS, 132 examples.
+  - `make traceability-spec-to-code`: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - Architecture migration: complete; 76/76 requirement links resolved.
+  - Architecture check: PASS, 0 errors/warnings.
+  - `git diff --check`: PASS.
+
+## Previous Session State
+
+- last_session_id: current
+- current_timestamp: 2026-12-10T14:16:00-07:00
+- session_complete: true
+- recover: Completed the `group_by(callback, source)` API across requirements, vocabulary, architecture, a dedicated active Allium spec, ordinary modular/single-header tests, compile-failure coverage, no-heap probes, implementation, public umbrella, amalgamation, Doxygen example, and strict traceability. The API returns a bounded owning Map of bounded owning Vectors, invokes a pure non-throwing callback once per observed source element, preserves corresponding-element order, admits the established cljonic collection and producer families, requires stable no-throwing callback-key equality and no-throwing element storage, and rejects unsupported domains with one targeted diagnostic.
+- task: Complete and verify the `group_by` free-function API.
+- questions:
+  - None unresolved for the `group_by` contract or implementation.
+- decisions:
+  - Added binding `REQ-FN-056` and canonical `GroupBy` vocabulary.
+  - Added S2 architecture mechanism `S2_group_by_function_contract`.
+  - Reconciled the collection-shaping placeholder into dedicated `specs/sequences/group-by.allium`.
+  - Added `src/cljonic-group-by.hpp`, umbrella registration, dedicated ordinary tests and no-heap probe, compile-failure target, Doxygen example, and trace snapshot entries.
+- next:
+  1. Human reviews the complete `group_by` propagation and generated public header.
+  2. Human runs the guided `make git` and commit workflow.
+  3. HTML documentation remains human-deferred.
+- validation:
+  - Requirements structure: PASS, 411 clauses and 411 unique designators.
+  - Vocabulary structure: PASS, 249 terms.
+  - Allium check and analyse for `group_by`: PASS with 0 findings.
+  - Modular and single-header focused tests: PASS, 32 assertions each.
+  - `make group-by-compile-fail`: PASS.
+  - `make no-heap`: PASS.
+  - `make traceability-spec-to-code`: PASS.
+  - `make docs-examples`: PASS, 132 examples compiled and executed.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
+## Previous Session State
+
 - last_session_id: 9c3d1aff-16c2-45c4-8e78-61013a9d94f3
 - current_timestamp: 2026-12-10T14:05:24-07:00
 - session_complete: true
