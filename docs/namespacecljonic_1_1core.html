@@ -1129,6 +1129,31 @@ requires concepts::SequenceableCollection&lt;C&gt; || concepts::SequenceableProd
 <tr class="memitem:ae80e43851f3376a467a4e0eb974adc48" id="r_ae80e43851f3376a467a4e0eb974adc48"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts::SequenceableCollection&lt;C&gt; &amp;&amp; !concepts::SequenceableProducer&lt;C&gt;)</td></tr>
 <tr class="memitem:ae80e43851f3376a467a4e0eb974adc48 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae80e43851f3376a467a4e0eb974adc48">is_empty</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
+<tr class="memitem:aaa366d0b8cf8610ef30ef14ac87c9425" id="r_aaa366d0b8cf8610ef30ef14ac87c9425"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:aaa366d0b8cf8610ef30ef14ac87c9425 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaa366d0b8cf8610ef30ef14ac87c9425">is_even</a> (const T &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a615b567c5fcbeaf77efe1c824fd52cbd" id="r_a615b567c5fcbeaf77efe1c824fd52cbd"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a615b567c5fcbeaf77efe1c824fd52cbd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a615b567c5fcbeaf77efe1c824fd52cbd">is_even</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a967bedea1f37e1a9e4d32a970a9ac436" id="r_a967bedea1f37e1a9e4d32a970a9ac436"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:a967bedea1f37e1a9e4d32a970a9ac436 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a967bedea1f37e1a9e4d32a970a9ac436">is_negative</a> (const T &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a04fea1f1ff8e683f16f30ef808abc915" id="r_a04fea1f1ff8e683f16f30ef808abc915"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a04fea1f1ff8e683f16f30ef808abc915 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a04fea1f1ff8e683f16f30ef808abc915">is_negative</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4727fc4d6dd6b8b4ac27e9190850779f" id="r_a4727fc4d6dd6b8b4ac27e9190850779f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:a4727fc4d6dd6b8b4ac27e9190850779f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4727fc4d6dd6b8b4ac27e9190850779f">is_odd</a> (const T &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:aefd13aadccc15ad6f92aa734dfd81658" id="r_aefd13aadccc15ad6f92aa734dfd81658"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aefd13aadccc15ad6f92aa734dfd81658 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aefd13aadccc15ad6f92aa734dfd81658">is_odd</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a94d81d42bb68dcfaebc8fb6f505fa55d" id="r_a94d81d42bb68dcfaebc8fb6f505fa55d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:a94d81d42bb68dcfaebc8fb6f505fa55d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a94d81d42bb68dcfaebc8fb6f505fa55d">is_positive</a> (const T &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a154c9611b999ec473d7e8dac715df98b" id="r_a154c9611b999ec473d7e8dac715df98b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a154c9611b999ec473d7e8dac715df98b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a154c9611b999ec473d7e8dac715df98b">is_positive</a> (const T &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a65bf7bdec5fefebacfad7933424b2d21" id="r_a65bf7bdec5fefebacfad7933424b2d21"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
+<tr class="memitem:a65bf7bdec5fefebacfad7933424b2d21 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a65bf7bdec5fefebacfad7933424b2d21">is_zero</a> (const T &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a92cb6b91060f1ce312e2c427a9d9e6e9" id="r_a92cb6b91060f1ce312e2c427a9d9e6e9"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a92cb6b91060f1ce312e2c427a9d9e6e9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a92cb6b91060f1ce312e2c427a9d9e6e9">is_zero</a> (const T &amp;value) noexcept -&gt; void</td></tr>
 <tr class="memitem:ab1d97fba1732b5b8dc775c317177a081" id="r_ab1d97fba1732b5b8dc775c317177a081"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
 <tr class="memitem:ab1d97fba1732b5b8dc775c317177a081 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab1d97fba1732b5b8dc775c317177a081">last</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; ValueType</td></tr>
 <tr class="memitem:a80f434681c9daa3efa51bba82559b5cb" id="r_a80f434681c9daa3efa51bba82559b5cb"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
@@ -5492,10 +5517,10 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> is_positive = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value &gt; 0; };</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value &gt; 0; };</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_positive = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(is_positive);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_positive = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(positive_value);</div>
 <div class="line">  <span class="keyword">static_assert</span>(is_not_positive(0));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!is_not_positive(3));</div>
 <div class="line"> </div>
@@ -5506,13 +5531,13 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">  <span class="keyword">static_assert</span>(is_out_of_range(12, 0, 10));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!is_out_of_range(7, 0, 10));</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_even = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_odd = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(is_even);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> even_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> odd_value = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(even_value);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> numbers = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
-<div class="line">  <span class="keyword">static_assert</span>(is_odd(numbers(0)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(!is_odd(numbers(1)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(is_odd(numbers(2)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(odd_value(numbers(0)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!odd_value(numbers(1)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(odd_value(numbers(2)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> selected = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set&lt;int, 4&gt;</a>(2, 4, 6);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_missing =</div>
@@ -5529,7 +5554,7 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">  <span class="keyword">static_assert</span>(is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(2, observed))));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_value = 5;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = is_odd(runtime_value);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = odd_value(runtime_value);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_numbers =</div>
 <div class="line">      <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, runtime_value + 1, runtime_value + 2);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_selected =</div>
@@ -5540,8 +5565,8 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">      });</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_observed = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(runtime_value, runtime_value + 4);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">return</span> runtime_result &amp;&amp; is_odd(runtime_numbers(0)) &amp;&amp;</div>
-<div class="line">                 !is_odd(runtime_numbers(1)) &amp;&amp;</div>
+<div class="line">  <span class="keywordflow">return</span> runtime_result &amp;&amp; odd_value(runtime_numbers(0)) &amp;&amp;</div>
+<div class="line">                 !odd_value(runtime_numbers(1)) &amp;&amp;</div>
 <div class="line">                 runtime_missing(runtime_selected, runtime_value + 1) &amp;&amp;</div>
 <div class="line">                 !runtime_missing(runtime_selected, runtime_value) &amp;&amp;</div>
 <div class="line">                 <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_observed) == 4U</div>
@@ -8042,7 +8067,7 @@ requires (sizeof...(Predicates) == 0U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00149">149</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00150">150</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8072,7 +8097,7 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; !((std::is_nothrow_copy_cons
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00157">157</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00158">158</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8107,23 +8132,24 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constr
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> is_even = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> is_positive = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value &gt; 0; };</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> even_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value &gt; 0; };</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> in_range = [](<span class="keywordtype">int</span> low, <span class="keywordtype">int</span> high, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
 <div class="line">  <span class="keywordflow">return</span> low &lt;= value &amp;&amp; value &lt;= high;</div>
 <div class="line">};</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_value = [](int, int, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> ternary_positive_value = [](int, int, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
 <div class="line">  <span class="keywordflow">return</span> value &gt; 0;</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">  <span class="comment">// constexpr construction and invocation are optional, not required.</span></div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_even = <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(is_positive, is_even);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_even = <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(positive_value, even_value);</div>
 <div class="line">  <span class="keyword">static_assert</span>(positive_even(4));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!positive_even(3));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Every predicate receives the same complete invocation argument list.</span></div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_and_in_range = <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(positive_value, in_range);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_and_in_range =</div>
+<div class="line">      <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(ternary_positive_value, in_range);</div>
 <div class="line">  <span class="keyword">static_assert</span>(positive_and_in_range(1, 10, 5));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!positive_and_in_range(1, 10, -1));</div>
 <div class="line"> </div>
@@ -8143,9 +8169,9 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constr
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> runtime_passed ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1a7da272b4401d8008b7808e8593c136"><div class="ttname"><a href="#a1a7da272b4401d8008b7808e8593c136">cljonic::core::every_pred</a></div><div class="ttdeci">constexpr auto every_pred(Predicates &amp;&amp;... predicates) noexcept((std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Predicates &gt; &gt; &amp;&amp;...)) -&gt; every_pred_detail::EveryPredCallable&lt; std::remove_cvref_t&lt; Predicates &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-every-pred_8hpp_source.html#l00140">cljonic-every-pred.hpp:140</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1a7da272b4401d8008b7808e8593c136"><div class="ttname"><a href="#a1a7da272b4401d8008b7808e8593c136">cljonic::core::every_pred</a></div><div class="ttdeci">constexpr auto every_pred(Predicates &amp;&amp;... predicates) noexcept((std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Predicates &gt; &gt; &amp;&amp;...)) -&gt; every_pred_detail::EveryPredCallable&lt; std::remove_cvref_t&lt; Predicates &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-every-pred_8hpp_source.html#l00141">cljonic-every-pred.hpp:141</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00140">140</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00141">141</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8390,31 +8416,31 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_even = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> even_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> evens = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, values);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> evens = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, values);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(evens, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> entry_is_even = [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;entry) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">return</span> entry.value % 2 == 0;</div>
 <div class="line">  };</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3))) == 1);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3))) == 1);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(entry_is_even, <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 2, 2, 4))) == 2);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(1, 2, 3)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(1, 2, 3)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>([](<span class="keywordtype">char</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == <span class="charliteral">&#39;b&#39;</span>; },</div>
 <div class="line">                             <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string&lt;4&gt;</a>(<span class="stringliteral">&quot;abc&quot;</span>))) == 1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 5, 1)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, 2))) == 3);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 5, 1)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, 2))) == 3);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>([](<span class="keywordtype">int</span>) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <span class="keyword">true</span>; },</div>
 <div class="line">                             <a class="code hl_function" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2)))) &gt; 0);</div>
 <div class="line">  <span class="keyword">static_assert</span>(</div>
-<div class="line">      <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#a2d112b1f93a4379526d4abff8358c4df">iterate</a>([](<span class="keywordtype">int</span> n) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> n + 1; }, 0))) &gt;</div>
-<div class="line">      0);</div>
-<div class="line">  <span class="keyword">static_assert</span>(</div>
-<div class="line">      <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, <a class="code hl_function" href="#aec4589540b2582e483d0e62998c84947">repeatedly</a>(3, []() <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> 2; }))) == 3);</div>
+<div class="line">      <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value,</div>
+<div class="line">                   <a class="code hl_function" href="#a2d112b1f93a4379526d4abff8358c4df">iterate</a>([](<span class="keywordtype">int</span> n) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> n + 1; }, 0))) &gt; 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value,</div>
+<div class="line">                             <a class="code hl_function" href="#aec4589540b2582e483d0e62998c84947">repeatedly</a>(3, []() <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> 2; }))) == 3);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> base = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(base, base + 1, base + 2, base + 3);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_evens = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, runtime_values);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_evens = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, runtime_values);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_evens) == 2 &amp;&amp; runtime_evens(0) == 2 &amp;&amp;</div>
 <div class="line">                 runtime_evens(1) == 4</div>
 <div class="line">             ? 0</div>
@@ -8534,15 +8560,15 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_even = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> even_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> filtered = <a class="code hl_function" href="#a56c57c41b32869a7900b8969d74134fa">filterv</a>(is_even, values);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(filtered, <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, values)));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> filtered = <a class="code hl_function" href="#a56c57c41b32869a7900b8969d74134fa">filterv</a>(even_value, values);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(filtered, <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, values)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> base = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(base, base + 1, base + 2, base + 3);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> alias_result = <a class="code hl_function" href="#a56c57c41b32869a7900b8969d74134fa">filterv</a>(is_even, runtime_values);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> filter_result = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(is_even, runtime_values);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> alias_result = <a class="code hl_function" href="#a56c57c41b32869a7900b8969d74134fa">filterv</a>(even_value, runtime_values);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> filter_result = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, runtime_values);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(alias_result, filter_result) &amp;&amp;</div>
 <div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_values,</div>
 <div class="line">                       <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(base, base + 1, base + 2, base + 3))</div>
@@ -12459,6 +12485,366 @@ requires (!concepts::SequenceableCollection&lt;C&gt; &amp;&amp; !concepts::Seque
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-is-empty_8hpp_source.html#l00059">59</a> of file <a class="el" href="cljonic-is-empty_8hpp_source.html">cljonic-is-empty.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aaa366d0b8cf8610ef30ef14ac87c9425" name="aaa366d0b8cf8610ef30ef14ac87c9425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa366d0b8cf8610ef30ef14ac87c9425">&#9670;&#160;</a></span>is_even() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_even </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="IsEven"></a> The <b>is_even</b> free function reports whether a supported integral scalar value is divisible by two.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aaa366d0b8cf8610ef30ef14ac87c9425">is_even</a>(4));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#aaa366d0b8cf8610ef30ef14ac87c9425">is_even</a>(3));</div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 6;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> at_runtime = <a class="code hl_function" href="#aaa366d0b8cf8610ef30ef14ac87c9425">is_even</a>(runtime_value);</div>
+<div class="line">  <span class="keywordflow">return</span> at_runtime ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aaa366d0b8cf8610ef30ef14ac87c9425"><div class="ttname"><a href="#aaa366d0b8cf8610ef30ef14ac87c9425">cljonic::core::is_even</a></div><div class="ttdeci">constexpr auto is_even(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-even_8hpp_source.html#l00030">cljonic-is-even.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-is-even_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-is-even_8hpp_source.html">cljonic-is-even.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a615b567c5fcbeaf77efe1c824fd52cbd" name="a615b567c5fcbeaf77efe1c824fd52cbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a615b567c5fcbeaf77efe1c824fd52cbd">&#9670;&#160;</a></span>is_even() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_even </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-is-even_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-is-even_8hpp_source.html">cljonic-is-even.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a967bedea1f37e1a9e4d32a970a9ac436" name="a967bedea1f37e1a9e4d32a970a9ac436"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a967bedea1f37e1a9e4d32a970a9ac436">&#9670;&#160;</a></span>is_negative() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_negative </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="IsNegative"></a> The <b>is_negative</b> free function reports whether a supported integral scalar value is less than zero.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a967bedea1f37e1a9e4d32a970a9ac436">is_negative</a>(-1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a967bedea1f37e1a9e4d32a970a9ac436">is_negative</a>(0));</div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = -2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> at_runtime = <a class="code hl_function" href="#a967bedea1f37e1a9e4d32a970a9ac436">is_negative</a>(runtime_value);</div>
+<div class="line">  <span class="keywordflow">return</span> at_runtime ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a967bedea1f37e1a9e4d32a970a9ac436"><div class="ttname"><a href="#a967bedea1f37e1a9e4d32a970a9ac436">cljonic::core::is_negative</a></div><div class="ttdeci">constexpr auto is_negative(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-negative_8hpp_source.html#l00030">cljonic-is-negative.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-is-negative_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-is-negative_8hpp_source.html">cljonic-is-negative.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a04fea1f1ff8e683f16f30ef808abc915" name="a04fea1f1ff8e683f16f30ef808abc915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04fea1f1ff8e683f16f30ef808abc915">&#9670;&#160;</a></span>is_negative() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_negative </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-is-negative_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-is-negative_8hpp_source.html">cljonic-is-negative.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4727fc4d6dd6b8b4ac27e9190850779f" name="a4727fc4d6dd6b8b4ac27e9190850779f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4727fc4d6dd6b8b4ac27e9190850779f">&#9670;&#160;</a></span>is_odd() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_odd </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="IsOdd"></a> The <b>is_odd</b> free function reports whether a supported integral scalar value is not divisible by two.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a4727fc4d6dd6b8b4ac27e9190850779f">is_odd</a>(3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a4727fc4d6dd6b8b4ac27e9190850779f">is_odd</a>(4));</div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 7;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> at_runtime = <a class="code hl_function" href="#a4727fc4d6dd6b8b4ac27e9190850779f">is_odd</a>(runtime_value);</div>
+<div class="line">  <span class="keywordflow">return</span> at_runtime ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a4727fc4d6dd6b8b4ac27e9190850779f"><div class="ttname"><a href="#a4727fc4d6dd6b8b4ac27e9190850779f">cljonic::core::is_odd</a></div><div class="ttdeci">constexpr auto is_odd(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-odd_8hpp_source.html#l00030">cljonic-is-odd.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-is-odd_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-is-odd_8hpp_source.html">cljonic-is-odd.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aefd13aadccc15ad6f92aa734dfd81658" name="aefd13aadccc15ad6f92aa734dfd81658"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefd13aadccc15ad6f92aa734dfd81658">&#9670;&#160;</a></span>is_odd() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_odd </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-is-odd_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-is-odd_8hpp_source.html">cljonic-is-odd.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a94d81d42bb68dcfaebc8fb6f505fa55d" name="a94d81d42bb68dcfaebc8fb6f505fa55d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94d81d42bb68dcfaebc8fb6f505fa55d">&#9670;&#160;</a></span>is_positive() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_positive </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="IsPositive"></a> The <b>is_positive</b> free function reports whether a supported integral scalar value is greater than zero.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a94d81d42bb68dcfaebc8fb6f505fa55d">is_positive</a>(1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a94d81d42bb68dcfaebc8fb6f505fa55d">is_positive</a>(0));</div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> at_runtime = <a class="code hl_function" href="#a94d81d42bb68dcfaebc8fb6f505fa55d">is_positive</a>(runtime_value);</div>
+<div class="line">  <span class="keywordflow">return</span> at_runtime ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a94d81d42bb68dcfaebc8fb6f505fa55d"><div class="ttname"><a href="#a94d81d42bb68dcfaebc8fb6f505fa55d">cljonic::core::is_positive</a></div><div class="ttdeci">constexpr auto is_positive(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-positive_8hpp_source.html#l00030">cljonic-is-positive.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-is-positive_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-is-positive_8hpp_source.html">cljonic-is-positive.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a154c9611b999ec473d7e8dac715df98b" name="a154c9611b999ec473d7e8dac715df98b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a154c9611b999ec473d7e8dac715df98b">&#9670;&#160;</a></span>is_positive() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_positive </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-is-positive_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-is-positive_8hpp_source.html">cljonic-is-positive.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a65bf7bdec5fefebacfad7933424b2d21" name="a65bf7bdec5fefebacfad7933424b2d21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65bf7bdec5fefebacfad7933424b2d21">&#9670;&#160;</a></span>is_zero() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires concepts::SupportedIntegralScalar&lt;T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_zero </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="IsZero"></a> The <b>is_zero</b> free function reports whether a supported integral scalar value is zero.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a65bf7bdec5fefebacfad7933424b2d21">is_zero</a>(0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a65bf7bdec5fefebacfad7933424b2d21">is_zero</a>(1));</div>
+<div class="line">  <span class="keywordtype">int</span> runtime_value = 0;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> at_runtime = <a class="code hl_function" href="#a65bf7bdec5fefebacfad7933424b2d21">is_zero</a>(runtime_value);</div>
+<div class="line">  <span class="keywordflow">return</span> at_runtime ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a65bf7bdec5fefebacfad7933424b2d21"><div class="ttname"><a href="#a65bf7bdec5fefebacfad7933424b2d21">cljonic::core::is_zero</a></div><div class="ttdeci">constexpr auto is_zero(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-zero_8hpp_source.html#l00030">cljonic-is-zero.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-is-zero_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-is-zero_8hpp_source.html">cljonic-is-zero.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a92cb6b91060f1ce312e2c427a9d9e6e9" name="a92cb6b91060f1ce312e2c427a9d9e6e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92cb6b91060f1ce312e2c427a9d9e6e9">&#9670;&#160;</a></span>is_zero() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::is_zero </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-is-zero_8hpp_source.html#l00035">35</a> of file <a class="el" href="cljonic-is-zero_8hpp_source.html">cljonic-is-zero.hpp</a>.</p>
 
 </div>
 </div>

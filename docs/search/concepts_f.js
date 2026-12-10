@@ -15,5 +15,5 @@ var searchData=
   ['stringfactorytextsource_12',['StringFactoryTextSource',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_text_source.html',1,'cljonic::concepts_detail']]],
   ['supportedfloating_13',['SupportedFloating',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_floating.html',1,'cljonic::core::arithmetic_detail']]],
   ['supportedinteger_14',['SupportedInteger',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_integer.html',1,'cljonic::core::arithmetic_detail']]],
-  ['supportedintegralscalar_15',['SupportedIntegralScalar',['../conceptcljonic_1_1concepts__detail_1_1_supported_integral_scalar.html',1,'cljonic::concepts_detail']]]
+  ['supportedintegralscalar_15',['SupportedIntegralScalar',['../conceptcljonic_1_1concepts_1_1_supported_integral_scalar.html',1,'cljonic::concepts'],['../conceptcljonic_1_1concepts__detail_1_1_supported_integral_scalar.html',1,'cljonic::concepts_detail']]]
 ];
