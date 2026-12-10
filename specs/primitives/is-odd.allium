@@ -1,0 +1,30 @@
+-- allium: 3
+
+-- Integral-scalar odd-parity state predicate (REQ-NUM-015R).
+
+entity IsOdd {
+    accepts_one_supported_integral_scalar: Boolean
+    returns_true_only_when_not_divisible_by_two: Boolean
+    rejects_unsupported_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant IsOddAcceptsExactlyOneSupportedIntegralScalar {
+        this.accepts_one_supported_integral_scalar = true
+    }
+
+    invariant IsOddValue {
+        this.returns_true_only_when_not_divisible_by_two = true
+    }
+
+    invariant IsOddRejectsUnsupportedDomains {
+        this.rejects_unsupported_domains = true
+    }
+
+    invariant IsOddResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor IsOddOperator { identified_by: IsOdd }

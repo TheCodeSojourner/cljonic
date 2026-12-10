@@ -1,0 +1,30 @@
+-- allium: 3
+
+-- Integral-scalar even-parity state predicate (REQ-NUM-015Q).
+
+entity IsEven {
+    accepts_one_supported_integral_scalar: Boolean
+    returns_true_only_when_divisible_by_two: Boolean
+    rejects_unsupported_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant IsEvenAcceptsExactlyOneSupportedIntegralScalar {
+        this.accepts_one_supported_integral_scalar = true
+    }
+
+    invariant IsEvenValue {
+        this.returns_true_only_when_divisible_by_two = true
+    }
+
+    invariant IsEvenRejectsUnsupportedDomains {
+        this.rejects_unsupported_domains = true
+    }
+
+    invariant IsEvenResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor IsEvenOperator { identified_by: IsEven }

@@ -1,0 +1,32 @@
+-- allium: 3
+
+-- Integral-scalar negative state predicate (REQ-NUM-015P).
+
+entity IsNegative {
+    accepts_one_supported_integral_scalar: Boolean
+    returns_true_only_when_less_than_zero: Boolean
+    unsigned_values_are_false: Boolean
+    rejects_unsupported_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant IsNegativeAcceptsExactlyOneSupportedIntegralScalar {
+        this.accepts_one_supported_integral_scalar = true
+    }
+
+    invariant IsNegativeValue {
+        this.returns_true_only_when_less_than_zero = true
+        this.unsigned_values_are_false = true
+    }
+
+    invariant IsNegativeRejectsUnsupportedDomains {
+        this.rejects_unsupported_domains = true
+    }
+
+    invariant IsNegativeResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor IsNegativeOperator { identified_by: IsNegative }

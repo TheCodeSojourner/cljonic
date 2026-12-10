@@ -1,0 +1,32 @@
+-- allium: 3
+
+-- Integral-scalar positive state predicate (REQ-NUM-015O).
+
+entity IsPositive {
+    accepts_one_supported_integral_scalar: Boolean
+    returns_true_only_when_greater_than_zero: Boolean
+    unsigned_zero_is_false: Boolean
+    rejects_unsupported_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant IsPositiveAcceptsExactlyOneSupportedIntegralScalar {
+        this.accepts_one_supported_integral_scalar = true
+    }
+
+    invariant IsPositiveValue {
+        this.returns_true_only_when_greater_than_zero = true
+        this.unsigned_zero_is_false = true
+    }
+
+    invariant IsPositiveRejectsUnsupportedDomains {
+        this.rejects_unsupported_domains = true
+    }
+
+    invariant IsPositiveResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor IsPositiveOperator { identified_by: IsPositive }

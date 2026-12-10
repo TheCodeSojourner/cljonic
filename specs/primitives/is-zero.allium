@@ -1,0 +1,30 @@
+-- allium: 3
+
+-- Integral-scalar zero state predicate (REQ-NUM-015N).
+
+entity IsZero {
+    accepts_one_supported_integral_scalar: Boolean
+    returns_true_only_for_zero: Boolean
+    rejects_unsupported_domains: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant IsZeroAcceptsExactlyOneSupportedIntegralScalar {
+        this.accepts_one_supported_integral_scalar = true
+    }
+
+    invariant IsZeroValue {
+        this.returns_true_only_for_zero = true
+    }
+
+    invariant IsZeroRejectsUnsupportedDomains {
+        this.rejects_unsupported_domains = true
+    }
+
+    invariant IsZeroResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor IsZeroOperator { identified_by: IsZero }
