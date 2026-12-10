@@ -354,6 +354,16 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | no_runtime_preflight(x) → true
   | traces_to(REQ-NUM-015S ∧ REQ-NUM-015T ∧ REQ-NUM-015U ∧ REQ-NUM-015V)
 
+λ S2_integral_selection_functions(x). Selection(min ∨ max)
+  → require(unary_binary_and_variadic_arity)
+  | admitted_operand_list(x) → contain_only(SupportedIntegralScalar) ∧ exclude(Boolean ∧ character ∧ byte ∧ enum ∧ floating ∧ pointer ∧ user_defined)
+  | unary_operand(x) → return(x_unchanged)
+  | binary_or_variadic_operand_list(x) → select_in(lossless_common_integral_type_for_complete_operand_list)
+  | tied_operand(x) → return(earliest_operand_converted_to_common_type)
+  | mechanism(x) → preserve(constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating ∧ no_runtime_preflight)
+  | unsupported_input(x) → reject_at_compile_time_with_operation_targeted_diagnostic
+  | traces_to(REQ-NUM-015W ∧ REQ-NUM-015X)
+
 λ S2_modular_header_taxonomy(x). collection_type_header(x) → name(cljonic-collection-<name>.hpp)
   | producer_type_header(x) → name(cljonic-producer-<name>.hpp)
   | standalone_FreeFunction_header(x) → name(cljonic-<operation>.hpp) ∧ ¬suffix(-function)
