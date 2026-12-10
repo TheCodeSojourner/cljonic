@@ -1071,35 +1071,6 @@ entity PartitionvAll {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity GroupBy {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    callback_argument_position: Integer
-    source_argument_position: Integer
-    callback_is_pure_and_non_allocating: Boolean
-    requires_stable_equality_for_keys: Boolean
-    returns_bounded_map_of_groups: Boolean
-    result_is_bounded_map_of_owning_groups: Boolean
-    result_capacity_is_source_cardinality_bound: Boolean
-    group_value_capacity_is_source_cardinality_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
-    invariant KeyEqualityGateIsRequired { this.requires_stable_equality_for_keys = true }
-    invariant ReturnsBoundedMap { this.returns_bounded_map_of_groups = true }
-    invariant ResultIsBoundedMapOfOwningGroups { this.result_is_bounded_map_of_owning_groups = true }
-    invariant ResultCapacityIsSourceCardinalityBound { this.result_capacity_is_source_cardinality_bound = true }
-    invariant GroupValueCapacityIsSourceCardinalityBound { this.group_value_capacity_is_source_cardinality_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
-
 entity TreeSeq {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -1160,7 +1131,6 @@ actor PartitionAllOperator { identified_by: PartitionAll }
 actor PartitionByOperator { identified_by: PartitionBy }
 actor PartitionvOperator { identified_by: Partitionv }
 actor PartitionvAllOperator { identified_by: PartitionvAll }
-actor GroupByOperator { identified_by: GroupBy }
 actor TreeSeqOperator { identified_by: TreeSeq }
 actor KeepOperator { identified_by: Keep }
 actor KeepIndexedOperator { identified_by: KeepIndexed }

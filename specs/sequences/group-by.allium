@@ -1,0 +1,58 @@
+-- allium: 3
+-- REQ-FN-056: group_by(callback, source) maps callback keys to owning Vectors in observation order.
+
+entity GroupBy {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    callback_argument_position: Integer
+    source_argument_position: Integer
+    admits_collections_and_producers: Boolean
+    callback_is_pure: Boolean
+    callback_is_non_allocating: Boolean
+    callback_is_non_throwing: Boolean
+    callback_parameter_accepts_source_element: Boolean
+    requires_stable_key_equality: Boolean
+    requires_nothrow_key_storage: Boolean
+    requires_nothrow_element_storage: Boolean
+    result_is_bounded_map_of_owning_vectors: Boolean
+    outer_capacity_uses_source_bound: Boolean
+    inner_capacity_uses_source_bound: Boolean
+    preserves_corresponding_element_order: Boolean
+    map_set_traversal_is_unordered: Boolean
+    string_yields_character_elements: Boolean
+    empty_source_returns_empty_typed_map: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    constexpr_when_supported: Boolean
+    rejects_unsupported_calls_with_targeted_diagnostic: Boolean
+
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
+    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
+    invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
+    invariant CallbackIsPure { this.callback_is_pure = true }
+    invariant CallbackIsNonAllocating { this.callback_is_non_allocating = true }
+    invariant CallbackIsNonThrowing { this.callback_is_non_throwing = true }
+    invariant CallbackParameterAcceptsSourceElement { this.callback_parameter_accepts_source_element = true }
+    invariant StableKeyEqualityIsRequired { this.requires_stable_key_equality = true }
+    invariant NothrowKeyStorageIsRequired { this.requires_nothrow_key_storage = true }
+    invariant NothrowElementStorageIsRequired { this.requires_nothrow_element_storage = true }
+    invariant ResultIsBoundedMapOfOwningVectors { this.result_is_bounded_map_of_owning_vectors = true }
+    invariant OuterCapacityUsesSourceBound { this.outer_capacity_uses_source_bound = true }
+    invariant InnerCapacityUsesSourceBound { this.inner_capacity_uses_source_bound = true }
+    invariant CorrespondingElementOrderIsPreserved { this.preserves_corresponding_element_order = true }
+    invariant MapSetTraversalIsUnordered { this.map_set_traversal_is_unordered = true }
+    invariant StringYieldsCharacterElements { this.string_yields_character_elements = true }
+    invariant EmptySourceReturnsEmptyTypedMap { this.empty_source_returns_empty_typed_map = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant RejectionPolicyIsTyped { this.rejects_unsupported_calls_with_targeted_diagnostic = true }
+}
+
+actor GroupByOperator { identified_by: GroupBy }
