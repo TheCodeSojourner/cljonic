@@ -1,5 +1,38 @@
 ## Current Session State
 
+- last_session_id: 0efdc801-86e4-4dbe-b0f2-3a10a51368
+- current_timestamp: 2026-12-10T07:32:52-07:00
+- session_complete: true
+- recover: Implemented and converged the FNIL free-function API across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, public header, traceability, docs examples, lint, diagnostics, and coverage. Captured the generic presence-wrapper and default-value disambiguation discussion in `nil-default-discussion.md`. Repaired lvalue callable capture, replacement overflow diagnostics, compile-failure diagnostics, lint template-lambda patterns, diagnostic registry classification, and the single uncovered non-default forwarding branch. FNIL passes focused modular/single-header tests, compile-failure checks, no-heap probes, Allium checks, strict traceability, documentation extraction, lint, diagnostic gates, and 100% line coverage.
+- task: Complete and verify the FNIL free-function API and closeout the session.
+- questions:
+  - None unresolved for this implementation slice.
+- decisions:
+  - Represent cljonic nil-like behavior through typed `T{}` and stable, nothrow equality in `REQ-FN-025E`.
+  - Require at least one FNIL replacement and reject replacement overflow for fixed callables.
+  - Preserve generic and variadic callable support; concrete invocations receive compile-time compatibility checks.
+  - Copy the callable and replacements; require nothrow copies and admitted invocation.
+  - Keep generic presence/wrapped-value support outside the current FNIL slice until its own requirements and approval cycle.
+- next:
+  1. Human reviews the FNIL product, discussion, and regenerated artifacts.
+  2. Human runs the normal commit workflow for all product changes.
+  3. The generic presence-wrapper proposal remains open for separate requirements/vocabulary/architecture/spec discussion.
+- validation:
+  - Requirements structure: PASS with 397 clauses and 397 unique designators.
+  - Vocabulary structure: PASS with 238 terms.
+  - Allium check and analyse: PASS for FNIL and the full spec set.
+  - Modular FNIL tests: PASS with 9 assertions.
+  - Single-header FNIL tests: PASS with 9 assertions.
+  - `fnil-compile-fail`: PASS.
+  - No-heap source, symbol, modular, and single-header gates: PASS.
+  - Documentation examples: PASS with 118 examples.
+  - Strict spec-to-code traceability: PASS.
+  - `lint-check`: PASS.
+  - `diagnostic-coverage`: PASS.
+  - `diagnostic-message-labels`: PASS.
+  - `make coverage-cli`: PASS with 100.0% line coverage.
+  - `git diff --check`: PASS.
+
 - last_session_id: 0efdc801-86e4-4dbe-b0f2-3a10a26f8b4c
 - current_timestamp: 2026-12-09T15:30:09-07:00
 - session_complete: true
