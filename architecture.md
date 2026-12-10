@@ -609,6 +609,15 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_source_capacity_type_order_and_independent_result_boundary)
   | traces_to(REQ-COLL-020AA ∧ REQ-COLL-022 ∧ REQ-DIAG-009)
 
+λ S2_get_in_function_contract(x). get_in(root, path, not_found...)
+  | mechanism(x) → dispatch_by_exact_root_and_intermediate_collection_shape(Map ∨ Vector ∨ Set ∨ String)
+  | responsibility(x) → preserve_all_inputs ∧ return_statically_known_nested_lookup_result
+  | mechanism(x) → Map_key_lookup ∨ Set_element_lookup ∨ Vector_or_String_integer_index_lookup
+  | responsibility(x) → missing_or_invalid_lookup_returns_supplied_or_default_not_found_value
+  | mechanism(x) → reject_unsupported_root_inner_shape_path_or_fallback_at_public_boundary
+  | responsibility(x) → constexpr ∧ noexcept ∧ non_allocating ∧ no_RTTI ∧ no_mutation
+  | traces_to(REQ-FN-029I ∧ REQ-CONV-001 ∧ REQ-COLL-002A ∧ REQ-COLL-004B ∧ REQ-DIAG-009)
+
 λ S2_operation_vocabulary(x). canonical_collection_operations(x) ∧ requirements_backed_operations(x)
   | mechanism(x) → centralize_operation_naming_admission_and_header_taxonomy)
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
