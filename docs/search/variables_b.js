@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['policy_5fadmitted_5fv_0',['policy_admitted_v',['../namespacecljonic_1_1core_1_1conversion__detail.html#ab1d8fdba698b6f5ec1227cb215ec689c',1,'cljonic::core::conversion_detail']]],
-  ['predicate_1',['predicate',['../structcljonic_1_1core_1_1complement__detail_1_1_complement_callable.html#abb2b2c866359f09806627ddafa55120a',1,'cljonic::core::complement_detail::ComplementCallable']]],
-  ['predicates_2',['predicates',['../structcljonic_1_1core_1_1every__pred__detail_1_1_every_pred_callable.html#a93a24386a3828c16f2676bb75d95cae3',1,'cljonic::core::every_pred_detail::EveryPredCallable']]],
-  ['producer_5fkind_5fof_5fv_3',['producer_kind_of_v',['../namespacecljonic_1_1concepts__detail.html#a9b6e0fa83ede71e749bff9da7c691ca7',1,'cljonic::concepts_detail']]]
+  ['original_0',['original',['../structcljonic_1_1core_1_1arithmetic__detail_1_1shift__result__input.html#afdfc4a43830af64850df402acaac6dbb',1,'cljonic::core::arithmetic_detail::shift_result_input']]]
 ];
