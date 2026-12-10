@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: c86a106a-19b4-4f6f-9fd4-6d3b3b9cb448
+- current_timestamp: 2026-12-10T13:33:45-07:00
+- session_complete: true
+- recover: Added approved binding requirements for `min` and `max` as `REQ-NUM-015W` and `REQ-NUM-015X` in `requirements/requirements-module-6.md`. Requirements structure passed with 410 clauses and 410 unique designators; `git diff --check` passed. Product requirements change remains uncommitted; no downstream artifacts were changed.
+- task: Specify Clojure-style `min` and `max` free-function behavior at the requirements layer.
+- questions:
+  - Human decision is needed before downstream propagation to vocabulary, architecture, specs, tests, implementation, and documentation.
+- decisions:
+  - Admit supported integral scalar operands only; exclude Boolean, character, byte, enum, raw floating-point, pointer, and user-defined operands.
+  - Support unary, binary, and variadic arities. Unary calls return their operand unchanged.
+  - For binary and variadic calls, compare using the lossless common integral domain and existing `SafeImplicitConversion` policy. Select the result type statically for the complete operand type list; no value-dependent type selection.
+  - Return the earliest operand's value on ties, converted to the common comparison type.
+  - Keep operations constexpr-capable, noexcept, non-mutating, non-allocating, and without runtime preflights.
+  - Human approved the exact Module 6 additions and governed-REQ footer update, then separately approved corrections aligning rationale wording and footer formatting. All other layers remain read-only pending approval.
+- next:
+  1. Human reviews the `min`/`max` requirements and decides whether to authorize downstream propagation.
+  2. If authorized, propagate in order: vocabulary, architecture, behavioral specs, tests, then implementation and documentation.
+  3. Human runs the final comprehensive validation and guided product commit workflow.
+- validation:
+  - Internal skill check: PASS.
+  - `make requirements-structure`: PASS, 410 clauses and 410 unique designators.
+  - `git diff --check`: PASS.
+  - Downstream inventory: no dedicated vocabulary definitions, architecture contract, `min`/`max` Allium specs, tests, or implementation found; documented as pending, not changed.
+
+## Current Session State
+
 - last_session_id: 9fb3ae85-1261-47b8-9f47-984b3254a1dc
 - current_timestamp: 2026-12-10T13:22:17-07:00
 - session_complete: true
