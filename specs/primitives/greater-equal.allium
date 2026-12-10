@@ -1,0 +1,41 @@
+-- allium: 3
+
+-- Boolean non-increasing predicate (REQ-NUM-015T).
+
+entity GreaterEqualFunction {
+    accepts_unary_binary_and_variadic_arities: Boolean
+    unary_always_true_for_admitted_operand: Boolean
+    binary_non_increasing: Boolean
+    variadic_adjacent_pairs_short_circuit_left_to_right: Boolean
+    uses_compare_admission_domain: Boolean
+    unsupported_domain_rejected_at_compile_time: Boolean
+    returns_exactly_bool: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    never_materializes_producers: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant GreaterEqualAcceptsUnaryBinaryAndVariadic {
+        this.accepts_unary_binary_and_variadic_arities = true
+    }
+    invariant GreaterEqualUnaryTrue {
+        this.unary_always_true_for_admitted_operand = true
+    }
+    invariant GreaterEqualBinaryRelation {
+        this.binary_non_increasing = true
+    }
+    invariant GreaterEqualVariadicAdjacency {
+        this.variadic_adjacent_pairs_short_circuit_left_to_right = true
+    }
+    invariant GreaterEqualUsesCompareDomain {
+        this.uses_compare_admission_domain = true
+        this.unsupported_domain_rejected_at_compile_time = true
+    }
+    invariant GreaterEqualBoolResourceContract {
+        this.returns_exactly_bool = true
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.never_materializes_producers = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor GreaterEqualFunctionOperator { identified_by: GreaterEqualFunction }
