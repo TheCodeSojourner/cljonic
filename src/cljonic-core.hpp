@@ -216,6 +216,8 @@
 #include <cljonic-less-equal.hpp>
 #include <cljonic-less.hpp>
 #include <cljonic-map.hpp>
+#include <cljonic-max.hpp>
+#include <cljonic-min.hpp>
 #include <cljonic-next.hpp>
 #include <cljonic-not-empty.hpp>
 #include <cljonic-not-equal.hpp>
