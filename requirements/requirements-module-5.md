@@ -467,6 +467,25 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
   rationale: `has_some(predicate, source)` is the presence preflight for `some(predicate, source)`, allowing callers to distinguish a logical-true match from typed-default absence without changing `some` result semantics
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-059(x).
+  ∀ higher-order free function whose parameter accepts a callback: a callable cljonic `Vector`, `Map`, `Set`, or `String` collection MAY satisfy that callback parameter
+  ∧ ∀ callable collection: uses its existing `CallableLookup` invocation result and requires no collection-specific callback implementation in the consuming API
+  ∧ ∀ `Vector` callable: accepts a normalized integer index and an optional value fallback under the existing vector lookup contract
+  ∧ ∀ `Map` callable: accepts a map key and an optional value fallback under the existing map lookup contract
+  ∧ ∀ `Set` callable: accepts a value and an optional fallback under the existing set lookup contract
+  ∧ ∀ `String` callable: accepts a normalized integer index and an optional character fallback under the existing String lookup contract
+  ∧ ∀ callback invocation: must satisfy the consuming API's exact parameter-conversion, copy, invocation, result, purity, non-throwing, and non-allocation rules
+  ∧ ∀ callback parameter type: when statically inspectable, must accept the concrete callback argument through the existing safe implicit-conversion policy
+  ∧ ∀ callback result: must satisfy the consuming API's exact result rule, including exact `bool` for Boolean predicates, a storable key for key-producing callbacks, and storable logical-truth or no-result semantics for search callbacks
+  ∧ ∀ collection fallback: is an ordinary lookup fallback, never implicit callback state, result caching, transducer retention, or callback effect
+  ∧ ∀ applicable callback: collection lookup may be used by `map`, `reduce`, `filter`, `filterv`, `take_while`, `drop_while`, `iterate`, `group_by`, `some`, `has_some`, and other higher-order APIs whose invocation contract matches the collection's lookup signature
+  ∧ ∀ `repeatedly`: cannot ordinarily accept a collection callable because zero-argument callback invocation has no collection lookup argument
+  ∧ ∀ callback mismatch: unsupported arity, unsafe argument conversion, throwing invocation or copy, unsuitable result, or unmatched return domain rejects compilation with the consuming API's targeted diagnostic
+  ∧ ∀ operation: remains constexpr when the collection lookup and consuming API support constant evaluation ∧ non-throwing ∧ non-allocating ∧ non-mutating with respect to the stored collection and source ∧ ¬∃ RTTI
+  ∧ ∀ lifecycle: this rule governs callback admission across implemented and planned higher-order free functions ∧ it does not add collection-specific behavior to an API whose callback contract is incompatible
+  rationale: callable collections already provide Clojure-compatible lookup behavior as ordinary C++ callables; reusable callback admission lets any higher-order API consume that behavior whenever its invocation and result contracts match, while preserving each API's own traversal and result semantics
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-11, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-SEQ-022(x).
   ∀ context: the first-pass collection-shaping and traversal family includes bounded operations corresponding to `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `take_nth`, `nth`, `nthnext`, `nthrest`, `butlast`, `last`, `map_indexed`, `rseq`, `second`, `ffirst`, `fnext`, `has_fnext`, `nfirst`, `nnext`, `some`, `has_some`, `is_every`, `not_any`, `not_every`, `distinct`, `dedupe`, `frequencies`, `reductions`, `split_at`, `split_with`, `mapcat`, `interleave`, `interpose`, `partition`, `partition_all`, `partition_by`, `partitionv`, `partitionv_all`, `group_by`, `flatten`, `tree_seq`, `keep`, `keep_indexed`, `remove`, `replace`, `mapv`, `filter`, `filterv`, `subvec`, `find`, `reduce`, `reduce_kv`, `sort`, and `sort_by`
   ∧ ∀ listed_operation: an individually named downstream behavioral specification exists before it is treated as implementation-ready
