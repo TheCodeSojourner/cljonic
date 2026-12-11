@@ -1,4 +1,7 @@
 -- allium: 3
+
+-- A callable collection may supply the callback when lookup accepts each source
+-- element and returns a nothrow-stable, storable key.
 -- REQ-FN-056: group_by(callback, source) maps callback keys to owning Vectors in observation order.
 
 entity GroupBy {

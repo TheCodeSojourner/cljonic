@@ -18,6 +18,8 @@
 -- the source is exhausted and there is no separate result-full termination.
 -- Map and Set traversal order is semantically unordered. The operation is
 -- constexpr, non-throwing, non-allocating, non-mutating, and preserves its input.
+-- A callable collection may supply the predicate when its concrete lookup
+-- signature accepts the source element and its exact lookup result is bool.
 
 entity FilterFunction {
     canonical_filtering_operation: Boolean

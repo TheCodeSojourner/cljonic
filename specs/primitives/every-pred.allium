@@ -1,5 +1,8 @@
 -- allium: 3
 
+-- Callable collections may serve as predicates when each lookup invocation
+-- accepts the common supplied arguments and returns exactly bool.
+
 entity EveryPred {
     accepts_at_least_one_predicate: Boolean
     captures_predicates_by_copy: Boolean

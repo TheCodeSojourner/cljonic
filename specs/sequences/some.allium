@@ -1,4 +1,8 @@
 -- allium: 3
+
+-- Callable Vector, Map, Set, and String lookup may supply the predicate.
+-- Collection lookup results use logical truth from count; scalar results use
+-- ordinary Boolean truth.
 -- REQ-FN-057: some(predicate, source) returns the first logically true predicate result or the result type's default.
 
 entity Some {

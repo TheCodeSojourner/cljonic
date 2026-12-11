@@ -1,5 +1,8 @@
 -- allium: 3
 
+-- A callable collection may supply the predicate when lookup accepts each
+-- source element and returns exactly bool.
+
 -- REQ-FN-040 / REQ-FN-041 / REQ-SEQ-022.
 -- Active after explicit drop_while implementation approval and independent
 -- verification. Paired contract approval alone did not authorize implementation.

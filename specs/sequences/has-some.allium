@@ -1,4 +1,7 @@
 -- allium: 3
+
+-- Callable Vector, Map, Set, and String lookup may supply the predicate under
+-- the same lookup, invocation, source, and logical-truth rules as some.
 -- REQ-FN-058: has_some(predicate, source) reports whether some observes a logically true predicate result.
 
 entity HasSome {

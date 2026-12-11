@@ -1,5 +1,9 @@
 -- allium: 3
 
+-- A callable collection may supply the reducing function when its lookup
+-- signature accepts the accumulator and source element and its exact lookup
+-- result is the accumulator type.
+
 -- Reduction free function (Clojure `reduce` equivalent, REQ-FN-034).
 -- `reduce` folds one cljonic source into a single accumulator value. It admits
 -- two arities: `reduce(f, source)` where the first element converts safely to

@@ -33,6 +33,11 @@
 -- unstorable results are rejected at compile time with targeted diagnostics.
 -- The operation is constexpr, non-throwing, non-allocating, non-mutating, and
 -- preserves every source value.
+-- A callable Vector, Map, Set, or String may supply the transforming callback
+-- when its concrete lookup signature accepts the mapped source element through
+-- the safe implicit-conversion policy and its lookup result is the no-throwing
+-- storable result expected from map. Collection fallback values are ordinary
+-- lookup fallback behavior, not callback state or result caching.
 
 entity MapFunction {
     canonical_multi_source_mapping_operation: Boolean
