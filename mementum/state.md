@@ -1,6 +1,37 @@
 ## Current Session State
 
 - last_session_id: current
+- current_timestamp: 2026-12-11T14:34:26-07:00
+- session_complete: true
+- recover: Completed `some` and `has_some` implementation follow-up for direct callable collection predicates. Added and verified Map, Vector, Set, and String lookup values as predicates. Updated Doxygen examples to use factory construction, `equal`, `static_assert`, representative callable collections, and runtime-derived examples. Raised coverage to 100.0% of 2103 lines and reran the no-heap, docs-examples, focused test, traceability, and fast-gate evidence. Migrated the one mixed architecture responsibility span and passed architecture checking earlier in the session.
+- task: Encode callable `some`/`has_some` coverage, documentation idioms, and session completion.
+- questions:
+  - None unresolved for the direct callable collection behavior.
+  - Human-owned commit workflow remains in effect for product changes; HTML remains deferred.
+- decisions:
+  - `SomeCallable` admits callable cljonic Map, Vector, Set, and String values.
+  - Collection-valued predicate results use logical truth based on collection `count() != 0`; scalar and Boolean results use static Boolean truth.
+  - Doxygen examples use factories and `equal` rather than native `==`.
+  - Coverage must be regenerated with `make coverage`; stale trace data is not authoritative.
+- next:
+  1. Human reviews the callable-predicate implementation and Doxygen edits.
+  2. Human runs the guided `make git` and commit workflow for product changes.
+  3. Rendered HTML remains deferred until the explicit final documentation gate.
+- validation:
+  - Modular and single-header `some` focused tests: PASS, 27 assertions each.
+  - `some`/`has_some` compile-failure gates: PASS.
+  - `make no-heap`: PASS.
+  - `make docs-examples`: PASS, 134 examples.
+  - `make traceability-spec-to-code`: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - `make coverage-cli`: PASS, 100.0% of 2103 lines.
+  - Narrow `cljonic-some.hpp` coverage: PASS, 100.0%.
+  - Architecture check: PASS, 0 errors/warnings.
+  - `git diff --check`: PASS.
+
+## Previous Session State
+
+- last_session_id: current
 - current_timestamp: 2026-12-10T15:31:12-07:00
 - session_complete: true
 - recover: Completed `group_by` targeted convergence and repository architecture/migration follow-up. Tightened the Set test to require exactly two parity groups. Corrected the Doxygen example to use `is_even`, `count`, ordinary runtime values, and no volatile. Verified the API across requirements, vocabulary, Allium, modular/single-header tests, compile-failure, no-heap, Doxygen examples, traceability, and the fast aggregate gate. Ran `/gybis-arch-migrate`, which removed legacy stakeholder restatements in `architecture.md` and preserved complementary mechanisms and valid requirement links. Ran `/gybis-arch-check`, which passed. Added `/gybis-arch-migrate` to the architecture routing and ordered checks for `/cljonic-api-converge` and `/cljonic-full-converge-auto`. The later targeted `/cljonic-api-converge group_by` pass did not invoke `/gybis-arch-migrate`.
