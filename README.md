@@ -86,6 +86,32 @@ The value of a **default element** is the **default value** of the type of the v
 **cljonic** uses **constexpr** and **consteval** whenever possible to enable/require **compile-time** evaluation of expressions.
 Additionally, this approach helps to detect **undefined behavior** at compile time.
 
+### Collection values as callables
+
+Cljonic collections implement callable lookup with optional fallback values. A
+`Vector` or `String` accepts an index, a `Map` accepts a key, and a `Set`
+accepts a value. Callable lookup is read-only and behaves like `get`.
+
+Collection values can also be used wherever a free function accepts a compatible
+callback. The collection's lookup signature and result type must satisfy the
+callback contract, including safe parameter conversion, exact result type,
+copy construction, and non-throwing invocation. Unsupported signatures remain
+compile-time rejections.
+
+```cpp
+constexpr auto source = cljonic::core::vector(0, 1, 2);
+constexpr auto lookup = cljonic::core::vector(10, 20, 30);
+constexpr auto result = cljonic::core::map(lookup, source);
+
+static_assert(cljonic::core::equal(
+    result, cljonic::core::vector(10, 20, 30)));
+```
+
+Predicate APIs can use a Boolean-valued collection as a predicate.
+Key-producing APIs can use collection lookup when the result is a supported
+stable key. APIs that invoke callbacks with zero arguments, such as
+`repeatedly`, do not ordinarily accept collection lookup callables.
+
 ### Safe implicit conversions
 
 Collection and producer arguments accept their declared types and value-preserving
