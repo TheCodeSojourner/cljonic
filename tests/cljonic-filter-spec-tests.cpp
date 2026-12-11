@@ -66,6 +66,9 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     using Source = cljonic::Vector<int, 4>;
     using Result = cljonic::Vector<int, 4>;
     STATIC_REQUIRE(std::same_as<decltype(cljonic::core::filter(filter_is_even, Source{})), Result>);
+    constexpr auto callable_predicate = cljonic::core::vector(true, false, true);
+    STATIC_REQUIRE(cljonic::core::equal(cljonic::core::filter(callable_predicate, cljonic::core::vector(0, 1, 2)),
+                                        cljonic::core::vector(0, 2)));
     STATIC_REQUIRE(noexcept(cljonic::core::filter(filter_is_even, Source{})));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::filter(filter_is_even, cljonic::core::vector(1, 2, 3, 4)),
                                         cljonic::core::vector(2, 4)));

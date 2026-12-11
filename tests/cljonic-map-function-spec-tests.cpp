@@ -70,6 +70,9 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     STATIC_REQUIRE(equal(map(inc, values), vector(2, 3, 4)));
     STATIC_REQUIRE(std::is_same_v<const Vector<int, 3>, const decltype(map(inc, values))>);
 
+    constexpr auto callable_lookup = vector(10, 20, 30);
+    STATIC_REQUIRE(equal(map(callable_lookup, vector(0, 1, 2)), vector(10, 20, 30)));
+
     // Capacity derivation: a partially filled collection contributes its
     // declared capacity, and the runtime mapped count is its element count.
     constexpr auto wide = vector<int, 8>(1, 2, 3);

@@ -5,6 +5,10 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("Complement callable adapter operations", "[complement]") {
+    constexpr auto callable_predicate = cljonic::core::vector(true, false);
+    constexpr auto complemented = cljonic::core::complement(callable_predicate);
+    STATIC_REQUIRE(!complemented(0));
+    STATIC_REQUIRE(complemented(1));
     using namespace cljonic;
     using namespace cljonic::core;
 

@@ -9,6 +9,9 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("DropWhile owns finite original-window suffixes", "[drop-while]") {
+    constexpr auto callable_predicate = cljonic::core::vector(true, true, false);
+    STATIC_REQUIRE(
+        cljonic::core::count(cljonic::core::drop_while(callable_predicate, cljonic::core::vector(0, 1, 2))) == 1);
     TRACE_ID("entity-fields.DropWhile");
     TRACE_ID("invariant.DropWhile.PredicateFirstSourceSecondExactTwoArity");
     TRACE_ID("invariant.DropWhile.SourceIsClosedCljonicDomainIncludingAdapters");

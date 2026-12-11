@@ -8,6 +8,9 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("Comp callable composition operations", "[comp]") {
+    constexpr auto callable_lookup = cljonic::core::vector(10, 20, 30);
+    constexpr auto composed = cljonic::core::comp(callable_lookup);
+    STATIC_REQUIRE(composed(1) == 20);
     using namespace cljonic;
     using namespace cljonic::core;
 

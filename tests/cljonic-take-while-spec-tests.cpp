@@ -19,6 +19,9 @@ struct UncomparedValue {
 } // namespace
 
 TEST_CASE("TakeWhile owns finite source prefixes with exact counts", "[take-while]") {
+    constexpr auto callable_predicate = cljonic::core::vector(true, true, false);
+    STATIC_REQUIRE(
+        cljonic::core::count(cljonic::core::take_while(callable_predicate, cljonic::core::vector(0, 1, 2))) == 2);
     TRACE_ID("entity-fields.TakeWhile");
     TRACE_ID("invariant.TakeWhile.PredicateFirstSourceSecondExactTwoArity");
     TRACE_ID("invariant.TakeWhile.SourceIsClosedCljonicDomainIncludingAdapters");

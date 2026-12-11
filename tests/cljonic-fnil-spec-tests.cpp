@@ -5,6 +5,9 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("Fnil callable adapter operations", "[fnil]") {
+    constexpr auto callable_lookup = cljonic::core::vector(10, 20, 30);
+    constexpr auto patched = cljonic::core::fnil(callable_lookup, 0);
+    STATIC_REQUIRE(patched(1) == 20);
     using namespace cljonic;
     using namespace cljonic::core;
 

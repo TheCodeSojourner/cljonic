@@ -5,6 +5,10 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("EveryPred callable adapter operations", "[every-pred]") {
+    constexpr auto callable_predicate = cljonic::core::vector(true, false);
+    constexpr auto combined = cljonic::core::every_pred(callable_predicate);
+    STATIC_REQUIRE(combined(0));
+    STATIC_REQUIRE(!combined(1));
     using namespace cljonic;
     using namespace cljonic::core;
 

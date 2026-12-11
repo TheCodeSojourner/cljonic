@@ -72,6 +72,9 @@ struct WrongResultStep {
 };
 
 TEST_CASE("Iterate owns a copyable step and exposes bounded unbounded traversal", "[iterate]") {
+    constexpr cljonic::Vector<int, 3> callable_step{1, 2, 3};
+    constexpr auto stepped = cljonic::core::iterate(callable_step, 0);
+    STATIC_REQUIRE(cljonic::core::count(stepped) == 1000);
     using cljonic::Vector;
     using cljonic::concepts::CljonicProducer;
     using cljonic::concepts::CljonicSource;

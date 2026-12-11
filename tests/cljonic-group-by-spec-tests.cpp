@@ -7,6 +7,8 @@
 #define TRACE_ID(id_literal) INFO("trace-id: " id_literal)
 
 TEST_CASE("GroupBy groups callback keys with source elements in observation order", "[group-by]") {
+    constexpr auto callable_keys = cljonic::core::vector(1, 1, 2);
+    STATIC_REQUIRE(cljonic::core::count(cljonic::core::group_by(callable_keys, cljonic::core::vector(0, 1, 2))) == 2);
     using cljonic::Map;
     using cljonic::Vector;
     using cljonic::core::group_by;

@@ -21,6 +21,8 @@ struct CharMaximum {
 } // namespace
 
 TEST_CASE("reduce folds a cljonic source into one accumulator value", "[reduce][core]") {
+    constexpr auto callable_lookup = cljonic::core::vector(10, 20, 30);
+    STATIC_REQUIRE(cljonic::core::reduce(callable_lookup, 0, cljonic::core::vector(0, 1, 2)) == 20);
     using cljonic::Range;
     using cljonic::Vector;
     using cljonic::concepts_detail::ReduceCallable;
