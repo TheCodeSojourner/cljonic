@@ -1036,6 +1036,14 @@ concept SequenceableProducer =
   | mechanism(x) → reuse_source_admission_constexpr_range_traversal_and_typed_default_services
   | traces_to(REQ-FN-057 ∧ REQ-FN-058 ∧ REQ-SEQ-022)
 
+λ S2_callable_collection_callback_admission(x). higher_order_api(callback, inputs...)
+  → coordinate_collection_lookup_as_an_ordinary_callback_when_contracts_match
+  | mechanism(x) → reuse(CallableLookup ∧ callback_parameter_inspection ∧ safe_implicit_conversion ∧ invoke_result_type_check)
+  | responsibility(x) → preserve_each_consumer_traversal_result_effect_and_diagnostic_boundary
+  | boundary(x) → keep_collection_lookup_as_callback_input_not_hidden_callback_state
+  | component_role(x) → shared_admission_preflight_with_api_owned_traversal_and_result_services
+  | traces_to(REQ-FN-059 ∧ REQ-FN-032 ∧ REQ-FN-034 ∧ REQ-FN-035 ∧ REQ-FN-039 ∧ REQ-FN-040 ∧ REQ-FN-056 ∧ REQ-FN-057 ∧ REQ-FN-058)
+
 λ S2_flatten_free_producer(x). flatten(source) → coordinate_flattening_traversal_with_bounded_producer_services
   | mechanism(x) → reuse_sequence_source_admission_recursive_leaf_traversal_and_owning_producer_storage)
   | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics)
