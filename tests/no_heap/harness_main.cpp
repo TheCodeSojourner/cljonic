@@ -20,8 +20,8 @@ namespace {
            take_while_probe() && drop_while_probe() && dedupe_probe() && distinct_probe() && flatten_probe() &&
            frequencies_probe() && group_by_probe() && not_empty_probe() && next_probe() && peek_probe() &&
            pop_probe() && queue_probe() && range_probe() && repeat_probe() && repeatedly_probe() && rest_probe() &&
-           same_type_argument_probe() && producer_storage_probe() && seq_probe() && set_probe() && string_probe() &&
-           variant_probe();
+           same_type_argument_probe() && producer_storage_probe() && seq_probe() && some_probe() && set_probe() &&
+           string_probe() && variant_probe();
 }
 } // namespace
 

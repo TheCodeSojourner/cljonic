@@ -555,6 +555,41 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "some": {
+        "diagnostic_anchor": "cljonic::some:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::some([](int n) noexcept { return n; }, 42);", "predicate followed by exactly one cljonic source"),
+            "map-entry-source": ("(void)cljonic::core::some([](auto) noexcept { return 1; }, cljonic::MapEntry<int, int>{1, 2});", "predicate followed by exactly one cljonic source"),
+            "external-range": ("(void)cljonic::core::some([](int n) noexcept { return n; }, std::array<int, 2>{1, 2});", "predicate followed by exactly one cljonic source"),
+            "throwing-predicate": ("(void)cljonic::core::some([](int n) { return n; }, cljonic::core::vector(1));", "pure, non-throwing predicate"),
+            "narrowing-parameter": ("(void)cljonic::core::some([](short) noexcept { return 1; }, cljonic::core::vector(1L));", "pure, non-throwing predicate"),
+            "missing-source": ("(void)cljonic::core::some([](int n) noexcept { return n; });", "expected exactly a predicate"),
+            "missing-predicate": ("(void)cljonic::core::some();", "expected exactly a predicate"),
+            "extra-source": ("(void)cljonic::core::some([](int n) noexcept { return n; }, cljonic::core::vector(1), cljonic::core::vector(2));", "expected exactly a predicate"),
+        },
+        "pass_cases": {
+            "vector-int": "static_assert(cljonic::core::some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, cljonic::core::vector(1, 2, 3)) == 2);",
+            "empty-vector": "static_assert(cljonic::core::some([](int) noexcept { return true; }, cljonic::Vector<int, 0>{}) == 0);",
+            "string-char": "static_assert(cljonic::core::some([](char c) noexcept { return c == 'b' ? c : 0; }, cljonic::core::string<4>(\"abc\")) == 'b');",
+            "repeat": "static_assert(cljonic::core::some([](int n) noexcept { return n == 7 ? n : 0; }, cljonic::core::repeat(3, 7)) == 7);",
+        },
+    },
+    "has_some": {
+        "diagnostic_anchor": "cljonic::has_some:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::has_some([](int n) noexcept { return n; }, 42);", "predicate followed by exactly one cljonic source"),
+            "external-range": ("(void)cljonic::core::has_some([](int n) noexcept { return n; }, std::array<int, 2>{1, 2});", "predicate followed by exactly one cljonic source"),
+            "throwing-predicate": ("(void)cljonic::core::has_some([](int n) { return n; }, cljonic::core::vector(1));", "pure, non-throwing predicate"),
+            "missing-source": ("(void)cljonic::core::has_some([](int n) noexcept { return n; });", "expected exactly a predicate"),
+            "missing-predicate": ("(void)cljonic::core::has_some();", "expected exactly a predicate"),
+            "extra-source": ("(void)cljonic::core::has_some([](int n) noexcept { return n; }, cljonic::core::vector(1), cljonic::core::vector(2));", "expected exactly a predicate"),
+        },
+        "pass_cases": {
+            "vector-match": "static_assert(cljonic::core::has_some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, cljonic::core::vector(1, 2, 3)));",
+            "vector-no-match": "static_assert(!cljonic::core::has_some([](int n) noexcept { return n > 10 ? n : 0; }, cljonic::core::vector(1, 2, 3)));",
+            "empty-vector": "static_assert(!cljonic::core::has_some([](int) noexcept { return true; }, cljonic::Vector<int, 0>{}));",
+        },
+    },
     "frequencies": {
         "diagnostic_anchor": "cljonic::frequencies:",
         "diagnostic_cases": {
