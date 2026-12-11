@@ -1003,6 +1003,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `has_fnext(vector<int, 4>{10, 20, 30})` is true; `has_fnext(vector<int, 4>{10})` is false; `has_fnext(repeat(3, 7))` is true.
 
 
+### Some
+- **Definition:** The free function `some(predicate, source)` that invokes a pure, non-allocating, non-throwing predicate once per logically observed cljonic source element and returns the first predicate result that is logically true. It returns the predicate-result type's default value when no match is found or the source is empty. It admits cljonic `Vector`, `Map`, `Set`, `Queue`, and `String` collections and the admitted Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, and Flatten producers. Predicate results require no-throwing bounded storage and a nothrow Boolean conversion. Map and Set traversal is semantically unordered. Unsupported sources or callbacks and wrong arities are rejected with targeted diagnostics. The operation preserves input, short-circuits, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
+- **Deprecated Synonyms:** first truthy predicate result
+- **Related:** FreeFunction, DefaultElement, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, vector(1, 2, 3)) == 2`; `some([](int n) noexcept { return n > 10 ? n : 0; }, vector(1, 2, 3)) == 0`.
+
+### HasSome
+- **Definition:** The presence-predicate preflight `has_some(predicate, source)` that reports whether `some(predicate, source)` would observe a logically true predicate result. It has the same callback and source admission rules as `Some`, short-circuits at the first match, preserves input, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
+- **Deprecated Synonyms:** has some match
+- **Related:** Some, FreeFunction, DefaultElement, SequenceableCollection, Producer, RejectionDiagnostic
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, vector(1, 2, 3))` is true; `has_some([](int n) noexcept { return n > 10 ? n : 0; }, vector(1, 2, 3))` is false.
+
 ### Find
 - **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
 - **Deprecated Synonyms:** None
