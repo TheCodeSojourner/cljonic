@@ -65,6 +65,7 @@ concept RepeatedlyClassArgument = (concepts::NothrowCollectionElement<T> && conc
    // A named function can be used as the constexpr step callback.
    constexpr auto constexpr_sum = [] {
      constexpr auto values = repeatedly(3, five);
+     static_assert(equal(values, vector(5, 5, 5)));
      auto sum = 0;
 
      // -----------------------------------------------------------------------

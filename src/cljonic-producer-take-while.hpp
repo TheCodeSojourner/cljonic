@@ -223,27 +223,33 @@ using namespace cljonic::core;
 int main() {
   constexpr auto below_three = [](int n) noexcept { return n < 3; };
   constexpr auto prefix = take_while(below_three, vector(1, 2, 4, 1));
-  static_assert(count(prefix) == 2);
+  constexpr auto callable_predicate = vector(true, true, false);
+  static_assert(
+      equal(take_while(callable_predicate, vector(0, 1, 2)), vector(0, 1)));
+  static_assert(equal(count(prefix), std::size_t{2}));
   static_assert(equal(prefix, vector(1, 2)));
   static_assert(equal(next(prefix), vector(2)));
   static_assert(
       equal(into(vector<int, 4>(), next(cycle(prefix))), vector(2, 1, 2, 1)));
-  static_assert(count(take_while(below_three, queue(1, 2, 4))) == 2);
+  static_assert(
+      equal(count(take_while(below_three, queue(1, 2, 4))), std::size_t{2}));
   static_assert(count(take_while([](char c) noexcept { return c < 'c'; },
                                  string("abcd"))) == 2);
   static_assert(count(take_while([](auto) noexcept { return true; },
                                  hash_map(1, 2))) == 1);
   static_assert(count(take_while([](int) noexcept { return true; },
                                  hash_set(1, 2))) == 2);
-  static_assert(count(take_while(below_three, repeat(2, 1))) == 2);
-  static_assert(count(take_while(below_three, cycle(vector(1, 4)))) == 1);
+  static_assert(
+      equal(count(take_while(below_three, repeat(2, 1))), std::size_t{2}));
+  static_assert(equal(count(take_while(below_three, cycle(vector(1, 4)))),
+                      std::size_t{1}));
   static_assert(
       count(take_while(below_three,
                        iterate([](int n) noexcept { return n + 1; }, 1))) == 2);
   static_assert(count(take_while(below_three, repeatedly(2, []() noexcept {
                                    return 1;
                                  }))) == 2);
-  static_assert(count(take_while(below_three, prefix)) == 2);
+  static_assert(equal(count(take_while(below_three, prefix)), std::size_t{2}));
   const auto limit = 3;
   const auto runtime =
       take_while([limit](int n) noexcept { return n < limit; }, range(1, 5));

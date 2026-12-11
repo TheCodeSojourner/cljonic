@@ -183,37 +183,41 @@ namespace cljonic::core {
    // Compile-time demonstration.
    constexpr auto add = [](int lhs, int rhs) noexcept { return lhs + rhs; };
    constexpr auto v = vector(1, 2, 3);
-   static_assert(reduce(add, v) == 6);      // 1 + 2 + 3
-   static_assert(reduce(add, 10, v) == 16); // 10 + 1 + 2 + 3
-   static_assert(reduce(add, 0, vector<int, 0>()) ==
-                 0); // empty explicit-initial form
-   static_assert(reduce(add, vector<int, 0>()) == 0); // default accumulator
+   static_assert(equal(reduce(add, v), 6));      // 1 + 2 + 3
+   static_assert(equal(reduce(add, 10, v), 16)); // 10 + 1 + 2 + 3
+
+   constexpr auto callable_lookup = hash_map<int, int, 3>(0, 10, 1, 20, 2, 30);
+   static_assert(equal(reduce(callable_lookup, 0, vector(0)), 10));
+   static_assert(equal(reduce(add, 0, vector<int, 0>()),
+                       0)); // empty explicit-initial form
+   static_assert(equal(reduce(add, vector<int, 0>()), 0)); // default accumulator
 
    constexpr auto summarize = [](Summary accumulator, int value) noexcept {
      return Summary{accumulator.items + 1, accumulator.sum + value};
    };
    constexpr auto summary = reduce(summarize, Summary{}, v);
-   static_assert(summary.items == 3 && summary.sum == 6);
+   static_assert(equal(summary.items, 3));
+   static_assert(equal(summary.sum, 6));
 
    // A wider accumulator: each element converts safely from int to long.
    constexpr auto add_long = [](long lhs, long rhs) noexcept {
      return lhs + rhs;
    };
-   static_assert(reduce(add_long, v) == 6L);
+   static_assert(equal(reduce(add_long, v), 6L));
 
    // An explicit initial value can select an accumulator unlike the element
    // type.
    constexpr auto count_positive = [](int accumulator, long value) noexcept {
      return accumulator + (value > 0L ? 1 : 0);
    };
-   static_assert(reduce(count_positive, 0, vector(10L, 20L)) == 2);
+   static_assert(equal(reduce(count_positive, 0, vector(10L, 20L)), 2));
 
    // Producers are folded over their observable elements.
-   static_assert(reduce(add, range(1, 4, 1)) == 6); // produces 1, 2, 3
+   static_assert(equal(reduce(add, range(1, 4, 1)), 6)); // produces 1, 2, 3
 
    // Map and Set traversal order is not semantically significant.
    constexpr auto s = hash_set(1, 2, 3);
-   static_assert(reduce(add, 0, s) == 6);
+   static_assert(equal(reduce(add, 0, s), 6));
 
    // Runtime demonstration.
    const auto runtime_base = 1;

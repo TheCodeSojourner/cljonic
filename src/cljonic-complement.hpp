@@ -66,6 +66,10 @@ struct ComplementCallable {
 
    constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
    constexpr auto odd_value = complement(even_value);
+   constexpr auto callable_predicate = vector(true, false);
+   constexpr auto complemented_lookup = complement(callable_predicate);
+   static_assert(!complemented_lookup(0));
+   static_assert(complemented_lookup(1));
 
    constexpr auto numbers = vector(1, 2, 3, 4);
    static_assert(odd_value(numbers(0)));
@@ -82,7 +86,7 @@ struct ComplementCallable {
 
    constexpr auto observed = range(10, 13);
    constexpr auto is_not_three =
-       complement([](std::size_t value) noexcept { return value == 3U; });
+       complement([](std::size_t value) noexcept { return value == 3; });
    static_assert(!is_not_three(count(observed)));
    static_assert(is_not_three(count(take(2, observed))));
 
@@ -102,7 +106,7 @@ struct ComplementCallable {
                   !odd_value(runtime_numbers(1)) &&
                   runtime_missing(runtime_selected, runtime_value + 1) &&
                   !runtime_missing(runtime_selected, runtime_value) &&
-                  count(runtime_observed) == 4U
+                  count(runtime_observed) == 4
               ? 0
               : 1;
  }

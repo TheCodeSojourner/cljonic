@@ -478,7 +478,7 @@ template <std::size_t Capacity>
    const auto runtime = string("Hi");
    const auto runtime_import = string<16>(std::string_view{"runtime"});
 
-   return (deduced(0) == 'H' && reserved.count() == 5U && empty.count() == 0U &&
+   return (deduced(0) == 'H' && reserved.count() == 5 && empty.count() == 0 &&
            imported.view() == "from view" && runtime(1) == 'i' &&
            runtime_import.view() == "runtime")
               ? 0

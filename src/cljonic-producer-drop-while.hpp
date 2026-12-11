@@ -37,19 +37,24 @@ using namespace cljonic::core;
 int main() {
   constexpr auto below_three = [](int n) noexcept { return n < 3; };
   constexpr auto suffix = drop_while(below_three, vector(1, 2, 4, 1));
-  static_assert(count(suffix) == 2);
+  constexpr auto callable_predicate = vector(true, true, false);
+  static_assert(
+      equal(drop_while(callable_predicate, vector(0, 1, 2)), vector(2)));
+  static_assert(equal(count(suffix), std::size_t{2}));
   static_assert(equal(suffix, vector(4, 1)));
   static_assert(equal(rest(suffix), vector(1)));
   static_assert(
       equal(into(vector<int, 4>(), next(cycle(suffix))), vector(1, 4, 1, 4)));
-  static_assert(count(drop_while(below_three, queue(1, 2, 4))) == 1);
+  static_assert(
+      equal(count(drop_while(below_three, queue(1, 2, 4))), std::size_t{1}));
   static_assert(count(drop_while([](char c) noexcept { return c < 'c'; },
                                  string("abcd"))) == 2);
   static_assert(count(drop_while([](auto) noexcept { return false; },
                                  hash_map(1, 2))) == 1);
   static_assert(count(drop_while([](int) noexcept { return false; },
                                  hash_set(1, 2))) == 2);
-  static_assert(count(drop_while(below_three, repeat(2, 1))) == 0);
+  static_assert(
+      equal(count(drop_while(below_three, repeat(2, 1))), std::size_t{0}));
   static_assert(
       equal(take(1, drop_while(below_three, cycle(vector(1, 4)))), vector(4)));
   static_assert(equal(
@@ -59,7 +64,7 @@ int main() {
   static_assert(count(drop_while(below_three, repeatedly(2, []() noexcept {
                                    return 1;
                                  }))) == 0);
-  static_assert(count(drop_while(below_three, suffix)) == 2);
+  static_assert(equal(count(drop_while(below_three, suffix)), std::size_t{2}));
   const auto limit = 3;
   const auto runtime =
       drop_while([limit](int n) noexcept { return n < limit; }, range(1, 5));

@@ -116,6 +116,10 @@ namespace cljonic::core {
    constexpr auto singles = map(inc, v);
    static_assert(equal(singles, vector(2, 3, 4)));
 
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto looked_up = map(callable_lookup, vector(0, 1, 2));
+   static_assert(equal(looked_up, vector(10, 20, 30)));
+
    constexpr auto r = range(1, 4, 1); // produces 1, 2, 3
    constexpr auto q = queue(10, 20, 30, 40);
    constexpr auto pairs = map(add, v, q); // terminates at the shorter source

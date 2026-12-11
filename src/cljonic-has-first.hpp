@@ -42,7 +42,7 @@ namespace cljonic::core {
    });
    const bool has_generated_value = has_first(generated);
    const bool callback_result =
-       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
            ? !has_generated_value && callback_calls == 0
            : has_generated_value && callback_calls == 1;
    return has_first(runtime_values) && runtime_values(0) == value &&

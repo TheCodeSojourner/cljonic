@@ -99,16 +99,21 @@ int main() {
   constexpr auto values = vector(1, 2, 3, 4);
   constexpr auto evens = filter(even_value, values);
   static_assert(equal(evens, vector(2, 4)));
+  constexpr auto callable_predicate = vector(true, false, true);
+  static_assert(
+      equal(filter(callable_predicate, vector(0, 1, 2)), vector(0, 2)));
   constexpr auto entry_is_even = [](const auto &entry) noexcept {
     return entry.value % 2 == 0;
   };
-  static_assert(count(filter(even_value, hash_set(1, 2, 3))) == 1);
-  static_assert(count(filter(entry_is_even, hash_map(1, 2, 2, 4))) == 2);
+  static_assert(
+      equal(count(filter(even_value, hash_set(1, 2, 3))), std::size_t{1}));
+  static_assert(equal(count(filter(entry_is_even, hash_map(1, 2, 2, 4))),
+                      std::size_t{2}));
   static_assert(equal(filter(even_value, queue(1, 2, 3)), vector(2)));
   static_assert(count(filter([](char value) noexcept { return value == 'b'; },
                              string<4>("abc"))) == 1);
   static_assert(equal(filter(even_value, range(1, 5, 1)), vector(2, 4)));
-  static_assert(count(filter(even_value, repeat(3, 2))) == 3);
+  static_assert(equal(count(filter(even_value, repeat(3, 2))), std::size_t{3}));
   static_assert(count(filter([](int) noexcept { return true; },
                              cycle(vector(1, 2)))) > 0);
   static_assert(

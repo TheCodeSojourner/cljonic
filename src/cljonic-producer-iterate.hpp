@@ -68,6 +68,9 @@ concept IterateClassArgument = (concepts::NothrowCollectionElement<T> && concept
    // Runtime construction also accepts an inline lambda step callback.
    auto runtime_values =
        iterate([](int value) noexcept { return value * 2; }, 2);
+   constexpr auto callable_step = vector(1, 2, 3);
+   constexpr auto callable_values = iterate(callable_step, 0);
+   static_assert(equal(count(callable_values), std::size_t{1000}));
 
    // -----------------------------------------------------------------------
    // C++ interoperability: Iterate supports const traversal.

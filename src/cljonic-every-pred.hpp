@@ -111,6 +111,11 @@ struct EveryPredCallable {
    static_assert(positive_even(4));
    static_assert(!positive_even(3));
 
+   constexpr auto callable_predicate = vector(true, false);
+   constexpr auto callable_combination = every_pred(callable_predicate);
+   static_assert(callable_combination(0));
+   static_assert(!callable_combination(1));
+
    // Every predicate receives the same complete invocation argument list.
    constexpr auto positive_and_in_range =
        every_pred(ternary_positive_value, in_range);

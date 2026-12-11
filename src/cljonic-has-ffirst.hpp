@@ -43,7 +43,7 @@ namespace cljonic::core {
        });
    const bool generated_result = has_ffirst(generated);
    const bool callback_result =
-       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
            ? !generated_result && callback_calls == 0
            : generated_result && callback_calls == 1;
    return has_ffirst(runtime_nested) && !has_ffirst(runtime_empty) &&

@@ -162,6 +162,7 @@ int main() {
 
   constexpr auto lookup_vector = vector(10, 20, 30);
   static_assert(equal(some(lookup_vector, vector(5, 1, 2)), 20));
+  static_assert(has_some(lookup_vector, vector(5, 1, 2)));
 
   constexpr auto lookup_set = hash_set(10, 20, 30);
   static_assert(equal(some(lookup_set, vector(15, 20, 25)), 20));

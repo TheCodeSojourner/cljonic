@@ -254,8 +254,8 @@ template <typename... Alternatives, typename T>
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -321,7 +321,7 @@ constexpr auto index([[maybe_unused]] const T& value) noexcept -> void {
    static_assert(!holds<int>(number));
    static_assert(holds<1>(number));
 
-   const std::size_t runtime_index = 1U;
+   const std::size_t runtime_index = 1;
    const auto runtime_number = variant<int, long>(9L);
    return holds(runtime_index, runtime_number) ? 0 : 1;
  }
@@ -394,8 +394,8 @@ template <typename... Alternatives>
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -503,8 +503,8 @@ constexpr auto get([[maybe_unused]] const T& value) noexcept -> void
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -591,9 +591,9 @@ constexpr auto can_get([[maybe_unused]] const Variant<Alternatives...>& value) n
    using Number = Variant<int, long>;
 
    constexpr auto number = variant<int, long>(42L);
-   static_assert(count<Number>() == 2U);
-   static_assert(index(number) == 1U);
-   return count<Number>() == 2U ? 0 : 1;
+   static_assert(count<Number>() == 2);
+   static_assert(index(number) == 1);
+   return count<Number>() == 2 ? 0 : 1;
  }
  ~~~~~
  */
@@ -625,8 +625,8 @@ constexpr auto count() noexcept
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 

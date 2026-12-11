@@ -134,7 +134,7 @@ inline constexpr bool ComposesNothrowV = [] {
  constexpr auto triple(int value) noexcept -> int { return value * 3; }
 
  constexpr auto count_with_bonus(const Vector<int, 4> &values) noexcept {
-   return count(values) + 1U;
+   return count(values) + 1;
  }
 
  constexpr auto lookup_two(const Map<int, int, 2> &values) noexcept {
@@ -144,46 +144,49 @@ inline constexpr bool ComposesNothrowV = [] {
  int main() {
    constexpr auto increment = [](int value) noexcept { return value + 1; };
    constexpr auto twice_increment = comp(increment, increment);
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto lookup_pipeline = comp(callable_lookup);
+   static_assert(equal(lookup_pipeline(1), 20));
    constexpr auto three_increment =
        comp([](int value) noexcept { return value + 1; },
             [](int value) noexcept { return value + 1; },
             [](int value) noexcept { return value + 1; });
 
-   static_assert(comp()(42) == 42);
-   static_assert(comp(increment)(5) == 6);
-   static_assert(twice_increment(5) == 7);
-   static_assert(three_increment(5) == 8);
+   static_assert(equal(comp()(42), 42));
+   static_assert(equal(comp(increment)(5), 6));
+   static_assert(equal(twice_increment(5), 7));
+   static_assert(equal(three_increment(5), 8));
    constexpr auto triple_pipeline =
        comp(triple, [](int value) noexcept { return value + 1; });
-   static_assert(triple_pipeline(4) == 15);
+   static_assert(equal(triple_pipeline(4), 15));
 
    // cljonic::Vector: append a value, then count the updated Vector.
    constexpr auto numbers = vector<int, 4>(10, 20, 30);
    constexpr auto vector_pipeline =
        comp(count_with_bonus,
             [](const auto &values) noexcept { return conj(values, 40); });
-   static_assert(vector_pipeline(numbers) == 5);
+   static_assert(equal(vector_pipeline(numbers), std::size_t{5}));
 
    constexpr auto scores = hash_map<int, int, 2>(1, 70, 2, 100);
    constexpr auto map_pipeline =
        comp(lookup_two, [value = 200](const auto &values) noexcept {
          return assoc(values, 2, value);
        });
-   static_assert(map_pipeline(scores) == 200);
+   static_assert(equal(map_pipeline(scores), 200));
 
    // cljonic::Set: add a value, then count the updated Set.
    constexpr auto selected = hash_set<int, 4>(1, 2, 3);
    constexpr auto set_pipeline = comp(
        [](const auto &values) noexcept { return count(values); },
        [value = 4](const auto &values) noexcept { return conj(values, value); });
-   static_assert(set_pipeline(selected) == 4);
+   static_assert(equal(set_pipeline(selected), std::size_t{4}));
 
    // cljonic::Range: materialize a producer, then count the resulting Vector.
    constexpr auto observed = range(10, 13);
    constexpr auto range_pipeline =
        comp([](const auto &values) noexcept { return count(values); },
             [](const auto &values) noexcept { return seq(take(2, values)); });
-   static_assert(range_pipeline(observed) == 2);
+   static_assert(equal(range_pipeline(observed), std::size_t{2}));
 
    // cljonic::Queue: append a value, then inspect the Queue's front.
    constexpr auto queued = queue(20, 21);
@@ -192,7 +195,7 @@ inline constexpr bool ComposesNothrowV = [] {
             [value = 22](const auto &values) noexcept {
               return conj(values, value);
             });
-   static_assert(queue_pipeline(queued) == 20);
+   static_assert(equal(queue_pipeline(queued), 20));
 
    const auto runtime_value = 5;
    const auto runtime_result = twice_increment(runtime_value);

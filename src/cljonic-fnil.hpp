@@ -195,12 +195,15 @@ struct FnilCallable {
 
  int main() {
    constexpr auto sum_with_default = fnil(safe_sum, 10, 20);
-   static_assert(sum_with_default(0, 0) == 30);
-   static_assert(sum_with_default(3, 0) == 23);
-   static_assert(sum_with_default(3, 4) == 7);
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto lookup_with_default = fnil(callable_lookup, 0);
+   static_assert(equal(lookup_with_default(1), 20));
+   static_assert(equal(sum_with_default(0, 0), 30));
+   static_assert(equal(sum_with_default(3, 0), 23));
+   static_assert(equal(sum_with_default(3, 4), 7));
 
    constexpr auto sum_one_default = fnil(safe_sum, 10);
-   static_assert(sum_one_default(0, 4) == 14);
+   static_assert(equal(sum_one_default(0, 4), 14));
 
    const auto runtime_left = 0;
    const auto runtime_right = 4;

@@ -353,7 +353,7 @@ int main() {
   static_assert(equal(into(vector<long, 3>(), widened), vector(0L, 2L, 4L)));
   auto end = 5;
   const auto runtime_values = range(end);
-  return count(runtime_values) == 5U ? 0 : 1;
+  return count(runtime_values) == 5 ? 0 : 1;
 }
 ~~~~~
  */

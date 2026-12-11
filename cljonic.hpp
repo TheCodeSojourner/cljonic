@@ -6090,7 +6090,7 @@ template <std::size_t Capacity>
    const auto runtime = string("Hi");
    const auto runtime_import = string<16>(std::string_view{"runtime"});
 
-   return (deduced(0) == 'H' && reserved.count() == 5U && empty.count() == 0U &&
+   return (deduced(0) == 'H' && reserved.count() == 5 && empty.count() == 0 &&
            imported.view() == "from view" && runtime(1) == 'i' &&
            runtime_import.view() == "runtime")
               ? 0
@@ -7555,8 +7555,8 @@ template <typename... Alternatives, typename T>
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -7622,7 +7622,7 @@ constexpr auto index([[maybe_unused]] const T& value) noexcept -> void {
    static_assert(!holds<int>(number));
    static_assert(holds<1>(number));
 
-   const std::size_t runtime_index = 1U;
+   const std::size_t runtime_index = 1;
    const auto runtime_number = variant<int, long>(9L);
    return holds(runtime_index, runtime_number) ? 0 : 1;
  }
@@ -7695,8 +7695,8 @@ template <typename... Alternatives>
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -7804,8 +7804,8 @@ constexpr auto get([[maybe_unused]] const T& value) noexcept -> void
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -7892,9 +7892,9 @@ constexpr auto can_get([[maybe_unused]] const Variant<Alternatives...>& value) n
    using Number = Variant<int, long>;
 
    constexpr auto number = variant<int, long>(42L);
-   static_assert(count<Number>() == 2U);
-   static_assert(index(number) == 1U);
-   return count<Number>() == 2U ? 0 : 1;
+   static_assert(count<Number>() == 2);
+   static_assert(index(number) == 1);
+   return count<Number>() == 2 ? 0 : 1;
  }
  ~~~~~
  */
@@ -7926,8 +7926,8 @@ constexpr auto count() noexcept
  using namespace cljonic::core;
 
  using Number = Variant<int, long>;
- constexpr auto IntIndex = 0U;
- constexpr auto LongIndex = 1U;
+ constexpr auto IntIndex = 0;
+ constexpr auto LongIndex = 1;
  using IntAlternative = alternative<IntIndex, Number>;
  using LongAlternative = alternative<LongIndex, Number>;
 
@@ -8175,7 +8175,7 @@ inline constexpr bool ComposesNothrowV = [] {
  constexpr auto triple(int value) noexcept -> int { return value * 3; }
 
  constexpr auto count_with_bonus(const Vector<int, 4> &values) noexcept {
-   return count(values) + 1U;
+   return count(values) + 1;
  }
 
  constexpr auto lookup_two(const Map<int, int, 2> &values) noexcept {
@@ -8185,46 +8185,49 @@ inline constexpr bool ComposesNothrowV = [] {
  int main() {
    constexpr auto increment = [](int value) noexcept { return value + 1; };
    constexpr auto twice_increment = comp(increment, increment);
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto lookup_pipeline = comp(callable_lookup);
+   static_assert(equal(lookup_pipeline(1), 20));
    constexpr auto three_increment =
        comp([](int value) noexcept { return value + 1; },
             [](int value) noexcept { return value + 1; },
             [](int value) noexcept { return value + 1; });
 
-   static_assert(comp()(42) == 42);
-   static_assert(comp(increment)(5) == 6);
-   static_assert(twice_increment(5) == 7);
-   static_assert(three_increment(5) == 8);
+   static_assert(equal(comp()(42), 42));
+   static_assert(equal(comp(increment)(5), 6));
+   static_assert(equal(twice_increment(5), 7));
+   static_assert(equal(three_increment(5), 8));
    constexpr auto triple_pipeline =
        comp(triple, [](int value) noexcept { return value + 1; });
-   static_assert(triple_pipeline(4) == 15);
+   static_assert(equal(triple_pipeline(4), 15));
 
    // cljonic::Vector: append a value, then count the updated Vector.
    constexpr auto numbers = vector<int, 4>(10, 20, 30);
    constexpr auto vector_pipeline =
        comp(count_with_bonus,
             [](const auto &values) noexcept { return conj(values, 40); });
-   static_assert(vector_pipeline(numbers) == 5);
+   static_assert(equal(vector_pipeline(numbers), std::size_t{5}));
 
    constexpr auto scores = hash_map<int, int, 2>(1, 70, 2, 100);
    constexpr auto map_pipeline =
        comp(lookup_two, [value = 200](const auto &values) noexcept {
          return assoc(values, 2, value);
        });
-   static_assert(map_pipeline(scores) == 200);
+   static_assert(equal(map_pipeline(scores), 200));
 
    // cljonic::Set: add a value, then count the updated Set.
    constexpr auto selected = hash_set<int, 4>(1, 2, 3);
    constexpr auto set_pipeline = comp(
        [](const auto &values) noexcept { return count(values); },
        [value = 4](const auto &values) noexcept { return conj(values, value); });
-   static_assert(set_pipeline(selected) == 4);
+   static_assert(equal(set_pipeline(selected), std::size_t{4}));
 
    // cljonic::Range: materialize a producer, then count the resulting Vector.
    constexpr auto observed = range(10, 13);
    constexpr auto range_pipeline =
        comp([](const auto &values) noexcept { return count(values); },
             [](const auto &values) noexcept { return seq(take(2, values)); });
-   static_assert(range_pipeline(observed) == 2);
+   static_assert(equal(range_pipeline(observed), std::size_t{2}));
 
    // cljonic::Queue: append a value, then inspect the Queue's front.
    constexpr auto queued = queue(20, 21);
@@ -8233,7 +8236,7 @@ inline constexpr bool ComposesNothrowV = [] {
             [value = 22](const auto &values) noexcept {
               return conj(values, value);
             });
-   static_assert(queue_pipeline(queued) == 20);
+   static_assert(equal(queue_pipeline(queued), 20));
 
    const auto runtime_value = 5;
    const auto runtime_result = twice_increment(runtime_value);
@@ -8796,6 +8799,10 @@ struct ComplementCallable {
 
    constexpr auto even_value = [](int value) noexcept { return value % 2 == 0; };
    constexpr auto odd_value = complement(even_value);
+   constexpr auto callable_predicate = vector(true, false);
+   constexpr auto complemented_lookup = complement(callable_predicate);
+   static_assert(!complemented_lookup(0));
+   static_assert(complemented_lookup(1));
 
    constexpr auto numbers = vector(1, 2, 3, 4);
    static_assert(odd_value(numbers(0)));
@@ -8812,7 +8819,7 @@ struct ComplementCallable {
 
    constexpr auto observed = range(10, 13);
    constexpr auto is_not_three =
-       complement([](std::size_t value) noexcept { return value == 3U; });
+       complement([](std::size_t value) noexcept { return value == 3; });
    static_assert(!is_not_three(count(observed)));
    static_assert(is_not_three(count(take(2, observed))));
 
@@ -8832,7 +8839,7 @@ struct ComplementCallable {
                   !odd_value(runtime_numbers(1)) &&
                   runtime_missing(runtime_selected, runtime_value + 1) &&
                   !runtime_missing(runtime_selected, runtime_value) &&
-                  count(runtime_observed) == 4U
+                  count(runtime_observed) == 4
               ? 0
               : 1;
  }
@@ -11913,6 +11920,11 @@ struct EveryPredCallable {
    static_assert(positive_even(4));
    static_assert(!positive_even(3));
 
+   constexpr auto callable_predicate = vector(true, false);
+   constexpr auto callable_combination = every_pred(callable_predicate);
+   static_assert(callable_combination(0));
+   static_assert(!callable_combination(1));
+
    // Every predicate receives the same complete invocation argument list.
    constexpr auto positive_and_in_range =
        every_pred(ternary_positive_value, in_range);
@@ -12250,16 +12262,21 @@ int main() {
   constexpr auto values = vector(1, 2, 3, 4);
   constexpr auto evens = filter(even_value, values);
   static_assert(equal(evens, vector(2, 4)));
+  constexpr auto callable_predicate = vector(true, false, true);
+  static_assert(
+      equal(filter(callable_predicate, vector(0, 1, 2)), vector(0, 2)));
   constexpr auto entry_is_even = [](const auto &entry) noexcept {
     return entry.value % 2 == 0;
   };
-  static_assert(count(filter(even_value, hash_set(1, 2, 3))) == 1);
-  static_assert(count(filter(entry_is_even, hash_map(1, 2, 2, 4))) == 2);
+  static_assert(
+      equal(count(filter(even_value, hash_set(1, 2, 3))), std::size_t{1}));
+  static_assert(equal(count(filter(entry_is_even, hash_map(1, 2, 2, 4))),
+                      std::size_t{2}));
   static_assert(equal(filter(even_value, queue(1, 2, 3)), vector(2)));
   static_assert(count(filter([](char value) noexcept { return value == 'b'; },
                              string<4>("abc"))) == 1);
   static_assert(equal(filter(even_value, range(1, 5, 1)), vector(2, 4)));
-  static_assert(count(filter(even_value, repeat(3, 2))) == 3);
+  static_assert(equal(count(filter(even_value, repeat(3, 2))), std::size_t{3}));
   static_assert(count(filter([](int) noexcept { return true; },
                              cycle(vector(1, 2)))) > 0);
   static_assert(
@@ -12824,7 +12841,7 @@ int main() {
   static_assert(equal(into(vector<long, 3>(), widened), vector(0L, 2L, 4L)));
   auto end = 5;
   const auto runtime_values = range(end);
-  return count(runtime_values) == 5U ? 0 : 1;
+  return count(runtime_values) == 5 ? 0 : 1;
 }
 ~~~~~
  */
@@ -13726,6 +13743,9 @@ concept IterateClassArgument = (concepts::NothrowCollectionElement<T> && concept
    // Runtime construction also accepts an inline lambda step callback.
    auto runtime_values =
        iterate([](int value) noexcept { return value * 2; }, 2);
+   constexpr auto callable_step = vector(1, 2, 3);
+   constexpr auto callable_values = iterate(callable_step, 0);
+   static_assert(equal(count(callable_values), std::size_t{1000}));
 
    // -----------------------------------------------------------------------
    // C++ interoperability: Iterate supports const traversal.
@@ -14297,6 +14317,7 @@ concept RepeatedlyClassArgument = (concepts::NothrowCollectionElement<T> && conc
    // A named function can be used as the constexpr step callback.
    constexpr auto constexpr_sum = [] {
      constexpr auto values = repeatedly(3, five);
+     static_assert(equal(values, vector(5, 5, 5)));
      auto sum = 0;
 
      // -----------------------------------------------------------------------
@@ -14805,27 +14826,33 @@ using namespace cljonic::core;
 int main() {
   constexpr auto below_three = [](int n) noexcept { return n < 3; };
   constexpr auto prefix = take_while(below_three, vector(1, 2, 4, 1));
-  static_assert(count(prefix) == 2);
+  constexpr auto callable_predicate = vector(true, true, false);
+  static_assert(
+      equal(take_while(callable_predicate, vector(0, 1, 2)), vector(0, 1)));
+  static_assert(equal(count(prefix), std::size_t{2}));
   static_assert(equal(prefix, vector(1, 2)));
   static_assert(equal(next(prefix), vector(2)));
   static_assert(
       equal(into(vector<int, 4>(), next(cycle(prefix))), vector(2, 1, 2, 1)));
-  static_assert(count(take_while(below_three, queue(1, 2, 4))) == 2);
+  static_assert(
+      equal(count(take_while(below_three, queue(1, 2, 4))), std::size_t{2}));
   static_assert(count(take_while([](char c) noexcept { return c < 'c'; },
                                  string("abcd"))) == 2);
   static_assert(count(take_while([](auto) noexcept { return true; },
                                  hash_map(1, 2))) == 1);
   static_assert(count(take_while([](int) noexcept { return true; },
                                  hash_set(1, 2))) == 2);
-  static_assert(count(take_while(below_three, repeat(2, 1))) == 2);
-  static_assert(count(take_while(below_three, cycle(vector(1, 4)))) == 1);
+  static_assert(
+      equal(count(take_while(below_three, repeat(2, 1))), std::size_t{2}));
+  static_assert(equal(count(take_while(below_three, cycle(vector(1, 4)))),
+                      std::size_t{1}));
   static_assert(
       count(take_while(below_three,
                        iterate([](int n) noexcept { return n + 1; }, 1))) == 2);
   static_assert(count(take_while(below_three, repeatedly(2, []() noexcept {
                                    return 1;
                                  }))) == 2);
-  static_assert(count(take_while(below_three, prefix)) == 2);
+  static_assert(equal(count(take_while(below_three, prefix)), std::size_t{2}));
   const auto limit = 3;
   const auto runtime =
       take_while([limit](int n) noexcept { return n < limit; }, range(1, 5));
@@ -15560,12 +15587,15 @@ struct FnilCallable {
 
  int main() {
    constexpr auto sum_with_default = fnil(safe_sum, 10, 20);
-   static_assert(sum_with_default(0, 0) == 30);
-   static_assert(sum_with_default(3, 0) == 23);
-   static_assert(sum_with_default(3, 4) == 7);
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto lookup_with_default = fnil(callable_lookup, 0);
+   static_assert(equal(lookup_with_default(1), 20));
+   static_assert(equal(sum_with_default(0, 0), 30));
+   static_assert(equal(sum_with_default(3, 0), 23));
+   static_assert(equal(sum_with_default(3, 4), 7));
 
    constexpr auto sum_one_default = fnil(safe_sum, 10);
-   static_assert(sum_one_default(0, 4) == 14);
+   static_assert(equal(sum_one_default(0, 4), 14));
 
    const auto runtime_left = 0;
    const auto runtime_right = 4;
@@ -16597,27 +16627,32 @@ int main() {
   };
   constexpr auto values = vector(1, 2, 3, 4, 5);
   constexpr auto groups = group_by(even, values);
-  static_assert(count(groups(true)) == 2);
-  static_assert(groups(true)(0) == 2);
-  static_assert(groups(true)(1) == 4);
-  static_assert(count(groups(false)) == 3);
-  static_assert(groups(false)(0) == 1);
-  static_assert(groups(false)(2) == 5);
+  constexpr auto callable_keys =
+      hash_map<int, int, 5>(1, 1, 2, 1, 3, 2, 4, 2, 5, 3);
+  constexpr auto callable_groups = group_by(callable_keys, values);
+  static_assert(equal(count(callable_groups(1)), std::size_t{2}));
+  static_assert(equal(count(callable_groups(2)), std::size_t{2}));
+  static_assert(equal(count(groups(true)), std::size_t{2}));
+  static_assert(equal(groups(true)(0), 2));
+  static_assert(equal(groups(true)(1), 4));
+  static_assert(equal(count(groups(false)), std::size_t{3}));
+  static_assert(equal(groups(false)(0), 1));
+  static_assert(equal(groups(false)(2), 5));
 
   constexpr auto empty_groups = group_by(even, Vector<int, 0>{});
-  static_assert(count(empty_groups) == 0);
+  static_assert(equal(count(empty_groups), std::size_t{0}));
 
   constexpr auto queue_groups = group_by(even, queue(1, 2, 3));
-  static_assert(count(queue_groups(true)) == 1);
-  static_assert(count(queue_groups(false)) == 2);
+  static_assert(equal(count(queue_groups(true)), std::size_t{1}));
+  static_assert(equal(count(queue_groups(false)), std::size_t{2}));
 
   constexpr auto set_groups = group_by(even, hash_set(1, 2, 3));
-  static_assert(count(set_groups) == 2);
+  static_assert(equal(count(set_groups), std::size_t{2}));
 
   constexpr auto map_groups = group_by(
       [](const MapEntry<int, int> &entry) noexcept { return entry.key; },
       hash_map(1, 10, 2, 20));
-  static_assert(count(map_groups) == 2);
+  static_assert(equal(count(map_groups), std::size_t{2}));
 
   const int runtime_value = 6;
   const auto runtime_source = vector(runtime_value, 7, 8);
@@ -16718,7 +16753,7 @@ namespace cljonic::core {
    });
    const bool has_generated_value = has_first(generated);
    const bool callback_result =
-       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
            ? !has_generated_value && callback_calls == 0
            : has_generated_value && callback_calls == 1;
    return has_first(runtime_values) && runtime_values(0) == value &&
@@ -16802,7 +16837,7 @@ namespace cljonic::core {
        });
    const bool generated_result = has_ffirst(generated);
    const bool callback_result =
-       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U
+       CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
            ? !generated_result && callback_calls == 0
            : generated_result && callback_calls == 1;
    return has_ffirst(runtime_nested) && !has_ffirst(runtime_empty) &&
@@ -18056,6 +18091,10 @@ namespace cljonic::core {
    constexpr auto singles = map(inc, v);
    static_assert(equal(singles, vector(2, 3, 4)));
 
+   constexpr auto callable_lookup = vector(10, 20, 30);
+   constexpr auto looked_up = map(callable_lookup, vector(0, 1, 2));
+   static_assert(equal(looked_up, vector(10, 20, 30)));
+
    constexpr auto r = range(1, 4, 1); // produces 1, 2, 3
    constexpr auto q = queue(10, 20, 30, 40);
    constexpr auto pairs = map(add, v, q); // terminates at the shorter source
@@ -18680,19 +18719,24 @@ using namespace cljonic::core;
 int main() {
   constexpr auto below_three = [](int n) noexcept { return n < 3; };
   constexpr auto suffix = drop_while(below_three, vector(1, 2, 4, 1));
-  static_assert(count(suffix) == 2);
+  constexpr auto callable_predicate = vector(true, true, false);
+  static_assert(
+      equal(drop_while(callable_predicate, vector(0, 1, 2)), vector(2)));
+  static_assert(equal(count(suffix), std::size_t{2}));
   static_assert(equal(suffix, vector(4, 1)));
   static_assert(equal(rest(suffix), vector(1)));
   static_assert(
       equal(into(vector<int, 4>(), next(cycle(suffix))), vector(1, 4, 1, 4)));
-  static_assert(count(drop_while(below_three, queue(1, 2, 4))) == 1);
+  static_assert(
+      equal(count(drop_while(below_three, queue(1, 2, 4))), std::size_t{1}));
   static_assert(count(drop_while([](char c) noexcept { return c < 'c'; },
                                  string("abcd"))) == 2);
   static_assert(count(drop_while([](auto) noexcept { return false; },
                                  hash_map(1, 2))) == 1);
   static_assert(count(drop_while([](int) noexcept { return false; },
                                  hash_set(1, 2))) == 2);
-  static_assert(count(drop_while(below_three, repeat(2, 1))) == 0);
+  static_assert(
+      equal(count(drop_while(below_three, repeat(2, 1))), std::size_t{0}));
   static_assert(
       equal(take(1, drop_while(below_three, cycle(vector(1, 4)))), vector(4)));
   static_assert(equal(
@@ -18702,7 +18746,7 @@ int main() {
   static_assert(count(drop_while(below_three, repeatedly(2, []() noexcept {
                                    return 1;
                                  }))) == 0);
-  static_assert(count(drop_while(below_three, suffix)) == 2);
+  static_assert(equal(count(drop_while(below_three, suffix)), std::size_t{2}));
   const auto limit = 3;
   const auto runtime =
       drop_while([limit](int n) noexcept { return n < limit; }, range(1, 5));
@@ -18919,37 +18963,41 @@ namespace cljonic::core {
    // Compile-time demonstration.
    constexpr auto add = [](int lhs, int rhs) noexcept { return lhs + rhs; };
    constexpr auto v = vector(1, 2, 3);
-   static_assert(reduce(add, v) == 6);      // 1 + 2 + 3
-   static_assert(reduce(add, 10, v) == 16); // 10 + 1 + 2 + 3
-   static_assert(reduce(add, 0, vector<int, 0>()) ==
-                 0); // empty explicit-initial form
-   static_assert(reduce(add, vector<int, 0>()) == 0); // default accumulator
+   static_assert(equal(reduce(add, v), 6));      // 1 + 2 + 3
+   static_assert(equal(reduce(add, 10, v), 16)); // 10 + 1 + 2 + 3
+
+   constexpr auto callable_lookup = hash_map<int, int, 3>(0, 10, 1, 20, 2, 30);
+   static_assert(equal(reduce(callable_lookup, 0, vector(0)), 10));
+   static_assert(equal(reduce(add, 0, vector<int, 0>()),
+                       0)); // empty explicit-initial form
+   static_assert(equal(reduce(add, vector<int, 0>()), 0)); // default accumulator
 
    constexpr auto summarize = [](Summary accumulator, int value) noexcept {
      return Summary{accumulator.items + 1, accumulator.sum + value};
    };
    constexpr auto summary = reduce(summarize, Summary{}, v);
-   static_assert(summary.items == 3 && summary.sum == 6);
+   static_assert(equal(summary.items, 3));
+   static_assert(equal(summary.sum, 6));
 
    // A wider accumulator: each element converts safely from int to long.
    constexpr auto add_long = [](long lhs, long rhs) noexcept {
      return lhs + rhs;
    };
-   static_assert(reduce(add_long, v) == 6L);
+   static_assert(equal(reduce(add_long, v), 6L));
 
    // An explicit initial value can select an accumulator unlike the element
    // type.
    constexpr auto count_positive = [](int accumulator, long value) noexcept {
      return accumulator + (value > 0L ? 1 : 0);
    };
-   static_assert(reduce(count_positive, 0, vector(10L, 20L)) == 2);
+   static_assert(equal(reduce(count_positive, 0, vector(10L, 20L)), 2));
 
    // Producers are folded over their observable elements.
-   static_assert(reduce(add, range(1, 4, 1)) == 6); // produces 1, 2, 3
+   static_assert(equal(reduce(add, range(1, 4, 1)), 6)); // produces 1, 2, 3
 
    // Map and Set traversal order is not semantically significant.
    constexpr auto s = hash_set(1, 2, 3);
-   static_assert(reduce(add, 0, s) == 6);
+   static_assert(equal(reduce(add, 0, s), 6));
 
    // Runtime demonstration.
    const auto runtime_base = 1;
@@ -19399,6 +19447,7 @@ int main() {
 
   constexpr auto lookup_vector = vector(10, 20, 30);
   static_assert(equal(some(lookup_vector, vector(5, 1, 2)), 20));
+  static_assert(has_some(lookup_vector, vector(5, 1, 2)));
 
   constexpr auto lookup_set = hash_set(10, 20, 30);
   static_assert(equal(some(lookup_set, vector(15, 20, 25)), 20));
