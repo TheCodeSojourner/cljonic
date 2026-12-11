@@ -1031,6 +1031,11 @@ concept SequenceableProducer =
   | set_algebra_identifier(x) → prepend(set_, snake_case(x)) when(x ∈ {union, intersection, difference})
   | set_relation_predicate(x) → preserve(is_subset ∨ is_superset)
 
+λ S2_some_predicate_search(x). some(predicate, source) ∧ has_some(predicate, source)
+  → coordinate_short_circuit_predicate_search_across_one_cljonic_source_boundary
+  | mechanism(x) → reuse_source_admission_constexpr_range_traversal_and_typed_default_services
+  | traces_to(REQ-FN-057 ∧ REQ-FN-058 ∧ REQ-SEQ-022)
+
 λ S2_flatten_free_producer(x). flatten(source) → coordinate_flattening_traversal_with_bounded_producer_services
   | mechanism(x) → reuse_sequence_source_admission_recursive_leaf_traversal_and_owning_producer_storage)
   | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics)
