@@ -80,7 +80,7 @@
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
- *   \ref HasRest "has_rest", has_some,
+ *   \ref HasRest "has_rest", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", interleave, interpose, \ref Into "into",
  *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", is_every,
@@ -100,7 +100,7 @@
  *   \ref ReduceFunction "reduce", reduce_kv, reductions, \ref Rem "rem", remove, \ref RepeatFactory "repeat",
  *   \ref Repeatedly "repeatedly",
  *   replace, replicate, \ref Reset "reset", reset_vals, \ref Rest "rest", rseq
- * - second, select_keys, \ref Seq "seq", some, some_fn, sort, sort_by, split_at, split_with, str, \ref StringFactory "string",
+ * - second, select_keys, \ref Seq "seq", \ref Some "some", some_fn, sort, sort_by, split_at, split_with, str, \ref StringFactory "string",
  *   \ref Sub "sub", subvec, \ref Swap "swap", swap_vals
  * - \ref Take "take", \ref TakeLast "take_last", \ref TakeNth "take_nth", \ref TakeWhile "take_while", \ref ExplicitConversions "to",
  *   \ref ExplicitConversions "to_byte", \ref ExplicitConversions "to_char", \ref ExplicitConversions "to_count",
@@ -234,6 +234,7 @@
 #include <cljonic-reduce.hpp>
 #include <cljonic-rest.hpp>
 #include <cljonic-seq.hpp>
+#include <cljonic-some.hpp>
 #include <cljonic-take-last.hpp>
 #include <cljonic-take-nth.hpp>
 #include <cljonic-take.hpp>
