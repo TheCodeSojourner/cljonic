@@ -567,30 +567,6 @@ entity Nnext {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Some {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    callback_argument_position: Integer
-    source_argument_position: Integer
-    callback_is_pure_and_non_allocating: Boolean
-    short_circuits_on_matching_value: Boolean
-    returns_boolean_or_matching_value: Boolean
-    result_is_optional_matching_element: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
-    invariant ShortCircuitIsDeclared { this.short_circuits_on_matching_value = true }
-    invariant ResultSemanticsAreDeclared { this.returns_boolean_or_matching_value = true }
-    invariant ResultIsOptionalMatchingElement { this.result_is_optional_matching_element = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
 entity IsEvery {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -1113,7 +1089,6 @@ actor SecondOperator { identified_by: Second }
 actor FnextOperator { identified_by: Fnext }
 actor NfirstOperator { identified_by: Nfirst }
 actor NnextOperator { identified_by: Nnext }
-actor SomeOperator { identified_by: Some }
 actor IsEveryOperator { identified_by: IsEvery }
 actor NotAnyOperator { identified_by: NotAny }
 actor NotEveryOperator { identified_by: NotEvery }
