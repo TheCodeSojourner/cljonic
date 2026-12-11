@@ -167,6 +167,9 @@ class cljonic::Iterate&lt; T, Step &gt;</div><p><a class="anchor" id="Iterate"><
 <div class="line">  <span class="comment">// Runtime construction also accepts an inline lambda step callback.</span></div>
 <div class="line">  <span class="keyword">auto</span> runtime_values =</div>
 <div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a2d112b1f93a4379526d4abff8358c4df">iterate</a>([](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value * 2; }, 2);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_step = <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_values = <a class="code hl_function" href="namespacecljonic_1_1core.html#a2d112b1f93a4379526d4abff8358c4df">iterate</a>(callable_step, 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#abc8fbce795efa34085fbdd61c159102c">count</a>(callable_values), std::size_t{1000}));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// -----------------------------------------------------------------------</span></div>
 <div class="line">  <span class="comment">// C++ interoperability: Iterate supports const traversal.</span></div>
@@ -183,11 +186,14 @@ class cljonic::Iterate&lt; T, Step &gt;</div><p><a class="anchor" id="Iterate"><
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> constexpr_sum == 16 &amp;&amp; runtime_sum == 30 ? 0 : 1;</div>
 <div class="line">}</div>
+<div class="ttc" id="aclasscljonic_1_1_iterate_html_abc8fbce795efa34085fbdd61c159102c"><div class="ttname"><a href="#abc8fbce795efa34085fbdd61c159102c">cljonic::Iterate::count</a></div><div class="ttdeci">constexpr auto count() const noexcept -&gt; std::size_t</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00154">cljonic-producer-iterate.hpp:154</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a2d112b1f93a4379526d4abff8358c4df"><div class="ttname"><a href="namespacecljonic_1_1core.html#a2d112b1f93a4379526d4abff8358c4df">cljonic::core::iterate</a></div><div class="ttdeci">constexpr auto iterate(Step &amp;&amp;step, T &amp;&amp;initial) noexcept -&gt; Iterate&lt; std::remove_cvref_t&lt; T &gt;, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00204">cljonic-producer-iterate.hpp:204</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a2d112b1f93a4379526d4abff8358c4df"><div class="ttname"><a href="namespacecljonic_1_1core.html#a2d112b1f93a4379526d4abff8358c4df">cljonic::core::iterate</a></div><div class="ttdeci">constexpr auto iterate(Step &amp;&amp;step, T &amp;&amp;initial) noexcept -&gt; Iterate&lt; std::remove_cvref_t&lt; T &gt;, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00207">cljonic-producer-iterate.hpp:207</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a640db1afe4f1644b0ecd12a1b88f2e6a"><div class="ttname"><a href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">cljonic::core::vector</a></div><div class="ttdeci">constexpr auto vector(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Vector&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00405">cljonic-collection-vector.hpp:405</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
 <div class="ttc" id="anamespacecljonic_html"><div class="ttname"><a href="namespacecljonic.html">cljonic</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00091">91</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00094">94</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="abf2d980482bbd50d75a8ec3b6e0bd82a" name="abf2d980482bbd50d75a8ec3b6e0bd82a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abf2d980482bbd50d75a8ec3b6e0bd82a">&#9670;&#160;</a></span>value_type</h2>
@@ -203,7 +209,7 @@ template&lt;typename T, typename Step&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -233,7 +239,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00139">139</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00142">142</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -266,7 +272,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00144">144</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00147">147</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -330,7 +336,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00159">159</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00162">162</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -359,7 +365,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00151">151</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00154">154</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -388,7 +394,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00163">163</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00166">166</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -417,7 +423,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00155">155</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00158">158</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -444,7 +450,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00168">168</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00171">171</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>

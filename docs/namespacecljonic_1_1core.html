@@ -4345,8 +4345,8 @@ requires <a class="el" href="structcljonic_1_1concepts__detail_1_1variant__alter
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Number = <a class="code hl_class" href="classcljonic_1_1_variant.html">Variant&lt;int, long&gt;</a>;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0U;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1U;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1;</div>
 <div class="line"><span class="keyword">using </span>IntAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;IntIndex, Number&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>LongAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;LongIndex, Number&gt;</a>;</div>
 <div class="line"> </div>
@@ -5150,7 +5150,7 @@ requires concepts_detail::CharacterValidityInput&lt;T&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00294">294</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00297">297</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
 
 </div>
 </div>
@@ -5190,7 +5190,7 @@ requires (std::is_nothrow_copy_constructible_v&lt;std::decay_t&lt;First&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00308">308</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00311">311</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
 
 </div>
 </div>
@@ -5230,7 +5230,7 @@ requires (!(std::is_nothrow_copy_constructible_v&lt;std::decay_t&lt;First&gt;&gt
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00325">325</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00328">328</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
 
 </div>
 </div>
@@ -5260,7 +5260,7 @@ requires (std::is_nothrow_copy_constructible_v&lt;std::decay_t&lt;Function&gt;&g
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00300">300</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00303">303</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
 
 </div>
 </div>
@@ -5290,7 +5290,7 @@ requires (!std::is_nothrow_copy_constructible_v&lt;std::decay_t&lt;Function&gt;&
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00316">316</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-comp_8hpp_source.html#l00319">319</a> of file <a class="el" href="cljonic-comp_8hpp_source.html">cljonic-comp.hpp</a>.</p>
 
 </div>
 </div>
@@ -5651,7 +5651,7 @@ requires (!std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predic
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00125">125</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00129">129</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
 
 </div>
 </div>
@@ -5702,6 +5702,10 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> even_value = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value % 2 == 0; };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> odd_value = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(even_value);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_predicate = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<span class="keyword">true</span>, <span class="keyword">false</span>);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> complemented_lookup = <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>(callable_predicate);</div>
+<div class="line">  <span class="keyword">static_assert</span>(!complemented_lookup(0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(complemented_lookup(1));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> numbers = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
 <div class="line">  <span class="keyword">static_assert</span>(odd_value(numbers(0)));</div>
@@ -5718,7 +5722,7 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> observed = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_three =</div>
-<div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](std::size_t value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == 3U; });</div>
+<div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](std::size_t value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == 3; });</div>
 <div class="line">  <span class="keyword">static_assert</span>(!is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(observed)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(2, observed))));</div>
 <div class="line"> </div>
@@ -5738,15 +5742,15 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">                 !odd_value(runtime_numbers(1)) &amp;&amp;</div>
 <div class="line">                 runtime_missing(runtime_selected, runtime_value + 1) &amp;&amp;</div>
 <div class="line">                 !runtime_missing(runtime_selected, runtime_value) &amp;&amp;</div>
-<div class="line">                 <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_observed) == 4U</div>
+<div class="line">                 <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_observed) == 4</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00060">cljonic-take.hpp:60</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ac581a6d0365ed746c4584fd98b9e4bde"><div class="ttname"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">cljonic::core::complement</a></div><div class="ttdeci">constexpr auto complement(Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-complement_8hpp_source.html#l00113">cljonic-complement.hpp:113</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac581a6d0365ed746c4584fd98b9e4bde"><div class="ttname"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">cljonic::core::complement</a></div><div class="ttdeci">constexpr auto complement(Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-complement_8hpp_source.html#l00117">cljonic-complement.hpp:117</a></div></div>
 <div class="ttc" id="anamespacecljonic_html_af20d169ef36288b54ca608a14eb6b557"><div class="ttname"><a href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">cljonic::Set</a></div><div class="ttdeci">Set(First, Rest...) -&gt; Set&lt; First, 1+sizeof...(Rest)&gt;</div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00113">113</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00117">117</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
 
 </div>
 </div>
@@ -5776,7 +5780,7 @@ requires (sizeof...(Predicates) != 1U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00132">132</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00136">136</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
 
 </div>
 </div>
@@ -6449,9 +6453,9 @@ requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a7ee8f3a
 <div class="line">  <span class="keyword">using </span>Number = <a class="code hl_class" href="classcljonic_1_1_variant.html">Variant&lt;int, long&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> number = <a class="code hl_function" href="#a76feb30f68f310e69724d807f5ef0c57">variant&lt;int, long&gt;</a>(42L);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count&lt;Number&gt;</a>() == 2U);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a5afaa4bd7ca4f8b7e3b8580139ccd184">index</a>(number) == 1U);</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count&lt;Number&gt;</a>() == 2U ? 0 : 1;</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count&lt;Number&gt;</a>() == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a5afaa4bd7ca4f8b7e3b8580139ccd184">index</a>(number) == 1);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count&lt;Number&gt;</a>() == 2 ? 0 : 1;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-collection-variant_8hpp_source.html#l00601">601</a> of file <a class="el" href="cljonic-collection-variant_8hpp_source.html">cljonic-collection-variant.hpp</a>.</p>
@@ -7676,7 +7680,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-drop-while_8hpp_source.html#l00085">85</a> of file <a class="el" href="cljonic-producer-drop-while_8hpp_source.html">cljonic-producer-drop-while.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-drop-while_8hpp_source.html#l00090">90</a> of file <a class="el" href="cljonic-producer-drop-while_8hpp_source.html">cljonic-producer-drop-while.hpp</a>.</p>
 
 </div>
 </div>
@@ -7710,7 +7714,7 @@ requires concepts_detail::PredicateProducerArguments&lt;std::decay_t&lt;Predicat
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-drop-while_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-producer-drop-while_8hpp_source.html">cljonic-producer-drop-while.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-drop-while_8hpp_source.html#l00084">84</a> of file <a class="el" href="cljonic-producer-drop-while_8hpp_source.html">cljonic-producer-drop-while.hpp</a>.</p>
 
 </div>
 </div>
@@ -8236,7 +8240,7 @@ requires (sizeof...(Predicates) == 0U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00150">150</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00155">155</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8266,7 +8270,7 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; !((std::is_nothrow_copy_cons
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00158">158</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00163">163</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8316,6 +8320,11 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constr
 <div class="line">  <span class="keyword">static_assert</span>(positive_even(4));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!positive_even(3));</div>
 <div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_predicate = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<span class="keyword">true</span>, <span class="keyword">false</span>);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_combination = <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(callable_predicate);</div>
+<div class="line">  <span class="keyword">static_assert</span>(callable_combination(0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!callable_combination(1));</div>
+<div class="line"> </div>
 <div class="line">  <span class="comment">// Every predicate receives the same complete invocation argument list.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> positive_and_in_range =</div>
 <div class="line">      <a class="code hl_function" href="#a1a7da272b4401d8008b7808e8593c136">every_pred</a>(ternary_positive_value, in_range);</div>
@@ -8338,9 +8347,9 @@ requires (sizeof...(Predicates) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constr
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> runtime_passed ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1a7da272b4401d8008b7808e8593c136"><div class="ttname"><a href="#a1a7da272b4401d8008b7808e8593c136">cljonic::core::every_pred</a></div><div class="ttdeci">constexpr auto every_pred(Predicates &amp;&amp;... predicates) noexcept((std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Predicates &gt; &gt; &amp;&amp;...)) -&gt; every_pred_detail::EveryPredCallable&lt; std::remove_cvref_t&lt; Predicates &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-every-pred_8hpp_source.html#l00141">cljonic-every-pred.hpp:141</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1a7da272b4401d8008b7808e8593c136"><div class="ttname"><a href="#a1a7da272b4401d8008b7808e8593c136">cljonic::core::every_pred</a></div><div class="ttdeci">constexpr auto every_pred(Predicates &amp;&amp;... predicates) noexcept((std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Predicates &gt; &gt; &amp;&amp;...)) -&gt; every_pred_detail::EveryPredCallable&lt; std::remove_cvref_t&lt; Predicates &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-every-pred_8hpp_source.html#l00146">cljonic-every-pred.hpp:146</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00141">141</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-every-pred_8hpp_source.html#l00146">146</a> of file <a class="el" href="cljonic-every-pred_8hpp_source.html">cljonic-every-pred.hpp</a>.</p>
 
 </div>
 </div>
@@ -8589,16 +8598,21 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> evens = <a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, values);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(evens, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_predicate = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<span class="keyword">true</span>, <span class="keyword">false</span>, <span class="keyword">true</span>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(</div>
+<div class="line">      <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(callable_predicate, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(0, 1, 2)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(0, 2)));</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> entry_is_even = [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;entry) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">return</span> entry.value % 2 == 0;</div>
 <div class="line">  };</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3))) == 1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(entry_is_even, <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 2, 2, 4))) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(</div>
+<div class="line">      <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3))), std::size_t{1}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(entry_is_even, <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 2, 2, 4))),</div>
+<div class="line">                      std::size_t{2}));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(1, 2, 3)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>([](<span class="keywordtype">char</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == <span class="charliteral">&#39;b&#39;</span>; },</div>
 <div class="line">                             <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string&lt;4&gt;</a>(<span class="stringliteral">&quot;abc&quot;</span>))) == 1);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 5, 1)), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, 2))) == 3);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>(even_value, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, 2))), std::size_t{3}));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a8c651d7f034696f122dddfea3e15a92c">filter</a>([](<span class="keywordtype">int</span>) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <span class="keyword">true</span>; },</div>
 <div class="line">                             <a class="code hl_function" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2)))) &gt; 0);</div>
 <div class="line">  <span class="keyword">static_assert</span>(</div>
@@ -8615,12 +8629,12 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a2d112b1f93a4379526d4abff8358c4df"><div class="ttname"><a href="#a2d112b1f93a4379526d4abff8358c4df">cljonic::core::iterate</a></div><div class="ttdeci">constexpr auto iterate(Step &amp;&amp;step, T &amp;&amp;initial) noexcept -&gt; Iterate&lt; std::remove_cvref_t&lt; T &gt;, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00204">cljonic-producer-iterate.hpp:204</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a8c651d7f034696f122dddfea3e15a92c"><div class="ttname"><a href="#a8c651d7f034696f122dddfea3e15a92c">cljonic::core::filter</a></div><div class="ttdeci">constexpr auto filter(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00132">cljonic-filter.hpp:132</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a2d112b1f93a4379526d4abff8358c4df"><div class="ttname"><a href="#a2d112b1f93a4379526d4abff8358c4df">cljonic::core::iterate</a></div><div class="ttdeci">constexpr auto iterate(Step &amp;&amp;step, T &amp;&amp;initial) noexcept -&gt; Iterate&lt; std::remove_cvref_t&lt; T &gt;, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00207">cljonic-producer-iterate.hpp:207</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a8c651d7f034696f122dddfea3e15a92c"><div class="ttname"><a href="#a8c651d7f034696f122dddfea3e15a92c">cljonic::core::filter</a></div><div class="ttdeci">constexpr auto filter(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00137">cljonic-filter.hpp:137</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a9891c05cf464593f376cf0519e143b7d"><div class="ttname"><a href="#a9891c05cf464593f376cf0519e143b7d">cljonic::core::cycle</a></div><div class="ttdeci">constexpr auto cycle(const Source &amp;source) noexcept -&gt; Cycle&lt; Source &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-cycle_8hpp_source.html#l00248">cljonic-producer-cycle.hpp:248</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aec4589540b2582e483d0e62998c84947"><div class="ttname"><a href="#aec4589540b2582e483d0e62998c84947">cljonic::core::repeatedly</a></div><div class="ttdeci">constexpr auto repeatedly(Step &amp;&amp;step) noexcept -&gt; Repeatedly&lt; T, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeatedly_8hpp_source.html#l00277">cljonic-producer-repeatedly.hpp:277</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aec4589540b2582e483d0e62998c84947"><div class="ttname"><a href="#aec4589540b2582e483d0e62998c84947">cljonic::core::repeatedly</a></div><div class="ttdeci">constexpr auto repeatedly(Step &amp;&amp;step) noexcept -&gt; Repeatedly&lt; T, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeatedly_8hpp_source.html#l00278">cljonic-producer-repeatedly.hpp:278</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00132">132</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00137">137</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8654,7 +8668,7 @@ requires (!concepts_detail::FilterCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00164">164</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00169">169</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8688,7 +8702,7 @@ requires (sizeof...(Sources) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00154">154</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00159">159</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8744,9 +8758,9 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a56c57c41b32869a7900b8969d74134fa"><div class="ttname"><a href="#a56c57c41b32869a7900b8969d74134fa">cljonic::core::filterv</a></div><div class="ttdeci">constexpr auto filterv(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00205">cljonic-filter.hpp:205</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a56c57c41b32869a7900b8969d74134fa"><div class="ttname"><a href="#a56c57c41b32869a7900b8969d74134fa">cljonic::core::filterv</a></div><div class="ttdeci">constexpr auto filterv(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00210">cljonic-filter.hpp:210</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00205">205</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00210">210</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8780,7 +8794,7 @@ requires (!concepts_detail::FilterCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00222">222</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00227">227</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8814,7 +8828,7 @@ requires (sizeof...(Sources) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00212">212</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00217">217</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -9062,7 +9076,7 @@ template&lt;typename KeyType, typename ValueType&gt; </div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a9baef11bdc8537c36d11e6d2a7edfe77"><div class="ttname"><a href="#a9baef11bdc8537c36d11e6d2a7edfe77">cljonic::core::drop_while</a></div><div class="ttdeci">constexpr auto drop_while(const Predicate &amp;predicate, const Source &amp;source) noexcept -&gt; DropWhile&lt; std::decay_t&lt; Predicate &gt;, Source &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-drop-while_8hpp_source.html#l00079">cljonic-producer-drop-while.hpp:79</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a9baef11bdc8537c36d11e6d2a7edfe77"><div class="ttname"><a href="#a9baef11bdc8537c36d11e6d2a7edfe77">cljonic::core::drop_while</a></div><div class="ttdeci">constexpr auto drop_while(const Predicate &amp;predicate, const Source &amp;source) noexcept -&gt; DropWhile&lt; std::decay_t&lt; Predicate &gt;, Source &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-drop-while_8hpp_source.html#l00084">cljonic-producer-drop-while.hpp:84</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-first_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-first_8hpp_source.html">cljonic-first.hpp</a>.</p>
 
@@ -9445,7 +9459,7 @@ template&lt;typename Callable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00235">235</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00238">238</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
 
 </div>
 </div>
@@ -9480,7 +9494,7 @@ requires (sizeof...(Replacements) &gt;= 1U &amp;&amp; (!std::is_nothrow_copy_con
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00243">243</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00246">246</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
 
 </div>
 </div>
@@ -9524,21 +9538,24 @@ requires (sizeof...(Replacements) &gt;= 1U &amp;&amp; std::is_nothrow_copy_const
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> sum_with_default = <a class="code hl_function" href="#ae28f0295d9520720e0b412349417e74a">fnil</a>(safe_sum, 10, 20);</div>
-<div class="line">  <span class="keyword">static_assert</span>(sum_with_default(0, 0) == 30);</div>
-<div class="line">  <span class="keyword">static_assert</span>(sum_with_default(3, 0) == 23);</div>
-<div class="line">  <span class="keyword">static_assert</span>(sum_with_default(3, 4) == 7);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_lookup = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> lookup_with_default = <a class="code hl_function" href="#ae28f0295d9520720e0b412349417e74a">fnil</a>(callable_lookup, 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(lookup_with_default(1), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(sum_with_default(0, 0), 30));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(sum_with_default(3, 0), 23));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(sum_with_default(3, 4), 7));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> sum_one_default = <a class="code hl_function" href="#ae28f0295d9520720e0b412349417e74a">fnil</a>(safe_sum, 10);</div>
-<div class="line">  <span class="keyword">static_assert</span>(sum_one_default(0, 4) == 14);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(sum_one_default(0, 4), 14));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_left = 0;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_right = 4;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = sum_one_default(runtime_left, runtime_right);</div>
 <div class="line">  <span class="keywordflow">return</span> runtime_result == 14 ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ae28f0295d9520720e0b412349417e74a"><div class="ttname"><a href="#ae28f0295d9520720e0b412349417e74a">cljonic::core::fnil</a></div><div class="ttdeci">constexpr auto fnil(Callable &amp;&amp;callable, Replacements &amp;&amp;... replacements) noexcept(std::is_nothrow_move_constructible_v&lt; std::decay_t&lt; Callable &gt; &gt; &amp;&amp;(std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Replacements &gt; &gt; &amp;&amp;...)) -&gt; fnil_detail::FnilCallable&lt; std::decay_t&lt; Callable &gt;, std::tuple&lt; std::remove_cvref_t&lt; Replacements &gt;... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnil_8hpp_source.html#l00215">cljonic-fnil.hpp:215</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ae28f0295d9520720e0b412349417e74a"><div class="ttname"><a href="#ae28f0295d9520720e0b412349417e74a">cljonic::core::fnil</a></div><div class="ttdeci">constexpr auto fnil(Callable &amp;&amp;callable, Replacements &amp;&amp;... replacements) noexcept(std::is_nothrow_move_constructible_v&lt; std::decay_t&lt; Callable &gt; &gt; &amp;&amp;(std::is_nothrow_move_constructible_v&lt; std::remove_cvref_t&lt; Replacements &gt; &gt; &amp;&amp;...)) -&gt; fnil_detail::FnilCallable&lt; std::decay_t&lt; Callable &gt;, std::tuple&lt; std::remove_cvref_t&lt; Replacements &gt;... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnil_8hpp_source.html#l00218">cljonic-fnil.hpp:218</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00215">215</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnil_8hpp_source.html#l00218">218</a> of file <a class="el" href="cljonic-fnil_8hpp_source.html">cljonic-fnil.hpp</a>.</p>
 
 </div>
 </div>
@@ -9957,8 +9974,8 @@ requires <a class="el" href="structcljonic_1_1concepts__detail_1_1variant__alter
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Number = <a class="code hl_class" href="classcljonic_1_1_variant.html">Variant&lt;int, long&gt;</a>;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0U;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1U;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1;</div>
 <div class="line"><span class="keyword">using </span>IntAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;IntIndex, Number&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>LongAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;LongIndex, Number&gt;</a>;</div>
 <div class="line"> </div>
@@ -10934,7 +10951,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00160">160</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00165">165</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -10980,27 +10997,32 @@ requires group_by_detail::GroupByCallable&lt;F, Source&gt;</div>
 <div class="line">  };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4, 5);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(even, values);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(groups(<span class="keyword">true</span>)) == 2);</div>
-<div class="line">  <span class="keyword">static_assert</span>(groups(<span class="keyword">true</span>)(0) == 2);</div>
-<div class="line">  <span class="keyword">static_assert</span>(groups(<span class="keyword">true</span>)(1) == 4);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(groups(<span class="keyword">false</span>)) == 3);</div>
-<div class="line">  <span class="keyword">static_assert</span>(groups(<span class="keyword">false</span>)(0) == 1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(groups(<span class="keyword">false</span>)(2) == 5);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_keys =</div>
+<div class="line">      <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map&lt;int, int, 5&gt;</a>(1, 1, 2, 1, 3, 2, 4, 2, 5, 3);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(callable_keys, values);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(callable_groups(1)), std::size_t{2}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(callable_groups(2)), std::size_t{2}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(groups(<span class="keyword">true</span>)), std::size_t{2}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(groups(<span class="keyword">true</span>)(0), 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(groups(<span class="keyword">true</span>)(1), 4));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(groups(<span class="keyword">false</span>)), std::size_t{3}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(groups(<span class="keyword">false</span>)(0), 1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(groups(<span class="keyword">false</span>)(2), 5));</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(even, <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;int, 0&gt;</a>{});</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(empty_groups) == 0);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(even, <a class="code hl_function" href="namespacecljonic.html#a2c1c737c352027b41c8f7a0bbfecc2ac">Vector&lt;int, 0&gt;</a>{});</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(empty_groups), std::size_t{0}));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> queue_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(even, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(1, 2, 3));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(queue_groups(<span class="keyword">true</span>)) == 1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(queue_groups(<span class="keyword">false</span>)) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(queue_groups(<span class="keyword">true</span>)), std::size_t{1}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(queue_groups(<span class="keyword">false</span>)), std::size_t{2}));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> set_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(even, <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(set_groups) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(set_groups), std::size_t{2}));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> map_groups = <a class="code hl_function" href="#aac5ec7651fdadbbd9c8209f183e790cd">group_by</a>(</div>
-<div class="line">      [](<span class="keyword">const</span> <a class="code hl_struct" href="structcljonic_1_1_map_entry.html">MapEntry&lt;int, int&gt;</a> &amp;entry) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> entry.<a class="code hl_variable" href="structcljonic_1_1_map_entry.html#ad6ce6bddae994010ca731229636d3d95">key</a>; },</div>
+<div class="line">      [](<span class="keyword">const</span> <a class="code hl_function" href="namespacecljonic.html#a84f433958b6b8b0baf5c3d489d35e36a">MapEntry&lt;int, int&gt;</a> &amp;entry) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> entry.<a class="code hl_variable" href="structcljonic_1_1_map_entry.html#ad6ce6bddae994010ca731229636d3d95">key</a>; },</div>
 <div class="line">      <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 10, 2, 20));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(map_groups) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(map_groups), std::size_t{2}));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 6;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, 7, 8);</div>
@@ -11011,10 +11033,12 @@ requires group_by_detail::GroupByCallable&lt;F, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aaa366d0b8cf8610ef30ef14ac87c9425"><div class="ttname"><a href="#aaa366d0b8cf8610ef30ef14ac87c9425">cljonic::core::is_even</a></div><div class="ttdeci">constexpr auto is_even(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-even_8hpp_source.html#l00030">cljonic-is-even.hpp:30</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aac5ec7651fdadbbd9c8209f183e790cd"><div class="ttname"><a href="#aac5ec7651fdadbbd9c8209f183e790cd">cljonic::core::group_by</a></div><div class="ttdeci">constexpr auto group_by(const F &amp;callback, const Source &amp;source) noexcept -&gt; Map&lt; group_by_detail::GroupByKey&lt; F, Source &gt;, Vector&lt; group_by_detail::GroupByElement&lt; F, Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-group-by_8hpp_source.html#l00127">cljonic-group-by.hpp:127</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aac5ec7651fdadbbd9c8209f183e790cd"><div class="ttname"><a href="#aac5ec7651fdadbbd9c8209f183e790cd">cljonic::core::group_by</a></div><div class="ttdeci">constexpr auto group_by(const F &amp;callback, const Source &amp;source) noexcept -&gt; Map&lt; group_by_detail::GroupByKey&lt; F, Source &gt;, Vector&lt; group_by_detail::GroupByElement&lt; F, Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-group-by_8hpp_source.html#l00132">cljonic-group-by.hpp:132</a></div></div>
+<div class="ttc" id="anamespacecljonic_html_a2c1c737c352027b41c8f7a0bbfecc2ac"><div class="ttname"><a href="namespacecljonic.html#a2c1c737c352027b41c8f7a0bbfecc2ac">cljonic::Vector</a></div><div class="ttdeci">Vector(First, Rest...) -&gt; Vector&lt; First, 1+sizeof...(Rest)&gt;</div></div>
+<div class="ttc" id="anamespacecljonic_html_a84f433958b6b8b0baf5c3d489d35e36a"><div class="ttname"><a href="namespacecljonic.html#a84f433958b6b8b0baf5c3d489d35e36a">cljonic::MapEntry</a></div><div class="ttdeci">MapEntry(Key, Value) -&gt; MapEntry&lt; Key, Value &gt;</div></div>
 <div class="ttc" id="astructcljonic_1_1_map_entry_html_ad6ce6bddae994010ca731229636d3d95"><div class="ttname"><a href="structcljonic_1_1_map_entry.html#ad6ce6bddae994010ca731229636d3d95">cljonic::MapEntry::key</a></div><div class="ttdeci">KeyType key</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map-entry_8hpp_source.html#l00061">cljonic-collection-map-entry.hpp:61</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00127">127</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00132">132</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -11048,7 +11072,7 @@ requires (!group_by_detail::GroupByCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00148">148</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00153">153</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -11105,7 +11129,7 @@ requires ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;</div>
 <div class="line">      });</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> generated_result = <a class="code hl_function" href="#a39b1d7d7439581f2688e3abcb590d691">has_ffirst</a>(generated);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> callback_result =</div>
-<div class="line">      <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a> == 0U</div>
+<div class="line">      <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a> == 0</div>
 <div class="line">          ? !generated_result &amp;&amp; callback_calls == 0</div>
 <div class="line">          : generated_result &amp;&amp; callback_calls == 1;</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#a39b1d7d7439581f2688e3abcb590d691">has_ffirst</a>(runtime_nested) &amp;&amp; !<a class="code hl_function" href="#a39b1d7d7439581f2688e3abcb590d691">has_ffirst</a>(runtime_empty) &amp;&amp;</div>
@@ -11412,7 +11436,7 @@ template&lt;typename KeyType, typename ValueType&gt; </div>
 <div class="line">  });</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> has_generated_value = <a class="code hl_function" href="#a7f48f91e15bcc4de330b82ef155bcf1c">has_first</a>(generated);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">bool</span> callback_result =</div>
-<div class="line">      <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a> == 0U</div>
+<div class="line">      <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a> == 0</div>
 <div class="line">          ? !has_generated_value &amp;&amp; callback_calls == 0</div>
 <div class="line">          : has_generated_value &amp;&amp; callback_calls == 1;</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#a7f48f91e15bcc4de330b82ef155bcf1c">has_first</a>(runtime_values) &amp;&amp; runtime_values(0) == value &amp;&amp;</div>
@@ -11777,7 +11801,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00283">283</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00284">284</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -11845,10 +11869,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             : 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasscljonic_1_1_string_html"><div class="ttname"><a href="classcljonic_1_1_string.html">cljonic::String</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-string_8hpp_source.html#l00113">cljonic-collection-string.hpp:113</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00259">cljonic-some.hpp:259</a></div></div>
-<div class="ttc" id="anamespacecljonic_html_a2c1c737c352027b41c8f7a0bbfecc2ac"><div class="ttname"><a href="namespacecljonic.html#a2c1c737c352027b41c8f7a0bbfecc2ac">cljonic::Vector</a></div><div class="ttdeci">Vector(First, Rest...) -&gt; Vector&lt; First, 1+sizeof...(Rest)&gt;</div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00260">cljonic-some.hpp:260</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00259">259</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00260">260</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -11882,7 +11905,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00277">277</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00278">278</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -11916,7 +11939,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00271">271</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00272">272</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12712,7 +12735,7 @@ requires <a class="el" href="structcljonic_1_1concepts__detail_1_1variant__alter
 <div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#a80722c3bfe7c089ef3a638b01bb47e2e">holds&lt;int&gt;</a>(number));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a80722c3bfe7c089ef3a638b01bb47e2e">holds&lt;1&gt;</a>(number));</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">const</span> std::size_t runtime_index = 1U;</div>
+<div class="line">  <span class="keyword">const</span> std::size_t runtime_index = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_number = <a class="code hl_function" href="#a76feb30f68f310e69724d807f5ef0c57">variant&lt;int, long&gt;</a>(9L);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#a80722c3bfe7c089ef3a638b01bb47e2e">holds</a>(runtime_index, runtime_number) ? 0 : 1;</div>
 <div class="line">}</div>
@@ -12998,8 +13021,8 @@ template&lt;typename... Alternatives&gt; </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Number = <a class="code hl_class" href="classcljonic_1_1_variant.html">Variant&lt;int, long&gt;</a>;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0U;</div>
-<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1U;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> IntIndex = 0;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> LongIndex = 1;</div>
 <div class="line"><span class="keyword">using </span>IntAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;IntIndex, Number&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>LongAlternative = <a class="code hl_typedef" href="#afccd34f1386263781608d2a30eba6c7b">alternative&lt;LongIndex, Number&gt;</a>;</div>
 <div class="line"> </div>
@@ -13962,7 +13985,7 @@ requires (!(concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&g
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00215">215</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00218">218</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -13997,7 +14020,7 @@ requires concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00204">204</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-iterate_8hpp_source.html#l00207">207</a> of file <a class="el" href="cljonic-producer-iterate_8hpp_source.html">cljonic-producer-iterate.hpp</a>.</p>
 
 </div>
 </div>
@@ -14803,6 +14826,10 @@ requires concepts_detail::MapCallable&lt;F, Sources...&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> singles = <a class="code hl_function" href="#afffebdb7c4aed74fb782f1b796d9c1c4">map</a>(<a class="code hl_function" href="#a818905881cfc3952f8f21b8753df66b6">inc</a>, v);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(singles, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 3, 4)));</div>
 <div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_lookup = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> looked_up = <a class="code hl_function" href="#afffebdb7c4aed74fb782f1b796d9c1c4">map</a>(callable_lookup, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(0, 1, 2));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(looked_up, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30)));</div>
+<div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> r = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 4, 1); <span class="comment">// produces 1, 2, 3</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> q = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> pairs = <a class="code hl_function" href="#afffebdb7c4aed74fb782f1b796d9c1c4">map</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, v, q); <span class="comment">// terminates at the shorter source</span></div>
@@ -14843,9 +14870,9 @@ requires concepts_detail::MapCallable&lt;F, Sources...&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_afffebdb7c4aed74fb782f1b796d9c1c4"><div class="ttname"><a href="#afffebdb7c4aed74fb782f1b796d9c1c4">cljonic::core::map</a></div><div class="ttdeci">constexpr auto map(const F &amp;function, const Sources &amp;... sources) noexcept -&gt; Vector&lt; concepts_detail::MapResultType&lt; F, Sources... &gt;, concepts_detail::MapResultCapacity&lt; Sources... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-map_8hpp_source.html#l00163">cljonic-map.hpp:163</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_afffebdb7c4aed74fb782f1b796d9c1c4"><div class="ttname"><a href="#afffebdb7c4aed74fb782f1b796d9c1c4">cljonic::core::map</a></div><div class="ttdeci">constexpr auto map(const F &amp;function, const Sources &amp;... sources) noexcept -&gt; Vector&lt; concepts_detail::MapResultType&lt; F, Sources... &gt;, concepts_detail::MapResultCapacity&lt; Sources... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-map_8hpp_source.html#l00167">cljonic-map.hpp:167</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00163">163</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00167">167</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
 
 </div>
 </div>
@@ -14879,7 +14906,7 @@ requires (!concepts_detail::MapCallable&lt;F, Sources...&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00186">186</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00190">190</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
 
 </div>
 </div>
@@ -16824,7 +16851,7 @@ requires concepts_detail::ReduceCallableWithInitial&lt;F, Initial, Source&gt;</d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00247">247</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00251">251</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -16863,7 +16890,7 @@ requires (!concepts_detail::ReduceCallableWithInitial&lt;F, Initial, Source&gt;)
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00276">276</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00280">280</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -16914,37 +16941,41 @@ requires concepts_detail::ReduceCallable&lt;F, Source&gt;</div>
 <div class="line">  <span class="comment">// Compile-time demonstration.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a> = [](<span class="keywordtype">int</span> lhs, <span class="keywordtype">int</span> rhs) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> lhs + rhs; };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> v = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, v) == 6);      <span class="comment">// 1 + 2 + 3</span></div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 10, v) == 16); <span class="comment">// 10 + 1 + 2 + 3</span></div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 0, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 0&gt;</a>()) ==</div>
-<div class="line">                0); <span class="comment">// empty explicit-initial form</span></div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 0&gt;</a>()) == 0); <span class="comment">// default accumulator</span></div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, v), 6));      <span class="comment">// 1 + 2 + 3</span></div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 10, v), 16)); <span class="comment">// 10 + 1 + 2 + 3</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> callable_lookup = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map&lt;int, int, 3&gt;</a>(0, 10, 1, 20, 2, 30);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(callable_lookup, 0, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(0)), 10));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 0, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 0&gt;</a>()),</div>
+<div class="line">                      0)); <span class="comment">// empty explicit-initial form</span></div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 0&gt;</a>()), 0)); <span class="comment">// default accumulator</span></div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> summarize = [](Summary accumulator, <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">return</span> Summary{accumulator.items + 1, accumulator.sum + value};</div>
 <div class="line">  };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> summary = <a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(summarize, Summary{}, v);</div>
-<div class="line">  <span class="keyword">static_assert</span>(summary.items == 3 &amp;&amp; summary.sum == 6);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(summary.items, 3));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(summary.sum, 6));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A wider accumulator: each element converts safely from int to long.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> add_long = [](<span class="keywordtype">long</span> lhs, <span class="keywordtype">long</span> rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">return</span> lhs + rhs;</div>
 <div class="line">  };</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(add_long, v) == 6L);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(add_long, v), 6L));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// An explicit initial value can select an accumulator unlike the element</span></div>
 <div class="line">  <span class="comment">// type.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> count_positive = [](<span class="keywordtype">int</span> accumulator, <span class="keywordtype">long</span> value) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">return</span> accumulator + (value &gt; 0L ? 1 : 0);</div>
 <div class="line">  };</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(count_positive, 0, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10L, 20L)) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(count_positive, 0, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10L, 20L)), 2));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Producers are folded over their observable elements.</span></div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 4, 1)) == 6); <span class="comment">// produces 1, 2, 3</span></div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 4, 1)), 6)); <span class="comment">// produces 1, 2, 3</span></div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Map and Set traversal order is not semantically significant.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> s = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(1, 2, 3);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 0, s) == 6);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a>(<a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>, 0, s), 6));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Runtime demonstration.</span></div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_base = 1;</div>
@@ -16955,9 +16986,9 @@ requires concepts_detail::ReduceCallable&lt;F, Source&gt;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> (runtime_sum == 6 &amp;&amp; runtime_seeded == 16) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_af8385fb83c4cf9f578e34e77472d1088"><div class="ttname"><a href="#af8385fb83c4cf9f578e34e77472d1088">cljonic::core::reduce</a></div><div class="ttdeci">constexpr auto reduce(const F &amp;function, const Source &amp;source) noexcept -&gt; concepts_detail::ReduceAccumulatorFromSignature&lt; F &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-reduce_8hpp_source.html#l00231">cljonic-reduce.hpp:231</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_af8385fb83c4cf9f578e34e77472d1088"><div class="ttname"><a href="#af8385fb83c4cf9f578e34e77472d1088">cljonic::core::reduce</a></div><div class="ttdeci">constexpr auto reduce(const F &amp;function, const Source &amp;source) noexcept -&gt; concepts_detail::ReduceAccumulatorFromSignature&lt; F &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-reduce_8hpp_source.html#l00235">cljonic-reduce.hpp:235</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00231">231</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00235">235</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -16991,7 +17022,7 @@ requires (!concepts_detail::ReduceCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00259">259</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -17198,7 +17229,7 @@ requires (!concepts_detail::ValidRepeatedlyStep&lt;Step&gt; || !concepts_detail:
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00303">303</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00304">304</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -17232,7 +17263,7 @@ requires concepts::RepeatedlyStep&lt;T, std::decay_t&lt;Step&gt;&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00283">283</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00284">284</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -17262,7 +17293,7 @@ requires (!concepts_detail::ValidRepeatedlyStep&lt;Step&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00292">292</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00293">293</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -17292,7 +17323,7 @@ requires concepts::RepeatedlyStep&lt;T, std::decay_t&lt;Step&gt;&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00277">277</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00278">278</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -17819,7 +17850,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00211">211</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00212">212</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -17878,6 +17909,7 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> lookup_vector = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a7043f8edcfe3ca51e6516b8838ab5adf">some</a>(lookup_vector, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 1, 2)), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a63fabeebfa099f67adb6ccda3e346812">has_some</a>(lookup_vector, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 1, 2)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> lookup_set = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(10, 20, 30);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a7043f8edcfe3ca51e6516b8838ab5adf">some</a>(lookup_set, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(15, 20, 25)), 20));</div>
@@ -17893,9 +17925,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00184">cljonic-some.hpp:184</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00185">cljonic-some.hpp:185</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00184">184</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00185">185</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -17929,7 +17961,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00205">205</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00206">206</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -17963,7 +17995,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00199">199</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00200">200</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -18137,7 +18169,7 @@ requires (concepts_detail::StringFactoryCapacityArguments&lt;Capacity, Source&gt
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;Hi&quot;</span>);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_import = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string&lt;16&gt;</a>(std::string_view{<span class="stringliteral">&quot;runtime&quot;</span>});</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">return</span> (deduced(0) == <span class="charliteral">&#39;H&#39;</span> &amp;&amp; reserved.count() == 5U &amp;&amp; <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>.count() == 0U &amp;&amp;</div>
+<div class="line">  <span class="keywordflow">return</span> (deduced(0) == <span class="charliteral">&#39;H&#39;</span> &amp;&amp; reserved.count() == 5 &amp;&amp; <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>.count() == 0 &amp;&amp;</div>
 <div class="line">          imported.view() == <span class="stringliteral">&quot;from view&quot;</span> &amp;&amp; runtime(1) == <span class="charliteral">&#39;i&#39;</span> &amp;&amp;</div>
 <div class="line">          runtime_import.view() == <span class="stringliteral">&quot;runtime&quot;</span>)</div>
 <div class="line">             ? 0</div>
@@ -18933,7 +18965,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-take-while_8hpp_source.html#l00269">269</a> of file <a class="el" href="cljonic-producer-take-while_8hpp_source.html">cljonic-producer-take-while.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-take-while_8hpp_source.html#l00275">275</a> of file <a class="el" href="cljonic-producer-take-while_8hpp_source.html">cljonic-producer-take-while.hpp</a>.</p>
 
 </div>
 </div>
@@ -18967,7 +18999,7 @@ requires concepts_detail::PredicateProducerArguments&lt;std::decay_t&lt;Predicat
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-take-while_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-producer-take-while_8hpp_source.html">cljonic-producer-take-while.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-take-while_8hpp_source.html#l00269">269</a> of file <a class="el" href="cljonic-producer-take-while_8hpp_source.html">cljonic-producer-take-while.hpp</a>.</p>
 
 </div>
 </div>

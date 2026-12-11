@@ -159,6 +159,7 @@ class cljonic::Repeatedly&lt; T, Step &gt;</div><p><a class="anchor" id="Repeate
 <div class="line">  <span class="comment">// A named function can be used as the constexpr step callback.</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> constexpr_sum = [] {</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="namespacecljonic_1_1core.html#aec4589540b2582e483d0e62998c84947">repeatedly</a>(3, five);</div>
+<div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(values, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 5, 5)));</div>
 <div class="line">    <span class="keyword">auto</span> sum = 0;</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// -----------------------------------------------------------------------</span></div>
@@ -212,10 +213,12 @@ class cljonic::Repeatedly&lt; T, Step &gt;</div><p><a class="anchor" id="Repeate
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aec4589540b2582e483d0e62998c84947"><div class="ttname"><a href="namespacecljonic_1_1core.html#aec4589540b2582e483d0e62998c84947">cljonic::core::repeatedly</a></div><div class="ttdeci">constexpr auto repeatedly(Step &amp;&amp;step) noexcept -&gt; Repeatedly&lt; T, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeatedly_8hpp_source.html#l00277">cljonic-producer-repeatedly.hpp:277</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a640db1afe4f1644b0ecd12a1b88f2e6a"><div class="ttname"><a href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">cljonic::core::vector</a></div><div class="ttdeci">constexpr auto vector(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Vector&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00405">cljonic-collection-vector.hpp:405</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aec4589540b2582e483d0e62998c84947"><div class="ttname"><a href="namespacecljonic_1_1core.html#aec4589540b2582e483d0e62998c84947">cljonic::core::repeatedly</a></div><div class="ttdeci">constexpr auto repeatedly(Step &amp;&amp;step) noexcept -&gt; Repeatedly&lt; T, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeatedly_8hpp_source.html#l00278">cljonic-producer-repeatedly.hpp:278</a></div></div>
 <div class="ttc" id="anamespacecljonic_html"><div class="ttname"><a href="namespacecljonic.html">cljonic</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00124">124</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00125">125</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="afa9d2a3219848879a20924de7440a825" name="afa9d2a3219848879a20924de7440a825"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afa9d2a3219848879a20924de7440a825">&#9670;&#160;</a></span>value_type</h2>
@@ -231,7 +234,7 @@ template&lt;typename T, typename Step&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00126">126</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00127">127</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -261,7 +264,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00199">199</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -290,7 +293,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00203">203</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00204">204</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -325,7 +328,7 @@ template&lt;concepts_detail::ProducerCount Count&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00207">207</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00208">208</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -419,7 +422,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00227">227</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00228">228</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -448,7 +451,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00219">219</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00220">220</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -477,7 +480,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00232">232</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00233">233</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -506,7 +509,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00223">223</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00224">224</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
@@ -533,7 +536,7 @@ template&lt;typename T, typename Step&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00237">237</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html#l00238">238</a> of file <a class="el" href="cljonic-producer-repeatedly_8hpp_source.html">cljonic-producer-repeatedly.hpp</a>.</p>
 
 </div>
 </div>
