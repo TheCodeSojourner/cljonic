@@ -8,12 +8,15 @@ var searchData=
   ['sequenceableproducer_5',['SequenceableProducer',['../conceptcljonic_1_1concepts_1_1_sequenceable_producer.html',1,'cljonic::concepts']]],
   ['sequentialpair_6',['SequentialPair',['../conceptcljonic_1_1concepts__detail_1_1_sequential_pair.html',1,'cljonic::concepts_detail']]],
   ['shiftcount_7',['ShiftCount',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_shift_count.html',1,'cljonic::core::arithmetic_detail']]],
-  ['stableequalitycomparable_8',['StableEqualityComparable',['../conceptcljonic_1_1concepts_1_1_stable_equality_comparable.html',1,'cljonic::concepts']]],
-  ['stringfactoryarguments_9',['StringFactoryArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_arguments.html',1,'cljonic::concepts_detail']]],
-  ['stringfactorycapacityarguments_10',['StringFactoryCapacityArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_capacity_arguments.html',1,'cljonic::concepts_detail']]],
-  ['stringfactorydeducedarguments_11',['StringFactoryDeducedArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_deduced_arguments.html',1,'cljonic::concepts_detail']]],
-  ['stringfactorytextsource_12',['StringFactoryTextSource',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_text_source.html',1,'cljonic::concepts_detail']]],
-  ['supportedfloating_13',['SupportedFloating',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_floating.html',1,'cljonic::core::arithmetic_detail']]],
-  ['supportedinteger_14',['SupportedInteger',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_integer.html',1,'cljonic::core::arithmetic_detail']]],
-  ['supportedintegralscalar_15',['SupportedIntegralScalar',['../conceptcljonic_1_1concepts_1_1_supported_integral_scalar.html',1,'cljonic::concepts'],['../conceptcljonic_1_1concepts__detail_1_1_supported_integral_scalar.html',1,'cljonic::concepts_detail']]]
+  ['somecallable_8',['SomeCallable',['../conceptcljonic_1_1core_1_1some__detail_1_1_some_callable.html',1,'cljonic::core::some_detail']]],
+  ['someresultadmitted_9',['SomeResultAdmitted',['../conceptcljonic_1_1core_1_1some__detail_1_1_some_result_admitted.html',1,'cljonic::core::some_detail']]],
+  ['somesource_10',['SomeSource',['../conceptcljonic_1_1core_1_1some__detail_1_1_some_source.html',1,'cljonic::core::some_detail']]],
+  ['stableequalitycomparable_11',['StableEqualityComparable',['../conceptcljonic_1_1concepts_1_1_stable_equality_comparable.html',1,'cljonic::concepts']]],
+  ['stringfactoryarguments_12',['StringFactoryArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_arguments.html',1,'cljonic::concepts_detail']]],
+  ['stringfactorycapacityarguments_13',['StringFactoryCapacityArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_capacity_arguments.html',1,'cljonic::concepts_detail']]],
+  ['stringfactorydeducedarguments_14',['StringFactoryDeducedArguments',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_deduced_arguments.html',1,'cljonic::concepts_detail']]],
+  ['stringfactorytextsource_15',['StringFactoryTextSource',['../conceptcljonic_1_1concepts__detail_1_1_string_factory_text_source.html',1,'cljonic::concepts_detail']]],
+  ['supportedfloating_16',['SupportedFloating',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_floating.html',1,'cljonic::core::arithmetic_detail']]],
+  ['supportedinteger_17',['SupportedInteger',['../conceptcljonic_1_1core_1_1arithmetic__detail_1_1_supported_integer.html',1,'cljonic::core::arithmetic_detail']]],
+  ['supportedintegralscalar_18',['SupportedIntegralScalar',['../conceptcljonic_1_1concepts_1_1_supported_integral_scalar.html',1,'cljonic::concepts'],['../conceptcljonic_1_1concepts__detail_1_1_supported_integral_scalar.html',1,'cljonic::concepts_detail']]]
 ];
