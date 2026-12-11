@@ -1,6 +1,38 @@
 ## Current Session State
 
 - last_session_id: current
+- current_timestamp: 2026-12-11T16:47:25-07:00
+- session_complete: true
+- recover: Propagated callable collection support across requirements, vocabulary, architecture, Allium specs, tests, and user-facing Doxygen examples. Added binding REQ-FN-059 as the shared callback-admission rule and migrated one architecture mechanism to remove duplicated behavior. Added collection-callable assertions to completed higher-order API tests and collection-callable examples to applicable SRC Doxygen blocks. Corrected two test expectations, a group-by Doxygen key lookup, `comp` count result types, compound assertions, unsigned count literals, and normalized Doxygen examples to use equal and auto. Upserted README callable lookup guidance. Verified 134 Doxygen examples and coverage-cli at 100.0%.
+- task: Complete cross-API callable collection propagation and session encoding.
+- questions:
+  - None unresolved for the documented collection callable contract or its existing implementation support.
+  - Human-owned commit workflow remains in effect for product changes.
+  - Traceability snapshot already matched current obligations and test coverage.
+- decisions:
+  - Callable Vector, Map, Set, and String values participate only when the consuming API callback signature and result domain admit them.
+  - Repeatedly remains zero-argument and does not use collection callable lookup.
+  - Doxygen examples use factories, auto, equal, static_assert, and ordinary runtime values.
+  - Count and size comparisons use std::size_t when required.
+  - No implementation source upsert was required: existing invoke/result/callback machinery already supported the applicable APIs.
+- next:
+  1. Human reviews the requirements, architecture, specs, tests, SRC documentation, and README changes.
+  2. Human runs the guided make git and commit workflow for product changes.
+  3. Rendered HTML remains deferred until the explicit final documentation gate.
+- validation:
+  - Requirements structure: PASS, 414 clauses and 414 unique designators.
+  - Vocabulary structure: PASS, 251 terms.
+  - Allium check and analyse: PASS.
+  - Spec-to-code traceability: PASS.
+  - Full CTest suite: PASS.
+  - Focused callable compile-fail gates: PASS.
+  - Doxygen docs-examples: PASS, 134 examples.
+  - make coverage-cli: PASS, 100.0%.
+  - git diff --check: PASS.
+
+## Previous Session State
+
+- last_session_id: current
 - current_timestamp: 2026-12-11T14:34:26-07:00
 - session_complete: true
 - recover: Completed `some` and `has_some` implementation follow-up for direct callable collection predicates. Added and verified Map, Vector, Set, and String lookup values as predicates. Updated Doxygen examples to use factory construction, `equal`, `static_assert`, representative callable collections, and runtime-derived examples. Raised coverage to 100.0% of 2103 lines and reran the no-heap, docs-examples, focused test, traceability, and fast-gate evidence. Migrated the one mixed architecture responsibility span and passed architecture checking earlier in the session.
