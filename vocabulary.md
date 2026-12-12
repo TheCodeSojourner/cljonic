@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-03
+last_updated: 2026-12-11
 status: draft
 ---
 
@@ -1020,9 +1020,25 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 ### Find
 - **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
 - **Deprecated Synonyms:** None
-- **Related:** Map, MapEntry, Contains, Lookup, DefaultElement, FreeFunction
+- **Related:** Map, MapEntry, Contains, Lookup, DefaultElement, FreeFunction, TryFind, TryResult
 - **Usage:** Requirements, specification, tests, implementation, and documentation
 - **Examples:** `find(m, key)` returns the matching `MapEntry`; if `key` is absent, it returns a default `MapEntry`.
+
+
+### TryFind
+- **Definition:** The presence-carrying proof free function `try_find(map, key)` approved for binding requirements before implementation. It returns `TryResult<MapEntry<K, V>>`: a present result contains the matching owning `MapEntry<K, V>`; an absent result carries the default `MapEntry<K, V>` as its candidate but has an explicit false presence state. Presence is independent of whether the entry or its fields equal their defaults. It uses the existing `find` Map lookup and key-admission contract and shares presence with `contains(map, key)`. The two-argument `deref` overload returns a safely converted supplied fallback only for an absent result.
+- **Deprecated Synonyms:** none
+- **Related:** Find, TryFreeFunctionFamily, TryResult, Present, Deref, Fallback, Contains, MapEntry, Lookup, DefaultReturningResult
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_find(m, key)` distinguishes a present default-valued entry from an absent key; `deref(try_find(m, key), fallback_entry)` returns the stored entry or the explicitly supplied fallback.
+
+
+### TryFreeFunctionFamily
+- **Definition:** The repository-wide presence-carrying free-function naming family `try_*`. A concrete `try_*` operation corresponds to an explicitly approved convenience operation with a meaningful absence or missing-value state and returns `TryResult<T>` without inventing different domains or failure semantics. It does not automatically apply to every function with a preflight or every operation with a fallback; boolean predicates, complete-result collection shaping, always-valid operations, feasibility-only operations, and richer checked failures remain outside it unless separately approved. Concrete composition, fallback, and preflight behavior is defined by binding operation requirements.
+- **Deprecated Synonyms:** try operation family
+- **Related:** TryResult, TryFind, Present, Deref, Fallback, PreflightPredicate, DefaultReturningResult, CheckedFailureResult
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_find(map, key)` is the initial proof family member; `try_get`, `try_first`, and other illustrative names remain pending individual requirements.
 
 
 ### Last
@@ -1326,9 +1342,41 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 ### DefaultReturningResult
 - **Definition:** A documented default value result used when an operation cannot produce its requested result. The approved but unimplemented explicit conversion API returns a destination-specific fallback on normal-mode failure; the fallback may also be a valid successful result and therefore does not by itself prove failure. Diagnostic-mode conversion failure is a documented non-returning exception.
 - **Deprecated Synonyms:** default result, sentinel-return result
-- **Related:** DefaultElement, CheckedFailureResult, ProbeFirstAccess, ExplicitConversion, ConversionDiagnosticMode
+- **Related:** DefaultElement, CheckedFailureResult, TryResult, ProbeFirstAccess, ExplicitConversion, ConversionDiagnosticMode
 - **Usage:** Requirements, specification, implementation, tests, and documentation
 - **Examples:** `get` on a missing key returns a default-returning result according to its contract.
+
+
+### TryResult
+- **Definition:** A bounded, repository-owned, stack-only aggregate result carrying a candidate value `T` and an explicit presence state. The public aggregate remains suitable for C++ structured binding and has no implicit conversion to `T`. A present candidate is present even when its value equals `T{}`; absence is represented only by the explicit presence state. It is the presence-bearing alternative to a `DefaultReturningResult`, not a replacement for `CheckedFailureResult`. Its storage and copy rules are operation-specific and must satisfy the existing owning-value, collection-element, and no-throw constraints.
+- **Deprecated Synonyms:** presence wrapper, optional result, expected result
+- **Related:** DefaultReturningResult, CheckedFailureResult, Present, Deref, Fallback, OwningValue, NothrowCollectionElement, PreflightPredicate
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `TryResult<MapEntry<K, V>>{entry, true}` is present; `TryResult<T>{T{}, false}` is absent; neither `T{}` equality nor fallback value equality determines presence.
+
+
+### Present
+- **Definition:** The convenience presence predicate `present(result)` for a `TryResult<T>`. It returns the aggregate's explicit presence state and does not inspect or compare the candidate value. When `operator bool()` is provided, it is equivalent to `Present` semantics. `Present` is distinct from a preflight predicate: it reports the already-computed result, while `contains`, `has_*`, and `can_*` may independently measure feasibility or lookup presence before or alongside an operation.
+- **Deprecated Synonyms:** present query, has value
+- **Related:** TryResult, TryFind, PreflightPredicate, Deref, Fallback
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `present(try_find(m, key))` is true for a stored entry and false for an absent key, regardless of whether the entry equals `T{}`.
+
+
+### Deref
+- **Definition:** The presence-result extraction operation `deref(result)` and `deref(result, fallback)`. For a present result, both overloads return the candidate value. For an absent result, `deref(result)` returns `T{}` and `deref(result, fallback)` returns exactly the supplied fallback after the operation's approved safe implicit conversion to `T`. `Deref` does not infer presence from candidate equality and has no implicit effect that unwraps a `TryResult<T>` into `T`.
+- **Deprecated Synonyms:** unwrap, extraction
+- **Related:** TryResult, Present, Fallback, DefaultElement, SafeImplicitConversion
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `deref(try_find(m, key))` returns the stored entry or `MapEntry<K, V>{}`; `deref(try_find(m, key), fallback_entry)` returns the stored entry or converted fallback.
+
+
+### Fallback
+- **Definition:** A caller-supplied value returned explicitly by the two-argument presence-result extraction operation `deref(result, fallback)` when the `TryResult<T>` is absent. It is a convenience extraction input, not the presence flag, and must satisfy the operation-specific `SafeImplicitConversion` policy for conversion to `T`. A present result ignores the fallback; a present candidate equal to `T{}` remains present and is returned unchanged. Fallback conversion failures are compile-time or operation-documented failures, never inferred absence.
+- **Deprecated Synonyms:** explicit fallback, extraction fallback
+- **Related:** Deref, TryResult, Present, SafeImplicitConversion, DefaultElement
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `deref(try_find(m, missing_key), fallback_entry)` returns `fallback_entry` as a `MapEntry<K, V>` when the key is absent.
 
 
 ### CheckedFailureResult
@@ -2039,7 +2087,7 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - DeterministicOverflowPolicy defines the bounded numeric semantics that fit the embedded constraint model.
 - OwningValue, NonOwningView, StandardViewType, ReadOnlyInteropAccessor, and ContiguousConstView define ownership and lifetime semantics for values versus views.
 - ConstRangeTraversal and LogicalTraversalOrder define read-only collection traversal independently of whether a contiguous interoperability view is available.
-- CompleteResult, BoundedPrefixResult, DefaultReturningResult, CheckedFailureResult, and PreflightPredicate define canonical result-status and completion semantics.
+- CompleteResult, BoundedPrefixResult, DefaultReturningResult, TryResult, Present, Deref, Fallback, CheckedFailureResult, and PreflightPredicate define canonical result-status, presence, extraction, and completion semantics.
 - LifecycleClassification with RequirementsBacked, CandidateStatus, DeferredStatus, and ExcludedStatus defines API-surface governance vocabulary.
 - UnboundedProducer and ProducerMaterialization define explicit producer-to-result boundaries.
 - RelationModel governs when relational operations can move from deferred to requirements-backed.
