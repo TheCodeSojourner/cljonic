@@ -555,6 +555,42 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "try_find": {
+        "diagnostic_anchor": "cljonic::try_find:",
+        "diagnostic_cases": {
+            "scalar-map": ("(void)cljonic::core::try_find(42, 1);", "the first argument must be a Map"),
+            "wrong-key-domain": (
+                "(void)cljonic::core::try_find(cljonic::Map<int, int, 2>{}, 1.5);",
+                "key must safely convert",
+            ),
+            "missing-arguments": ("(void)cljonic::core::try_find();", "expected exactly a Map and a key"),
+            "extra-argument": (
+                "(void)cljonic::core::try_find(cljonic::Map<int, int, 2>{}, 1, 2);",
+                "expected exactly a Map and a key",
+            ),
+            "set-map": ("(void)cljonic::core::try_find(cljonic::Set<int, 2>{}, 1);", "the first argument must be a Map"),
+        },
+        "pass_cases": {
+            "present": (
+                "static_assert(cljonic::core::present(cljonic::core::try_find("
+                "cljonic::Map<int, int, 2>{cljonic::MapEntry<int, int>{1, 2}}, 1)));"
+            ),
+            "missing": (
+                "static_assert(!cljonic::core::present(cljonic::core::try_find("
+                "cljonic::Map<int, int, 2>{}, 1)));"
+            ),
+            "present-default-valued-entry": (
+                "static_assert(cljonic::core::present(cljonic::core::try_find("
+                "cljonic::Map<int, int, 2>{cljonic::MapEntry<int, int>{0, 0}}, 0)));"
+            ),
+            "explicit-fallback": (
+                "static_assert(cljonic::core::deref(cljonic::core::try_find("
+                "cljonic::Map<int, int, 2>{}, 1), cljonic::MapEntry<int, int>{9, 90}) "
+                "== cljonic::MapEntry<int, int>{9, 90});"
+            ),
+            "safe-key-widening": "(void)cljonic::core::try_find(cljonic::Map<long, int, 2>{}, short{1});",
+        },
+    },
     "some": {
         "diagnostic_anchor": "cljonic::some:",
         "diagnostic_cases": {
@@ -926,9 +962,12 @@ PRIMITIVES["atom"] = {
 PRIMITIVES["deref"] = {
     "diagnostic_anchor": "cljonic::deref:",
     "diagnostic_cases": {
-        "missing": ("(void)cljonic::core::deref();", "exactly one Atom"),
-        "extra": ("(void)cljonic::core::deref(cljonic::core::atom(1), cljonic::core::atom(2));", "exactly one Atom"),
-        "scalar": ("(void)cljonic::core::deref(7);", "exactly one Atom"),
+        "missing": ("(void)cljonic::core::deref();", "one Atom or TryResult"),
+        "extra": (
+            "(void)cljonic::core::deref(cljonic::core::atom(1), cljonic::core::atom(2));",
+            "one Atom or TryResult",
+        ),
+        "scalar": ("(void)cljonic::core::deref(7);", "one Atom or TryResult"),
     },
     "pass_cases": {
         "int": "(void)cljonic::core::deref(cljonic::core::atom(7));",

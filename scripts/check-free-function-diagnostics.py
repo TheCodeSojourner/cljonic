@@ -106,6 +106,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-is-odd.hpp": "fallback",
     "cljonic-empty.hpp": "fallback",
     "cljonic-find.hpp": "fallback",
+    "cljonic-presence.hpp": "fallback",
     "cljonic-frequencies.hpp": "fallback",
     "cljonic-group-by.hpp": "fallback",
     "cljonic-some.hpp": "fallback",
