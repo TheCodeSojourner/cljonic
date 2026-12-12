@@ -73,8 +73,9 @@
  *   \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
- * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find", \ref First "first",
- *   \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext", \ref Fnil "fnil",
+ * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find",
+ *   \ref First "first", \ref FitsInto "fits_into", fits_print, \ref Flatten "flatten", \ref Fnext "fnext",
+ *   \ref Fnil "fnil",
  *   \ref Frequencies "frequencies"
  * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", \ref Greater "greater",
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
@@ -108,7 +109,7 @@
  *   \ref ExplicitConversions "to_int", \ref ExplicitConversions "to_long", \ref ExplicitConversions "to_long_double",
  *   \ref ExplicitConversions "to_long_long", \ref ExplicitConversions "to_short", \ref ExplicitConversions "to_size",
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
- *   \ref ExplicitConversions "to_ushort", tree_seq
+ *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFind "try_find"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
@@ -224,6 +225,7 @@
 #include <cljonic-not-equal.hpp>
 #include <cljonic-peek.hpp>
 #include <cljonic-pop.hpp>
+#include <cljonic-presence.hpp>
 #include <cljonic-producer-cycle.hpp>
 #include <cljonic-producer-drop-while.hpp>
 #include <cljonic-producer-iterate.hpp>
