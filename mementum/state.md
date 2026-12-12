@@ -1,6 +1,37 @@
 ## Current Session State
 
 - last_session_id: current
+- current_timestamp: 2026-12-12T15:00:30-07:00
+- session_complete: true
+- recover: Completed the `try_find` presence-carrying API and the repository-wide `TryResult`/`try_*` requirements surface. Added canonical vocabulary, architecture mechanisms, Allium specs, ordinary and no-heap tests, focused compile-failure coverage, public headers, amalgamation, README guidance, and runnable Doxygen examples. Created branch `free-function-try-surface`. Resolved a duplicate Doxygen deref anchor, cheatsheet ordering, diagnostic-coverage registry, and duplicate deref rejection ambiguity.
+- task: Complete and verify `try_find` and the `TryResult` presence surface.
+- questions:
+  - None unresolved for the approved `try_find` contract or implementation.
+  - Human-owned commit workflow remains in effect for product changes.
+  - Rendered HTML remains deferred.
+- decisions:
+  - `TryResult<T>` is a bounded aggregate with explicit presence and no implicit conversion to `T`.
+  - `try_find(map, key)` retains the existing `find` and `contains` domains and result correspondence.
+  - `deref(TryResult<T>)` returns candidate or `T{}`; two-argument `deref` returns candidate or fallback.
+  - Use distinct Doxygen anchors `Deref` for Atom and `TryResultDeref` for TryResult deref overloads.
+  - The presence API implementation and full validation are complete on branch `free-function-try-surface`.
+- next:
+  1. Human reviews the requirements, architecture, specs, implementation, tests, and documentation changes.
+  2. Human runs the guided `make git` and commit workflow for product changes.
+  3. Rendered HTML remains deferred until explicitly requested.
+- validation:
+  - 508/508 CTest tests pass.
+  - Primitive and try_find compile-failure gates pass.
+  - No-heap modular/single-header probes pass.
+  - 136 Doxygen examples compile and execute.
+  - Strict spec-to-code traceability passes.
+  - `make upsert-gate-fast` passes.
+  - `make coverage-cli` passes at 100.0%.
+  - `git diff --check` passes.
+
+## Previous Session State
+
+- last_session_id: current
 - current_timestamp: 2026-12-11T16:47:25-07:00
 - session_complete: true
 - recover: Propagated callable collection support across requirements, vocabulary, architecture, Allium specs, tests, and user-facing Doxygen examples. Added binding REQ-FN-059 as the shared callback-admission rule and migrated one architecture mechanism to remove duplicated behavior. Added collection-callable assertions to completed higher-order API tests and collection-callable examples to applicable SRC Doxygen blocks. Corrected two test expectations, a group-by Doxygen key lookup, `comp` count result types, compound assertions, unsigned count literals, and normalized Doxygen examples to use equal and auto. Upserted README callable lookup guidance. Verified 134 Doxygen examples and coverage-cli at 100.0%.
