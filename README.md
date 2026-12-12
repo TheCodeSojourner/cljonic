@@ -98,6 +98,14 @@ callback contract, including safe parameter conversion, exact result type,
 copy construction, and non-throwing invocation. Unsupported signatures remain
 compile-time rejections.
 
+When a lookup must preserve value and presence together, use `TryResult<T>` and
+the presence-carrying free function. `present(result)` and `operator bool()` test
+presence; `deref(result)` returns the candidate or `T{}`; and
+`deref(result, fallback)` returns the candidate or an explicit fallback.
+`try_find(map, key)` provides this form for Map lookup while `find(map, key)`
+retains the direct candidate result and `contains(map, key)` remains the
+standalone presence preflight.
+
 ```cpp
 constexpr auto source = cljonic::core::vector(0, 1, 2);
 constexpr auto lookup = cljonic::core::vector(10, 20, 30);

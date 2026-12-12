@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-collection-map_8hpp_source.html">cljonic-collection-map.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-find_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -128,6 +129,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a50e1333c36028db9d2fc621e6a3768e2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1find__detail.html#a50e1333c36028db9d2fc621e6a3768e2">cljonic::core::find_detail::diagnose_find_key</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:a05098ee1c771e7f9b887d6fb95aae0ff" id="r_a05098ee1c771e7f9b887d6fb95aae0ff"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a05098ee1c771e7f9b887d6fb95aae0ff template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1find__detail.html#a05098ee1c771e7f9b887d6fb95aae0ff">cljonic::core::find_detail::diagnose_find_arity</a> () noexcept -&gt; void</td></tr>
+<tr class="memitem:a75ed77cad1bd2ac442a8c0d05a3be980" id="r_a75ed77cad1bd2ac442a8c0d05a3be980"><td class="memTemplParams" colspan="2">template&lt;typename M, typename K&gt; </td></tr>
+<tr class="memitem:a75ed77cad1bd2ac442a8c0d05a3be980 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1find__detail.html#a75ed77cad1bd2ac442a8c0d05a3be980">cljonic::core::find_detail::diagnose_try_find_key</a> () noexcept -&gt; void</td></tr>
+<tr class="memitem:a1b3684e7162d489cf4eed363aafb802e" id="r_a1b3684e7162d489cf4eed363aafb802e"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a1b3684e7162d489cf4eed363aafb802e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1find__detail.html#a1b3684e7162d489cf4eed363aafb802e">cljonic::core::find_detail::diagnose_try_find_arity</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:adbafbb6e56bd5ef091dd780a674f143f" id="r_adbafbb6e56bd5ef091dd780a674f143f"><td class="memTemplParams" colspan="2">template&lt;typename M, typename K&gt; <br />
 requires find_detail::FindKeyAdmissible&lt;M, K&gt;</td></tr>
 <tr class="memitem:adbafbb6e56bd5ef091dd780a674f143f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#adbafbb6e56bd5ef091dd780a674f143f">cljonic::core::find</a> (const M &amp;map, const K &amp;key) noexcept -&gt; M::value_type</td></tr>
@@ -137,6 +142,15 @@ requires (!find_detail::FindKeyAdmissible&lt;M, K&gt;)</td></tr>
 <tr class="memitem:a962aa20758054d13a81ca8d14ae29346" id="r_a962aa20758054d13a81ca8d14ae29346"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2U)</td></tr>
 <tr class="memitem:a962aa20758054d13a81ca8d14ae29346 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a962aa20758054d13a81ca8d14ae29346">cljonic::core::find</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a00ee852b506a5707b10aac116105177a" id="r_a00ee852b506a5707b10aac116105177a"><td class="memTemplParams" colspan="2">template&lt;typename M, typename K&gt; <br />
+requires find_detail::FindKeyAdmissible&lt;M, K&gt;</td></tr>
+<tr class="memitem:a00ee852b506a5707b10aac116105177a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a00ee852b506a5707b10aac116105177a">cljonic::core::try_find</a> (const M &amp;map, const K &amp;key) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; typename M::value_type &gt;</td></tr>
+<tr class="memitem:a8738a4c4a2fcd900544f87d804a4635c" id="r_a8738a4c4a2fcd900544f87d804a4635c"><td class="memTemplParams" colspan="2">template&lt;typename M, typename K&gt; <br />
+requires (!find_detail::FindKeyAdmissible&lt;M, K&gt;)</td></tr>
+<tr class="memitem:a8738a4c4a2fcd900544f87d804a4635c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a8738a4c4a2fcd900544f87d804a4635c">cljonic::core::try_find</a> (const M &amp;map, const K &amp;key) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4f7891e7bf874c9e5f92397a4f35dcbb" id="r_a4f7891e7bf874c9e5f92397a4f35dcbb"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2U)</td></tr>
+<tr class="memitem:a4f7891e7bf874c9e5f92397a4f35dcbb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a4f7891e7bf874c9e5f92397a4f35dcbb">cljonic::core::try_find</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->

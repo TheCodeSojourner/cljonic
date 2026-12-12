@@ -48,13 +48,35 @@ The result type must:
 - be stack-only and not require dynamic allocation;
 - be `constexpr` and `noexcept` whenever `T` and supported operations permit;
 - copy or store `T` only under the repository's existing collection-element
-  and ownership rules;
+  and ownership rules, including `OwningValue` and
+  `NothrowCollectionElement` where applicable;
+- use a move or copy operation only when the operation-specific contract permits
+  it; do not silently move a caller-owned source while testing presence;
+- require operation-specific storage constraints for `T`, and reject `T` types
+  whose construction or copy cannot satisfy those constraints;
 - not use exceptions;
 - not use `std::optional` as the repository-owned public result type;
 - not use implicit conversion from `TryResult<T>` to `T`;
 - not replace existing default/fallback operations or preflight predicates;
 - implement `operator bool()` when the C++ target and public API permit it,
   with `operator bool()` equivalent to `present`.
+
+`TryResult<T>` is a presence-bearing `DefaultReturningResult` alternative. It
+does not replace `CheckedFailureResult`: a checked result that needs a reason
+code or richer failure state remains outside this API. It also does not replace
+the existing direct fallback or preflight surface for an operation.
+
+The repository's public result-status model must classify operations as
+complete, bounded, bounded-prefix, default-returning, checked-failure, or
+producer-only according to the existing architecture. A concrete `TryResult<T>`
+operation adds presence; it must not silently change the operation's admitted
+domain, result type, ownership, or failure semantics.
+
+The public namespace and header location of `TryResult<T>`, `present`, `deref`,
+and operation-specific `try_*` functions must be approved with the concrete
+propagation. The public umbrella and any amalgamated distribution must expose
+the same declarations. Do not introduce a private namespace, header-only alias,
+or alternate public name that creates two canonical surfaces.
 
 ## Generic Free-Function Surface
 
@@ -94,6 +116,25 @@ For `TryResult<T> result`:
 
 The extraction operations are convenience operations. `TryResult<T>` retains
 presence for callers that need to preserve or inspect it explicitly.
+
+The fallback overload is not a generic C++ cast:
+
+- `fallback` must have exactly the repository-approved target type `T` or satisfy
+  `SafeImplicitConversion` to `T`;
+- fallback conversion must use the operation's approved conversion policy;
+- fallback conversion failure must be a compile-time rejection or the
+  operation's documented failure behavior, never an inferred absence;
+- a present result must ignore the fallback and return `result.value`;
+- an absent result must return exactly the supplied fallback after conversion;
+- fallback conversion must not mutate the source or the original fallback
+  object;
+- fallback and `T{}` must not be used as presence evidence;
+- throwing equality, raw floating-point equality, or opaque user-defined
+  equality must not be used to infer presence.
+
+`T{}` is only the documented absent-result value for one-argument `deref`.
+It is not a value-sensitive presence check. The `present` flag is the
+authoritative state for every operation.
 
 ## C++ Usage Forms
 
@@ -171,6 +212,18 @@ A `try_*` operation is not a replacement for `contains`, `can_*`, or `has_*`.
 It is an explicit presence-carrying alternative for cases where callers need the
 value and presence together.
 
+The initial concrete proof operation should be selected before any generic
+implementation:
+
+| Candidate | Existing surface | Presence question | Status |
+|---|---|---|---|
+| `try_find(map, key)` | `find(map, key)` and `contains(map, key)` | Stored entry versus absent key | Recommended proof case |
+| `try_get_in(root, path)` | `get_in(root, path, fallback)` | Missing or invalid intermediate/final access | Requires separate nested-presence approval |
+
+The proof case must be governed by binding requirements and its existing
+convenience and preflight requirements. The generic surface does not grant
+`try_*` to any operation automatically.
+
 ### Surface Decision Matrix
 
 Before propagation, classify the concrete operation:
@@ -244,6 +297,32 @@ whose result could become stale or whose operation result could be different.
 It may share code, but it must not call a preflight and then guess or repeat
 the candidate calculation.
 
+### Composition Rules
+
+Presence must remain explicit when a `try_*` result is consumed by a composed
+operation:
+
+- composition must inspect `TryResult<T>::present` or call `present(result)`;
+- composition must not infer absence from `T{}`;
+- absent values must stop or omit the operation only where the concrete
+  approved contract says so;
+- present values, including present `T{}` values, must remain present and
+  continue through the approved composition;
+- nested lookup must stop at the first approved absence or define an explicit
+  nested-presence rule before propagation;
+- materialization is forbidden unless the concrete operation already requires
+  it;
+- a producer must not be traversed, advanced, or repeated unless the approved
+  operation contract requires that traversal;
+- composition must not unwrap `TryResult<T>` implicitly and must not introduce
+  hidden conversion operators;
+- source and parameter ownership, lifetime, and mutation rules remain the
+  concrete operation's responsibility.
+
+No generic implicit unwrapping or blanket propagation through higher-order
+collection APIs is approved by this document. Those behaviors require separate
+binding decisions.
+
 ## Propagation Instructions for the AI
 
 When the user asks you to upsert this API surface, work in the repository's
@@ -285,6 +364,10 @@ architecture, behavioral specification, and test intent are ready.
 - State structured binding, `present`, and `operator bool()` behavior if those
   are in scope.
 - State that a present value equal to `T{}` remains present.
+- State the exact accepted storage and ownership domain of `T`.
+- State safe fallback conversion and fallback conversion rejection behavior.
+- State the operation's relation to existing `DefaultReturningResult`,
+  `CheckedFailureResult`, and `PreflightPredicate` classifications.
 - State `constexpr`, `noexcept`, non-allocation, no-mutation, ownership,
   lifetime, conversion, and diagnostic constraints as applicable.
 - Update requirements footers and traceability indexes where the repository
@@ -300,6 +383,13 @@ decision.
 - Canonically name `TryResult`, `try_*`, `present`, `deref`, `fallback`, and
   operation-specific terms only when the project vocabulary convention requires
   it.
+- Define `TryResult` as the repository-owned presence-bearing aggregate, not as
+  a synonym for `CheckedFailureResult`.
+- Distinguish `present(result)` from any field or wrapper name and preserve
+  `DefaultElement`, `Lookup`, `Indexed`, `OwningValue`, and
+  `NothrowCollectionElement` terminology.
+- Add namespace and public-header terms only when the concrete operation is
+  ready for representation.
 - Use the project's canonical vocabulary style and sort names in ASCII order.
 - Preserve existing terminology for default, fallback, `Lookup`, `Indexed`,
   `Seqable`, `OwningValue`, `NothrowCollectionElement`, and relevant
@@ -314,6 +404,13 @@ decision.
 - Document why no heap allocation or exception state is introduced.
 - Explain how `TryResult<T>` complements existing default-returning and
   preflight surfaces.
+- State that `TryResult<T>` is stack-only and does not introduce allocation,
+  exceptions, RTTI, hidden state, or implicit `T` conversion.
+- State any operation-specific storage or copy constraint for `T`.
+- State that checked-failure operations requiring richer failure information
+  remain separate.
+- State composition behavior only for the concrete approved operation; do not
+  introduce a generic implicit-unwrapping mechanism.
 - Locate the mechanism in the appropriate architectural layer.
 - Do not restate requirement behavior as if architecture were the spec.
 - Surface any higher-layer or lower-layer authority conflict and stop if
@@ -337,6 +434,9 @@ decision.
 - Define correspondence to existing preflight behavior.
 - State whether an exact preflight already defines operation admission,
   presence, or both.
+- State fallback conversion and present `T{}` behavior.
+- State composition and nested-absence behavior for any applicable composed
+  operation.
 - If no exact preflight exists, state how `try_*` defines presence directly and
   whether a public preflight is intentionally absent or pending approval.
 - Require shared implementation logic where an existing preflight and `try_*`
@@ -362,6 +462,11 @@ Add focused tests covering at least:
 - compile-time rejection of unsupported domains;
 - compile-time rejection or targeted diagnostics for wrong arity;
 - safe implicit conversions and fallback conversion failures;
+- present `T{}` values through lookup or composition;
+- incompatible fallback types and fallback conversion loss;
+- no implicit `TryResult<T>` to `T` conversion;
+- exact fallback return when absent;
+- nested absence and nested present `T{}` behavior where approved;
 - constexpr and noexcept behavior where admitted;
 - no allocation/no heap behavior;
 - no-throwing storage and comparison constraints where applicable;
@@ -388,6 +493,10 @@ then the relevant broader gates.
   approve one.
 - Do not call a preflight and then guess or repeat the candidate calculation;
   use one coherent result calculation or shared helper.
+- Require `T` storage and fallback conversion to satisfy the concrete
+  requirements, including operation-specific no-throw constraints.
+- Implement `present(result)`, `deref(result)`, `deref(result, fallback)`, and
+  `operator bool()` without comparing `T` to `T{}` as a presence test.
 - Preserve source values and traversal state.
 - Do not materialize, allocate, mutate, or traverse a producer unless the
   existing operation's contract requires it.
@@ -411,6 +520,12 @@ report the divergence. Do not patch tests to conceal it.
   - feasibility query.
 - Add at least one present case and one absent case.
 - Add a present `T{}` example to demonstrate that value equality is not absence.
+- State the exact storage or copy constraints for `T` and fallback conversion
+  policy.
+- State how `TryResult<T>` differs from checked-failure and direct fallback
+  surfaces.
+- Do not present a composed result as unwrapped unless the concrete operation
+  explicitly defines unwrapping.
 - Add one C++ wrapper-form example and one structured-binding example.
 - Add one explicit-fallback example.
 - Ensure all documentation examples are runnable under the repository's
@@ -465,6 +580,12 @@ Before reporting the propagation complete, confirm:
   names and domains;
 - present `T{}` is tested as present;
 - convenience fallback and explicit fallback behavior are distinct;
+- `T{}` is tested as present and is never used to infer absence;
+- fallback conversion is explicit, safe, and documented;
+- `TryResult<T>` storage and copy constraints are documented and tested;
+- implicit conversion from `TryResult<T>` to `T` is absent;
+- checked-failure and richer-failure operations remain outside `try_*`;
+- concrete composition rules do not introduce generic implicit unwrapping;
 - preflight behavior agrees with `try_*` through shared logic or an approved
   direct result calculation;
 - no unnecessary preflight or `try_*` was invented;
