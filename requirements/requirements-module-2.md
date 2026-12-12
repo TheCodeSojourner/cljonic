@@ -189,16 +189,18 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
 - A `BoundedResult` is an owning cljonic value whose `Capacity` is known and finite under the operation's documented constraints.
 - A `BoundedPrefixResult` is a `BoundedResult` that is intentionally smaller than the `CompleteResult` because the `CompleteResult` could not fit within the `Capacity` or the operation's documented result policy.
 - A `DefaultReturningResult` is the documented default value produced by a convenience operation when the requested access or lookup cannot produce a valid value.
+- A `TryResult<T>` is a bounded, repository-owned, stack-only presence-bearing aggregate containing a candidate `T` value and an explicit presence state.
 - A `CheckedFailureResult` is a documented non-throwing, non-allocating result indicating that an operation could not complete successfully without violating the library's failure model.
 - A `Producer` is an explicit, parameter-owning value representing a sequence or materialization source, distinct from materialized results and borrowed views. Its ownership and lifetime contract is governed by `REQ-VAL-008`.
 - A `ProducerOnlyResult` is a public operation result whose value is a self-contained `Producer` rather than an owning materialized `Collection`. A `ProducerOnlyResult` owns producer parameters, does not own materialized result storage, and does not borrow source storage or hidden mutable state.
 - A `CompleteResult` is the result containing all outputs defined by the relevant operation requirement.
-- Result classification and documentation are governed by `REQ-ERR-009`–`010`; completion preflights by `REQ-BOUNDS-017` and `REQ-ERR-006`.
+- Result classification and documentation are governed by `REQ-ERR-009`–`011`; completion preflights by `REQ-BOUNDS-017` and `REQ-ERR-006`. Presence-bearing `TryResult<T>` operations remain classified under the existing result-status model and add explicit presence without changing that classification.
 - `StableEquality` and `TotalOrder` are capabilities independent of storage admission (`REQ-VAL-007`, `REQ-VAL-007A`).
 
 ## Result Status Classification Rules
 
-- Result status is orthogonal to value kind. Classification and documentation are governed by `REQ-ERR-009`–`010`.
+- Result status is orthogonal to value kind. Classification and documentation are governed by `REQ-ERR-009`–`011`.
+- Presence-bearing `TryResult<T>` status is governed by `REQ-ERR-011`; its presence flag is orthogonal to the operation's existing complete, bounded, bounded-prefix, default-returning, checked-failure, or producer-only classification.
 - Runtime completion/preflight agreement is governed by `REQ-BOUNDS-017` and `REQ-ERR-006`.
 - A default-returning result and a checked-failure result are distinct: the former is a documented convenience value for an absent or invalid access, while the latter is an explicit signal that the operation could not complete successfully under the required model.
 
@@ -364,6 +366,21 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
 λ REQ-ERR-010(x).
   ∀ public_operation: document(outcome_classification ∧ completion_preflight_if_any ∧ applicable_noncomplete_result_semantics)
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+
+λ REQ-ERR-011(x).
+  ∀ `TryResult<T>`: classifies presence separately from the candidate value ∧ the public aggregate is bounded, owning or storing `T` only under its approved operation domain, stack-only, non-allocating, and uses no exceptions or RTTI
+  ∧ ∀ present result: presence is true independently of the candidate value ∧ a candidate equal to `T{}` remains present
+  ∧ ∀ absent result: one-argument `deref(result)` returns `T{}` ∧ two-argument `deref(result, fallback)` returns exactly the supplied fallback after the approved safe implicit conversion to `T`
+  ∧ ∀ presence query: `present(result)` returns the explicit presence state ∧ `operator bool()` when provided is equivalent to `present(result)`
+  ∧ ∀ structured binding: uses the two public aggregate fields in documented order ∧ binds the candidate value and presence state rather than introducing a discard or alternate presence representation
+  ∧ ∀ `T{}`: is never presence evidence ∧ equals-value comparison is not used to infer presence
+  ∧ ∀ fallback: differs from a convenience fallback but follows the operation's existing fallback conversion and diagnostic policy ∧ incompatible fallback types fail at compile time with the operation's targeted diagnostic
+  ∧ ∀ `TryResult<T>`: provides no implicit conversion to `T` ∧ composition must inspect presence explicitly and must not unwrap generically or silently
+  ∧ ∀ concrete operation: retains the admitted source, key, conversion, traversal, ownership, no-mutation, constexpr, noexcept, and no-allocation domains of its existing convenience and preflight surfaces
+  ∧ ∀ richer failure: operations requiring a reason code or other checked-failure state remain `CheckedFailureResult` operations ∧ `try_*` does not replace or synthesize such failure information
+  ∧ ∀ lifecycle: this contract is binding for presence semantics ∧ implementation, public namespace, and operation-specific downstream propagation remain separate approval decisions
+  rationale: `TryResult<T>` separates a valid candidate from its presence while preserving cljonic's bounded, stack-only, no-exception result model and existing convenience/preflight surfaces
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-11, rationale_source: origin_artifact, origin_artifact: try-free-function-api-surface.md, compound_by_design: true}
 
 ## Compile-Time Diagnostics
 
@@ -545,4 +562,4 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: C++20 concepts, preflight predicates, compile-time assertions, and result status type definitions.
-- **Governed REQs**: `REQ-CONV-001`–`002`, `REQ-CONV-002A`–`002E`, `REQ-CONV-003`, `REQ-CAP-001`–`013`, `REQ-CAP-012A`, `REQ-CAP-014`, `REQ-BOUNDS-001`–`010`, `REQ-BOUNDS-010A`–`010D`, `REQ-BOUNDS-011`–`018`, `REQ-ERR-001`–`010`, `REQ-DIAG-001`–`012`, `REQ-CONST-001`–`004`, `REQ-VOCAB-001`–`013`.
+- **Governed REQs**: `REQ-CONV-001`–`002`, `REQ-CONV-002A`–`002E`, `REQ-CONV-003`, `REQ-CAP-001`–`013`, `REQ-CAP-012A`, `REQ-CAP-014`, `REQ-BOUNDS-001`–`010`, `REQ-BOUNDS-010A`–`010D`, `REQ-BOUNDS-011`–`018`, `REQ-ERR-001`–`011`, `REQ-DIAG-001`–`012`, `REQ-CONST-001`–`004`, `REQ-VOCAB-001`–`013`.
