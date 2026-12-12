@@ -250,6 +250,12 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | semantically_infinite_producer(x) → bound_synthesis_by(CollectionMaximumElementCount)
   | oversized_finite_producer(x) → classify_as(BoundedPrefixResult) ∧ bound_synthesis_by(CollectionMaximumElementCount)
   | SourceConstruction(x) → classify_as(BoundedResult) ∧ require(owned_copy ∧ no_checked_constructor)
+
+λ S3_presence_result_policy(x). approved_presence_operation(x) → require_mechanism(explicit_presence_result(x))
+  | presence_result(x) → establish(stack_only_storage_boundary ∧ aggregate_presentation_boundary)
+  | presence_result(x) → preserve(existing_resource_boundaries ∧ existing_operation_admission)
+  | presence_result(x) ≠ preflight_predicate(x) ∧ presence_result(x) ≠ richer_checked_failure(x)
+  | traces_to(REQ-ERR-011 ∧ REQ-FN-060)
   | SourceConstruction(x) → admit_only(external_non_cljonic_range_or_view(x)) ∧ ¬admit(CljonicCollection(x) ∨ CljonicProducer(x))
   | SameTypeArgumentIsOneElement(x) → single_argument_same_type_as_element(x) → select_pack_construction(x) ∧ ¬select(SourceConstruction(x))
   | EnclosureConstruction(x) → deduce_element_type_from_argument(x) ∧ capacity_one(x) ∧ produce_one_element(x) ∧ ¬copy(x) ∧ ¬materialize(x) ∧ mirrors(Clojure_literal_enclosure)
@@ -469,6 +475,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | preflight(x) → non_throwing(x) ∧ non_allocating(x)
   | preflight(x) → measure_same_domain_and_failure_conditions_as(corresponding_operation)
   | DefaultReturningResult(x) ≠ CheckedFailureResult(x)
+
+λ S2_presence_result_model(x). presence_operation(x) → coordinate(candidate_storage ∧ presence_state ∧ extraction_boundary)
+  | presence_candidate(T) → share(operation_ownership_boundary ∧ operation_storage_constraints)
+  | presence_preflight(operation) → share_authoritative_result_or_helper when(exact_preflight_exists)
+  | presence_composition(operation) → require(explicit_presence_handling ∧ no_generic_implicit_unwrapping)
+  | TryFind(x) → coordinate(existing_find_access ∧ contains_preflight ∧ try_find_presence_surface)
+  | TryFind(x) → traces_to(REQ-FN-051 ∧ REQ-FN-061)
 
 λ S2_preflight_model(x). default_returning_access(x) → require(pre_access_predicate(x))
   | pre_access_predicate(x) → not(inspect_accessed_value(x))
@@ -1100,6 +1113,7 @@ concept SequenceableProducer =
 λ coherence_operation_surface(x). collection_operation_change(x) → reject_if(renames_or_redefines_canonical_operation_without_constraint_rationale)
 
 λ coherence_result_semantics(x). architecture_change(x) → reject_if(omits_result_status_classification_or_preflight_alignment)
+  | presence_result_change(x) → reject_if(omits_explicit_presence_and_default_value_disambiguation(x))
 
 λ coherence_lifecycle_governance(x). api_scope_change(x) → reject_if(missing_LifecycleClassification_or_missing_RelationModel_gate)
 
@@ -1115,5 +1129,5 @@ concept SequenceableProducer =
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
 λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes ∨ TryResult ∨ try_family) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
