@@ -1,0 +1,51 @@
+-- allium: 3
+-- REQ-ERR-011 / REQ-FN-060: TryResult<T> carries explicit presence and
+-- deref/present/structured-binding helpers extract or query that state.
+
+entity PresenceResult {
+    supports_try_result_aggregate: Boolean
+    supports_explicit_presence: Boolean
+    supports_present_query: Boolean
+    supports_deref: Boolean
+    supports_explicit_fallback: Boolean
+    supports_operator_bool: Boolean
+    supports_structured_binding: Boolean
+    present_default_valued_candidate_remains_present: Boolean
+    absent_default_valued_candidate_is_absent: Boolean
+    fallback_requires_safe_conversion: Boolean
+    no_implicit_candidate_conversion: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    constexpr_capable: Boolean
+    preserves_operation_admission: Boolean
+    richer_checked_failure_remains_separate: Boolean
+
+    invariant TryResultAggregateSupported { this.supports_try_result_aggregate = true }
+    invariant ExplicitPresenceSupported { this.supports_explicit_presence = true }
+    invariant PresentQuerySupported { this.supports_present_query = true }
+    invariant DerefSupported { this.supports_deref = true }
+    invariant ExplicitFallbackSupported { this.supports_explicit_fallback = true }
+    invariant OperatorBoolSupported { this.supports_operator_bool = true }
+    invariant StructuredBindingSupported { this.supports_structured_binding = true }
+    invariant PresentDefaultValuedCandidateRemainsPresent {
+        this.present_default_valued_candidate_remains_present = true
+    }
+    invariant AbsentDefaultValuedCandidateIsAbsent {
+        this.absent_default_valued_candidate_is_absent = true
+    }
+    invariant FallbackRequiresSafeConversion {
+        this.fallback_requires_safe_conversion = true
+    }
+    invariant NoImplicitCandidateConversion { this.no_implicit_candidate_conversion = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant ConstexprCapable { this.constexpr_capable = true }
+    invariant PreservesOperationAdmission { this.preserves_operation_admission = true }
+    invariant RicherCheckedFailureRemainsSeparate {
+        this.richer_checked_failure_remains_separate = true
+    }
+}
+
+actor PresenceResultOperator { identified_by: PresenceResult }

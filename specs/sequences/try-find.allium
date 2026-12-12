@@ -1,0 +1,83 @@
+-- allium: 3
+-- REQ-FN-061 / REQ-FN-060 / REQ-ERR-011:
+-- try_find(map, key) preserves find lookup semantics and contains presence.
+
+entity TryFind {
+    supports_try_find_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    map_argument_position: Integer
+    key_argument_position: Integer
+    admits_only_maps: Boolean
+    requires_safe_map_key_conversion: Boolean
+    uses_stable_map_key_equality: Boolean
+    does_not_require_mapped_value_equality: Boolean
+    result_is_try_result_map_entry: Boolean
+    present_key_returns_present_stored_entry: Boolean
+    absent_key_returns_absent_default_candidate: Boolean
+    present_default_valued_entry_remains_present: Boolean
+    absent_default_valued_candidate_is_absent: Boolean
+    contains_is_authoritative_preflight: Boolean
+    try_find_and_contains_share_lookup_presence: Boolean
+    find_returns_matching_or_default_candidate: Boolean
+    deref_returns_candidate_or_default: Boolean
+    deref_with_fallback_returns_present_entry_or_converted_fallback: Boolean
+    rejects_incompatible_fallback_with_targeted_diagnostic: Boolean
+    rejects_unsupported_calls_with_targeted_diagnostic: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    constexpr_capable: Boolean
+
+    invariant TryFindFreeFunctionSupported { this.supports_try_find_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant MapIsFirstArgument { this.map_argument_position = 1 }
+    invariant KeyIsSecondArgument { this.key_argument_position = 2 }
+    invariant AdmitsOnlyMaps { this.admits_only_maps = true }
+    invariant RequiresSafeMapKeyConversion { this.requires_safe_map_key_conversion = true }
+    invariant UsesStableMapKeyEquality { this.uses_stable_map_key_equality = true }
+    invariant DoesNotRequireMappedValueEquality { this.does_not_require_mapped_value_equality = true }
+    invariant ResultIsTryResultMapEntry { this.result_is_try_result_map_entry = true }
+    invariant PresentKeyReturnsPresentStoredEntry {
+        this.present_key_returns_present_stored_entry = true
+    }
+    invariant AbsentKeyReturnsAbsentDefaultCandidate {
+        this.absent_key_returns_absent_default_candidate = true
+    }
+    invariant PresentDefaultValuedEntryRemainsPresent {
+        this.present_default_valued_entry_remains_present = true
+    }
+    invariant AbsentDefaultValuedCandidateIsAbsent {
+        this.absent_default_valued_candidate_is_absent = true
+    }
+    invariant ContainsIsAuthoritativePreflight {
+        this.contains_is_authoritative_preflight = true
+    }
+    invariant TryFindAndContainsShareLookupPresence {
+        this.try_find_and_contains_share_lookup_presence = true
+    }
+    invariant FindReturnsMatchingOrDefaultCandidate {
+        this.find_returns_matching_or_default_candidate = true
+    }
+    invariant DerefReturnsCandidateOrDefault {
+        this.deref_returns_candidate_or_default = true
+    }
+    invariant DerefWithFallbackReturnsPresentEntryOrConvertedFallback {
+        this.deref_with_fallback_returns_present_entry_or_converted_fallback = true
+    }
+    invariant RejectsIncompatibleFallbackWithTargetedDiagnostic {
+        this.rejects_incompatible_fallback_with_targeted_diagnostic = true
+    }
+    invariant RejectsUnsupportedCallsWithTargetedDiagnostic {
+        this.rejects_unsupported_calls_with_targeted_diagnostic = true
+    }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant ConstexprCapable { this.constexpr_capable = true }
+}
+
+actor TryFindOperator { identified_by: TryFind }
