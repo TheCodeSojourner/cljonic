@@ -355,14 +355,6 @@ requires (!concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt
 <tr class="memitem:ace5d0c0bc5704afd75b1338650fb5825" id="r_ace5d0c0bc5704afd75b1338650fb5825"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 1U)</td></tr>
 <tr class="memitem:ace5d0c0bc5704afd75b1338650fb5825 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ace5d0c0bc5704afd75b1338650fb5825">atom</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
-<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f" id="r_aeaba11d8d5255e22f05669d0c583607f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a> (const <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom) noexcept -&gt; T</td></tr>
-<tr class="memitem:a3a5bbceafcd52af7c5efded22b77bfdd" id="r_a3a5bbceafcd52af7c5efded22b77bfdd"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Args&gt; <br />
-requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value || sizeof...(Args) != 0U)</td></tr>
-<tr class="memitem:a3a5bbceafcd52af7c5efded22b77bfdd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3a5bbceafcd52af7c5efded22b77bfdd">deref</a> (const Arg &amp;arg, const Args &amp;... args) noexcept -&gt; void</td></tr>
-<tr class="memitem:a2d4778af2b54d8d15be41be193c37634" id="r_a2d4778af2b54d8d15be41be193c37634"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
-requires (sizeof...(Args) == 0U)</td></tr>
-<tr class="memitem:a2d4778af2b54d8d15be41be193c37634 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2d4778af2b54d8d15be41be193c37634">deref</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a7a062ccad2140293ef43c17678e16b01" id="r_a7a062ccad2140293ef43c17678e16b01"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Replacement&gt; <br />
 requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Replacement&gt;&gt;</td></tr>
 <tr class="memitem:a7a062ccad2140293ef43c17678e16b01 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7a062ccad2140293ef43c17678e16b01">reset</a> (<a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom, Replacement &amp;&amp;replacement) noexcept -&gt; T</td></tr>
@@ -821,6 +813,23 @@ requires concepts_detail::DedupeSourceArguments&lt;std::remove_cvref_t&lt;Source
 <tr class="memitem:a387c9c0f36bcc3cb99d73df5eb2daa8d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a387c9c0f36bcc3cb99d73df5eb2daa8d">dedupe</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="namespacecljonic.html#ad0ecc2b041ec9f1b4ea4a55b3926b771">Dedupe</a>&lt; std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
 <tr class="memitem:acafe24b56636ebb297e75c0987628db6" id="r_acafe24b56636ebb297e75c0987628db6"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:acafe24b56636ebb297e75c0987628db6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acafe24b56636ebb297e75c0987628db6">dedupe</a> (const Args &amp;... args) noexcept -&gt; <a class="el" href="structcljonic_1_1concepts__detail_1_1_rejected_producer_factory.html">concepts_detail::RejectedProducerFactory</a></td></tr>
+<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f" id="r_aeaba11d8d5255e22f05669d0c583607f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aeaba11d8d5255e22f05669d0c583607f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a> (const <a class="el" href="classcljonic_1_1_atom.html">Atom</a>&lt; T &gt; &amp;atom) noexcept -&gt; T</td></tr>
+<tr class="memitem:a693c639a3d7cc9168cec45da6ac8313b" id="r_a693c639a3d7cc9168cec45da6ac8313b"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T&gt; </td></tr>
+<tr class="memitem:a693c639a3d7cc9168cec45da6ac8313b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a693c639a3d7cc9168cec45da6ac8313b">deref</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result) noexcept -&gt; T</td></tr>
+<tr class="memitem:aebb917f89d526d2de792e7ef8fdef9bc" id="r_aebb917f89d526d2de792e7ef8fdef9bc"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T, typename F&gt; <br />
+requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;F&gt;&gt;</td></tr>
+<tr class="memitem:aebb917f89d526d2de792e7ef8fdef9bc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aebb917f89d526d2de792e7ef8fdef9bc">deref</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result, F &amp;&amp;fallback) noexcept -&gt; T</td></tr>
+<tr class="memitem:ac41728ea3a6158fe2865a0082207cfc0" id="r_ac41728ea3a6158fe2865a0082207cfc0"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T, typename F&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;F&gt;&gt;)</td></tr>
+<tr class="memitem:ac41728ea3a6158fe2865a0082207cfc0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac41728ea3a6158fe2865a0082207cfc0">deref</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result, const F &amp;fallback) noexcept -&gt; void</td></tr>
+<tr class="memitem:ae29ba60e002fbb53ce046472d7b1dc29" id="r_ae29ba60e002fbb53ce046472d7b1dc29"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Args&gt; <br />
+requires ((!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value &amp;&amp; !<a class="el" href="structcljonic_1_1presence__detail_1_1_is_try_result.html">presence_detail::IsTryResult</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;<br class="typebreak" />
+::value) || sizeof...(Args) != 0U)</td></tr>
+<tr class="memitem:ae29ba60e002fbb53ce046472d7b1dc29 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae29ba60e002fbb53ce046472d7b1dc29">deref</a> (const Arg &amp;arg, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2d4778af2b54d8d15be41be193c37634" id="r_a2d4778af2b54d8d15be41be193c37634"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a2d4778af2b54d8d15be41be193c37634 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2d4778af2b54d8d15be41be193c37634">deref</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a24adf59aa2749d023b6d7cfba720ad91" id="r_a24adf59aa2749d023b6d7cfba720ad91"><td class="memTemplParams" colspan="2">template&lt;typename C, typename... Values&gt; <br />
 requires concepts_detail::DisjAdmissible&lt;C, Values...&gt;</td></tr>
 <tr class="memitem:a24adf59aa2749d023b6d7cfba720ad91 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a24adf59aa2749d023b6d7cfba720ad91">disj</a> (const C &amp;collection, const Values &amp;... values) noexcept -&gt; C</td></tr>
@@ -1367,14 +1376,6 @@ requires (!(concepts::CljonicCollection&lt;C&gt; &amp;&amp; requires(const C&amp
 <tr class="memitem:ac793563d2baefb7fd65a40c45c24f8e3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac793563d2baefb7fd65a40c45c24f8e3">pop</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
 <tr class="memitem:ac8c17b4c6b6ce68dfa2ab9d978046eb6" id="r_ac8c17b4c6b6ce68dfa2ab9d978046eb6"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T&gt; </td></tr>
 <tr class="memitem:ac8c17b4c6b6ce68dfa2ab9d978046eb6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result) noexcept -&gt; bool</td></tr>
-<tr class="memitem:a693c639a3d7cc9168cec45da6ac8313b" id="r_a693c639a3d7cc9168cec45da6ac8313b"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T&gt; </td></tr>
-<tr class="memitem:a693c639a3d7cc9168cec45da6ac8313b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a693c639a3d7cc9168cec45da6ac8313b">deref</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result) noexcept -&gt; T</td></tr>
-<tr class="memitem:aebb917f89d526d2de792e7ef8fdef9bc" id="r_aebb917f89d526d2de792e7ef8fdef9bc"><td class="memTemplParams" colspan="2">template&lt;concepts::NothrowCollectionElement T, typename F&gt; <br />
-requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;F&gt;&gt;</td></tr>
-<tr class="memitem:aebb917f89d526d2de792e7ef8fdef9bc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aebb917f89d526d2de792e7ef8fdef9bc">deref</a> (const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;result, F &amp;&amp;fallback) noexcept -&gt; T</td></tr>
-<tr class="memitem:ae8b74bed7d8b0b3d05faa7dc4360057c" id="r_ae8b74bed7d8b0b3d05faa7dc4360057c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
-requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;T&gt;&gt;::value &amp;&amp; !<a class="el" href="structcljonic_1_1presence__detail_1_1_is_try_result.html">presence_detail::IsTryResult</a>&lt;std::remove_cvref_t&lt;T&gt;&gt;::value)</td></tr>
-<tr class="memitem:ae8b74bed7d8b0b3d05faa7dc4360057c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae8b74bed7d8b0b3d05faa7dc4360057c">deref</a> (const T &amp;value) noexcept -&gt; void</td></tr>
 <tr class="memitem:a9891c05cf464593f376cf0519e143b7d" id="r_a9891c05cf464593f376cf0519e143b7d"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicSource Source&gt; <br />
 requires concepts::NothrowCollectionElement&lt;std::ranges::range_value_t&lt;const Source&gt;&gt;</td></tr>
 <tr class="memitem:a9891c05cf464593f376cf0519e143b7d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_cycle.html">Cycle</a>&lt; Source &gt;</td></tr>
@@ -2377,9 +2378,9 @@ requires concepts::NothrowCollectionElement&lt;std::remove_cvref_t&lt;T&gt;&gt;<
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a042887a043ec682a48a6bad6871bdf95"><div class="ttname"><a href="#a042887a043ec682a48a6bad6871bdf95">cljonic::core::atom</a></div><div class="ttdeci">constexpr auto atom(T &amp;&amp;value) noexcept -&gt; Atom&lt; std::remove_cvref_t&lt; T &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00115">cljonic-atom.hpp:115</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a2fce2a86795722ba4fb12f0d493b1359"><div class="ttname"><a href="#a2fce2a86795722ba4fb12f0d493b1359">cljonic::core::swap</a></div><div class="ttdeci">constexpr auto swap(Atom&lt; T &gt; &amp;atom, const Update &amp;update) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00224">cljonic-atom.hpp:224</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a7a062ccad2140293ef43c17678e16b01"><div class="ttname"><a href="#a7a062ccad2140293ef43c17678e16b01">cljonic::core::reset</a></div><div class="ttdeci">constexpr auto reset(Atom&lt; T &gt; &amp;atom, Replacement &amp;&amp;replacement) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00162">cljonic-atom.hpp:162</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aeaba11d8d5255e22f05669d0c583607f"><div class="ttname"><a href="#aeaba11d8d5255e22f05669d0c583607f">cljonic::core::deref</a></div><div class="ttdeci">constexpr auto deref(const Atom&lt; T &gt; &amp;atom) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00138">cljonic-atom.hpp:138</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a2fce2a86795722ba4fb12f0d493b1359"><div class="ttname"><a href="#a2fce2a86795722ba4fb12f0d493b1359">cljonic::core::swap</a></div><div class="ttdeci">constexpr auto swap(Atom&lt; T &gt; &amp;atom, const Update &amp;update) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00201">cljonic-atom.hpp:201</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a7a062ccad2140293ef43c17678e16b01"><div class="ttname"><a href="#a7a062ccad2140293ef43c17678e16b01">cljonic::core::reset</a></div><div class="ttdeci">constexpr auto reset(Atom&lt; T &gt; &amp;atom, Replacement &amp;&amp;replacement) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-atom_8hpp_source.html#l00139">cljonic-atom.hpp:139</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aeaba11d8d5255e22f05669d0c583607f"><div class="ttname"><a href="#aeaba11d8d5255e22f05669d0c583607f">cljonic::core::deref</a></div><div class="ttdeci">constexpr auto deref(const Atom&lt; T &gt; &amp;atom) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-deref_8hpp_source.html#l00017">cljonic-deref.hpp:17</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00115">115</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
@@ -6734,14 +6735,15 @@ requires concepts_detail::DedupeSourceArguments&lt;std::remove_cvref_t&lt;Source
 
 </div>
 </div>
-<a id="a3a5bbceafcd52af7c5efded22b77bfdd" name="a3a5bbceafcd52af7c5efded22b77bfdd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a5bbceafcd52af7c5efded22b77bfdd">&#9670;&#160;</a></span>deref() <span class="overload">[1/6]</span></h2>
+<a id="ae29ba60e002fbb53ce046472d7b1dc29" name="ae29ba60e002fbb53ce046472d7b1dc29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29ba60e002fbb53ce046472d7b1dc29">&#9670;&#160;</a></span>deref() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename Arg, typename... Args&gt; <br />
-requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value || sizeof...(Args) != 0U)</div>
+requires ((!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;::value &amp;&amp; !<a class="el" href="structcljonic_1_1presence__detail_1_1_is_try_result.html">presence_detail::IsTryResult</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt;<br class="typebreak" />
+::value) || sizeof...(Args) != 0U)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -6764,7 +6766,7 @@ requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">a
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00144">144</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00046">46</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
 
 </div>
 </div>
@@ -6794,7 +6796,7 @@ requires (sizeof...(Args) == 0U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00151">151</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00053">53</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
 
 </div>
 </div>
@@ -6824,42 +6826,12 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 <p><a class="anchor" id="Deref"></a>Reads the current value of an <a class="el" href="classcljonic_1_1_atom.html#Atom" title="Atom">Atom</a>. See <a class="el" href="#AtomFactory" title="AtomFactory">the example</a> for construction, replacement, update, and read examples. </p>
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
-
-</div>
-</div>
-<a id="ae8b74bed7d8b0b3d05faa7dc4360057c" name="ae8b74bed7d8b0b3d05faa7dc4360057c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae8b74bed7d8b0b3d05faa7dc4360057c">&#9670;&#160;</a></span>deref() <span class="overload">[4/6]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; <br />
-requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">atom_detail::IsAtom</a>&lt;std::remove_cvref_t&lt;T&gt;&gt;::value &amp;&amp; !<a class="el" href="structcljonic_1_1presence__detail_1_1_is_try_result.html">presence_detail::IsTryResult</a>&lt;std::remove_cvref_t&lt;T&gt;&gt;::value)</div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto cljonic::core::deref </td>
-          <td>(</td>
-          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
-          <td> -&gt; void</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-presence_8hpp_source.html#l00094">94</a> of file <a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a693c639a3d7cc9168cec45da6ac8313b" name="a693c639a3d7cc9168cec45da6ac8313b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a693c639a3d7cc9168cec45da6ac8313b">&#9670;&#160;</a></span>deref() <span class="overload">[5/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a693c639a3d7cc9168cec45da6ac8313b">&#9670;&#160;</a></span>deref() <span class="overload">[4/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -6882,9 +6854,43 @@ template&lt;concepts::NothrowCollectionElement T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="TryResultDeref"></a>Returns the candidate from a present <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>, or T{} for an absent result. This overload is also used for the existing <a class="el" href="classcljonic_1_1_atom.html">cljonic::Atom</a> deref overload. </p>
+<p><a class="anchor" id="TryResultDeref"></a>Returns the candidate from a present <a class="el" href="structcljonic_1_1_try_result.html#TryResult" title="TryResult">TryResult</a>, or T{} for an absent result. </p>
 
-<p class="definition">Definition at line <a class="el" href="cljonic-presence_8hpp_source.html#l00081">81</a> of file <a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00025">25</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac41728ea3a6158fe2865a0082207cfc0" name="ac41728ea3a6158fe2865a0082207cfc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac41728ea3a6158fe2865a0082207cfc0">&#9670;&#160;</a></span>deref() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::NothrowCollectionElement T, typename F&gt; <br />
+requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;F&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::deref </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>fallback</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00037">37</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
 
 </div>
 </div>
@@ -6918,7 +6924,7 @@ requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-presence_8hpp_source.html#l00087">87</a> of file <a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-deref_8hpp_source.html#l00031">31</a> of file <a class="el" href="cljonic-deref_8hpp_source.html">cljonic-deref.hpp</a>.</p>
 
 </div>
 </div>
@@ -16698,7 +16704,7 @@ template&lt;concepts::NothrowCollectionElement T&gt; </div>
 </div><div class="memdoc">
 <p><a class="anchor" id="Present"></a>Reports whether a <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a> contains an explicitly present candidate. </p>
 
-<p class="definition">Definition at line <a class="el" href="cljonic-presence_8hpp_source.html#l00072">72</a> of file <a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-presence_8hpp_source.html#l00012">12</a> of file <a class="el" href="cljonic-presence_8hpp_source.html">cljonic-presence.hpp</a>.</p>
 
 </div>
 </div>
@@ -17501,7 +17507,7 @@ requires (sizeof...(Args) != 1U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00175">175</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17535,7 +17541,7 @@ requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Rep
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00183">183</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00160">160</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17569,7 +17575,7 @@ requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Repla
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00170">170</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00147">147</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17603,7 +17609,7 @@ requires (sizeof...(Args) != 1U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00191">191</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00168">168</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17637,7 +17643,7 @@ requires (!concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Rep
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00176">176</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00153">153</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17672,7 +17678,7 @@ requires concepts::NothrowElementConstruction&lt;T, std::remove_cvref_t&lt;Repla
 </div><div class="memdoc">
 <p><a class="anchor" id="Reset"></a>Replaces the current value of an <a class="el" href="classcljonic_1_1_atom.html#Atom" title="Atom">Atom</a> and returns the replacement value. See <a class="el" href="#AtomFactory" title="AtomFactory">the example</a> for construction, replacement, update, and read examples. </p>
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00162">162</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00139">139</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17706,7 +17712,7 @@ requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">a
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00205">205</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00182">182</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -17736,7 +17742,7 @@ requires (sizeof...(Args) == 0U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00212">212</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00189">189</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18475,7 +18481,7 @@ requires (sizeof...(Args) != 1U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00240">240</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18510,7 +18516,7 @@ requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::i
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00233">233</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00210">210</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18545,7 +18551,7 @@ requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_not
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00249">249</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00226">226</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18579,7 +18585,7 @@ requires (sizeof...(Args) != 1U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00257">257</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00234">234</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18615,7 +18621,7 @@ requires std::invocable&lt;const Update&amp;, const T&amp;&gt; &amp;&amp; std::i
 </div><div class="memdoc">
 <p><a class="anchor" id="Swap"></a>Invokes an update exactly once with the current <a class="el" href="classcljonic_1_1_atom.html">Atom</a> value and stores its result. See <a class="el" href="#AtomFactory" title="AtomFactory">the example</a> for construction, replacement, update, and read examples. </p>
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00224">224</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00201">201</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18650,7 +18656,7 @@ requires (!std::invocable&lt;const Update&amp;, const T&amp;&gt; || !std::is_not
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00240">240</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00217">217</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18684,7 +18690,7 @@ requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">a
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00269">269</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00246">246</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -18714,7 +18720,7 @@ requires (sizeof...(Args) == 0U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00276">276</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-atom_8hpp_source.html#l00253">253</a> of file <a class="el" href="cljonic-atom_8hpp_source.html">cljonic-atom.hpp</a>.</p>
 
 </div>
 </div>
@@ -19299,7 +19305,7 @@ requires find_detail::FindKeyAdmissible&lt;M, K&gt;</div>
 <div class="line">  <span class="keywordflow">return</span> 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a00ee852b506a5707b10aac116105177a"><div class="ttname"><a href="#a00ee852b506a5707b10aac116105177a">cljonic::core::try_find</a></div><div class="ttdeci">constexpr auto try_find(const M &amp;map, const K &amp;key) noexcept -&gt; TryResult&lt; typename M::value_type &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-find_8hpp_source.html#l00136">cljonic-find.hpp:136</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ac8c17b4c6b6ce68dfa2ab9d978046eb6"><div class="ttname"><a href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">cljonic::core::present</a></div><div class="ttdeci">constexpr auto present(const TryResult&lt; T &gt; &amp;result) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-presence_8hpp_source.html#l00072">cljonic-presence.hpp:72</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac8c17b4c6b6ce68dfa2ab9d978046eb6"><div class="ttname"><a href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">cljonic::core::present</a></div><div class="ttdeci">constexpr auto present(const TryResult&lt; T &gt; &amp;result) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-presence_8hpp_source.html#l00012">cljonic-presence.hpp:12</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-find_8hpp_source.html#l00136">136</a> of file <a class="el" href="cljonic-find_8hpp_source.html">cljonic-find.hpp</a>.</p>
 
