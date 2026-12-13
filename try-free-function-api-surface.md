@@ -164,21 +164,62 @@ T value = deref(try_get(source, key));
 T value = deref(try_get(source, key), fallback);
 ```
 
-## Example Operation Families
+## Recommended `try_*` Operation Families
 
-The following are examples, not an automatic implementation mandate:
+The following operation families are recommended for separate binding
+requirements. This is an inventory, not implementation approval:
 
 ```cpp
 TryResult<T> try_get(Source source, Key key);
+TryResult<MapEntry<K, V>> try_find(Map<K, V, N> map, K key);
+TryResult<T> try_get_in(Root root, Vector<PathElement, N> path);
+
 TryResult<T> try_first(Source source);
 TryResult<T> try_last(Source source);
 TryResult<T> try_nth(Source source, Index index);
-TryResult<MapEntry<K, V>> try_find(Map<K, V, N> map, K key);
-TryResult<T> try_get_in(Root root, Vector<PathElement, N> path);
-TryResult<Destination> try_to_destination(Source source);
-TryResult<ParsedValue> try_parse(Text text);
-TryResult<ResultValue> try_calculate(Input input);
+TryResult<T> try_ffirst(Source source);
+TryResult<T> try_fnext(Source source);
+TryResult<T> try_some(Predicate predicate, Source source);
+
+TryResult<Integer> try_parse_int(Text text);
+TryResult<Float> try_parse_float(Text text);
+TryResult<Boolean> try_parse_bool(Text text);
+
+TryResult<String> try_re_find(Text text, Regex pattern);
+TryResult<String> try_re_matches(Text text, Regex pattern);
+TryResult<Vector<String, N>> try_re_groups(Text text, Regex pattern);
+
+TryResult<Index> try_index_of(Text text, Text needle);
+TryResult<Index> try_last_index_of(Text text, Text needle);
+
+TryResult<T> try_peek(Source source);
+TryResult<Source> try_pop(Source source);
+TryResult<T> try_variant_get<I>(Variant<V...> value);
 ```
+
+The lookup family covers Map keys, Vector and String indexes, Set values,
+Variant alternatives, and nested lookup where the existing convenience and
+preflight contracts provide meaningful absence. `try_find` is the concrete
+Map-entry proof operation and is already specified as `REQ-FN-061`.
+
+The sequence-access family covers direct access operations whose existing
+contract may return a default or otherwise determine absence:
+`first`, `last`, `nth`, `ffirst`, `fnext`, and `some`. Existing `has_*`
+surfaces remain independent preflights.
+
+The parsing family complements `parse_int`, `parse_float`, and `parse_bool`
+with their existing `can_parse_*` preflights. Each concrete parsing contract
+must preserve the target type and parsing failure policy.
+
+The matching and text families complement regex or text operations whose
+missing match or position is a meaningful absence. They must preserve owning
+String and bounded-collection result types.
+
+`try_peek` is recommended only if the existing collection contract has a
+meaningful empty-input absence. `try_pop` is weaker and remains a candidate
+only if it also has a defined empty-input operation contract.
+`try_variant_get<I>` complements active-alternative access and must share
+`can_get<I>` or the approved runtime alternative-index presence contract.
 
 An operation receives `try_*` only when absence differs from its ordinary result
 and when the operation's existing contract has a meaningful not-found,
@@ -219,6 +260,24 @@ implementation:
 |---|---|---|---|
 | `try_find(map, key)` | `find(map, key)` and `contains(map, key)` | Stored entry versus absent key | Recommended proof case |
 | `try_get_in(root, path)` | `get_in(root, path, fallback)` | Missing or invalid intermediate/final access | Requires separate nested-presence approval |
+| `try_get(source, key)` | `get(source, key, fallback)` | Collection or Variant value present versus missing | Recommended lookup family |
+| `try_first(source)` | `first(source)` | First observable value versus empty or absent | Recommended sequence-access family |
+| `try_last(source)` | `last(source)` | Last observable value versus empty or absent | Recommended sequence-access family |
+| `try_nth(source, index)` | `nth(source, index, fallback)` | Requested value versus invalid index or exhaustion | Recommended sequence-access family |
+| `try_ffirst(source)` | `ffirst(source)` | Nested first value versus absence at either level | Recommended sequence-access family |
+| `try_fnext(source)` | `fnext(source)` and `has_fnext(source)` | Tail and nested first value versus absence | Recommended sequence-access family |
+| `try_some(predicate, source)` | `some(predicate, source)` and `has_some(predicate, source)` | First truthy predicate result versus no match | Recommended traversal family |
+| `try_parse_int(text)` | `parse_int(text)` and `can_parse_int(text)` | Valid integer versus invalid text | Recommended parsing family |
+| `try_parse_float(text)` | `parse_float(text)` and `can_parse_float(text)` | Valid floating-point value versus invalid text | Recommended parsing family |
+| `try_parse_bool(text)` | `parse_bool(text)` and `can_parse_bool(text)` | Valid boolean versus invalid text | Recommended parsing family |
+| `try_re_find(text, pattern)` | `re_find(text, pattern)` and `has_re_find(text, pattern)` | Match present versus no match | Recommended matching family |
+| `try_re_matches(text, pattern)` | `re_matches(text, pattern)` and `has_re_matches(text, pattern)` | Complete match present versus no match | Recommended matching family |
+| `try_re_groups(text, pattern)` | `re_groups(text, pattern)` | Capture set present versus no match | Recommended matching family |
+| `try_index_of(text, needle)` | `index_of(text, needle)` | First position versus absent position | Recommended text family |
+| `try_last_index_of(text, needle)` | `last_index_of(text, needle)` | Last position versus absent position | Recommended text family |
+| `try_peek(source)` | `peek(source)` | Front or final value versus empty source | Conditional recommendation |
+| `try_pop(source)` | `pop(source)` | Pop result versus an approved empty-input rule | Conditional recommendation |
+| `try_variant_get<I>(value)` | `get<I>(value, fallback)` and `can_get<I>(value)` | Active alternative versus inactive alternative | Recommended Variant family |
 
 The proof case must be governed by binding requirements and its existing
 convenience and preflight requirements. The generic surface does not grant
