@@ -1,10 +1,10 @@
 ## Current Session State
 
 - last_session_id: current
-- current_timestamp: 2026-12-12T15:00:30-07:00
+- current_timestamp: 2026-12-12T17:30:46-07:00
 - session_complete: true
-- recover: Completed the `try_find` presence-carrying API and the repository-wide `TryResult`/`try_*` requirements surface. Added canonical vocabulary, architecture mechanisms, Allium specs, ordinary and no-heap tests, focused compile-failure coverage, public headers, amalgamation, README guidance, and runnable Doxygen examples. Created branch `free-function-try-surface`. Resolved a duplicate Doxygen deref anchor, cheatsheet ordering, diagnostic-coverage registry, and duplicate deref rejection ambiguity.
-- task: Complete and verify `try_find` and the `TryResult` presence surface.
+- recover: Completed the `try_find` presence-carrying API and separated shared infrastructure into dedicated `TryResult` and `deref` headers. Updated the Core cheatsheet with separate `deref(atom)` and `deref(TryResult)` entries, each linked to its owning documentation. Migrated architecture and found no stakeholder requirement duplication. Removed C++26-only structured-binding constexpr warnings by converting two binding assertions to runtime checks. Created branch `free-function-try-surface`.
+- task: Complete and verify `try_find`, shared presence infrastructure, documentation, and session encoding.
 - questions:
   - None unresolved for the approved `try_find` contract or implementation.
   - Human-owned commit workflow remains in effect for product changes.
@@ -14,6 +14,11 @@
   - `try_find(map, key)` retains the existing `find` and `contains` domains and result correspondence.
   - `deref(TryResult<T>)` returns candidate or `T{}`; two-argument `deref` returns candidate or fallback.
   - Use distinct Doxygen anchors `Deref` for Atom and `TryResultDeref` for TryResult deref overloads.
+  - `TryResult<T>` is shared infrastructure owned by `src/cljonic-try-result.hpp`; `try_*` APIs must not redefine or duplicate it.
+  - `deref` is shared infrastructure owned by `src/cljonic-deref.hpp`; `present` remains in `src/cljonic-presence.hpp`.
+  - The Core cheatsheet lists `deref(atom)` before `deref(TryResult)`, and `deref(TryResult)` links to `TryResult`.
+  - C++23 tests use runtime structured-binding assertions because constexpr structured bindings require C++26.
+  - `/gybis-arch-migrate` found no exact or semantic stakeholder requirement duplication across 417 requirement clauses and 163 architecture spans.
   - The presence API implementation and full validation are complete on branch `free-function-try-surface`.
 - next:
   1. Human reviews the requirements, architecture, specs, implementation, tests, and documentation changes.
