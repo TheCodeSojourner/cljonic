@@ -1,6 +1,32 @@
 ## Current Session State
 
 - last_session_id: current
+- current_timestamp: 2026-12-12T17:43:04-07:00
+- session_complete: true
+- recover: Established and documented the repository-wide `try_*` candidate inventory after reviewing all binding free-function requirements. The strongest candidates are lookup/access, sequence access, parsing, text matching, and text-position lookup. Set algebra, relational, boolean, transformation, factory, checked-failure, and collection-shaping operations were excluded where absence was not meaningful or an existing richer result/preflight applied.
+- task: Assess try free-function complements and encode the API-surface decision inventory.
+- questions:
+  - None unresolved for the analysis scope.
+  - Concrete `try_*` operations require separate binding requirements and implementation approval.
+  - Human-owned commit workflow remains in effect for product changes.
+- decisions:
+  - Upserted [try-free-function-api-surface.md](/home/pauwhi/Downloads/junk/cljonic/try-free-function-api-surface.md) with `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`, `try_fnext`, `try_some`, `try_parse_int`, `try_parse_float`, `try_parse_bool`, `try_re_find`, `try_re_matches`, `try_re_groups`, `try_index_of`, `try_last_index_of`, `try_peek`, `try_pop`, and `try_variant_get<I>`.
+  - Retained `try_find` as the concrete proof operation; the remaining names are an approved design inventory, not implementation claims.
+  - Recommended parsing and text-position APIs as clear complements because parsing and missing positions have meaningful absence.
+  - Did not recommend `try_*` for Set and relational APIs, boolean predicates, collection-shaping operations, factories, transformations, Atom operations, or richer checked-failure surfaces.
+- next:
+  1. Human chooses concrete `try_*` operation families for the next requirements approval cycle.
+  2. Propagate each chosen API in requirements, architecture, vocabulary, Allium specifications, tests, implementation, and documentation.
+  3. Preserve the existing convenience and preflight surfaces for every approved operation.
+- validation:
+  - Reviewed all `REQ-FN-*` modules and the Set/String cheatsheet entries.
+  - Confirmed `try_parse_int`, `try_parse_float`, `try_parse_bool`, `try_index_of`, and `try_last_index_of` are represented in the API-surface document.
+  - `git diff --check` passed for the API-surface upsert.
+  - API-surface upsert is committed as `76e3f9c1`.
+
+## Previous Session State
+
+- last_session_id: current
 - current_timestamp: 2026-12-12T17:30:46-07:00
 - session_complete: true
 - recover: Completed the `try_find` presence-carrying API and separated shared infrastructure into dedicated `TryResult` and `deref` headers. Updated the Core cheatsheet with separate `deref(atom)` and `deref(TryResult)` entries, each linked to its owning documentation. Migrated architecture and found no stakeholder requirement duplication. Removed C++26-only structured-binding constexpr warnings by converting two binding assertions to runtime checks. Created branch `free-function-try-surface`.
