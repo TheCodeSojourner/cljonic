@@ -130,29 +130,6 @@ constexpr auto atom([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>, "cljonic::atom: expected exactly one initial value.");
 }
 
-/** \anchor Deref
- * Reads the current value of an \ref Atom. See \ref AtomFactory "the example" for construction, replacement, update,
- * and read examples.
- */
-template <typename T>
-[[nodiscard]] constexpr auto deref(const Atom<T>& atom) noexcept -> T {
-    return atom_detail::Access<T>::get(atom);
-}
-
-template <typename Arg, typename... Args>
-    requires(!atom_detail::IsAtom<std::remove_cvref_t<Arg>>::value || sizeof...(Args) != 0U)
-constexpr auto deref([[maybe_unused]] const Arg& arg, [[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Arg, Args...>,
-                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
-}
-
-template <typename... Args>
-    requires(sizeof...(Args) == 0U)
-constexpr auto deref([[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
-}
-
 /** \anchor Reset
  * Replaces the current value of an \ref Atom and returns the replacement value. See \ref AtomFactory "the example" for
  * construction, replacement, update, and read examples.

@@ -50,6 +50,10 @@
  *
  * - \ref Atom "Atom"
  *
+ * ## Result Type
+ *
+ * - \ref TryResult "TryResult"
+ *
  * ## Variant Type
  *
  * - \ref Variant "Variant"
@@ -80,8 +84,8 @@
  *   \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref CountVariant "count(variant)",
  *   \ref Cycle "cycle"
- * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
- *   \ref Distinct "distinct",
+ * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref(atom)", \ref TryResult "deref(TryResult)",
+ *   \ref Disj "disj", \ref Dissoc "dissoc", \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find",
@@ -4766,29 +4770,6 @@ template <typename... Args>
     requires(sizeof...(Args) != 1U)
 constexpr auto atom([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>, "cljonic::atom: expected exactly one initial value.");
-}
-
-/** \anchor Deref
- * Reads the current value of an \ref Atom. See \ref AtomFactory "the example" for construction, replacement, update,
- * and read examples.
- */
-template <typename T>
-[[nodiscard]] constexpr auto deref(const Atom<T>& atom) noexcept -> T {
-    return atom_detail::Access<T>::get(atom);
-}
-
-template <typename Arg, typename... Args>
-    requires(!atom_detail::IsAtom<std::remove_cvref_t<Arg>>::value || sizeof...(Args) != 0U)
-constexpr auto deref([[maybe_unused]] const Arg& arg, [[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Arg, Args...>,
-                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
-}
-
-template <typename... Args>
-    requires(sizeof...(Args) == 0U)
-constexpr auto deref([[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
 }
 
 /** \anchor Reset
@@ -10585,6 +10566,135 @@ constexpr auto dedupe([[maybe_unused]] const Args&... args) noexcept -> concepts
 
 } // namespace cljonic::core
 // End cljonic-dedupe.hpp
+// Begin cljonic-deref.hpp
+#pragma once
+
+// Begin cljonic-presence.hpp
+#pragma once
+
+// Begin cljonic-try-result.hpp
+#pragma once
+
+
+#include <type_traits>
+
+namespace cljonic {
+
+/** \anchor TryResult
+ * A bounded, stack-only aggregate carrying a candidate value and explicit presence.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto map = hash_map(1, 100, 2, 0);
+   constexpr auto present_entry = try_find(map, 2);
+   constexpr auto absent_entry = try_find(map, 9);
+   static_assert(present(present_entry));
+   static_assert(!present(absent_entry));
+   static_assert(deref(present_entry) == map_entry(2, 0));
+   static_assert(deref(absent_entry) == MapEntry<int, int>{});
+   static_assert(deref(absent_entry, map_entry(9, 90)) == map_entry(9, 90));
+
+   const auto runtime_map = hash_map(1, 100, 2, 200);
+   const int runtime_key = 2;
+   const auto result = try_find(runtime_map, runtime_key);
+   return result && equal(deref(result), map_entry(2, 200)) ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <concepts::NothrowCollectionElement T>
+struct TryResult {
+    T value{};
+    bool present{};
+
+    [[nodiscard]] constexpr explicit operator bool() const noexcept {
+        return present;
+    }
+};
+
+namespace presence_detail {
+
+template <typename T>
+struct IsTryResult : std::false_type {};
+
+template <typename T>
+struct IsTryResult<TryResult<T>> : std::true_type {};
+
+} // namespace presence_detail
+
+} // namespace cljonic
+// End cljonic-try-result.hpp
+
+namespace cljonic::core {
+
+/** \anchor Present
+ * Reports whether a TryResult contains an explicitly present candidate.
+ */
+template <concepts::NothrowCollectionElement T>
+[[nodiscard]] constexpr auto present(const TryResult<T>& result) noexcept -> bool {
+    return result.present;
+}
+
+} // namespace cljonic::core
+// End cljonic-presence.hpp
+
+#include <type_traits>
+#include <utility>
+
+namespace cljonic::core {
+
+/** \anchor Deref
+ * Reads the current value of an \ref Atom. See \ref AtomFactory "the example" for construction, replacement, update,
+ * and read examples.
+ */
+template <typename T>
+[[nodiscard]] constexpr auto deref(const Atom<T>& atom) noexcept -> T {
+    return atom_detail::Access<T>::get(atom);
+}
+
+/** \anchor TryResultDeref
+ * Returns the candidate from a present \ref TryResult "TryResult", or T{} for an absent result.
+ */
+template <concepts::NothrowCollectionElement T>
+[[nodiscard]] constexpr auto deref(const TryResult<T>& result) noexcept -> T {
+    return result.present ? result.value : T{};
+}
+
+template <concepts::NothrowCollectionElement T, typename F>
+    requires concepts::NothrowElementConstruction<T, std::remove_cvref_t<F>>
+[[nodiscard]] constexpr auto deref(const TryResult<T>& result, F&& fallback) noexcept -> T {
+    return result.present ? result.value : T{std::forward<F>(fallback)};
+}
+
+template <concepts::NothrowCollectionElement T, typename F>
+    requires(!concepts::NothrowElementConstruction<T, std::remove_cvref_t<F>>)
+constexpr auto deref([[maybe_unused]] const TryResult<T>& result, [[maybe_unused]] const F& fallback) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T, F>,
+                  "cljonic::deref: fallback must safely convert to T and construct without throwing.");
+}
+
+template <typename Arg, typename... Args>
+    requires((!atom_detail::IsAtom<std::remove_cvref_t<Arg>>::value &&
+              !presence_detail::IsTryResult<std::remove_cvref_t<Arg>>::value) ||
+             sizeof...(Args) != 0U)
+constexpr auto deref([[maybe_unused]] const Arg& arg, [[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Arg, Args...>,
+                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) == 0U)
+constexpr auto deref([[maybe_unused]] const Args&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
+}
+
+} // namespace cljonic::core
+// End cljonic-deref.hpp
 // Begin cljonic-disj.hpp
 #pragma once
 
@@ -12404,107 +12514,6 @@ constexpr auto filterv([[maybe_unused]] const F& predicate, [[maybe_unused]] con
 // Begin cljonic-find.hpp
 #pragma once
 
-// Begin cljonic-presence.hpp
-#pragma once
-
-
-#include <concepts>
-#include <type_traits>
-#include <utility>
-
-namespace cljonic {
-
-template <concepts::NothrowCollectionElement T>
-struct TryResult;
-
-namespace presence_detail {
-
-template <typename T>
-struct IsTryResult : std::false_type {};
-
-template <typename T>
-struct IsTryResult<TryResult<T>> : std::true_type {};
-
-} // namespace presence_detail
-
-/** \anchor TryResult
- * A bounded, stack-only aggregate carrying a candidate value and explicit presence.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr TryResult<int> present_default{0, true};
-   constexpr TryResult<int> absent_default{0, false};
-   static_assert(present(present_default));
-   static_assert(!present(absent_default));
-   static_assert(deref(present_default) == 0);
-   static_assert(deref(present_default, 7) == 0);
-   static_assert(deref(absent_default, 7) == 7);
-
-   const int runtime_value = 42;
-   const TryResult<int> runtime_present{runtime_value, true};
-   const TryResult<int> runtime_absent{0, false};
-   if (runtime_present) {
-     return deref(runtime_present) == runtime_value &&
-                    deref(runtime_absent, runtime_value) == runtime_value
-                ? 0
-                : 1;
-   }
-   return 1;
- }
- ~~~~~
- */
-template <concepts::NothrowCollectionElement T>
-struct TryResult {
-    T value{};
-    bool present{};
-
-    [[nodiscard]] constexpr explicit operator bool() const noexcept {
-        return present;
-    }
-};
-
-namespace core {
-
-/** \anchor Present
- * Reports whether a TryResult contains an explicitly present candidate.
- */
-template <concepts::NothrowCollectionElement T>
-[[nodiscard]] constexpr auto present(const TryResult<T>& result) noexcept -> bool {
-    return result.present;
-}
-
-/** \anchor TryResultDeref
- * Returns the candidate from a present TryResult, or T{} for an absent result. This overload is also used for the
- * existing cljonic::Atom deref overload.
- */
-template <concepts::NothrowCollectionElement T>
-[[nodiscard]] constexpr auto deref(const TryResult<T>& result) noexcept -> T {
-    return result.present ? result.value : T{};
-}
-
-template <concepts::NothrowCollectionElement T, typename F>
-    requires concepts::NothrowElementConstruction<T, std::remove_cvref_t<F>>
-[[nodiscard]] constexpr auto deref(const TryResult<T>& result, F&& fallback) noexcept -> T {
-    return result.present ? result.value : T{std::forward<F>(fallback)};
-}
-
-template <typename T>
-    requires(!atom_detail::IsAtom<std::remove_cvref_t<T>>::value &&
-             !presence_detail::IsTryResult<std::remove_cvref_t<T>>::value)
-constexpr auto deref([[maybe_unused]] const T& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<T>,
-                  "cljonic::deref: expected one Atom or TryResult, or a TryResult and fallback.");
-}
-
-} // namespace core
-
-} // namespace cljonic
-// End cljonic-presence.hpp
 
 namespace cljonic::core {
 

@@ -39,6 +39,10 @@
  *
  * - \ref Atom "Atom"
  *
+ * ## Result Type
+ *
+ * - \ref TryResult "TryResult"
+ *
  * ## Variant Type
  *
  * - \ref Variant "Variant"
@@ -69,8 +73,8 @@
  *   \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref CountVariant "count(variant)",
  *   \ref Cycle "cycle"
- * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref", \ref Disj "disj", \ref Dissoc "dissoc",
- *   \ref Distinct "distinct",
+ * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref(atom)", \ref TryResult "deref(TryResult)",
+ *   \ref Disj "disj", \ref Dissoc "dissoc", \ref Distinct "distinct",
  *   \ref Div "div", \ref Drop "drop", \ref DropLast "drop_last", \ref DropWhile "drop_while"
  * - \ref Empty "empty", \ref Equal "equal", \ref EveryPred "every_pred"
  * - \ref Ffirst "ffirst", \ref FilterFunction "filter", \ref FiltervFunction "filterv", \ref Find "find",
@@ -178,6 +182,7 @@
 #include <cljonic-core-conversions.hpp>
 #include <cljonic-count.hpp>
 #include <cljonic-dedupe.hpp>
+#include <cljonic-deref.hpp>
 #include <cljonic-disj.hpp>
 #include <cljonic-dissoc.hpp>
 #include <cljonic-distinct.hpp>
@@ -240,5 +245,6 @@
 #include <cljonic-take-last.hpp>
 #include <cljonic-take-nth.hpp>
 #include <cljonic-take.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {}
