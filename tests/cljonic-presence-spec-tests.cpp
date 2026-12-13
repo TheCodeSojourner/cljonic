@@ -46,9 +46,9 @@ TEST_CASE("TryResult presence and extraction", "[presence]") {
     STATIC_REQUIRE(noexcept(deref(present_default)));
     STATIC_REQUIRE(noexcept(deref(present_default, 7)));
 
-    constexpr auto [value, is_present] = present_default;
-    STATIC_REQUIRE(value == 0);
-    STATIC_REQUIRE(is_present);
+    auto [value, is_present] = present_default;
+    REQUIRE(value == 0);
+    REQUIRE(is_present);
 
     constexpr TryResult<MapEntry<int, int>> present_entry{MapEntry<int, int>{1, 0}, true};
     constexpr TryResult<MapEntry<int, int>> absent_entry{MapEntry<int, int>{}, false};

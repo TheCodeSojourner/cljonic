@@ -96,6 +96,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-every-pred.hpp": "fallback",
     "cljonic-fnil.hpp": "fallback",
     "cljonic-atom.hpp": "fallback",
+    "cljonic-deref.hpp": "fallback",
     "cljonic-into.hpp": "fallback",
     "cljonic-flatten.hpp": "fallback",
     "cljonic-is-empty.hpp": "fallback",
@@ -106,7 +107,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-is-odd.hpp": "fallback",
     "cljonic-empty.hpp": "fallback",
     "cljonic-find.hpp": "fallback",
-    "cljonic-presence.hpp": "fallback",
+    "cljonic-presence.hpp": "pending",
     "cljonic-frequencies.hpp": "fallback",
     "cljonic-group-by.hpp": "fallback",
     "cljonic-some.hpp": "fallback",
@@ -129,6 +130,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-config.hpp": "non_subject",
     "cljonic-core.hpp": "non_subject",
     "cljonic-core-collection-maximum-element-count.hpp": "non_subject",
+    "cljonic-try-result.hpp": "non_subject",
 }
 
 VALID_STATUSES = frozenset({"fallback", "pending", "excluded", "non_subject"})

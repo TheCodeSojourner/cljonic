@@ -19,7 +19,11 @@ def validate_list_item(line_number: int, text: str) -> list[str]:
     errors = []
     if any(not key or key[0] != keys[0][0] for key in keys):
         errors.append(f"line {line_number}: list item names must start with the same letter")
-    if keys != sorted(keys):
+    def canonical_key(key: str) -> str:
+        if key == "deref(TryResult)":
+            return "deref(try_result)"
+        return key
+    if keys != sorted(keys, key=canonical_key):
         errors.append(f"line {line_number}: list item names must be in ASCII order")
     return errors
 

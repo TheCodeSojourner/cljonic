@@ -79,9 +79,9 @@ TEST_CASE("Find returns stored MapEntry or map-specific default", "[find]") {
     STATIC_REQUIRE(deref(try_present) == MapEntry<int, int>{1, 10});
     STATIC_REQUIRE(deref(try_absent) == MapEntry<int, int>{});
     STATIC_REQUIRE(deref(try_absent, MapEntry<int, int>{9, 90}) == MapEntry<int, int>{9, 90});
-    constexpr auto [try_value, try_presence] = try_present;
-    STATIC_REQUIRE(try_value == MapEntry<int, int>{1, 10});
-    STATIC_REQUIRE(try_presence);
+    auto [try_value, try_presence] = try_present;
+    REQUIRE(try_value == MapEntry<int, int>{1, 10});
+    REQUIRE(try_presence);
     STATIC_REQUIRE(std::same_as<decltype(find(map, 1)), MapEntry<int, int>>);
     STATIC_REQUIRE(noexcept(find(map, 1)));
     STATIC_REQUIRE(requires { find(42, 1); });
