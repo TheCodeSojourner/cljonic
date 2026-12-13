@@ -1,6 +1,28 @@
 ## Current Session State
 
 - last_session_id: current
+- current_timestamp: 2026-12-12T17:44:18-07:00
+- session_complete: true
+- recover: Fast-forward merged branch `free-function-try-surface` into `main`, deleted the merged branch, and left `main` ahead of `origin/main` by 15 commits.
+- task: Merge the current branch into main and remove it.
+- questions:
+  - None unresolved for the requested merge and branch removal.
+  - Product changes remain on the local `main` branch and have not been pushed.
+- decisions:
+  - Used fast-forward-only merge to preserve linear history.
+  - Deleted `free-function-try-surface` after the merge.
+- next:
+  1. Human reviews the 15 local commits on `main`.
+  2. Human pushes `main` and publishes the merged result when ready.
+- validation:
+  - Merge completed from `42bd704e`, the branch tip.
+  - `free-function-try-surface` no longer exists.
+  - `main` contains the merged history.
+  - Working tree is clean.
+
+## Previous Session State
+
+- last_session_id: current
 - current_timestamp: 2026-12-12T17:43:04-07:00
 - session_complete: true
 - recover: Established and documented the repository-wide `try_*` candidate inventory after reviewing all binding free-function requirements. The strongest candidates are lookup/access, sequence access, parsing, text matching, and text-position lookup. Set algebra, relational, boolean, transformation, factory, checked-failure, and collection-shaping operations were excluded where absence was not meaningful or an existing richer result/preflight applied.
