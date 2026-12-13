@@ -347,6 +347,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | standalone_FreeFunction_header(x) → name(cljonic-<operation>.hpp) ∧ ¬suffix(-function)
   | include_build_test_and_documentation_references(x) → follow(canonical_header_name(x))
 
+λ S2_try_result_shared_type(x). TryResult<T> → repository_owned_presence_result_for_the_try_free_function_family
+  | mechanism(x) → define_one_bounded_stack_only_aggregate_in(cljonic-try-result.hpp)
+  | responsibility(x) → preserve_explicit_presence_and_no_implicit_conversion_to_T_across_try_operations
+  | operation_role(x) → try_free_functions_consume_TryResult<T> ∧ must_not_redefine_or_duplicate_it
+  | service_role(x) → present_and_deref_coordinate_presence_queries_and_candidate_extraction
+  | traces_to(REQ-ERR-011 ∧ REQ-FN-060 ∧ REQ-FN-061)
+
 λ S2_api_lifecycle_gate(x). public_function(x) → classify_as(RequirementsBacked ∨ CandidateStatus ∨ DeferredStatus ∨ ExcludedStatus)
   | classify_as(RequirementsBacked) → requires(approved_behavioral_contracts)
   | classify_as(CandidateStatus ∨ DeferredStatus ∨ ExcludedStatus) → not_supported_behavior(x)
@@ -1128,6 +1135,6 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes ∨ TryResult ∨ try_family) → remain_outside(active_surface(x))
+λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes ∨ try_family) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
