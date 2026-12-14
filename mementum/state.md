@@ -1,5 +1,27 @@
 ## Current Session State
 
+- last_session_id: seq-cheatsheet-link-correction
+- current_timestamp: 2026-12-14T13:42:50-07:00
+- session_complete: true
+- recover: Corrected the `seq` free-function API documentation link in the Core cheatsheet. Moved the `Seq` Doxygen anchor to the namespace containing the `seq` overload declarations, so the source and generated anchor resolve to `cljonic::core::seq`; removed a stray empty namespace block, regenerated the amalgamated header and HTML documentation, and verified the rendered link in `docs/index.html`.
+- task: Correct the seq free function API link in the cheatsheet.
+- questions:
+  - None unresolved for this documentation correction.
+  - No API behavior or requirements changed.
+- decisions:
+  - Keep the `Seq` anchor on the `seq` declaration site in `cljonic::core`, not on the header source page.
+  - Regenerate `cljonic.hpp` and `docs/` from the corrected source.
+- next:
+  1. Human reviews and commits the documentation correction if no further changes are needed.
+- validation:
+  - Rendered `docs/index.html` links `seq` to `namespacecljonic_1_1core.html#Seq`.
+  - `make core-cheatsheet-format` passes.
+  - `make cljonic docs` passes.
+  - `git diff --check` passes for the source and relevant generated documentation.
+  - Working tree is clean after the prior documentation changes were committed.
+
+## Previous Session State
+
 - last_session_id: current
 - current_timestamp: 2026-12-12T17:44:18-07:00
 - session_complete: true
