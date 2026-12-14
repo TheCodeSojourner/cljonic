@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 status: draft
 ---
 
@@ -15,8 +15,10 @@ producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, and
 collection forms, and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
-`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, and `last`; and producer
-materialization through `into`, preflighted by `fits_into`. Sequence conversion (`seq`) converts
+`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, and `last`; producer
+materialization through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
+`try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`,
+`try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
 collections and supported producers to bounded `Vector` values under
 `REQ-SEQ-010`. Const range traversal and read-only C++ interoperability are
 active infrastructure. Module 3 establishes the concrete, array-backed,
@@ -1026,7 +1028,7 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 
 
 ### TryFind
-- **Definition:** The presence-carrying proof free function `try_find(map, key)` approved for binding requirements before implementation. It returns `TryResult<MapEntry<K, V>>`: a present result contains the matching owning `MapEntry<K, V>`; an absent result carries the default `MapEntry<K, V>` as its candidate but has an explicit false presence state. Presence is independent of whether the entry or its fields equal their defaults. It uses the existing `find` Map lookup and key-admission contract and shares presence with `contains(map, key)`. The two-argument `deref` overload returns a safely converted supplied fallback only for an absent result.
+- **Definition:** The implemented presence-carrying proof free function `try_find(map, key)`. It returns `TryResult<MapEntry<K, V>>`: a present result contains the matching owning `MapEntry<K, V>`; an absent result carries the default `MapEntry<K, V>` as its candidate but has an explicit false presence state. Presence is independent of whether the entry or its fields equal their defaults. It uses the existing `find` Map lookup and key-admission contract and shares presence with `contains(map, key)`. The two-argument `deref` overload returns a safely converted supplied fallback only for an absent result.
 - **Deprecated Synonyms:** none
 - **Related:** Find, TryFreeFunctionFamily, TryResult, Present, Deref, Fallback, Contains, MapEntry, Lookup, DefaultReturningResult
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
@@ -1038,7 +1040,7 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Deprecated Synonyms:** try operation family
 - **Related:** TryResult, TryFind, Present, Deref, Fallback, PreflightPredicate, DefaultReturningResult, CheckedFailureResult
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
-- **Examples:** `try_find(map, key)` is the initial proof family member; `try_get`, `try_first`, and other illustrative names remain pending individual requirements.
+- **Examples:** `try_find(map, key)` is the initial proof family member; the implemented family also includes `try_get`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`, `try_fnext`, and `try_some`.
 
 
 ### Last
