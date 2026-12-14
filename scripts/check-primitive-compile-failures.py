@@ -555,6 +555,75 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "try_get": {
+        "diagnostic_anchor": "cljonic::try_get:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_get(42, 0);", "first argument must be a Map, Set, Vector, or String"),
+            "unsupported-queue": ("(void)cljonic::core::try_get(cljonic::Queue<int, 4>{}, 0);", "first argument must be a Map, Set, Vector, or String"),
+            "invalid-index": ("(void)cljonic::core::try_get(cljonic::Vector<int, 4>{}, 1.5);", "index must be a non-boolean, non-character integer"),
+            "invalid-key": ("(void)cljonic::core::try_get(cljonic::Map<int, int, 4>{}, 1.5);", "key must safely convert"),
+            "missing-arguments": ("(void)cljonic::core::try_get();", "expected exactly a Lookup or Indexed collection and a key"),
+            "extra-argument": ("(void)cljonic::core::try_get(cljonic::Vector<int, 4>{}, 0, 1);", "expected exactly a Lookup or Indexed collection and a key"),
+        },
+        "pass_cases": {
+            "present-vector": "static_assert(cljonic::core::present(cljonic::core::try_get(cljonic::core::vector(10, 20), 1)));",
+            "absent-vector": "static_assert(!cljonic::core::present(cljonic::core::try_get(cljonic::core::vector(10, 20), 9)));",
+            "present-map": "static_assert(cljonic::core::present(cljonic::core::try_get(cljonic::core::hash_map(1, 100), 1)));",
+        },
+    },
+    "try_first": {
+        "diagnostic_anchor": "cljonic::try_first:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_first(42);", "collection, producer, or MapEntry"),
+            "external-range": ("int values[]{1, 2}; (void)cljonic::core::try_first(values);", "collection, producer, or MapEntry"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::deref(cljonic::core::try_first(cljonic::core::vector(10, 20))) == 10);",
+            "empty": "static_assert(!cljonic::core::present(cljonic::core::try_first(cljonic::Vector<int, 2>{})));",
+            "producer": "static_assert(cljonic::core::present(cljonic::core::try_first(cljonic::core::range(7, 9))));",
+        },
+    },
+    "try_last": {
+        "diagnostic_anchor": "cljonic::try_last:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_last(42);", "collection, producer, or MapEntry"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::deref(cljonic::core::try_last(cljonic::core::vector(10, 20))) == 20);",
+            "empty": "static_assert(!cljonic::core::present(cljonic::core::try_last(cljonic::Vector<int, 2>{})));",
+        },
+    },
+    "try_ffirst": {
+        "diagnostic_anchor": "cljonic::try_ffirst:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_ffirst(42);", "outer collection or producer"),
+        },
+        "pass_cases": {
+            "nested": "static_assert(cljonic::core::deref(cljonic::core::try_ffirst(cljonic::core::vector(cljonic::core::vector(10, 20)))) == 10);",
+            "empty": "static_assert(!cljonic::core::present(cljonic::core::try_ffirst(cljonic::Vector<cljonic::Vector<int, 2>, 2>{})));",
+        },
+    },
+    "try_fnext": {
+        "diagnostic_anchor": "cljonic::try_fnext:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_fnext(42);", "Vector, Map, Set, Queue, String"),
+        },
+        "pass_cases": {
+            "present": "static_assert(cljonic::core::deref(cljonic::core::try_fnext(cljonic::core::vector(10, 20))) == 20);",
+            "singleton": "static_assert(!cljonic::core::present(cljonic::core::try_fnext(cljonic::core::vector(10))));",
+        },
+    },
+    "try_some": {
+        "diagnostic_anchor": "cljonic::try_some:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::try_some([](int) noexcept { return true; }, 42);", "predicate and exactly one cljonic source"),
+            "throwing-predicate": ("(void)cljonic::core::try_some([](int) { return true; }, cljonic::core::vector(1));", "predicate and exactly one cljonic source"),
+            "missing-arguments": ("(void)cljonic::core::try_some();", "expected exactly a predicate"),
+        },
+        "pass_cases": {
+            "present": "static_assert(cljonic::core::deref(cljonic::core::try_some([](int n) noexcept { return n == 2 ? n : 0; }, cljonic::core::vector(1, 2, 3))) == 2);",
+        },
+    },
     "try_find": {
         "diagnostic_anchor": "cljonic::try_find:",
         "diagnostic_cases": {

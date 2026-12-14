@@ -9,6 +9,18 @@ import subprocess
 
 
 DIAGNOSTIC_CASES = {
+    "TryGetIn-scalar-root": (
+        "(void)cljonic::core::try_get_in(42, cljonic::core::vector<int, 1>(0));",
+        ("cljonic::try_get_in:", "root"),
+    ),
+    "TryGetIn-path-is-not-vector": (
+        "(void)cljonic::core::try_get_in(cljonic::Map<int, int, 4>{}, 1);",
+        ("cljonic::try_get_in:", "Vector"),
+    ),
+    "TryGetIn-unsupported-inner-domain": (
+        "(void)cljonic::core::try_get_in(cljonic::Map<int, cljonic::Queue<int, 2>, 4>{}, cljonic::core::vector<int, 2>(1, 0));",
+        ("cljonic::try_get_in:", "root"),
+    ),
     "GetIn-scalar-root": (
         "(void)cljonic::core::get_in(42, cljonic::core::vector<int, 1>(0));",
         ("cljonic::get_in:", "root"),
@@ -28,6 +40,8 @@ DIAGNOSTIC_CASES = {
 }
 
 PASS_CASES = {
+    "TryGetIn-present-map": "static_assert(cljonic::core::present(cljonic::core::try_get_in(cljonic::Map<int, cljonic::Map<int, int, 4>, 4>{cljonic::MapEntry<int, cljonic::Map<int, int, 4>>{1, cljonic::Map<int, int, 4>{cljonic::MapEntry<int, int>{2, 42}}}}, cljonic::core::vector<int, 2>(1, 2))));",
+    "TryGetIn-absent-map": "static_assert(!cljonic::core::present(cljonic::core::try_get_in(cljonic::Map<int, cljonic::Map<int, int, 4>, 4>{}, cljonic::core::vector<int, 2>(1, 2))));",
     "GetIn-map": "(void)cljonic::core::get_in(cljonic::Map<int, int, 4>{}, cljonic::core::vector<int, 1>(1));",
     "GetIn-nested-map": "(void)cljonic::core::get_in(cljonic::Map<int, cljonic::Map<int, int, 4>, 4>{}, cljonic::core::vector<int, 2>(1, 2));",
     "GetIn-nested-vector": "(void)cljonic::core::get_in(cljonic::Vector<cljonic::Vector<int, 4>, 2>{}, cljonic::core::vector<int, 2>(0, 0));",

@@ -50,6 +50,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto first_probe() noexcept -> bool;
 [[nodiscard]] auto find_probe() noexcept -> bool;
 [[nodiscard]] auto try_find_probe() noexcept -> bool;
+[[nodiscard]] auto try_lookup_sequence_family_probe() noexcept -> bool;
 [[nodiscard]] auto flatten_probe() noexcept -> bool;
 [[nodiscard]] auto frequencies_probe() noexcept -> bool;
 [[nodiscard]] auto group_by_probe() noexcept -> bool;
