@@ -17881,7 +17881,7 @@ template&lt;concepts::SequenceableProducer C&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00113">113</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -17911,7 +17911,7 @@ requires (!concepts::CljonicVector&lt;C&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00108">108</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -17939,8 +17939,63 @@ template&lt;concepts::CljonicVector C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00102">102</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p><a class="anchor" id="Seq"></a> The <b>seq</b> free function returns the logical traversal elements of a <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, or <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> value, or of a supported <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer, as an owning, value-semantic <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> in traversal order.</p>
+<p>A <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> input returns a by-value copy of itself. A <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> input yields a vector of value-semantic <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> values. A <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> or <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a> input yields a vector of its stored elements. A <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> input yields a vector of its characters. A producer input materializes its observable traversal into a vector of <b>CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</b> capacity; a bounded producer contributes exactly its count, and an unbounded producer contributes the full observation cap. <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> traversal order is not semantically significant. The result is independently valid: it uses bounded automatic or static storage and never retains a dependency on the source value. The input is preserved.</p>
+<p><a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> values and external C++ ranges are not supported.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> add_one(<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">int</span> { <span class="keywordflow">return</span> value + 1; }</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="comment">// Compile-time demonstration.</span></div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> v_const = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> s_const = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(v_const);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(s_const) == 3);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> m_const = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 100));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>(m_const) == <a class="code hl_function" href="#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(1, 100));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text_const = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<span class="keywordtype">string</span>(<span class="stringliteral">&quot;AB&quot;</span>));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(text_const) == 2 &amp;&amp; <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>(text_const) == <span class="charliteral">&#39;A&#39;</span>);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> r_const = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(0, 5));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(r_const) == 5 &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(r_const, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(0, 1, 2, 3, 4)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// An unbounded producer materializes its full observation cap.</span></div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> i_const = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<a class="code hl_function" href="#a2d112b1f93a4379526d4abff8358c4df">iterate</a>(add_one, 0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(i_const) ==</div>
+<div class="line">                <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(i_const(0) == 0 &amp;&amp; i_const(999) == 999);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Runtime demonstration.</span></div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> runtime_first = 10;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> v_runtime = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_first, 20);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> s_runtime = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(v_runtime);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> q_runtime = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(5, 6));</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> t_runtime = <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<span class="keywordtype">string</span>(<span class="stringliteral">&quot;CD&quot;</span>));</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// A produced sequence materializes its observed traversal, observable</span></div>
+<div class="line">  <span class="comment">// thrreceipetough const range traversal.</span></div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> i_runtime =</div>
+<div class="line">      <a class="code hl_function" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a>(<a class="code hl_function" href="#a2d112b1f93a4379526d4abff8358c4df">iterate</a>([](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value + 1; }, 0));</div>
+<div class="line">  <span class="keyword">auto</span> iterate_length = std::size_t{0};</div>
+<div class="line">  <span class="keyword">auto</span> iterate_sum = 0;</div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> value : i_runtime) {</div>
+<div class="line">    iterate_sum += value;</div>
+<div class="line">    ++iterate_length;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> (<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(s_runtime) == 2 &amp;&amp; s_runtime(0) == 10 &amp;&amp; s_runtime(1) == 20 &amp;&amp;</div>
+<div class="line">          <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(q_runtime, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 6)) &amp;&amp;</div>
+<div class="line">          <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(t_runtime, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<span class="charliteral">&#39;C&#39;</span>, <span class="charliteral">&#39;D&#39;</span>)) &amp;&amp;</div>
+<div class="line">          iterate_length ==</div>
+<div class="line">              <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a> &amp;&amp;</div>
+<div class="line">          iterate_sum == 499500)</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac0530d9b4c0d04f6ce083a6ab4fb62d9"><div class="ttname"><a href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">cljonic::core::seq</a></div><div class="ttdeci">constexpr auto seq(const C &amp;value) noexcept -&gt; C</div><div class="ttdef"><b>Definition</b> <a href="cljonic-seq_8hpp_source.html#l00098">cljonic-seq.hpp:98</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00098">98</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -17970,7 +18025,7 @@ requires (!concepts::CljonicSource&lt;C&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00122">122</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
