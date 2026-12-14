@@ -8,6 +8,19 @@
 #include <ranges>
 #include <type_traits>
 
+namespace cljonic::concepts_detail {
+
+template <typename Result, typename C>
+[[nodiscard]] constexpr auto materialize_traversal(const C& value) noexcept -> Result {
+    auto result = Result{};
+    for (auto&& item : value) {
+        result = result.conj(typename Result::value_type(item));
+    }
+    return result;
+}
+
+} // namespace cljonic::concepts_detail
+
 namespace cljonic::core {
 
 /** \anchor Seq
@@ -60,7 +73,7 @@ namespace cljonic::core {
    const auto t_runtime = seq(string("CD"));
 
    // A produced sequence materializes its observed traversal, observable
-   // through const range traversal.
+   // thrreceipetough const range traversal.
    const auto i_runtime =
        seq(iterate([](int value) noexcept { return value + 1; }, 0));
    auto iterate_length = std::size_t{0};
@@ -81,23 +94,6 @@ namespace cljonic::core {
  }
  ~~~~~
  */
-} // namespace cljonic::core
-
-namespace cljonic::concepts_detail {
-
-template <typename Result, typename C>
-[[nodiscard]] constexpr auto materialize_traversal(const C& value) noexcept -> Result {
-    auto result = Result{};
-    for (auto&& item : value) {
-        result = result.conj(typename Result::value_type(item));
-    }
-    return result;
-}
-
-} // namespace cljonic::concepts_detail
-
-namespace cljonic::core {
-
 template <concepts::CljonicVector C>
 [[nodiscard]] constexpr auto seq(const C& value) noexcept -> C {
     return value;
