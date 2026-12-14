@@ -1,5 +1,35 @@
 ## Current Session State
 
+- last_session_id: try-family-api-convergence
+- current_timestamp: 2026-12-14T16:01:36-07:00
+- session_complete: true
+- recover: Completed and converged the `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`, `try_fnext`, and `try_some` API family across requirements, vocabulary, architecture, Allium specs, tests, no-heap probes, implementation, amalgamation, and Doxygen examples. Reconciled stale architecture and requirement index inventory, corrected `TryFind` and `TryFreeFunctionFamily` vocabulary status, and ran `/gybis-weed` through every stage. Final checks include modular and single-header focused tests, targeted compile-failure gates, no-heap, 143 Doxygen examples, Allium, traceability, and `make upsert-gate-fast`.
+- task: Complete and converge the try lookup and sequence family.
+- questions:
+  - None unresolved for the implemented family.
+  - Rendered HTML remains deferred until explicitly requested.
+  - Human-owned final commit and git automation remain outside this session.
+- decisions:
+  - Preserve `TryResult<T>` as the shared stack-only presence aggregate and do not replace convenience/preflight surfaces.
+  - Include `REQ-FN-062` through `REQ-FN-068` in the Module 5 requirements footer and index scope.
+  - Mark the family active in architecture and add exact requirement traces for operations.
+  - Use runtime-derived, named, `auto`-oriented Doxygen examples with no `volatile`.
+  - No generated HTML claim is made; source examples and extracted programs are the current evidence.
+- next:
+  1. Human reviews the implementation and documentation changes.
+  2. Human runs the guided commit workflow for product changes.
+  3. Rendered HTML remains deferred unless explicitly requested.
+- validation:
+  - Modular and single-header focused `try-family` tests pass with 26 assertions each.
+  - Targeted compile-failure gates pass for `try_get`, `try_find`, `try_first`, `try_last`, `try_ffirst`, `try_fnext`, and `try_some`.
+  - `make no-heap` passes in modular and single-header modes.
+  - `make docs-examples` passes with 143 compiled and executed examples.
+  - Allium check/analyse pass for 103 spec files.
+  - Requirements and vocabulary structure pass.
+  - Spec-to-code traceability and `make upsert-gate-fast` pass.
+
+## Previous Session State
+
 - last_session_id: seq-cheatsheet-link-correction
 - current_timestamp: 2026-12-14T13:42:50-07:00
 - session_complete: true
