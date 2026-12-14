@@ -108,6 +108,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-first_8hpp_source.html">cljonic-first.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-has-first_8hpp_source.html">cljonic-has-first.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-ffirst_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -141,6 +143,18 @@ requires (!ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;)</td>
 <tr class="memitem:a6666b68a3f91a5b9832f03a1cc4f0ec7" id="r_a6666b68a3f91a5b9832f03a1cc4f0ec7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt;)</td></tr>
 <tr class="memitem:a6666b68a3f91a5b9832f03a1cc4f0ec7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a6666b68a3f91a5b9832f03a1cc4f0ec7">cljonic::core::ffirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:ae7091aff8a8f6392185fea9f66076cfb" id="r_ae7091aff8a8f6392185fea9f66076cfb"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename C::value_type&gt;</td></tr>
+<tr class="memitem:ae7091aff8a8f6392185fea9f66076cfb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#ae7091aff8a8f6392185fea9f66076cfb">cljonic::core::try_ffirst</a> (const C &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:aba3164e3fa08d43328dd47fe8c52daa1" id="r_aba3164e3fa08d43328dd47fe8c52daa1"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;typename P::value_type&gt;</td></tr>
+<tr class="memitem:aba3164e3fa08d43328dd47fe8c52daa1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aba3164e3fa08d43328dd47fe8c52daa1">cljonic::core::try_ffirst</a> (const P &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:aedd7dc08aec89d375a31521ac06e2bc7" id="r_aedd7dc08aec89d375a31521ac06e2bc7"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires ffirst_detail::FirstAdmittedInner&lt;KeyType&gt;</td></tr>
+<tr class="memitem:aedd7dc08aec89d375a31521ac06e2bc7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aedd7dc08aec89d375a31521ac06e2bc7">cljonic::core::try_ffirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#a0ae7166d34a2a7af16e38a2ee9ba7ebd">ffirst</a>(entry))&gt; &gt;</td></tr>
+<tr class="memitem:aba0529ab1a69b602a836757980345ebf" id="r_aba0529ab1a69b602a836757980345ebf"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt;)</td></tr>
+<tr class="memitem:aba0529ab1a69b602a836757980345ebf template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aba0529ab1a69b602a836757980345ebf">cljonic::core::try_ffirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->

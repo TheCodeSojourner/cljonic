@@ -666,6 +666,24 @@ requires (!FlattenNestedSequence&lt;Source&gt;)</td></tr>
 <tr class="memitem:a2a04239bf89caec1e7fc38c951f4b2a4" id="r_a2a04239bf89caec1e7fc38c951f4b2a4"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Leaf&gt; <br />
 requires FlattenNestedSequence&lt;Source&gt;</td></tr>
 <tr class="memitem:a2a04239bf89caec1e7fc38c951f4b2a4 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a2a04239bf89caec1e7fc38c951f4b2a4">collect_flatten_leaves</a> (const Source &amp;source, std::size_t target, std::size_t &amp;seen, std::optional&lt; Leaf &gt; &amp;result) noexcept</td></tr>
+<tr class="memitem:ab25bb9419673706cbef0249dbb3dff42" id="r_ab25bb9419673706cbef0249dbb3dff42"><td class="memTemplParams" colspan="2">template&lt;typename P, std::size_t N, std::size_t I&gt; </td></tr>
+<tr class="memitem:ab25bb9419673706cbef0249dbb3dff42 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab25bb9419673706cbef0249dbb3dff42">get_in_presence_bounds</a> (const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a6bd33c0f39d0f089008048d65776f3f1" id="r_a6bd33c0f39d0f089008048d65776f3f1"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N&gt; </td></tr>
+<tr class="memitem:a6bd33c0f39d0f089008048d65776f3f1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6bd33c0f39d0f089008048d65776f3f1">get_in_present_index</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ad007931e2018640f97879d465784284e" id="r_ad007931e2018640f97879d465784284e"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </td></tr>
+<tr class="memitem:ad007931e2018640f97879d465784284e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad007931e2018640f97879d465784284e">get_in_present_impl</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ad4206ff470cca401b1bcddb8ab983b0d" id="r_ad4206ff470cca401b1bcddb8ab983b0d"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicMap&lt;C&gt;</td></tr>
+<tr class="memitem:ad4206ff470cca401b1bcddb8ab983b0d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad4206ff470cca401b1bcddb8ab983b0d">get_in_present_impl</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a35e5bb97ed4beafd02386bfe9daa1f6b" id="r_a35e5bb97ed4beafd02386bfe9daa1f6b"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicSet&lt;C&gt;</td></tr>
+<tr class="memitem:a35e5bb97ed4beafd02386bfe9daa1f6b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a35e5bb97ed4beafd02386bfe9daa1f6b">get_in_present_impl</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a474be12c53d7cf155bdda7126d9f48d0" id="r_a474be12c53d7cf155bdda7126d9f48d0"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicVector&lt;C&gt;</td></tr>
+<tr class="memitem:a474be12c53d7cf155bdda7126d9f48d0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a474be12c53d7cf155bdda7126d9f48d0">get_in_present_impl</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ab8390b0422fd8056c32c14bc224b122a" id="r_ab8390b0422fd8056c32c14bc224b122a"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicString&lt;C&gt;</td></tr>
+<tr class="memitem:ab8390b0422fd8056c32c14bc224b122a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab8390b0422fd8056c32c14bc224b122a">get_in_present_impl</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) noexcept -&gt; bool</td></tr>
 <tr class="memitem:a1263562ece687adcb7230b5835d4ad01" id="r_a1263562ece687adcb7230b5835d4ad01"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </td></tr>
 <tr class="memitem:a1263562ece687adcb7230b5835d4ad01 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1263562ece687adcb7230b5835d4ad01">get_in_at</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index) -&gt; <a class="el" href="#abeb491f59e57d3a33dc7b79d0efb3964">get_in_result_t</a>&lt; C, P, N &gt;</td></tr>
 <tr class="memitem:a88962273318ea24b3659a6e856c1263a" id="r_a88962273318ea24b3659a6e856c1263a"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </td></tr>
@@ -704,6 +722,8 @@ requires FlattenNestedSequence&lt;Source&gt;</td></tr>
 <tr class="memitem:a7835e630c3a19d882676d56068ce7b1a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7835e630c3a19d882676d56068ce7b1a">get_in_string_at_or_fallback</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path, std::size_t index, const F &amp;not_found) -&gt; <a class="el" href="#abeb491f59e57d3a33dc7b79d0efb3964">get_in_result_t</a>&lt; C, P, N &gt;</td></tr>
 <tr class="memitem:a432efa1e75d7135a0bb445ef74994d56" id="r_a432efa1e75d7135a0bb445ef74994d56"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; </td></tr>
 <tr class="memitem:a432efa1e75d7135a0bb445ef74994d56 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a432efa1e75d7135a0bb445ef74994d56">diagnose_get_key</a> () noexcept -&gt; void</td></tr>
+<tr class="memitem:af9af139c19f37af6f3e0dec4ee654027" id="r_af9af139c19f37af6f3e0dec4ee654027"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; </td></tr>
+<tr class="memitem:af9af139c19f37af6f3e0dec4ee654027 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af9af139c19f37af6f3e0dec4ee654027">diagnose_try_get_key</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:a6b6a0aedeba9f6ec243d75cf3f2de072" id="r_a6b6a0aedeba9f6ec243d75cf3f2de072"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename R&gt; </td></tr>
 <tr class="memitem:a6b6a0aedeba9f6ec243d75cf3f2de072 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6b6a0aedeba9f6ec243d75cf3f2de072">diagnose_get_fallback</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:a1fd1d12ee220db39d8275fc846c987b1" id="r_a1fd1d12ee220db39d8275fc846c987b1"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; </td></tr>
@@ -1019,7 +1039,7 @@ template&lt;typename C, typename P, std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00082">82</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00083">83</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -1037,7 +1057,7 @@ template&lt;typename C, typename K&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00018">18</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
@@ -2929,7 +2949,7 @@ template&lt;typename C, typename K, typename R&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00036">36</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00051">51</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
@@ -2958,7 +2978,36 @@ template&lt;typename C, typename K&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00023">23</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00024">24</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af9af139c19f37af6f3e0dec4ee654027" name="af9af139c19f37af6f3e0dec4ee654027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9af139c19f37af6f3e0dec4ee654027">&#9670;&#160;</a></span>diagnose_try_get_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename K&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::diagnose_try_get_key </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00037">37</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
@@ -3364,7 +3413,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00238">238</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00337">337</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3407,7 +3456,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I, typename F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00381">381</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00480">480</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3472,7 +3521,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00133">133</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00232">232</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3515,7 +3564,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I, typename F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00277">277</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00376">376</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3558,7 +3607,7 @@ template&lt;typename C, typename V, typename P, std::size_t N, std::size_t I&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00092">92</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00191">191</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3606,7 +3655,272 @@ template&lt;typename C, typename V, typename P, std::size_t N, std::size_t I, ty
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00247">247</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00346">346</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab25bb9419673706cbef0249dbb3dff42" name="ab25bb9419673706cbef0249dbb3dff42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab25bb9419673706cbef0249dbb3dff42">&#9670;&#160;</a></span>get_in_presence_bounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename P, std::size_t N, std::size_t I&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_presence_bounds </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab8390b0422fd8056c32c14bc224b122a" name="ab8390b0422fd8056c32c14bc224b122a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8390b0422fd8056c32c14bc224b122a">&#9670;&#160;</a></span>get_in_present_impl() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicString&lt;C&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_impl </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00172">172</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a474be12c53d7cf155bdda7126d9f48d0" name="a474be12c53d7cf155bdda7126d9f48d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a474be12c53d7cf155bdda7126d9f48d0">&#9670;&#160;</a></span>get_in_present_impl() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicVector&lt;C&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_impl </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00155">155</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a35e5bb97ed4beafd02386bfe9daa1f6b" name="a35e5bb97ed4beafd02386bfe9daa1f6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35e5bb97ed4beafd02386bfe9daa1f6b">&#9670;&#160;</a></span>get_in_present_impl() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicSet&lt;C&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_impl </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad4206ff470cca401b1bcddb8ab983b0d" name="ad4206ff470cca401b1bcddb8ab983b0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4206ff470cca401b1bcddb8ab983b0d">&#9670;&#160;</a></span>get_in_present_impl() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; <br />
+requires concepts::CljonicMap&lt;C&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_impl </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00121">121</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad007931e2018640f97879d465784284e" name="ad007931e2018640f97879d465784284e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad007931e2018640f97879d465784284e">&#9670;&#160;</a></span>get_in_present_impl() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_impl </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00113">113</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6bd33c0f39d0f089008048d65776f3f1" name="a6bd33c0f39d0f089008048d65776f3f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bd33c0f39d0f089008048d65776f3f1">&#9670;&#160;</a></span>get_in_present_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename P, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::concepts_detail::get_in_present_index </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00100">100</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3644,7 +3958,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00152">152</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00251">251</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3687,7 +4001,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I, typename F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00290">290</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00389">389</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3730,7 +4044,7 @@ template&lt;typename C, typename T, typename P, std::size_t N, std::size_t I&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00101">101</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00200">200</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3778,7 +4092,7 @@ template&lt;typename C, typename T, typename P, std::size_t N, std::size_t I, ty
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00257">257</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00356">356</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3816,7 +4130,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00185">185</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00284">284</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3859,7 +4173,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I, typename F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00324">324</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00423">423</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3897,7 +4211,7 @@ template&lt;typename C, typename P, std::size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00120">120</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00219">219</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3935,7 +4249,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00170">170</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00269">269</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -3978,7 +4292,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I, typename F&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00308">308</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00407">407</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -4021,7 +4335,7 @@ template&lt;typename C, typename T, typename P, std::size_t N, std::size_t I&gt;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00110">110</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00209">209</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -4069,7 +4383,7 @@ template&lt;typename C, typename T, typename P, std::size_t N, std::size_t I, ty
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00267">267</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00366">366</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>
@@ -5615,7 +5929,7 @@ template&lt;typename C, typename P, std::size_t N, std::size_t I = 0&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00043">43</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get-in_8hpp_source.html#l00044">44</a> of file <a class="el" href="cljonic-get-in_8hpp_source.html">cljonic-get-in.hpp</a>.</p>
 
 </div>
 </div>

@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-collection-map_8hpp_source.html">cljonic-collection-map.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-first_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -127,6 +128,15 @@ Functions</h2></td></tr>
 <tr class="memitem:ae671e59615892a972655235f45775ff5" id="r_ae671e59615892a972655235f45775ff5"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts::SequenceableCollection&lt;C&gt; &amp;&amp; !concepts::CljonicProducer&lt;C&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;C&gt;)</td></tr>
 <tr class="memitem:ae671e59615892a972655235f45775ff5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#ae671e59615892a972655235f45775ff5">cljonic::core::first</a> (const C &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a21fae08e4e92de844a30d58bf0eacce1" id="r_a21fae08e4e92de844a30d58bf0eacce1"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
+<tr class="memitem:a21fae08e4e92de844a30d58bf0eacce1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a21fae08e4e92de844a30d58bf0eacce1">cljonic::core::try_first</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; KeyType &gt;</td></tr>
+<tr class="memitem:abc6d3af4574692d50c76300cb4a16110" id="r_abc6d3af4574692d50c76300cb4a16110"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
+<tr class="memitem:abc6d3af4574692d50c76300cb4a16110 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#abc6d3af4574692d50c76300cb4a16110">cljonic::core::try_first</a> (const C &amp;collection) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#adb02dad56164c31954cc8115063110cd">first</a>(collection))&gt;</td></tr>
+<tr class="memitem:a981cc5a711ea80034ff5dff469cc7a7d" id="r_a981cc5a711ea80034ff5dff469cc7a7d"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; </td></tr>
+<tr class="memitem:a981cc5a711ea80034ff5dff469cc7a7d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a981cc5a711ea80034ff5dff469cc7a7d">cljonic::core::try_first</a> (const P &amp;producer) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#adb02dad56164c31954cc8115063110cd">first</a>(producer))&gt;</td></tr>
+<tr class="memitem:a373be732088185b9108fa02fdbded8d3" id="r_a373be732088185b9108fa02fdbded8d3"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires (!concepts::SequenceableCollection&lt;C&gt; &amp;&amp; !concepts::CljonicProducer&lt;C&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;C&gt;)</td></tr>
+<tr class="memitem:a373be732088185b9108fa02fdbded8d3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a373be732088185b9108fa02fdbded8d3">cljonic::core::try_first</a> (const C &amp;value) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->

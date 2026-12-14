@@ -137,7 +137,7 @@ struct cljonic::TryResult&lt; T &gt;</div><p><a class="anchor" id="TryResult"></
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#aeaba11d8d5255e22f05669d0c583607f">deref</a>(absent_entry, <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(9, 90)) == <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(9, 90));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_map = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 100, 2, 200);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_key = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_key = 2;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> result = <a class="code hl_function" href="namespacecljonic_1_1core.html#a00ee852b506a5707b10aac116105177a">try_find</a>(runtime_map, runtime_key);</div>
 <div class="line">  <span class="keywordflow">return</span> result &amp;&amp; <a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="namespacecljonic_1_1core.html#aeaba11d8d5255e22f05669d0c583607f">deref</a>(result), <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(2, 200)) ? 0 : 1;</div>
 <div class="line">}</div>

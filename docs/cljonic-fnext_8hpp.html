@@ -107,7 +107,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-first_8hpp_source.html">cljonic-first.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-has-fnext_8hpp_source.html">cljonic-has-fnext.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-fnext_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -125,6 +127,13 @@ Functions</h2></td></tr>
 <tr class="memitem:aea0746fa8ce62e2db768e6e680845754" id="r_aea0746fa8ce62e2db768e6e680845754"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !concepts_detail::NextSequenceableProducer&lt;C&gt;)</td></tr>
 <tr class="memitem:aea0746fa8ce62e2db768e6e680845754 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aea0746fa8ce62e2db768e6e680845754">cljonic::core::fnext</a> (const C &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:acd640a5b158cd665e43aa445a5c41a2a" id="r_acd640a5b158cd665e43aa445a5c41a2a"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableCollection C&gt; </td></tr>
+<tr class="memitem:acd640a5b158cd665e43aa445a5c41a2a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#acd640a5b158cd665e43aa445a5c41a2a">cljonic::core::try_fnext</a> (const C &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:ab0b21a0624fe043550031ac497dca010" id="r_ab0b21a0624fe043550031ac497dca010"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableProducer P&gt; </td></tr>
+<tr class="memitem:ab0b21a0624fe043550031ac497dca010 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#ab0b21a0624fe043550031ac497dca010">cljonic::core::try_fnext</a> (const P &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="namespacecljonic_1_1core.html#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:a4ac5f9c89b537ecff3764a34007a4645" id="r_a4ac5f9c89b537ecff3764a34007a4645"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !concepts_detail::NextSequenceableProducer&lt;C&gt;)</td></tr>
+<tr class="memitem:a4ac5f9c89b537ecff3764a34007a4645 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a4ac5f9c89b537ecff3764a34007a4645">cljonic::core::try_fnext</a> (const C &amp;source) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->

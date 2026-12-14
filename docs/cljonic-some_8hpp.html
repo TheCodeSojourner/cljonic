@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <code>#include &lt;tuple&gt;</code><br />
 <code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-some_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -164,6 +165,15 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</td></tr>
 <tr class="memitem:a54d6756341836e9b444504d80b93c58b" id="r_a54d6756341836e9b444504d80b93c58b"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2U)</td></tr>
 <tr class="memitem:a54d6756341836e9b444504d80b93c58b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a54d6756341836e9b444504d80b93c58b">cljonic::core::some</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a027e040b9e850a6a57f335d996b22c1a" id="r_a027e040b9e850a6a57f335d996b22c1a"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
+requires some_detail::SomeCallable&lt;F, Source&gt;</td></tr>
+<tr class="memitem:a027e040b9e850a6a57f335d996b22c1a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a027e040b9e850a6a57f335d996b22c1a">cljonic::core::try_some</a> (const F &amp;predicate, const Source &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</td></tr>
+<tr class="memitem:a320f43fa4c386d018236ad424abbbea9" id="r_a320f43fa4c386d018236ad424abbbea9"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
+requires (!some_detail::SomeCallable&lt;F, Source&gt;)</td></tr>
+<tr class="memitem:a320f43fa4c386d018236ad424abbbea9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a320f43fa4c386d018236ad424abbbea9">cljonic::core::try_some</a> (const F &amp;predicate, const Source &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa06ce64fbbe8e4bf9ff8728731584e38" id="r_aa06ce64fbbe8e4bf9ff8728731584e38"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2U)</td></tr>
+<tr class="memitem:aa06ce64fbbe8e4bf9ff8728731584e38 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aa06ce64fbbe8e4bf9ff8728731584e38">cljonic::core::try_some</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a63fabeebfa099f67adb6ccda3e346812" id="r_a63fabeebfa099f67adb6ccda3e346812"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
 requires some_detail::SomeCallable&lt;F, Source&gt;</td></tr>
 <tr class="memitem:a63fabeebfa099f67adb6ccda3e346812 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a> (const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</td></tr>

@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 <code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 </div>
@@ -134,6 +135,8 @@ Typedefs</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a432efa1e75d7135a0bb445ef74994d56" id="r_a432efa1e75d7135a0bb445ef74994d56"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; </td></tr>
 <tr class="memitem:a432efa1e75d7135a0bb445ef74994d56 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#a432efa1e75d7135a0bb445ef74994d56">cljonic::concepts_detail::diagnose_get_key</a> () noexcept -&gt; void</td></tr>
+<tr class="memitem:af9af139c19f37af6f3e0dec4ee654027" id="r_af9af139c19f37af6f3e0dec4ee654027"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; </td></tr>
+<tr class="memitem:af9af139c19f37af6f3e0dec4ee654027 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#af9af139c19f37af6f3e0dec4ee654027">cljonic::concepts_detail::diagnose_try_get_key</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:a6b6a0aedeba9f6ec243d75cf3f2de072" id="r_a6b6a0aedeba9f6ec243d75cf3f2de072"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename R&gt; </td></tr>
 <tr class="memitem:a6b6a0aedeba9f6ec243d75cf3f2de072 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#a6b6a0aedeba9f6ec243d75cf3f2de072">cljonic::concepts_detail::diagnose_get_fallback</a> () noexcept -&gt; void</td></tr>
 <tr class="memitem:af0db9387e8b8f75f7034b35d3823b81e" id="r_af0db9387e8b8f75f7034b35d3823b81e"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename V = std::remove_cvref_t&lt;concepts_detail::get_result_t&lt;C, K&gt;&gt;&gt; <br />
@@ -145,6 +148,15 @@ requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5" id="r_a94b0ec222dcf78f3fb15a492a04c1ac5"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename R&gt; <br />
 requires (!concepts_detail::GetFallbackAdmissible&lt;C, K, R&gt;)</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a94b0ec222dcf78f3fb15a492a04c1ac5">cljonic::core::get</a> (const C &amp;collection, const K &amp;key, const R &amp;fallback) noexcept -&gt; void</td></tr>
+<tr class="memitem:a95ea64d724114c5faadd08c768761682" id="r_a95ea64d724114c5faadd08c768761682"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; <br />
+requires concepts_detail::GetKeyAdmissible&lt;C, K&gt;</td></tr>
+<tr class="memitem:a95ea64d724114c5faadd08c768761682 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a95ea64d724114c5faadd08c768761682">cljonic::core::try_get</a> (const C &amp;collection, const K &amp;key) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(collection(key))&gt; &gt;</td></tr>
+<tr class="memitem:aad2c7fe0bb745284e996d2a26b209766" id="r_aad2c7fe0bb745284e996d2a26b209766"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; <br />
+requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</td></tr>
+<tr class="memitem:aad2c7fe0bb745284e996d2a26b209766 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aad2c7fe0bb745284e996d2a26b209766">cljonic::core::try_get</a> (const C &amp;collection, const K &amp;key) noexcept -&gt; void</td></tr>
+<tr class="memitem:a014b90f1a80e86011137070e27fc4e22" id="r_a014b90f1a80e86011137070e27fc4e22"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2U)</td></tr>
+<tr class="memitem:a014b90f1a80e86011137070e27fc4e22 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a014b90f1a80e86011137070e27fc4e22">cljonic::core::try_get</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->
