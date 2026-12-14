@@ -1355,6 +1355,14 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `TryResult<MapEntry<K, V>>{entry, true}` is present; `TryResult<T>{T{}, false}` is absent; neither `T{}` equality nor fallback value equality determines presence.
 
 
+### TryLookupSequenceFamily
+- **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`, `try_fnext`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, and `has_some` remain independently useful and may share a presence decision.
+- **Deprecated Synonyms:** lookup presence family, try sequence family
+- **Related:** TryResult, TryFind, Present, Deref, Fallback, Lookup, Indexed, Seqable
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_get(m, key)`, `try_get_in(root, path)`, `try_first(source)`, `try_last(source)`, `try_ffirst(source)`, `try_fnext(source)`, and `try_some(predicate, source)`.
+
+
 ### Present
 - **Definition:** The convenience presence predicate `present(result)` for a `TryResult<T>`. It returns the aggregate's explicit presence state and does not inspect or compare the candidate value. When `operator bool()` is provided, it is equivalent to `Present` semantics. `Present` is distinct from a preflight predicate: it reports the already-computed result, while `contains`, `has_*`, and `can_*` may independently measure feasibility or lookup presence before or alongside an operation.
 - **Deprecated Synonyms:** present query, has value
