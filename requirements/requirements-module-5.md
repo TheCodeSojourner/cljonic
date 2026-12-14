@@ -518,6 +518,59 @@ The `take_while` and `drop_while` producers are active under binding `REQ-FN-039
   rationale: `try_find(map, key)` is the presence-carrying proof surface for `find(map, key)`, preserving the existing Map lookup and `contains` preflight without inferring presence from a default-valued MapEntry
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-11, rationale_source: origin_artifact, origin_artifact: try-free-function-api-surface.md, compound_by_design: true}
 
+λ REQ-FN-062(x).
+  ∀ `try_get(collection, key)`: accepts the same Map, Set, Vector, or String lookup domain and safe key/index admission as `get`
+  ∧ ∀ result: returns `TryResult<T>` for the collection's lookup result type
+  ∧ ∀ present key/value: returns the matching lookup result with presence true
+  ∧ ∀ absent key/index: returns `T{}` with presence false
+  ∧ ∀ lookup: shares `contains` presence and performs no mutation, allocation, exception, or RTTI
+  ∧ ∀ wrong domain, key, index, arity, or fallback: rejects at compile time with an operation-targeted diagnostic
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-063(x).
+  ∀ `try_get_in(root, path)`: accepts the same root and Vector path domain as `get_in`
+  ∧ ∀ result: returns `TryResult<T>` for the exact nested lookup result type
+  ∧ ∀ complete present path: returns the nested value with presence true
+  ∧ ∀ missing key, invalid index, or incomplete path: returns `T{}` with presence false
+  ∧ ∀ nested lookup: stops at first absence and preserves the root and path
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-064(x).
+  ∀ `try_first(source)`: accepts exactly the same collection, producer, or MapEntry domain as `first`
+  ∧ ∀ observable first value: returns it with presence true
+  ∧ ∀ empty collection, exhausted observation, or absent producer first: returns `T{}` with presence false
+  ∧ ∀ result: corresponds to `first(source)` and a present default-valued candidate remains present
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-065(x).
+  ∀ `try_last(source)`: accepts exactly the same collection, producer, or MapEntry domain as `last`
+  ∧ ∀ observable last value: returns it with presence true
+  ∧ ∀ empty collection, exhausted observation, or absent producer last: returns `T{}` with presence false
+  ∧ ∀ result: corresponds to `last(source)` and a present default-valued candidate remains present
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-066(x).
+  ∀ `try_ffirst(source)`: accepts exactly the same nested domain as `ffirst`
+  ∧ ∀ both successive first observations present: returns the nested result with presence true
+  ∧ ∀ either observation absent: returns `T{}` with presence false
+  ∧ ∀ result: corresponds to `ffirst(source)` and shares `has_ffirst` presence
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-067(x).
+  ∀ `try_fnext(source)`: accepts exactly the same collection or producer domain as `fnext`
+  ∧ ∀ observable tail-first value: returns it with presence true
+  ∧ ∀ empty or singleton collection, exhausted tail, or absent producer tail: returns `T{}` with presence false
+  ∧ ∀ result: corresponds to `fnext(source)` and shares `has_fnext` presence
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
+λ REQ-FN-068(x).
+  ∀ `try_some(predicate, source)`: accepts exactly the same predicate and source domain as `some`
+  ∧ ∀ first logically true predicate result: returns that result with presence true
+  ∧ ∀ no logically true result or empty source: returns `T{}` with presence false
+  ∧ ∀ result: corresponds to `some(predicate, source)` and shares `has_some` first-match presence
+  ∧ ∀ predicate callback state and source traversal follow `some` and `has_some`
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-14, rationale_source: explicit_user_request, compound_by_design: true}
+
 λ REQ-SEQ-022(x).
   ∀ context: the first-pass collection-shaping and traversal family includes bounded operations corresponding to `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `take_nth`, `nth`, `nthnext`, `nthrest`, `butlast`, `last`, `map_indexed`, `rseq`, `second`, `ffirst`, `fnext`, `has_fnext`, `nfirst`, `nnext`, `some`, `has_some`, `is_every`, `not_any`, `not_every`, `distinct`, `dedupe`, `frequencies`, `reductions`, `split_at`, `split_with`, `mapcat`, `interleave`, `interpose`, `partition`, `partition_all`, `partition_by`, `partitionv`, `partitionv_all`, `group_by`, `flatten`, `tree_seq`, `keep`, `keep_indexed`, `remove`, `replace`, `mapv`, `filter`, `filterv`, `subvec`, `find`, `reduce`, `reduce_kv`, `sort`, and `sort_by`
   ∧ ∀ listed_operation: an individually named downstream behavioral specification exists before it is treated as implementation-ready
