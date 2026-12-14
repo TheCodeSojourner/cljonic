@@ -7,7 +7,8 @@
   ∧ vector_factory(x) ∧ hash_map_factory(x) ∧ map_entry_factory(x) ∧ set_factory(x)
   ∧ queue_factory(x) ∧ string_factory(x) ∧ variant_factory(x)
   ∧ producer_factories(range ∧ repeat ∧ cycle ∧ iterate ∧ repeatedly ∧ take_while ∧ drop_while)(x)
-  ∧ primitive_free_functions(x) ∧ producer_materialization(into ∧ preflight(fits_into))(x)
+  ∧ primitive_free_functions(x) ∧ presence_free_functions(TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some)(x)
+  ∧ producer_materialization(into ∧ preflight(fits_into))(x)
   | collection_callable_lookup(x) → Vector ∨ Map ∨ Set ∨ String
   | module3(x) → concrete_array_backed_bounded_types(x)
     ∧ contiguous_storage_strategies(x) ∧ linear_scan_lookup(x)
@@ -353,6 +354,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | operation_role(x) → try_free_functions_consume_TryResult<T> ∧ must_not_redefine_or_duplicate_it
   | service_role(x) → present_and_deref_coordinate_presence_queries_and_candidate_extraction
   | traces_to(REQ-ERR-011 ∧ REQ-FN-060 ∧ REQ-FN-061)
+
+λ S2_try_lookup_sequence_family(x). try_lookup_sequence_family(x) →
+  try_get(x) ∧ try_get_in(x) ∧ try_first(x) ∧ try_last(x) ∧ try_ffirst(x) ∧ try_fnext(x) ∧ try_some(x)
+  | mechanism(x) → preserve_existing_operation_admission_and_derive_presence_from_authoritative_access_or_match
+  | responsibility(x) → share_one_TryResult<T>_surface_without_replacing_find_get_first_last_or_some
+  | preflight_role(x) → contains_has_first_has_fnext_and_has_some_remain_independent_public_presence_queries
+  | nested_lookup_role(x) → get_in_presence_stops_at_first_missing_exact_lookup_or_invalid_index
+  | traces_to(REQ-FN-062 ∧ REQ-FN-063 ∧ REQ-FN-064 ∧ REQ-FN-065 ∧ REQ-FN-066 ∧ REQ-FN-067 ∧ REQ-FN-068)
 
 λ S2_api_lifecycle_gate(x). public_function(x) → classify_as(RequirementsBacked ∨ CandidateStatus ∨ DeferredStatus ∨ ExcludedStatus)
   | classify_as(RequirementsBacked) → requires(approved_behavioral_contracts)
@@ -1135,6 +1144,6 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes ∨ try_family) → remain_outside(active_surface(x))
+λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
