@@ -1,0 +1,38 @@
+-- allium: 3
+-- REQ-FN-062 through REQ-FN-068 / REQ-ERR-011:
+-- try_get, try_get_in, try_first, try_last, try_ffirst, try_fnext, and try_some
+-- preserve their convenience operations while carrying explicit presence.
+
+entity TryLookupSequenceFamily {
+    supports_try_get: Boolean
+    supports_try_get_in: Boolean
+    supports_try_first: Boolean
+    supports_try_last: Boolean
+    supports_try_ffirst: Boolean
+    supports_try_fnext: Boolean
+    supports_try_some: Boolean
+    present_default_valued_candidate_remains_present: Boolean
+    absent_candidate_returns_explicit_false: Boolean
+    convenience_result_correspondence: Boolean
+    existing_preflight_correspondence: Boolean
+    no_implicit_unwrap: Boolean
+    no_heap_allocation: Boolean
+    constexpr_capable: Boolean
+
+    invariant TryGetSupported { this.supports_try_get = true }
+    invariant TryGetInSupported { this.supports_try_get_in = true }
+    invariant TryFirstSupported { this.supports_try_first = true }
+    invariant TryLastSupported { this.supports_try_last = true }
+    invariant TryFfirstSupported { this.supports_try_ffirst = true }
+    invariant TryFnextSupported { this.supports_try_fnext = true }
+    invariant TrySomeSupported { this.supports_try_some = true }
+    invariant PresentDefaultValueRemainsPresent { this.present_default_valued_candidate_remains_present = true }
+    invariant AbsenceIsExplicit { this.absent_candidate_returns_explicit_false = true }
+    invariant ConvenienceCorrespondence { this.convenience_result_correspondence = true }
+    invariant PreflightCorrespondence { this.existing_preflight_correspondence = true }
+    invariant NoImplicitUnwrap { this.no_implicit_unwrap = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant ConstexprCapable { this.constexpr_capable = true }
+}
+
+actor TryLookupSequenceOperator { identified_by: TryLookupSequenceFamily }
