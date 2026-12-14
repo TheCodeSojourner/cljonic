@@ -124,7 +124,9 @@
  *   \ref ExplicitConversions "to_int", \ref ExplicitConversions "to_long", \ref ExplicitConversions "to_long_double",
  *   \ref ExplicitConversions "to_long_long", \ref ExplicitConversions "to_short", \ref ExplicitConversions "to_size",
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
- *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFind "try_find"
+ *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFfirst "try_ffirst", \ref TryFind "try_find",
+ *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
+ *   \ref TryLast "try_last", \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
@@ -10600,7 +10602,7 @@ namespace cljonic {
    static_assert(deref(absent_entry, map_entry(9, 90)) == map_entry(9, 90));
 
    const auto runtime_map = hash_map(1, 100, 2, 200);
-   const int runtime_key = 2;
+   const auto runtime_key = 2;
    const auto result = try_find(runtime_map, runtime_key);
    return result && equal(deref(result), map_entry(2, 200)) ? 0 : 1;
  }
@@ -12185,8 +12187,157 @@ constexpr auto first([[maybe_unused]] const C& value) noexcept -> void {
                   "cljonic::first: expected a cljonic collection, producer, or MapEntry value.");
 }
 
+/** \anchor TryFirst
+ * The \b try_first free function returns the same candidate as \ref First "first" together with explicit presence.
+ *
+ * An empty collection or exhausted producer observation is absent. A present default-valued candidate remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty = Vector<int, 2>{};
+   static_assert(present(try_first(values)));
+   static_assert(!present(try_first(empty)));
+   static_assert(deref(try_first(values)) == 10);
+
+   const auto runtime_value = 10;
+   const auto runtime_values = vector(runtime_value, 20);
+   const auto runtime_result = try_first(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto try_first(const MapEntry<KeyType, ValueType>& entry) noexcept -> TryResult<KeyType> {
+    return TryResult<KeyType>{entry.key, true};
+}
+
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto try_first(const C& collection) noexcept -> TryResult<decltype(first(collection))> {
+    using T = C::value_type;
+    if (collection.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{*collection.begin(), true};
+}
+
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto try_first(const P& producer) noexcept -> TryResult<decltype(first(producer))> {
+    using T = P::value_type;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        const auto current = std::ranges::begin(producer);
+        if (current == std::ranges::end(producer)) {
+            return TryResult<T>{T{}, false};
+        }
+        return TryResult<T>{*current, true};
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto try_first([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_first: expected a cljonic collection, producer, or MapEntry value.");
+}
+
 } // namespace cljonic::core
 // End cljonic-first.hpp
+// Begin cljonic-has-first.hpp
+#pragma once
+
+
+#include <ranges>
+
+namespace cljonic::core {
+
+/** \anchor HasFirst
+ * The \b has_first free function reports whether \ref First "first" has a result for a supported collection, producer,
+ * or \ref MapEntry "MapEntry" value.
+ *
+ * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
+ * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
+ * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
+ * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty_values = vector<int, 0>();
+   constexpr auto no_produced_values = repeat(0, 7);
+   constexpr auto default_first_value = repeat(1, 7);
+   constexpr auto entry = map_entry(1, 100);
+   static_assert(has_first(values));
+   static_assert(!has_first(empty_values));
+   static_assert(!has_first(no_produced_values));
+   static_assert(has_first(default_first_value));
+   static_assert(has_first(entry));
+
+   const int value = 40;
+   const auto runtime_values = vector(value, value + 1);
+   auto callback_calls = 0;
+   const auto generated = repeatedly([&callback_calls, value]() noexcept {
+     ++callback_calls;
+     return value;
+   });
+   const bool has_generated_value = has_first(generated);
+   const bool callback_result =
+       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
+           ? !has_generated_value && callback_calls == 0
+           : has_generated_value && callback_calls == 1;
+   return has_first(runtime_values) && runtime_values(0) == value &&
+                  callback_result
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto has_first([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
+    return true;
+}
+
+/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
+    return collection.count() != 0U;
+}
+
+/** Reports whether a producer has a first observable element. */
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto has_first(const P& producer) noexcept -> bool {
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return false;
+    } else {
+        const auto current = std::ranges::begin(producer);
+        return current != std::ranges::end(producer);
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
+                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-first.hpp
 
 namespace cljonic::core {
 
@@ -12272,6 +12423,84 @@ template <typename T>
 constexpr auto ffirst([[maybe_unused]] const T& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<T>,
                   "cljonic::ffirst: expected one cljonic collection or producer whose nested result admits first.");
+}
+
+/** \anchor TryFfirst
+ * The \b try_ffirst free function applies the \ref Ffirst "ffirst" contract and returns explicit presence.
+ *
+ * It is present only when both successive first observations yield values.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector(vector(10, 20), vector(30, 40));
+   constexpr auto empty_outer = decltype(nested){};
+   static_assert(present(try_ffirst(nested)));
+   static_assert(deref(try_ffirst(nested)) == 10);
+   static_assert(!present(try_ffirst(empty_outer)));
+
+   const auto runtime_value = 10;
+   const auto runtime_nested = vector(vector(runtime_value, 20), vector(30, 40));
+   const auto runtime_result = try_ffirst(runtime_nested);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <concepts::SequenceableCollection C>
+    requires ffirst_detail::FirstAdmittedInner<typename C::value_type>
+[[nodiscard]] constexpr auto try_ffirst(const C& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(source))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(source))>;
+    if (source.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    const auto candidate = first(source);
+    if (!has_first(candidate)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{first(candidate), true};
+}
+
+template <concepts::CljonicProducer P>
+    requires ffirst_detail::FirstAdmittedInner<typename P::value_type>
+[[nodiscard]] constexpr auto try_ffirst(const P& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(source))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(source))>;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        const auto outer = std::ranges::begin(source);
+        if (outer == std::ranges::end(source)) {
+            return TryResult<T>{T{}, false};
+        }
+        if (!has_first(*outer)) {
+            return TryResult<T>{T{}, false};
+        }
+        return TryResult<T>{first(*outer), true};
+    }
+}
+
+template <typename KeyType, typename ValueType>
+    requires ffirst_detail::FirstAdmittedInner<KeyType>
+[[nodiscard]] constexpr auto try_ffirst(const MapEntry<KeyType, ValueType>& entry) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(entry))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(entry))>;
+    if (!has_first(entry.key)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{first(entry.key), true};
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T>)
+constexpr auto try_ffirst([[maybe_unused]] const T& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::try_ffirst: expected an outer collection or producer whose nested result admits first.");
 }
 
 } // namespace cljonic::core
@@ -12631,7 +12860,7 @@ constexpr auto find([[maybe_unused]] Args&&... args) noexcept -> void {
    static_assert(deref(absent_entry, map_entry(9, 90)) == map_entry(9, 90));
 
    const auto runtime_map = hash_map(1, 100, 2, 200);
-   const int runtime_key = 2;
+   const auto runtime_key = 2;
    const auto runtime_result = try_find(runtime_map, runtime_key);
 
    if (runtime_result) {
@@ -13564,6 +13793,12 @@ constexpr auto flatten([[maybe_unused]] const Args&... args) noexcept -> concept
 } // namespace cljonic::core
 // End cljonic-flatten.hpp
 // Begin cljonic-fnext.hpp
+#pragma once
+
+// Begin cljonic-has-fnext.hpp
+#pragma once
+
+// Begin cljonic-has-next.hpp
 #pragma once
 
 // Begin cljonic-next.hpp
@@ -15512,6 +15747,133 @@ constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
 
 namespace cljonic::core {
 
+/** \anchor HasNext
+ * The \b has_next free function checks whether a \ref Next "next" call has a nonempty observable result.
+ *
+ * For a supported \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String",
+ * it returns true when more than one logical element is present, without constructing the result of \ref Next "next".
+ * For any producer supported by \ref Next, it constructs the producer tail and checks whether its first observable
+ * element exists, including for \ref Dedupe "Dedupe", \ref Distinct "Distinct", and \ref Flatten "Flatten" producers.
+ * This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed.
+ * Map and Set traversal order does not affect the result. Unsupported inputs are rejected at compile time.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   // Compile-time demonstration.
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto singleton = queue(10);
+   constexpr auto empty_values = vector<int, 0>();
+   constexpr auto repeated_values = repeat(2, 7);
+   constexpr auto final_repeat = repeat(1, 7);
+   constexpr auto repeated_cycle = cycle(vector(10));
+   static_assert(has_next(values));
+   static_assert(!has_next(singleton));
+   static_assert(!has_next(empty_values));
+   static_assert(has_next(repeated_values));
+   static_assert(!has_next(final_repeat));
+   static_assert(has_next(repeated_cycle));
+
+   // Runtime demonstration.
+   const int first = 40;
+   const int second = first + 1;
+   const auto runtime_values = vector<int, 4>(first, second);
+   const auto runtime_singleton = hash_set(first);
+   const auto runtime_repeated_values = repeat(3, first);
+   const auto runtime_cycle = cycle(vector(first));
+
+   return (has_next(runtime_values) && !has_next(runtime_singleton) &&
+           has_next(runtime_repeated_values) && has_next(runtime_cycle) &&
+           count(runtime_values) == 2 && runtime_values(0) == first)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <concepts_detail::NextSequenceableCollection C>
+[[nodiscard]] constexpr auto has_next(const C& collection) noexcept -> bool {
+    return count(collection) > 1U;
+}
+
+template <concepts_detail::NextSequenceableProducer P>
+[[nodiscard]] constexpr auto has_next(const P& producer) noexcept -> bool {
+    const auto tail = next(producer);
+    return tail.begin() != tail.end();
+}
+
+template <typename C>
+    requires(!concepts_detail::NextSequenceable<C>)
+constexpr auto has_next([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
+                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-next.hpp
+
+namespace cljonic::core {
+
+/** \anchor HasFnext
+ * The \b has_fnext free function reports whether `fnext(argument)` has an observable result.
+ *
+ * It accepts exactly one collection or producer admitted by `next`. Empty and singleton collections return false.
+ * Producer presence follows the existing `has_next` tail observation and callback policy without exact counting or
+ * complete materialization. Typed absence does not count as an observed tail element. `Map` and `Set` remain unordered
+ * under the existing logical traversal policy.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto empty = Vector<int, 4>{};
+   constexpr auto singleton = vector(10);
+   constexpr auto repeated = repeat(3, 7);
+   constexpr auto ranged = range(10, 16, 2);
+   constexpr auto cycled = cycle(vector(10, 20));
+
+   static_assert(has_fnext(values));
+   static_assert(!has_fnext(empty));
+   static_assert(!has_fnext(singleton));
+   static_assert(has_fnext(repeated));
+   static_assert(has_fnext(ranged));
+   static_assert(has_fnext(cycled));
+
+   const int runtime_value = 70;
+   const auto runtime_values = vector(runtime_value, 80, 90);
+   return has_fnext(runtime_values) && !has_fnext(singleton) &&
+                  count(runtime_values) == 3 &&
+                  runtime_values(0) == runtime_value
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <concepts_detail::NextSequenceable C>
+[[nodiscard]] constexpr auto has_fnext(const C& source) noexcept -> bool {
+    return has_next(source);
+}
+
+template <typename C>
+    requires(!concepts_detail::NextSequenceable<C>)
+constexpr auto has_fnext([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-fnext.hpp
+
+namespace cljonic::core {
+
 /** \anchor Fnext
  * The \b fnext free function is equivalent to `first(next(argument))`.
  *
@@ -15573,6 +15935,57 @@ template <typename C>
 constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+}
+
+/** \anchor TryFnext
+ * The \b try_fnext free function returns the first element of the tail together with explicit presence.
+ *
+ * Empty, singleton, or exhausted tails are absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto singleton = Vector<int, 3>{10};
+   static_assert(present(try_fnext(values)));
+   static_assert(deref(try_fnext(values)) == 20);
+   static_assert(!present(try_fnext(singleton)));
+
+   const auto runtime_value = 20;
+   const auto runtime_values = vector(10, runtime_value, 30);
+   const auto runtime_result = try_fnext(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <concepts_detail::NextSequenceableCollection C>
+[[nodiscard]] constexpr auto try_fnext(const C& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(fnext(source))>> {
+    using T = std::remove_cvref_t<decltype(fnext(source))>;
+    const auto tail = next(source);
+    const auto result = try_first(tail);
+    return result.present ? TryResult<T>{deref(result), true} : TryResult<T>{T{}, false};
+}
+
+template <concepts_detail::NextSequenceableProducer P>
+[[nodiscard]] constexpr auto try_fnext(const P& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(fnext(source))>> {
+    using T = std::remove_cvref_t<decltype(fnext(source))>;
+    const auto tail = next(source);
+    const auto result = try_first(tail);
+    return result.present ? TryResult<T>{deref(result), true} : TryResult<T>{T{}, false};
+}
+
+template <typename C>
+    requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
+constexpr auto try_fnext([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
 }
 
 } // namespace cljonic::core
@@ -16038,6 +16451,104 @@ struct get_in_result_at {
 template <typename C, typename P, std::size_t N>
 using get_in_result_t = get_in_result_impl<std::remove_cvref_t<C>, P, N, 0>::type;
 
+template <typename P, std::size_t N, std::size_t I>
+constexpr auto get_in_presence_bounds(const cljonic::Vector<P, N>& path, std::size_t index) noexcept -> bool {
+    if (I >= N) {
+        return false;
+    }
+    if (index >= N) {
+        return false;
+    }
+    if (index >= path.count()) {
+        return false;
+    }
+    return true;
+}
+
+template <typename C, typename P, std::size_t N>
+constexpr auto get_in_present_index(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    const auto normalized = try_normalize_index(path(index));
+    if (!normalized) {
+        return false;
+    }
+    if (*normalized >= collection.count()) {
+        return false;
+    }
+    return true;
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+constexpr auto get_in_present_impl([[maybe_unused]] const C& collection,
+                                   [[maybe_unused]] const cljonic::Vector<P, N>& path,
+                                   [[maybe_unused]] std::size_t index) noexcept -> bool {
+    return I >= N;
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicMap<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    const typename C::key_type key = path(index);
+    if (!collection.contains(key)) {
+        return false;
+    }
+    return get_in_present_impl<typename C::mapped_type, P, N, I + 1>(collection(key), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicSet<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    const typename C::value_type value = path(index);
+    if (!collection.contains(value)) {
+        return false;
+    }
+    return get_in_present_impl<typename C::value_type, P, N, I + 1>(collection(value), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicVector<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    if (!get_in_present_index(collection, path, index)) {
+        return false;
+    }
+    const auto normalized = try_normalize_index(path(index));
+    return get_in_present_impl<typename C::value_type, P, N, I + 1>(collection(*normalized), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicString<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    return get_in_present_index(collection, path, index);
+}
+
 template <typename C, typename P, std::size_t N, std::size_t I>
 constexpr auto get_in_at(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index)
     -> get_in_result_t<C, P, N>;
@@ -16369,7 +16880,7 @@ int main() {
   constexpr auto empty = vector<int>();
   static_assert(get_in(root, empty) == root);
 
-  const int runtime_key = 2;
+  const auto runtime_key = 2;
   const auto runtime_inner = Inner{map_entry(runtime_key, 42)};
   const Root runtime_root{map_entry(1, runtime_inner)};
   const auto result = get_in(runtime_root, vector(1, runtime_key));
@@ -16433,6 +16944,69 @@ constexpr auto get_in([[maybe_unused]] const C& root, [[maybe_unused]] const P& 
                   "cljonic::get_in: path must be exactly one cljonic::Vector.");
 }
 
+/** \anchor TryGetIn
+ * The \b try_get_in free function performs nested lookup with explicit presence.
+ *
+ * It is present only when every path element resolves. Missing keys, invalid indexes, and incomplete paths are absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   using Inner = Map<int, int, 2>;
+   using Root = Map<int, Inner, 2>;
+   constexpr auto root = Root{map_entry(1, Inner{map_entry(2, 42)})};
+   constexpr auto present_path = vector(1, 2);
+   constexpr auto absent_path = vector(1, 9);
+   static_assert(present(try_get_in(root, present_path)));
+   static_assert(!present(try_get_in(root, absent_path)));
+   static_assert(deref(try_get_in(root, present_path)) == 42);
+   static_assert(deref(try_get_in(root, absent_path), -1) == -1);
+
+   const auto runtime_key = 2;
+   const auto runtime_root =
+       Root{map_entry(1, Inner{map_entry(runtime_key, 42)})};
+   const auto runtime_present = try_get_in(runtime_root, vector(1, runtime_key));
+   const auto runtime_absent = try_get_in(runtime_root, vector(1, 9));
+   return present(runtime_present) && deref(runtime_present) == 42 &&
+                  !present(runtime_absent) && deref(runtime_absent, -1) == -1
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename C, typename P, std::size_t N>
+    requires(cljonic::concepts_detail::get_in_admission_v<C, P, N>)
+[[nodiscard]] constexpr auto try_get_in(const C& root, const cljonic::Vector<P, N>& path) noexcept
+    -> TryResult<cljonic::concepts_detail::get_in_result_t<C, P, N>> {
+    using T = cljonic::concepts_detail::get_in_result_t<C, P, N>;
+    if (cljonic::concepts_detail::get_in_present_impl<C, P, N, 0>(root, path, 0)) {
+        return TryResult<T>{get_in(root, path), true};
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename C, typename P, std::size_t N>
+    requires(!cljonic::concepts_detail::get_in_admission_v<C, P, N>)
+constexpr auto try_get_in([[maybe_unused]] const C& root, [[maybe_unused]] const cljonic::Vector<P, N>& path) noexcept
+    -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<C, P>,
+                  "cljonic::try_get_in: the root and every intermediate shape must be Map, Set, Vector, or String, "
+                  "with exact path elements and valid index or lookup domains.");
+}
+
+template <typename C, typename P, typename... Args>
+constexpr auto try_get_in([[maybe_unused]] const C& root, [[maybe_unused]] const P& path,
+                          [[maybe_unused]] Args&&... args) noexcept -> void
+    requires(!cljonic::concepts_detail::is_cljonic_collection_v<P>)
+{
+    static_assert(cljonic::concepts_detail::dependent_false<C, P>,
+                  "cljonic::try_get_in: path must be exactly one cljonic::Vector.");
+}
+
 } // namespace cljonic::core
 // End cljonic-get-in.hpp
 // Begin cljonic-get.hpp
@@ -16466,6 +17040,20 @@ constexpr auto diagnose_get_key() noexcept -> void {
     } else {
         static_assert(dependent_false<C, K>,
                       "cljonic::get: the key must safely convert to the Map's key type or the Set's element type.");
+    }
+}
+
+template <typename C, typename K>
+constexpr auto diagnose_try_get_key() noexcept -> void {
+    if constexpr (!(concepts::LookupCollection<C> || concepts::IndexedCollection<C>)) {
+        static_assert(dependent_false<C>,
+                      "cljonic::try_get: the first argument must be a Map, Set, Vector, or String.");
+    } else if constexpr (concepts::IndexedCollection<C>) {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::try_get: a Vector or String index must be a non-boolean, non-character integer type.");
+    } else {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::try_get: the key must safely convert to the Map key type or Set element type.");
     }
 }
 
@@ -16543,6 +17131,61 @@ template <typename C, typename K, typename R>
 constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key,
                    [[maybe_unused]] const R& fallback) noexcept -> void {
     concepts_detail::diagnose_get_fallback<C, K, R>();
+}
+
+/** \anchor TryGet
+ * The \b try_get free function performs the same lookup as \ref Get "get" and preserves whether a value was found.
+ *
+ * Use \ref Present "present" to inspect absence and \ref Deref "deref" to read the candidate or an explicit fallback.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto present_result = try_get(values, 1);
+   constexpr auto absent_result = try_get(values, 9);
+   static_assert(present(present_result));
+   static_assert(!present(absent_result));
+   static_assert(deref(present_result) == 20);
+   static_assert(deref(absent_result, -1) == -1);
+
+   const auto runtime_key = 1;
+   const auto runtime_values = vector(10, 20);
+   const auto runtime_present = try_get(runtime_values, runtime_key);
+   const auto runtime_absent = try_get(runtime_values, 9);
+   return present(runtime_present) && deref(runtime_present) == 20 &&
+                  !present(runtime_absent) && deref(runtime_absent, -1) == -1
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename C, typename K>
+    requires concepts_detail::GetKeyAdmissible<C, K>
+[[nodiscard]] constexpr auto try_get(const C& collection, const K& key) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(collection(key))>> {
+    using T = std::remove_cvref_t<decltype(collection(key))>;
+    if (collection.contains(key)) {
+        return TryResult<T>{collection(key), true};
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename C, typename K>
+    requires(!concepts_detail::GetKeyAdmissible<C, K>)
+constexpr auto try_get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
+    concepts_detail::diagnose_try_get_key<C, K>();
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_get([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_get: expected exactly a Lookup or Indexed collection and a key.");
 }
 
 } // namespace cljonic::core
@@ -16895,93 +17538,6 @@ constexpr auto group_by([[maybe_unused]] const Args&... args) noexcept -> void {
 // Begin cljonic-has-ffirst.hpp
 #pragma once
 
-// Begin cljonic-has-first.hpp
-#pragma once
-
-
-#include <ranges>
-
-namespace cljonic::core {
-
-/** \anchor HasFirst
- * The \b has_first free function reports whether \ref First "first" has a result for a supported collection, producer,
- * or \ref MapEntry "MapEntry" value.
- *
- * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
- * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
- * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
- * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto values = vector(10, 20);
-   constexpr auto empty_values = vector<int, 0>();
-   constexpr auto no_produced_values = repeat(0, 7);
-   constexpr auto default_first_value = repeat(1, 7);
-   constexpr auto entry = map_entry(1, 100);
-   static_assert(has_first(values));
-   static_assert(!has_first(empty_values));
-   static_assert(!has_first(no_produced_values));
-   static_assert(has_first(default_first_value));
-   static_assert(has_first(entry));
-
-   const int value = 40;
-   const auto runtime_values = vector(value, value + 1);
-   auto callback_calls = 0;
-   const auto generated = repeatedly([&callback_calls, value]() noexcept {
-     ++callback_calls;
-     return value;
-   });
-   const bool has_generated_value = has_first(generated);
-   const bool callback_result =
-       cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0
-           ? !has_generated_value && callback_calls == 0
-           : has_generated_value && callback_calls == 1;
-   return has_first(runtime_values) && runtime_values(0) == value &&
-                  callback_result
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <typename KeyType, typename ValueType>
-[[nodiscard]] constexpr auto has_first([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
-    return true;
-}
-
-/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
-template <concepts::SequenceableCollection C>
-[[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
-    return collection.count() != 0U;
-}
-
-/** Reports whether a producer has a first observable element. */
-template <concepts::CljonicProducer P>
-[[nodiscard]] constexpr auto has_first(const P& producer) noexcept -> bool {
-    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
-        return false;
-    } else {
-        const auto current = std::ranges::begin(producer);
-        return current != std::ranges::end(producer);
-    }
-}
-
-template <typename C>
-    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
-             !concepts_detail::is_cljonic_map_entry_v<C>)
-constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
-}
-
-} // namespace cljonic::core
-// End cljonic-has-first.hpp
 
 namespace cljonic::core {
 
@@ -17097,139 +17653,6 @@ constexpr auto has_ffirst([[maybe_unused]] const T& value) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-has-ffirst.hpp
-// Begin cljonic-has-fnext.hpp
-#pragma once
-
-// Begin cljonic-has-next.hpp
-#pragma once
-
-
-namespace cljonic::core {
-
-/** \anchor HasNext
- * The \b has_next free function checks whether a \ref Next "next" call has a nonempty observable result.
- *
- * For a supported \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String",
- * it returns true when more than one logical element is present, without constructing the result of \ref Next "next".
- * For any producer supported by \ref Next, it constructs the producer tail and checks whether its first observable
- * element exists, including for \ref Dedupe "Dedupe", \ref Distinct "Distinct", and \ref Flatten "Flatten" producers.
- * This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed.
- * Map and Set traversal order does not affect the result. Unsupported inputs are rejected at compile time.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   // Compile-time demonstration.
-   constexpr auto values = vector(10, 20, 30);
-   constexpr auto singleton = queue(10);
-   constexpr auto empty_values = vector<int, 0>();
-   constexpr auto repeated_values = repeat(2, 7);
-   constexpr auto final_repeat = repeat(1, 7);
-   constexpr auto repeated_cycle = cycle(vector(10));
-   static_assert(has_next(values));
-   static_assert(!has_next(singleton));
-   static_assert(!has_next(empty_values));
-   static_assert(has_next(repeated_values));
-   static_assert(!has_next(final_repeat));
-   static_assert(has_next(repeated_cycle));
-
-   // Runtime demonstration.
-   const int first = 40;
-   const int second = first + 1;
-   const auto runtime_values = vector<int, 4>(first, second);
-   const auto runtime_singleton = hash_set(first);
-   const auto runtime_repeated_values = repeat(3, first);
-   const auto runtime_cycle = cycle(vector(first));
-
-   return (has_next(runtime_values) && !has_next(runtime_singleton) &&
-           has_next(runtime_repeated_values) && has_next(runtime_cycle) &&
-           count(runtime_values) == 2 && runtime_values(0) == first)
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <concepts_detail::NextSequenceableCollection C>
-[[nodiscard]] constexpr auto has_next(const C& collection) noexcept -> bool {
-    return count(collection) > 1U;
-}
-
-template <concepts_detail::NextSequenceableProducer P>
-[[nodiscard]] constexpr auto has_next(const P& producer) noexcept -> bool {
-    const auto tail = next(producer);
-    return tail.begin() != tail.end();
-}
-
-template <typename C>
-    requires(!concepts_detail::NextSequenceable<C>)
-constexpr auto has_next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
-}
-
-} // namespace cljonic::core
-// End cljonic-has-next.hpp
-
-namespace cljonic::core {
-
-/** \anchor HasFnext
- * The \b has_fnext free function reports whether `fnext(argument)` has an observable result.
- *
- * It accepts exactly one collection or producer admitted by `next`. Empty and singleton collections return false.
- * Producer presence follows the existing `has_next` tail observation and callback policy without exact counting or
- * complete materialization. Typed absence does not count as an observed tail element. `Map` and `Set` remain unordered
- * under the existing logical traversal policy.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto values = vector(10, 20, 30);
-   constexpr auto empty = Vector<int, 4>{};
-   constexpr auto singleton = vector(10);
-   constexpr auto repeated = repeat(3, 7);
-   constexpr auto ranged = range(10, 16, 2);
-   constexpr auto cycled = cycle(vector(10, 20));
-
-   static_assert(has_fnext(values));
-   static_assert(!has_fnext(empty));
-   static_assert(!has_fnext(singleton));
-   static_assert(has_fnext(repeated));
-   static_assert(has_fnext(ranged));
-   static_assert(has_fnext(cycled));
-
-   const int runtime_value = 70;
-   const auto runtime_values = vector(runtime_value, 80, 90);
-   return has_fnext(runtime_values) && !has_fnext(singleton) &&
-                  count(runtime_values) == 3 &&
-                  runtime_values(0) == runtime_value
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <concepts_detail::NextSequenceable C>
-[[nodiscard]] constexpr auto has_fnext(const C& source) noexcept -> bool {
-    return has_next(source);
-}
-
-template <typename C>
-    requires(!concepts_detail::NextSequenceable<C>)
-constexpr auto has_fnext([[maybe_unused]] const C& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
-}
-
-} // namespace cljonic::core
-// End cljonic-has-fnext.hpp
 // Begin cljonic-has-rest.hpp
 #pragma once
 
@@ -17981,6 +18404,83 @@ template <typename C>
 constexpr auto last([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::last: expected a cljonic collection, producer, or MapEntry value.");
+}
+
+/** \anchor TryLast
+ * The \b try_last free function returns the same candidate as \ref Last "last" together with explicit presence.
+ *
+ * An empty collection or exhausted producer observation is absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty = Vector<int, 2>{};
+   static_assert(present(try_last(values)));
+   static_assert(!present(try_last(empty)));
+   static_assert(deref(try_last(values)) == 20);
+
+   const auto runtime_value = 20;
+   const auto runtime_values = vector(10, runtime_value);
+   const auto runtime_result = try_last(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto try_last(const MapEntry<KeyType, ValueType>& entry) noexcept -> TryResult<ValueType> {
+    return TryResult<ValueType>{entry.value, true};
+}
+
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto try_last(const C& collection) noexcept -> TryResult<decltype(last(collection))> {
+    using T = C::value_type;
+    if (collection.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    auto current = collection.begin();
+    const auto end = collection.end();
+    auto result = *current;
+    ++current;
+    while (current != end) {
+        result = *current;
+        ++current;
+    }
+    return TryResult<T>{result, true};
+}
+
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto try_last(const P& producer) noexcept -> TryResult<decltype(last(producer))> {
+    using T = P::value_type;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        auto current = std::ranges::begin(producer);
+        const auto end = std::ranges::end(producer);
+        if (current == end) {
+            return TryResult<T>{T{}, false};
+        }
+        auto result = *current;
+        ++current;
+        while (current != end) {
+            result = *current;
+            ++current;
+        }
+        return TryResult<T>{result, true};
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto try_last([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_last: expected a cljonic collection, producer, or MapEntry value.");
 }
 
 } // namespace cljonic::core
@@ -19678,6 +20178,69 @@ template <typename... Args>
     requires(sizeof...(Args) != 2U)
 constexpr auto some([[maybe_unused]] Args&&... args) noexcept -> void {
     some_detail::diagnose_some_arity<Args...>();
+}
+
+/** \anchor TrySome
+ * The \b try_some free function returns the first logically true predicate result with explicit presence.
+ *
+ * Use \ref HasSome "has_some" as an independent presence preflight. A present default-valued result remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(1, 2, 3);
+   constexpr auto present_result = try_some(
+       [](int value) noexcept { return value == 2 ? value : 0; }, values);
+   constexpr auto absent_result = try_some(
+       [](int value) noexcept { return value > 10 ? value : 0; }, values);
+   static_assert(present(present_result));
+   static_assert(!present(absent_result));
+   static_assert(deref(present_result) == 2);
+
+   const auto runtime_value = 2;
+   const auto runtime_values = vector(1, runtime_value, 3);
+   const auto runtime_result = try_some(
+       [runtime_value](int value) noexcept {
+         return value == runtime_value ? value : 0;
+       },
+       runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename F, typename Source>
+    requires some_detail::SomeCallable<F, Source>
+[[nodiscard]] constexpr auto try_some(const F& predicate, const Source& source) noexcept -> TryResult<
+    std::remove_cvref_t<std::invoke_result_t<const std::decay_t<F>&, std::ranges::range_reference_t<const Source>>>> {
+    using T =
+        std::remove_cvref_t<std::invoke_result_t<const std::decay_t<F>&, std::ranges::range_reference_t<const Source>>>;
+    for (const auto& element : source) {
+        const auto result = static_cast<T>(predicate(element));
+        if (some_detail::logical_true(result)) {
+            return TryResult<T>{result, true};
+        }
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename F, typename Source>
+    requires(!some_detail::SomeCallable<F, Source>)
+constexpr auto try_some([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<F, Source>,
+                  "cljonic::try_some: expected a predicate and exactly one cljonic source, "
+                  "with a non-throwing predicate and storable predicate result.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_some([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_some: expected exactly a predicate and one cljonic source.");
 }
 
 /** \anchor HasSome

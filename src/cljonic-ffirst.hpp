@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cljonic-first.hpp>
+#include <cljonic-has-first.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {
 
@@ -86,6 +88,84 @@ template <typename T>
 constexpr auto ffirst([[maybe_unused]] const T& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<T>,
                   "cljonic::ffirst: expected one cljonic collection or producer whose nested result admits first.");
+}
+
+/** \anchor TryFfirst
+ * The \b try_ffirst free function applies the \ref Ffirst "ffirst" contract and returns explicit presence.
+ *
+ * It is present only when both successive first observations yield values.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector(vector(10, 20), vector(30, 40));
+   constexpr auto empty_outer = decltype(nested){};
+   static_assert(present(try_ffirst(nested)));
+   static_assert(deref(try_ffirst(nested)) == 10);
+   static_assert(!present(try_ffirst(empty_outer)));
+
+   const auto runtime_value = 10;
+   const auto runtime_nested = vector(vector(runtime_value, 20), vector(30, 40));
+   const auto runtime_result = try_ffirst(runtime_nested);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <concepts::SequenceableCollection C>
+    requires ffirst_detail::FirstAdmittedInner<typename C::value_type>
+[[nodiscard]] constexpr auto try_ffirst(const C& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(source))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(source))>;
+    if (source.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    const auto candidate = first(source);
+    if (!has_first(candidate)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{first(candidate), true};
+}
+
+template <concepts::CljonicProducer P>
+    requires ffirst_detail::FirstAdmittedInner<typename P::value_type>
+[[nodiscard]] constexpr auto try_ffirst(const P& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(source))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(source))>;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        const auto outer = std::ranges::begin(source);
+        if (outer == std::ranges::end(source)) {
+            return TryResult<T>{T{}, false};
+        }
+        if (!has_first(*outer)) {
+            return TryResult<T>{T{}, false};
+        }
+        return TryResult<T>{first(*outer), true};
+    }
+}
+
+template <typename KeyType, typename ValueType>
+    requires ffirst_detail::FirstAdmittedInner<KeyType>
+[[nodiscard]] constexpr auto try_ffirst(const MapEntry<KeyType, ValueType>& entry) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(ffirst(entry))>> {
+    using T = std::remove_cvref_t<decltype(ffirst(entry))>;
+    if (!has_first(entry.key)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{first(entry.key), true};
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T>)
+constexpr auto try_ffirst([[maybe_unused]] const T& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::try_ffirst: expected an outer collection or producer whose nested result admits first.");
 }
 
 } // namespace cljonic::core

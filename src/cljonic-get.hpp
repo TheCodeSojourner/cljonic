@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 #include <type_traits>
 #include <utility>
 
@@ -29,6 +30,20 @@ constexpr auto diagnose_get_key() noexcept -> void {
     } else {
         static_assert(dependent_false<C, K>,
                       "cljonic::get: the key must safely convert to the Map's key type or the Set's element type.");
+    }
+}
+
+template <typename C, typename K>
+constexpr auto diagnose_try_get_key() noexcept -> void {
+    if constexpr (!(concepts::LookupCollection<C> || concepts::IndexedCollection<C>)) {
+        static_assert(dependent_false<C>,
+                      "cljonic::try_get: the first argument must be a Map, Set, Vector, or String.");
+    } else if constexpr (concepts::IndexedCollection<C>) {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::try_get: a Vector or String index must be a non-boolean, non-character integer type.");
+    } else {
+        static_assert(dependent_false<C, K>,
+                      "cljonic::try_get: the key must safely convert to the Map key type or Set element type.");
     }
 }
 
@@ -106,6 +121,61 @@ template <typename C, typename K, typename R>
 constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key,
                    [[maybe_unused]] const R& fallback) noexcept -> void {
     concepts_detail::diagnose_get_fallback<C, K, R>();
+}
+
+/** \anchor TryGet
+ * The \b try_get free function performs the same lookup as \ref Get "get" and preserves whether a value was found.
+ *
+ * Use \ref Present "present" to inspect absence and \ref Deref "deref" to read the candidate or an explicit fallback.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto present_result = try_get(values, 1);
+   constexpr auto absent_result = try_get(values, 9);
+   static_assert(present(present_result));
+   static_assert(!present(absent_result));
+   static_assert(deref(present_result) == 20);
+   static_assert(deref(absent_result, -1) == -1);
+
+   const auto runtime_key = 1;
+   const auto runtime_values = vector(10, 20);
+   const auto runtime_present = try_get(runtime_values, runtime_key);
+   const auto runtime_absent = try_get(runtime_values, 9);
+   return present(runtime_present) && deref(runtime_present) == 20 &&
+                  !present(runtime_absent) && deref(runtime_absent, -1) == -1
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename C, typename K>
+    requires concepts_detail::GetKeyAdmissible<C, K>
+[[nodiscard]] constexpr auto try_get(const C& collection, const K& key) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(collection(key))>> {
+    using T = std::remove_cvref_t<decltype(collection(key))>;
+    if (collection.contains(key)) {
+        return TryResult<T>{collection(key), true};
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename C, typename K>
+    requires(!concepts_detail::GetKeyAdmissible<C, K>)
+constexpr auto try_get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
+    concepts_detail::diagnose_try_get_key<C, K>();
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_get([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_get: expected exactly a Lookup or Indexed collection and a key.");
 }
 
 } // namespace cljonic::core

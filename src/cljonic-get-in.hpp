@@ -9,6 +9,7 @@
 #include <cljonic-collection-string.hpp>
 #include <cljonic-collection-vector.hpp>
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::concepts_detail {
 
@@ -80,6 +81,104 @@ struct get_in_result_at {
 
 template <typename C, typename P, std::size_t N>
 using get_in_result_t = get_in_result_impl<std::remove_cvref_t<C>, P, N, 0>::type;
+
+template <typename P, std::size_t N, std::size_t I>
+constexpr auto get_in_presence_bounds(const cljonic::Vector<P, N>& path, std::size_t index) noexcept -> bool {
+    if (I >= N) {
+        return false;
+    }
+    if (index >= N) {
+        return false;
+    }
+    if (index >= path.count()) {
+        return false;
+    }
+    return true;
+}
+
+template <typename C, typename P, std::size_t N>
+constexpr auto get_in_present_index(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    const auto normalized = try_normalize_index(path(index));
+    if (!normalized) {
+        return false;
+    }
+    if (*normalized >= collection.count()) {
+        return false;
+    }
+    return true;
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+constexpr auto get_in_present_impl([[maybe_unused]] const C& collection,
+                                   [[maybe_unused]] const cljonic::Vector<P, N>& path,
+                                   [[maybe_unused]] std::size_t index) noexcept -> bool {
+    return I >= N;
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicMap<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    const typename C::key_type key = path(index);
+    if (!collection.contains(key)) {
+        return false;
+    }
+    return get_in_present_impl<typename C::mapped_type, P, N, I + 1>(collection(key), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicSet<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    const typename C::value_type value = path(index);
+    if (!collection.contains(value)) {
+        return false;
+    }
+    return get_in_present_impl<typename C::value_type, P, N, I + 1>(collection(value), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicVector<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    if (!get_in_present_index(collection, path, index)) {
+        return false;
+    }
+    const auto normalized = try_normalize_index(path(index));
+    return get_in_present_impl<typename C::value_type, P, N, I + 1>(collection(*normalized), path, index + 1);
+}
+
+template <typename C, typename P, std::size_t N, std::size_t I>
+    requires concepts::CljonicString<C>
+constexpr auto get_in_present_impl(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index) noexcept
+    -> bool {
+    if (I >= N) {
+        return true;
+    }
+    if (!get_in_presence_bounds<P, N, I>(path, index)) {
+        return false;
+    }
+    return get_in_present_index(collection, path, index);
+}
 
 template <typename C, typename P, std::size_t N, std::size_t I>
 constexpr auto get_in_at(const C& collection, const cljonic::Vector<P, N>& path, std::size_t index)
@@ -412,7 +511,7 @@ int main() {
   constexpr auto empty = vector<int>();
   static_assert(get_in(root, empty) == root);
 
-  const int runtime_key = 2;
+  const auto runtime_key = 2;
   const auto runtime_inner = Inner{map_entry(runtime_key, 42)};
   const Root runtime_root{map_entry(1, runtime_inner)};
   const auto result = get_in(runtime_root, vector(1, runtime_key));
@@ -474,6 +573,69 @@ constexpr auto get_in([[maybe_unused]] const C& root, [[maybe_unused]] const P& 
 {
     static_assert(cljonic::concepts_detail::dependent_false<C, P>,
                   "cljonic::get_in: path must be exactly one cljonic::Vector.");
+}
+
+/** \anchor TryGetIn
+ * The \b try_get_in free function performs nested lookup with explicit presence.
+ *
+ * It is present only when every path element resolves. Missing keys, invalid indexes, and incomplete paths are absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   using Inner = Map<int, int, 2>;
+   using Root = Map<int, Inner, 2>;
+   constexpr auto root = Root{map_entry(1, Inner{map_entry(2, 42)})};
+   constexpr auto present_path = vector(1, 2);
+   constexpr auto absent_path = vector(1, 9);
+   static_assert(present(try_get_in(root, present_path)));
+   static_assert(!present(try_get_in(root, absent_path)));
+   static_assert(deref(try_get_in(root, present_path)) == 42);
+   static_assert(deref(try_get_in(root, absent_path), -1) == -1);
+
+   const auto runtime_key = 2;
+   const auto runtime_root =
+       Root{map_entry(1, Inner{map_entry(runtime_key, 42)})};
+   const auto runtime_present = try_get_in(runtime_root, vector(1, runtime_key));
+   const auto runtime_absent = try_get_in(runtime_root, vector(1, 9));
+   return present(runtime_present) && deref(runtime_present) == 42 &&
+                  !present(runtime_absent) && deref(runtime_absent, -1) == -1
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename C, typename P, std::size_t N>
+    requires(cljonic::concepts_detail::get_in_admission_v<C, P, N>)
+[[nodiscard]] constexpr auto try_get_in(const C& root, const cljonic::Vector<P, N>& path) noexcept
+    -> TryResult<cljonic::concepts_detail::get_in_result_t<C, P, N>> {
+    using T = cljonic::concepts_detail::get_in_result_t<C, P, N>;
+    if (cljonic::concepts_detail::get_in_present_impl<C, P, N, 0>(root, path, 0)) {
+        return TryResult<T>{get_in(root, path), true};
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename C, typename P, std::size_t N>
+    requires(!cljonic::concepts_detail::get_in_admission_v<C, P, N>)
+constexpr auto try_get_in([[maybe_unused]] const C& root, [[maybe_unused]] const cljonic::Vector<P, N>& path) noexcept
+    -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<C, P>,
+                  "cljonic::try_get_in: the root and every intermediate shape must be Map, Set, Vector, or String, "
+                  "with exact path elements and valid index or lookup domains.");
+}
+
+template <typename C, typename P, typename... Args>
+constexpr auto try_get_in([[maybe_unused]] const C& root, [[maybe_unused]] const P& path,
+                          [[maybe_unused]] Args&&... args) noexcept -> void
+    requires(!cljonic::concepts_detail::is_cljonic_collection_v<P>)
+{
+    static_assert(cljonic::concepts_detail::dependent_false<C, P>,
+                  "cljonic::try_get_in: path must be exactly one cljonic::Vector.");
 }
 
 } // namespace cljonic::core

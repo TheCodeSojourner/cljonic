@@ -2,6 +2,7 @@
 
 #include <cljonic-collection-map.hpp>
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {
 
@@ -90,6 +91,68 @@ template <typename C>
 constexpr auto first([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::first: expected a cljonic collection, producer, or MapEntry value.");
+}
+
+/** \anchor TryFirst
+ * The \b try_first free function returns the same candidate as \ref First "first" together with explicit presence.
+ *
+ * An empty collection or exhausted producer observation is absent. A present default-valued candidate remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty = Vector<int, 2>{};
+   static_assert(present(try_first(values)));
+   static_assert(!present(try_first(empty)));
+   static_assert(deref(try_first(values)) == 10);
+
+   const auto runtime_value = 10;
+   const auto runtime_values = vector(runtime_value, 20);
+   const auto runtime_result = try_first(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto try_first(const MapEntry<KeyType, ValueType>& entry) noexcept -> TryResult<KeyType> {
+    return TryResult<KeyType>{entry.key, true};
+}
+
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto try_first(const C& collection) noexcept -> TryResult<decltype(first(collection))> {
+    using T = C::value_type;
+    if (collection.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{*collection.begin(), true};
+}
+
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto try_first(const P& producer) noexcept -> TryResult<decltype(first(producer))> {
+    using T = P::value_type;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        const auto current = std::ranges::begin(producer);
+        if (current == std::ranges::end(producer)) {
+            return TryResult<T>{T{}, false};
+        }
+        return TryResult<T>{*current, true};
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto try_first([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_first: expected a cljonic collection, producer, or MapEntry value.");
 }
 
 } // namespace cljonic::core

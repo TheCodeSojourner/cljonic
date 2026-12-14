@@ -120,7 +120,7 @@ constexpr auto find([[maybe_unused]] Args&&... args) noexcept -> void {
    static_assert(deref(absent_entry, map_entry(9, 90)) == map_entry(9, 90));
 
    const auto runtime_map = hash_map(1, 100, 2, 200);
-   const int runtime_key = 2;
+   const auto runtime_key = 2;
    const auto runtime_result = try_find(runtime_map, runtime_key);
 
    if (runtime_result) {

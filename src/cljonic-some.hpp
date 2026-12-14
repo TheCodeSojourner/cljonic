@@ -6,6 +6,7 @@
 #include <type_traits>
 
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {
 
@@ -211,6 +212,69 @@ template <typename... Args>
     requires(sizeof...(Args) != 2U)
 constexpr auto some([[maybe_unused]] Args&&... args) noexcept -> void {
     some_detail::diagnose_some_arity<Args...>();
+}
+
+/** \anchor TrySome
+ * The \b try_some free function returns the first logically true predicate result with explicit presence.
+ *
+ * Use \ref HasSome "has_some" as an independent presence preflight. A present default-valued result remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(1, 2, 3);
+   constexpr auto present_result = try_some(
+       [](int value) noexcept { return value == 2 ? value : 0; }, values);
+   constexpr auto absent_result = try_some(
+       [](int value) noexcept { return value > 10 ? value : 0; }, values);
+   static_assert(present(present_result));
+   static_assert(!present(absent_result));
+   static_assert(deref(present_result) == 2);
+
+   const auto runtime_value = 2;
+   const auto runtime_values = vector(1, runtime_value, 3);
+   const auto runtime_result = try_some(
+       [runtime_value](int value) noexcept {
+         return value == runtime_value ? value : 0;
+       },
+       runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename F, typename Source>
+    requires some_detail::SomeCallable<F, Source>
+[[nodiscard]] constexpr auto try_some(const F& predicate, const Source& source) noexcept -> TryResult<
+    std::remove_cvref_t<std::invoke_result_t<const std::decay_t<F>&, std::ranges::range_reference_t<const Source>>>> {
+    using T =
+        std::remove_cvref_t<std::invoke_result_t<const std::decay_t<F>&, std::ranges::range_reference_t<const Source>>>;
+    for (const auto& element : source) {
+        const auto result = static_cast<T>(predicate(element));
+        if (some_detail::logical_true(result)) {
+            return TryResult<T>{result, true};
+        }
+    }
+    return TryResult<T>{T{}, false};
+}
+
+template <typename F, typename Source>
+    requires(!some_detail::SomeCallable<F, Source>)
+constexpr auto try_some([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<F, Source>,
+                  "cljonic::try_some: expected a predicate and exactly one cljonic source, "
+                  "with a non-throwing predicate and storable predicate result.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_some([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_some: expected exactly a predicate and one cljonic source.");
 }
 
 /** \anchor HasSome

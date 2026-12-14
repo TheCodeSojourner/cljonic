@@ -2,6 +2,7 @@
 
 #include <cljonic-collection-map.hpp>
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {
 
@@ -107,6 +108,83 @@ template <typename C>
 constexpr auto last([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::last: expected a cljonic collection, producer, or MapEntry value.");
+}
+
+/** \anchor TryLast
+ * The \b try_last free function returns the same candidate as \ref Last "last" together with explicit presence.
+ *
+ * An empty collection or exhausted producer observation is absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto empty = Vector<int, 2>{};
+   static_assert(present(try_last(values)));
+   static_assert(!present(try_last(empty)));
+   static_assert(deref(try_last(values)) == 20);
+
+   const auto runtime_value = 20;
+   const auto runtime_values = vector(10, runtime_value);
+   const auto runtime_result = try_last(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto try_last(const MapEntry<KeyType, ValueType>& entry) noexcept -> TryResult<ValueType> {
+    return TryResult<ValueType>{entry.value, true};
+}
+
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto try_last(const C& collection) noexcept -> TryResult<decltype(last(collection))> {
+    using T = C::value_type;
+    if (collection.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    auto current = collection.begin();
+    const auto end = collection.end();
+    auto result = *current;
+    ++current;
+    while (current != end) {
+        result = *current;
+        ++current;
+    }
+    return TryResult<T>{result, true};
+}
+
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto try_last(const P& producer) noexcept -> TryResult<decltype(last(producer))> {
+    using T = P::value_type;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return TryResult<T>{T{}, false};
+    } else {
+        auto current = std::ranges::begin(producer);
+        const auto end = std::ranges::end(producer);
+        if (current == end) {
+            return TryResult<T>{T{}, false};
+        }
+        auto result = *current;
+        ++current;
+        while (current != end) {
+            result = *current;
+            ++current;
+        }
+        return TryResult<T>{result, true};
+    }
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto try_last([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_last: expected a cljonic collection, producer, or MapEntry value.");
 }
 
 } // namespace cljonic::core

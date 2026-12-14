@@ -1,7 +1,9 @@
 #pragma once
 
 #include <cljonic-first.hpp>
+#include <cljonic-has-fnext.hpp>
 #include <cljonic-next.hpp>
+#include <cljonic-try-result.hpp>
 
 namespace cljonic::core {
 
@@ -66,6 +68,57 @@ template <typename C>
 constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+}
+
+/** \anchor TryFnext
+ * The \b try_fnext free function returns the first element of the tail together with explicit presence.
+ *
+ * Empty, singleton, or exhausted tails are absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto singleton = Vector<int, 3>{10};
+   static_assert(present(try_fnext(values)));
+   static_assert(deref(try_fnext(values)) == 20);
+   static_assert(!present(try_fnext(singleton)));
+
+   const auto runtime_value = 20;
+   const auto runtime_values = vector(10, runtime_value, 30);
+   const auto runtime_result = try_fnext(runtime_values);
+   return present(runtime_result) && deref(runtime_result) == runtime_value ? 0
+                                                                            : 1;
+ }
+ ~~~~~
+ */
+template <concepts_detail::NextSequenceableCollection C>
+[[nodiscard]] constexpr auto try_fnext(const C& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(fnext(source))>> {
+    using T = std::remove_cvref_t<decltype(fnext(source))>;
+    const auto tail = next(source);
+    const auto result = try_first(tail);
+    return result.present ? TryResult<T>{deref(result), true} : TryResult<T>{T{}, false};
+}
+
+template <concepts_detail::NextSequenceableProducer P>
+[[nodiscard]] constexpr auto try_fnext(const P& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(fnext(source))>> {
+    using T = std::remove_cvref_t<decltype(fnext(source))>;
+    const auto tail = next(source);
+    const auto result = try_first(tail);
+    return result.present ? TryResult<T>{deref(result), true} : TryResult<T>{T{}, false};
+}
+
+template <typename C>
+    requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
+constexpr auto try_fnext([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
 }
 
 } // namespace cljonic::core

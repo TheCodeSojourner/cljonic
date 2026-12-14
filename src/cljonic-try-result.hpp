@@ -26,7 +26,7 @@ namespace cljonic {
    static_assert(deref(absent_entry, map_entry(9, 90)) == map_entry(9, 90));
 
    const auto runtime_map = hash_map(1, 100, 2, 200);
-   const int runtime_key = 2;
+   const auto runtime_key = 2;
    const auto result = try_find(runtime_map, runtime_key);
    return result && equal(deref(result), map_entry(2, 200)) ? 0 : 1;
  }
