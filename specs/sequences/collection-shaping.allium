@@ -863,31 +863,6 @@ entity Mapcat {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Interpose {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    separator_argument_position: Integer
-    source_argument_position: Integer
-    inserts_between_adjacent_elements: Boolean
-    preserves_source_order: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_plus_separator_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant SeparatorIsFirstArgument { this.separator_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant SeparatorPolicyIsDeclared { this.inserts_between_adjacent_elements = true }
-    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityPlusSeparatorBound { this.result_capacity_is_source_capacity_plus_separator_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
 
 entity Partition {
     minimum_arity: Integer
@@ -1077,7 +1052,6 @@ actor ReductionsOperator { identified_by: Reductions }
 actor SplitAtOperator { identified_by: SplitAt }
 actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
-actor InterposeOperator { identified_by: Interpose }
 actor PartitionOperator { identified_by: Partition }
 actor PartitionAllOperator { identified_by: PartitionAll }
 actor PartitionByOperator { identified_by: PartitionBy }

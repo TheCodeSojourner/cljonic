@@ -1,0 +1,40 @@
+-- allium: 3
+-- REQ-FN-070: interpose(separator, source) returns a finite owning producer that inserts the separator between adjacent source elements.
+
+entity Interpose {
+    supports_interpose_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    separator_argument_position: Integer
+    source_argument_position: Integer
+    inserts_between_adjacent_elements: Boolean
+    preserves_source_order: Boolean
+    returns_finite_owning_producer: Boolean
+    owns_separator_and_source_copies: Boolean
+    no_heap_allocation: Boolean
+    no_dynamic_traversal_state: Boolean
+    no_separator_for_empty_or_singleton: Boolean
+    rejects_external_ranges_containers_arrays: Boolean
+    lossless_common_element_type: Boolean
+    failure_policy_is_typed: Boolean
+    preserves_input: Boolean
+
+    invariant InterposeFreeFunctionSupported { this.supports_interpose_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant SeparatorIsFirstArgument { this.separator_argument_position = 1 }
+    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
+    invariant SeparatorPolicyIsDeclared { this.inserts_between_adjacent_elements = true }
+    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
+    invariant ReturnsFiniteOwningProducer { this.returns_finite_owning_producer = true }
+    invariant OwnedSeparatorAndSourceCopies { this.owns_separator_and_source_copies = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoDynamicTraversalState { this.no_dynamic_traversal_state = true }
+    invariant NoSeparatorForEmptyOrSingleton { this.no_separator_for_empty_or_singleton = true }
+    invariant UnsupportedSourcesRejected { this.rejects_external_ranges_containers_arrays = true }
+    invariant LosslessCommonElementType { this.lossless_common_element_type = true }
+    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+actor InterposeOperator { identified_by: Interpose }
