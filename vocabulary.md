@@ -20,7 +20,11 @@ materialization through `into`, preflighted by `fits_into`; and presence-carryin
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
 collections and supported producers to bounded `Vector` values under
-`REQ-SEQ-010`. Const range traversal and read-only C++ interoperability are
+`REQ-SEQ-010`. The `interleave` free function is a binding producer operation
+under `REQ-FN-069`; it round-robins one or more cljonic source values and stops
+at the shortest source.
+Const range traversal and read-only C++ interoperability are active
+infrastructure.
 active infrastructure. Module 3 establishes the concrete, array-backed,
 bounded collection types, their contiguous storage strategies, linear scan
 lookup algorithms, swap-and-remove policies, and primitive free functions.
