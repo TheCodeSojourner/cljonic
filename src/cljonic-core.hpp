@@ -32,6 +32,7 @@
  * - \ref Interleave "Interleave"
  * - \ref Interpose "Interpose"
  * - \ref Iterate "Iterate"
+ * - \ref MapFunction "Map"
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
  * - \ref Repeatedly "Repeatedly"

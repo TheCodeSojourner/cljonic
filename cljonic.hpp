@@ -43,6 +43,7 @@
  * - \ref Interleave "Interleave"
  * - \ref Interpose "Interpose"
  * - \ref Iterate "Iterate"
+ * - \ref MapFunction "Map"
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
  * - \ref Repeatedly "Repeatedly"
@@ -2381,6 +2382,7 @@ enum class producer_kind {
     flatten,
     interleave,
     interpose,
+    map,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
@@ -10985,7 +10987,7 @@ concept DistinctSourceArguments =
        producer_kind_of_v<Source> == producer_kind::repeatedly ||
        producer_kind_of_v<Source> == producer_kind::take_while ||
        producer_kind_of_v<Source> == producer_kind::drop_while || producer_kind_of_v<Source> == producer_kind::dedupe ||
-       producer_kind_of_v<Source> == producer_kind::distinct)));
+       producer_kind_of_v<Source> == producer_kind::distinct || producer_kind_of_v<Source> == producer_kind::map)));
 
 template <typename Source>
     requires DistinctSourceArguments<Source>
@@ -13550,7 +13552,7 @@ template <typename T>
 concept FlattenSupportedProducer =
     concepts::CljonicProducer<std::remove_cvref_t<T>> &&
     ((producer_kind_of_v<T> >= producer_kind::range && producer_kind_of_v<T> <= producer_kind::distinct) ||
-     producer_kind_of_v<T> == producer_kind::flatten);
+     producer_kind_of_v<T> == producer_kind::flatten || producer_kind_of_v<T> == producer_kind::map);
 
 template <typename T>
 concept FlattenNestedArguments = FlattenScalarLeaf<T> || concepts::CljonicVector<std::remove_cvref_t<T>> ||
@@ -16274,7 +16276,8 @@ concept FrequenciesSource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
 
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
@@ -17399,7 +17402,8 @@ concept GroupBySource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
 
 template <typename F, typename Source>
 inline constexpr bool group_by_parameters_safe_v = [] constexpr {
@@ -19255,19 +19259,16 @@ namespace cljonic::core {
 
 /** \anchor MapFunction
  * The \b map free function applies its transforming function to corresponding elements of one or more cljonic sources.
- * The function is the first argument, followed by one or more sources: a \ref Vector "Vector", \ref Map "Map", \ref
- * Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range "Range", \ref Repeat "Repeat",
- * \ref Cycle "Cycle", \ref Iterate "Iterate", or \ref Repeatedly "Repeatedly" producer. A unary function is applied
- * over one source, a binary function over two sources, and so on; traversal terminates when the first source is
- * exhausted. Map and Set traversal order is not semantically significant, so the mapped result order carries no
+ * The function is the first argument, followed by one or more cljonic collections or producers. A unary function is
+ * applied over one source, a binary function over two sources, and so on; traversal terminates when the first source
+ * is exhausted. Map and Set traversal order is not semantically significant, so the mapped result order carries no
  * semantic significance for those sources.
  *
- * The result is a bounded owning \ref Vector "Vector" of the function results. Its capacity is the compile-time
- * minimum of the sources' observable-count bounds: a collection contributes its declared capacity and any producer
- * contributes the configured observable traversal cap, every contribution saturated at
- * CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. The runtime number of mapped elements is the minimum of the sources'
- * effective counts: a collection contributes its element count, a finite producer its count, and an unbounded producer
- * its configured observable traversal cap. Every source value is preserved.
+ * The result is a finite owning MapProducer of the function results. It owns copies of the function and sources,
+ * invokes the function only while the producer is observed, and uses no heap allocation or dynamic traversal state.
+ * Its runtime count is the minimum of the sources' effective counts: a collection contributes its element count, a
+ * finite producer contributes its count, and an unbounded producer contributes its configured observation cap. Every
+ * source value is preserved.
  *
  * The transforming function must be copy-constructible, invoked without throwing with one argument per source, and
  * return a storable element result. Each parameter must accept the corresponding source element through a safe
@@ -19330,8 +19331,7 @@ namespace cljonic::core {
                                 (runtime_base + 2) * 10);
    const auto runtime_pairs = map(add, runtime_v, runtime_q);
 
-   return (count(runtime_pairs) == 3 && runtime_pairs(0) == 11 &&
-           runtime_pairs(1) == 22 && runtime_pairs(2) == 33)
+   return count(runtime_pairs) == 3 && equal(runtime_pairs, vector(11, 22, 33))
               ? 0
               : 1;
  }
@@ -19339,23 +19339,113 @@ namespace cljonic::core {
  */
 template <typename F, typename... Sources>
     requires concepts_detail::MapCallable<F, Sources...>
-[[nodiscard]] constexpr auto map(const F& function, const Sources&... sources) noexcept
-    -> Vector<concepts_detail::MapResultType<F, Sources...>, concepts_detail::MapResultCapacity<Sources...>> {
-    constexpr auto capacity = concepts_detail::MapResultCapacity<Sources...>;
-    using Result = concepts_detail::MapResultType<F, Sources...>;
+class MapProducer;
 
-    const std::size_t mapped_count =
-        std::min({static_cast<std::size_t>(sources.count())..., static_cast<std::size_t>(capacity)});
+} // namespace cljonic::core
 
-    auto iterators = std::tuple{sources.begin()...};
-    Vector<Result, capacity> result{};
-    for (std::size_t index = 0U; index < mapped_count; ++index) {
-        const auto value =
-            std::apply([&function](const auto&... iterator) { return std::invoke(function, *iterator...); }, iterators);
-        result = result.conj(value);
-        std::apply([](auto&... iterator) { (++iterator, ...); }, iterators);
+namespace cljonic::concepts_detail {
+
+template <typename F, typename... Sources>
+struct producer_traits<cljonic::core::MapProducer<F, Sources...>> {
+    static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = false;
+    static constexpr producer_kind kind = producer_kind::map;
+};
+
+} // namespace cljonic::concepts_detail
+
+namespace cljonic::core {
+
+template <typename F, typename... Sources>
+    requires concepts_detail::MapCallable<F, Sources...>
+class MapProducer {
+  public:
+    using value_type = concepts_detail::MapResultType<F, Sources...>;
+
+    class const_iterator {
+      public:
+        using value_type = MapProducer::value_type;
+        using difference_type = std::ptrdiff_t;
+
+        constexpr const_iterator() noexcept = default;
+
+        explicit constexpr const_iterator(const F& function, const Sources&... sources) noexcept
+            : iterators_{std::ranges::begin(sources)...}, function_(&function),
+              remaining_(std::min({
+                  static_cast<std::size_t>(sources.count())...,
+                  static_cast<std::size_t>(CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE),
+              })) {
+        }
+
+        [[nodiscard]] constexpr auto operator*() const noexcept -> value_type {
+            return std::apply([this](const auto&... iterator) { return std::invoke(*function_, *iterator...); },
+                              iterators_);
+        }
+
+        constexpr auto operator++() noexcept -> const_iterator& {
+            if (remaining_ == 0U) {
+                return *this;
+            }
+            std::apply([](auto&... iterator) { (++iterator, ...); }, iterators_);
+            --remaining_;
+            return *this;
+        }
+
+        constexpr auto operator++(int) noexcept -> const_iterator {
+            const_iterator previous = *this;
+            ++(*this);
+            return previous;
+        }
+
+        [[nodiscard]] friend constexpr auto operator==(const const_iterator& iterator,
+                                                       [[maybe_unused]] std::default_sentinel_t sentinel) noexcept
+            -> bool {
+            return iterator.remaining_ == 0U;
+        }
+
+      private:
+        std::tuple<std::ranges::iterator_t<const std::remove_cvref_t<Sources>>...> iterators_;
+        const F* function_{nullptr};
+        std::size_t remaining_{0U};
+    };
+
+    constexpr explicit MapProducer(const F& function, const Sources&... sources) noexcept
+        : function_(function), sources_(sources...) {
     }
-    return result;
+
+    [[nodiscard]] constexpr auto begin() const noexcept -> const_iterator {
+        return std::apply([this](const auto&... source) { return const_iterator{function_, source...}; }, sources_);
+    }
+
+    [[nodiscard]] constexpr auto end() const noexcept -> std::default_sentinel_t {
+        return std::default_sentinel;
+    }
+
+    [[nodiscard]] constexpr auto is_finite() const noexcept -> bool {
+        return true;
+    }
+
+    [[nodiscard]] constexpr auto count() const noexcept -> std::size_t {
+        return std::apply(
+            [](const auto&... source) {
+                return std::min({
+                    static_cast<std::size_t>(source.count())...,
+                    static_cast<std::size_t>(CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE),
+                });
+            },
+            sources_);
+    }
+
+  private:
+    std::remove_cvref_t<F> function_;
+    std::tuple<std::remove_cvref_t<Sources>...> sources_;
+};
+
+template <typename F, typename... Sources>
+    requires concepts_detail::MapCallable<F, Sources...>
+[[nodiscard]] constexpr auto map(const F& function, const Sources&... sources) noexcept
+    -> core::MapProducer<std::remove_cvref_t<F>, std::remove_cvref_t<Sources>...> {
+    return core::MapProducer<std::remove_cvref_t<F>, std::remove_cvref_t<Sources>...>{function, sources...};
 }
 
 // Diagnostic fallback (REQ-DIAG-009): a call outside the admitted domain names
@@ -19366,8 +19456,8 @@ constexpr auto map([[maybe_unused]] const F& function, [[maybe_unused]] const So
     static_assert(
         concepts_detail::dependent_false<F, Sources...>,
         "cljonic::map: expected a transforming function followed by one or more compatible cljonic sources. Each "
-        "source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, or "
-        "Repeatedly producer. The function must be copy-constructible, invoked without throwing with one argument "
+        "source must be a cljonic collection or producer. The function must be copy-constructible, invoked without "
+        "throwing with one argument "
         "per source, and return a storable element result. Each function parameter must accept the corresponding "
         "source element through a safe implicit conversion: an identical type or a value-preserving arithmetic "
         "conversion, never a narrowing conversion and never a cross into or out of the Boolean, character, "
@@ -20506,7 +20596,8 @@ concept SomeSource = concepts::CljonicSource<Source> &&
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten)));
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
 
 template <typename F, typename Source>
 struct SomePredicateParametersSafe : std::false_type {};

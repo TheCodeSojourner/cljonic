@@ -91,7 +91,7 @@ template <typename T>
 concept FlattenSupportedProducer =
     concepts::CljonicProducer<std::remove_cvref_t<T>> &&
     ((producer_kind_of_v<T> >= producer_kind::range && producer_kind_of_v<T> <= producer_kind::distinct) ||
-     producer_kind_of_v<T> == producer_kind::flatten);
+     producer_kind_of_v<T> == producer_kind::flatten || producer_kind_of_v<T> == producer_kind::map);
 
 template <typename T>
 concept FlattenNestedArguments = FlattenScalarLeaf<T> || concepts::CljonicVector<std::remove_cvref_t<T>> ||
