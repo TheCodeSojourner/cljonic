@@ -5,16 +5,13 @@
 -- or more cljonic sources (Vector, Map, Set, Queue, String collections, or
 -- Range, Repeat, Cycle, Iterate, Repeatedly producers). It applies the function
 -- to corresponding elements in traversal order and terminates when the first
--- source is exhausted. The result is a bounded owning Vector whose element type
--- is the function's result type over one tuple of source elements and whose
--- compile-time capacity is the minimum of the sources' observable-count bounds,
--- where a collection contributes its declared capacity, any producer
--- contributes the configured observable traversal cap, and every contribution
--- is saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. The runtime
--- mapped element count is the minimum of the sources' effective counts, where a
--- collection contributes its element count, a finite producer contributes its
--- count, and an unbounded producer contributes the configured observable
--- traversal cap.
+-- source is exhausted. The result is a finite owning MapProducer. It owns copies
+-- of the callback and sources, invokes the callback only while the producer is
+-- observed, and performs no heap allocation or dynamic traversal state. Its count
+-- is the minimum of the sources' effective counts: collections contribute their
+-- element count, finite producers contribute their count, and unbounded producers
+-- contribute the configured observation cap. The count is capped at
+-- CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE.
 -- The callback must be copy-constructible, invoked without throwing with one
 -- argument per source, and return a no-throwing storable element result. Each
 -- callback parameter must accept its corresponding source element type through
@@ -46,17 +43,16 @@ entity MapFunction {
     unary_source_form_maps_over_one_source: Boolean
     variadic_sources_map_corresponding_elements_per_step: Boolean
     terminates_when_first_source_exhausted: Boolean
-    result_is_bounded_owning_vector: Boolean
+    returns_finite_owning_map_producer: Boolean
+    owns_callback_and_source_copies: Boolean
+    callback_invoked_only_during_observation: Boolean
+    no_heap_allocation: Boolean
+    no_dynamic_traversal_state: Boolean
     result_element_type_is_callback_result: Boolean
-    result_capacity_is_minimum_of_source_compile_time_bounds: Boolean
-    collections_contribute_declared_capacity: Boolean
-    producers_contribute_observation_cap: Boolean
-    runtime_mapped_element_count_is_minimum_of_source_effective_counts: Boolean
+    producer_count_is_minimum_of_source_effective_counts: Boolean
     collections_contribute_element_count: Boolean
     finite_producers_contribute_count: Boolean
     unbounded_producers_contribute_observation_cap: Boolean
-    capacity_contributions_saturated_at_collection_maximum: Boolean
-    derived_capacity_exceeding_maximum_fails_at_compile_time: Boolean
     callback_copy_constructible: Boolean
     callback_invoked_nothrow_with_one_argument_per_source: Boolean
     callback_result_nothrow_storable: Boolean
@@ -94,28 +90,32 @@ entity MapFunction {
         this.terminates_when_first_source_exhausted = true
     }
 
-    invariant ResultIsBoundedOwningVector {
-        this.result_is_bounded_owning_vector = true
+    invariant ReturnsFiniteOwningMapProducer {
+        this.returns_finite_owning_map_producer = true
+    }
+
+    invariant OwnsCallbackAndSourceCopies {
+        this.owns_callback_and_source_copies = true
+    }
+
+    invariant CallbackInvokedOnlyDuringObservation {
+        this.callback_invoked_only_during_observation = true
+    }
+
+    invariant NoHeapAllocation {
+        this.no_heap_allocation = true
+    }
+
+    invariant NoDynamicTraversalState {
+        this.no_dynamic_traversal_state = true
     }
 
     invariant ResultElementTypeIsCallbackResult {
         this.result_element_type_is_callback_result = true
     }
 
-    invariant ResultCapacityIsMinimumOfSourceCompileTimeBounds {
-        this.result_capacity_is_minimum_of_source_compile_time_bounds = true
-    }
-
-    invariant CollectionsContributeDeclaredCapacity {
-        this.collections_contribute_declared_capacity = true
-    }
-
-    invariant ProducersContributeObservationCap {
-        this.producers_contribute_observation_cap = true
-    }
-
-    invariant RuntimeMappedElementCountIsMinimumOfSourceEffectiveCounts {
-        this.runtime_mapped_element_count_is_minimum_of_source_effective_counts = true
+    invariant ProducerCountIsMinimumOfSourceEffectiveCounts {
+        this.producer_count_is_minimum_of_source_effective_counts = true
     }
 
     invariant CollectionsContributeElementCount {
@@ -130,13 +130,6 @@ entity MapFunction {
         this.unbounded_producers_contribute_observation_cap = true
     }
 
-    invariant CapacityContributionsSaturatedAtCollectionMaximum {
-        this.capacity_contributions_saturated_at_collection_maximum = true
-    }
-
-    invariant DerivedCapacityExceedingMaximumFailsAtCompileTime {
-        this.derived_capacity_exceeding_maximum_fails_at_compile_time = true
-    }
 
     invariant CallbackCopyConstructible {
         this.callback_copy_constructible = true
