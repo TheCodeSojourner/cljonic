@@ -276,6 +276,7 @@ enum class producer_kind {
     dedupe,
     distinct,
     flatten,
+    interleave,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
