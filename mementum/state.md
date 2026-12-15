@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: interpose-api-complete
+- current_timestamp: 2026-12-15T12:58:52-07:00
+- session_complete: true
+- recover: Completed the `interpose(separator, source)` free-function API end-to-end across requirements, vocabulary, architecture, a dedicated active Allium spec, implementation, ordinary modular/single-header tests, compile-failure diagnostics, no-heap probe, public umbrella, amalgamation, Doxygen examples, traceability snapshot, coverage, and convergence validation. The API returns a finite owning Producer that inserts a separator between adjacent source elements and rejects external ranges, scalar sources, wrong arity, and incompatible element domains. Expanded Doxygen coverage to String, Vector, Queue, Range, Repeat, Hash Map, singleton, empty, and runtime-derived cases. Added and reconciled the dedicated Allium obligation IDs. Corrected an iterator sequencing defect found during convergence and raised coverage to 100.0% line coverage. Linked completed `min` and `max` anchors in the Core cheatsheet. Product commits exist locally as `5d9db1ea`, `ac805b5a`, and `0fa20223`; rendered HTML and user-owned final commit automation remain deferred.
+- task: Complete and converge the `interpose` API and close cheatsheet, coverage, and traceability gaps.
+- questions:
+  - None unresolved for the approved `interpose` contract.
+  - Rendered HTML remains deferred unless explicitly requested.
+  - Product commits and `make git` remain human-owned.
+- decisions:
+  - `interpose(separator, source)` returns a finite owning Producer, not a bounded owning collection.
+  - Separator and source element domains require one lossless common element type.
+  - Map and Set sources retain unordered traversal semantics.
+  - Doxygen examples compare a String-origin producer with a Vector char sequence or materialize explicitly rather than comparing directly with String.
+  - `min` and `max` are linked to their canonical Doxygen anchors in the cheatsheet.
+- next:
+  1. Human reviews the three local product commits.
+  2. Human runs the guided commit workflow and pushes when ready.
+  3. Rendered HTML remains deferred until explicitly requested.
+- validation:
+  - `make requirements-structure` and `make vocabulary-structure` pass.
+  - Allium check/analyse pass for the full specs set.
+  - Modular/single-header `interpose` focused tests pass with 10 assertions each.
+  - `make interpose-compile-fail` and `make no-heap` pass.
+  - `make coverage-cli` passes at 100.0% source-line coverage.
+  - `make traceability-spec-to-code` passes with dedicated Interpose obligation IDs.
+  - `make docs-examples` passes all 145 examples.
+  - `make upsert-gate-fast` passes.
+  - `git diff --check` passes.
+
+## Previous Session State
+
 - last_session_id: interleave-api-complete
 - current_timestamp: 2026-12-15T09:15:14-07:00
 - session_complete: true
