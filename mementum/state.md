@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: interleave-api-complete
+- current_timestamp: 2026-12-15T09:15:14-07:00
+- session_complete: true
+- recover: Completed the `interleave` free-function API end-to-end across binding requirements, index and module footers, vocabulary, architecture, a dedicated active Allium spec, implementation, ordinary modular/single-header tests, compile-failure diagnostics, no-heap probe, public umbrella, amalgamation, Doxygen example, traceability, and aggregate validation. The API returns an owning finite producer, supports zero/unary/binary/variadic sources, stops at the shortest source, preserves source values, admits lossless common arithmetic element types, and rejects external ranges, incompatible mixed domains, and scalar sources with targeted diagnostics. Added `Interleave` to the Producer Types cheatsheet and expanded the Doxygen example across String, Queue, Vector, Range, Repeat, and runtime-derived cases. Fixed the two remaining source lines uncovered by coverage: exhausted-iterator increment and count saturation. Final validation includes 100.0% source-line coverage, modular and single-header focused tests, compile-failure gate, no-heap gate, 144 Doxygen examples, traceability, lint, requirements/vocabulary structure, and `make upsert-gate-fast`.
+- task: Complete and converge the interleave API and close its verification gaps.
+- questions:
+  - None unresolved for the implemented contract.
+  - Rendered HTML remains deferred until explicitly requested.
+  - Product commits and human-owned git automation remain outside this session.
+- decisions:
+  - Mixed arithmetic source elements use lossless widening to one common type.
+  - `interleave()` is an empty producer; unary form preserves source observation order.
+  - Round-robin traversal terminates at the shortest source; Map and Set order remains semantically unordered.
+  - The producer owns copies of source values and uses no heap allocation or dynamic traversal state.
+  - Add `Interleave` as a named Producer Type in the Core cheatsheet.
+- next:
+  1. Human reviews the interleave implementation and documentation changes.
+  2. Human runs the guided commit workflow for product changes.
+  3. Rendered HTML remains deferred unless explicitly requested.
+- validation:
+  - Source-line coverage: 100.0%.
+  - Modular and single-header focused `interleave` tests pass with 13 assertions each.
+  - `make interleave-compile-fail` passes in modular and single-header modes.
+  - `make no-heap` passes.
+  - `make docs-examples` passes all 144 examples.
+  - Traceability, lint, requirements structure, vocabulary structure, and `make upsert-gate-fast` pass.
+
+## Previous Session State
+
 - last_session_id: try-family-api-convergence
 - current_timestamp: 2026-12-14T16:01:36-07:00
 - session_complete: true
