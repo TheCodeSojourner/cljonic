@@ -1,0 +1,42 @@
+-- allium: 3
+-- REQ-FN-069: interleave(source...) returns a finite owning producer that round-robins source elements.
+
+entity Interleave {
+    supports_interleave_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity_is_variable: Boolean
+    source_argument_positions: Integer
+    admits_collections_and_producers: Boolean
+    rejects_external_ranges_containers_arrays: Boolean
+    yields_round_robin_order: Boolean
+    stops_at_shortest_source: Boolean
+    returns_empty_producer_for_zero_sources: Boolean
+    unary_source_is_preserved: Boolean
+    mixed_elements_use_lossless_common_arithmetic_type: Boolean
+    owns_copies_of_sources: Boolean
+    no_heap_allocation: Boolean
+    no_dynamic_traversal_state: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    preserves_inputs: Boolean
+
+    invariant InterleaveFreeFunctionSupported { this.supports_interleave_free_function = true }
+    invariant MinimumArityIsZero { this.minimum_arity = 0 }
+    invariant MaximumArityIsVariable { this.maximum_arity_is_variable = true }
+    invariant SourcesAreOwnedArguments { this.source_argument_positions = 1 }
+    invariant SupportedSourcesAdmitted { this.admits_collections_and_producers = true }
+    invariant UnsupportedSourcesRejected { this.rejects_external_ranges_containers_arrays = true }
+    invariant RoundRobinOrder { this.yields_round_robin_order = true }
+    invariant ShortestSourceTermination { this.stops_at_shortest_source = true }
+    invariant ZeroSourceEmptyProducer { this.returns_empty_producer_for_zero_sources = true }
+    invariant UnarySourcePreserved { this.unary_source_is_preserved = true }
+    invariant LosslessMixedTypePolicy { this.mixed_elements_use_lossless_common_arithmetic_type = true }
+    invariant SourceCopiesOwned { this.owns_copies_of_sources = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoDynamicTraversalState { this.no_dynamic_traversal_state = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant InputsArePreserved { this.preserves_inputs = true }
+}
+
+actor InterleaveOperator { identified_by: Interleave }

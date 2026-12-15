@@ -863,28 +863,6 @@ entity Mapcat {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Interleave {
-    minimum_arity: Integer
-    source_count_is_variable: Boolean
-    round_robin_order_is_declared: Boolean
-    stops_when_shortest_source_ends: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_shortest_source_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_inputs: Boolean
-
-    invariant AtLeastOneSource { this.minimum_arity = 1 }
-    invariant VariableSourceCount { this.source_count_is_variable = true }
-    invariant RoundRobinOrderIsDeclared { this.round_robin_order_is_declared = true }
-    invariant ShortestSourceTermination { this.stops_when_shortest_source_ends = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsShortestSourceBound { this.result_capacity_is_shortest_source_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputsArePreserved { this.preserves_inputs = true }
-}
-
 entity Interpose {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -1099,7 +1077,6 @@ actor ReductionsOperator { identified_by: Reductions }
 actor SplitAtOperator { identified_by: SplitAt }
 actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
-actor InterleaveOperator { identified_by: Interleave }
 actor InterposeOperator { identified_by: Interpose }
 actor PartitionOperator { identified_by: Partition }
 actor PartitionAllOperator { identified_by: PartitionAll }
