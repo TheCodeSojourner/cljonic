@@ -1,5 +1,37 @@
 ## Current Session State
 
+- last_session_id: map-producer-convergence
+- current_timestamp: 2026-12-15T15:48:21-07:00
+- session_complete: true
+- recover: Converted the `map(f, sources...)` free function from a bounded owning `Vector` result to a finite owning `MapProducer`. Upserted requirements, index, architecture, vocabulary, Allium, implementation, tests, no-heap probes, traceability, amalgamation, and Doxygen source examples. Simplified source-domain documentation to refer generally to cljonic collections and producers, and linked the `Map` Producer Types cheatsheet entry to the `MapFunction` free-function anchor. Covered the exhausted-iterator increment branch and restored 100.0% source-line coverage. Ran `/gybis-full-converge-auto` and `/gybis-arch-migrate`; full and focused convergence checks passed, with no remaining stakeholder requirement duplication.
+- task: Implement and converge `map` as a finite owning producer, then migrate and verify architecture boundaries.
+- questions:
+  - None unresolved for the implemented Map Producer contract.
+  - Rendered HTML remains deferred unless explicitly requested.
+  - Product changes and generated documentation remain uncommitted.
+- decisions:
+  - `map(f, sources...)` returns `MapProducer`, owns copies of the callback and sources, and performs no heap allocation or dynamic traversal state.
+  - Producer count is the minimum effective source count, capped at the collection maximum.
+  - Map and Set traversal remains semantically unordered.
+  - Nested Map Producer sources are admitted through the producer-kind model.
+  - The cheatsheet links `Map` to `MapFunction`; no separate `MapProducer` Doxygen anchor is needed.
+- next:
+  1. Human reviews and commits the Map Producer and architecture migration work.
+  2. Rendered HTML remains deferred until explicitly requested.
+  3. Push or create product commits only through the human-owned git workflow.
+- validation:
+  - Full CTest suite passed.
+  - Modular and single-header Map tests passed.
+  - `make map-compile-fail` passed.
+  - `make no-heap` passed.
+  - `make coverage-cli` passed at 100.0% source-line coverage.
+  - Allium check and analyse passed for all specs.
+  - `make traceability-spec-to-code` passed.
+  - `make docs-examples` passed all 145 examples.
+  - `make upsert-gate-fast` passed.
+  - `/gybis-arch-migrate` found no exact or semantic requirement duplication across 426 requirement clauses and 129 architecture lambda entries.
+  - `git diff --check` passed.
+
 - last_session_id: interpose-api-complete
 - current_timestamp: 2026-12-15T12:58:52-07:00
 - session_complete: true
