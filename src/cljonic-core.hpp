@@ -97,8 +97,8 @@
  * - juxt
  * - keep, keep_indexed, keys
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
- * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv, max, max_key,
- *   merge, merge_with, min, min_key, \ref Mod "mod", \ref Mult "mult"
+ * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
+ *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, nth, nthnext, nthrest
  * - partial, partition, partition_all, partition_by, partitionv, partitionv_all, \ref Peek "peek", \ref Pop "pop",
