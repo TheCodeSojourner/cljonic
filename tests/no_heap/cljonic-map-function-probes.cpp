@@ -34,6 +34,9 @@ namespace cljonic::no_heap::probes {
                                                    cljonic::core::vector(11, 22, 33));
     constexpr auto preserve_ok = cljonic::core::equal(cljonic::core::vector(1, 2, 3), cljonic::core::vector(1, 2, 3)) &&
                                  cljonic::core::count(cljonic::core::queue(10, 20, 30, 40)) == 4;
+    constexpr auto nested_ok =
+        cljonic::core::equal(cljonic::core::map(inc, cljonic::core::map(inc, cljonic::core::vector(1, 2, 3))),
+                             cljonic::core::vector(3, 4, 5));
 
     // Runtime probe defeats constexpr folding so the no-heap artifact truly
     // executes the mapping at runtime.
@@ -47,7 +50,7 @@ namespace cljonic::no_heap::probes {
                       cljonic::core::equal(cljonic::core::map(inc, cljonic::core::repeat(2, base)),
                                            cljonic::core::vector(base + 1, base + 1));
 
-    return unary_ok && families_ok && multi_ok && preserve_ok && runtime_ok;
+    return unary_ok && families_ok && multi_ok && preserve_ok && nested_ok && runtime_ok;
 }
 
 } // namespace cljonic::no_heap::probes

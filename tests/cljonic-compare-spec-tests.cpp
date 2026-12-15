@@ -170,7 +170,7 @@ TEST_CASE("compare rejects unsupported domain and MapEntry ordering", "[compare]
     TRACE_ID("invariant.CompareFunction.CompareUnsupportedDomainRejected");
     TRACE_ID("invariant.CompareFunction.CompareOrderingLaws");
 
-    STATIC_REQUIRE_FALSE(cljonic::concepts_detail::ComparePairAdmissible<Map<int, int, 4>, Map<int, int, 4>>);
+    STATIC_REQUIRE_FALSE((cljonic::concepts_detail::ComparePairAdmissible<Map<int, int, 4>, Map<int, int, 4>>));
     STATIC_REQUIRE_FALSE(cljonic::concepts_detail::ComparePairAdmissible<Set<int, 4>, Set<int, 4>>);
     STATIC_REQUIRE_FALSE(cljonic::concepts_detail::ComparePairAdmissible<MapEntry<int, int>, MapEntry<int, int>>);
     STATIC_REQUIRE_FALSE(cljonic::concepts_detail::ComparePairAdmissible<double, double>);

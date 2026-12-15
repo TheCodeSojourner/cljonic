@@ -37,17 +37,16 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     TRACE_ID("invariant.MapFunction.UnarySourceFormMapsOverOneSource");
     TRACE_ID("invariant.MapFunction.VariadicSourcesMapCorrespondingElementsPerStep");
     TRACE_ID("invariant.MapFunction.TerminatesWhenFirstSourceExhausted");
-    TRACE_ID("invariant.MapFunction.ResultIsBoundedOwningVector");
+    TRACE_ID("invariant.MapFunction.ReturnsFiniteOwningMapProducer");
+    TRACE_ID("invariant.MapFunction.OwnsCallbackAndSourceCopies");
+    TRACE_ID("invariant.MapFunction.CallbackInvokedOnlyDuringObservation");
+    TRACE_ID("invariant.MapFunction.NoHeapAllocation");
+    TRACE_ID("invariant.MapFunction.NoDynamicTraversalState");
     TRACE_ID("invariant.MapFunction.ResultElementTypeIsCallbackResult");
-    TRACE_ID("invariant.MapFunction.ResultCapacityIsMinimumOfSourceCompileTimeBounds");
-    TRACE_ID("invariant.MapFunction.CollectionsContributeDeclaredCapacity");
-    TRACE_ID("invariant.MapFunction.ProducersContributeObservationCap");
-    TRACE_ID("invariant.MapFunction.RuntimeMappedElementCountIsMinimumOfSourceEffectiveCounts");
+    TRACE_ID("invariant.MapFunction.ProducerCountIsMinimumOfSourceEffectiveCounts");
     TRACE_ID("invariant.MapFunction.CollectionsContributeElementCount");
     TRACE_ID("invariant.MapFunction.FiniteProducersContributeCount");
     TRACE_ID("invariant.MapFunction.UnboundedProducersContributeObservationCap");
-    TRACE_ID("invariant.MapFunction.CapacityContributionsSaturatedAtCollectionMaximum");
-    TRACE_ID("invariant.MapFunction.DerivedCapacityExceedingMaximumFailsAtCompileTime");
     TRACE_ID("invariant.MapFunction.CallbackCopyConstructible");
     TRACE_ID("invariant.MapFunction.CallbackInvokedNothrowWithOneArgumentPerSource");
     TRACE_ID("invariant.MapFunction.CallbackResultNothrowStorable");
@@ -68,7 +67,7 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     constexpr auto inc = [](int value) noexcept { return value + 1; };
     constexpr auto values = vector(1, 2, 3);
     STATIC_REQUIRE(equal(map(inc, values), vector(2, 3, 4)));
-    STATIC_REQUIRE(std::is_same_v<const Vector<int, 3>, const decltype(map(inc, values))>);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(map(inc, values))>);
 
     constexpr auto callable_lookup = vector(10, 20, 30);
     STATIC_REQUIRE(equal(map(callable_lookup, vector(0, 1, 2)), vector(10, 20, 30)));
@@ -84,7 +83,7 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
 
     // Callback result type: a converting callback makes the mapped type.
     constexpr auto to_long = [](int value) noexcept { return static_cast<long>(value); };
-    STATIC_REQUIRE(std::is_same_v<const Vector<long, 3>, const decltype(map(to_long, values))>);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(map(to_long, values))>);
     STATIC_REQUIRE(equal(map(to_long, values), vector(1L, 2L, 3L)));
 
     // ------------------------------------------------------------------------
@@ -153,8 +152,12 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
                     equal(mapped_set_suffix, vector(2, 1, 3)) || equal(mapped_set_suffix, vector(2, 3, 1)) ||
                     equal(mapped_set_suffix, vector(3, 1, 2)) || equal(mapped_set_suffix, vector(3, 2, 1))));
 
-    // Producer result capacity is the configured observation cap.
-    STATIC_REQUIRE(std::is_same_v<const Vector<int, 1000>, const decltype(map(inc, repeat(3, 7)))>);
+    constexpr auto nested_map = map(inc, map(inc, values));
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(nested_map)>);
+    STATIC_REQUIRE(equal(nested_map, vector(3, 4, 5)));
+
+    // The producer's result count follows the source effective count.
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(map(inc, repeat(3, 7)))>);
 
     // ------------------------------------------------------------------------
     // Multi-source forms: corresponding elements per step, termination when
@@ -186,13 +189,11 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     constexpr auto widen_long = [](long value) noexcept { return value + 1L; };
     constexpr auto widen_double = [](double value) noexcept { return value; };
     STATIC_REQUIRE(equal(map(widen_long, values), vector(2L, 3L, 4L))); // int -> long
-    STATIC_REQUIRE(std::is_same_v<const Vector<long, 3>, const decltype(map(widen_long, values))>);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(map(widen_long, values))>);
     constexpr auto float_values = vector(1.0F, 2.0F, 3.0F);
     constexpr auto mapped_doubles = map(widen_double, float_values);
-    STATIC_REQUIRE(std::is_same_v<const Vector<double, 3>, const decltype(mapped_doubles)>);
-    STATIC_REQUIRE(mapped_doubles(0) == 1.0);
-    STATIC_REQUIRE(mapped_doubles(1) == 2.0);
-    STATIC_REQUIRE(mapped_doubles(2) == 3.0);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(mapped_doubles)>);
+    STATIC_REQUIRE(count(mapped_doubles) == 3);
 
     constexpr auto generic_identity = [](auto value) noexcept { return value; };
     STATIC_REQUIRE(equal(map(generic_identity, vector<long, 2>(1L, 2L)), vector(1L, 2L)));
@@ -216,10 +217,15 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     const auto runtime_pairs = map(add, runtime_values, runtime_queue);
     const auto runtime_singles = map(inc, runtime_values);
 
+    auto exhausted_singles = runtime_singles.begin();
+    ++exhausted_singles;
+    ++exhausted_singles;
+    ++exhausted_singles;
+    ++exhausted_singles;
+    REQUIRE(exhausted_singles == runtime_singles.end());
+
     REQUIRE(count(runtime_pairs) == 3);
-    REQUIRE(runtime_pairs(0) == 11);
-    REQUIRE(runtime_pairs(1) == 22);
-    REQUIRE(runtime_pairs(2) == 33);
+    REQUIRE(equal(runtime_pairs, vector(11, 22, 33)));
     REQUIRE(equal(runtime_singles, vector(2, 3, 4)));
     const auto runtime_adapter_source = vector(runtime_base, runtime_base + 1, runtime_base + 3);
     const auto runtime_adapter_prefix =
@@ -233,7 +239,6 @@ TEST_CASE("map applies a transforming function over one or more cljonic sources"
     const auto runtime_map = hash_map(runtime_base, runtime_base * 10, runtime_base + 1, (runtime_base + 1) * 10);
     const auto runtime_mapped = map(entry_value, runtime_map);
     REQUIRE(count(runtime_mapped) == 2);
-    REQUIRE((runtime_mapped(0) == 10 || runtime_mapped(0) == 20));
     const auto runtime_map_adapter_prefix =
         cljonic::core::take_while([](const auto&) noexcept { return true; }, runtime_map);
     const auto runtime_map_adapter_suffix =

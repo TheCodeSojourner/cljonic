@@ -104,8 +104,7 @@ PASS_CASES = {
 # fallback to name the operation and the violated domain rule.
 DIAGNOSTIC_OPERATION = "cljonic::map:"
 DIAGNOSTIC_ANCHOR = "expected a transforming function followed by one or more compatible cljonic sources"
-DIAGNOSTIC_SOURCE_RULE = ("Each source must be a Vector, Map, Set, Queue, or String collection, or a Range, "
-                          "Repeat, Cycle, Iterate, or Repeatedly producer")
+DIAGNOSTIC_SOURCE_RULE = "Each source must be a cljonic collection or producer"
 DIAGNOSTIC_CALLBACK_RULE = ("The function must be copy-constructible, invoked without throwing with one argument "
                             "per source, and return a storable element result")
 DIAGNOSTIC_CONVERSION_RULE = ("Each function parameter must accept the corresponding source element through a "
