@@ -53,6 +53,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto try_lookup_sequence_family_probe() noexcept -> bool;
 [[nodiscard]] auto flatten_probe() noexcept -> bool;
 [[nodiscard]] auto interleave_probe() noexcept -> bool;
+[[nodiscard]] auto interpose_probe() noexcept -> bool;
 [[nodiscard]] auto frequencies_probe() noexcept -> bool;
 [[nodiscard]] auto group_by_probe() noexcept -> bool;
 [[nodiscard]] auto ffirst_probe() noexcept -> bool;

@@ -576,18 +576,6 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     TRACE_ID("invariant.Interleave.ResultCapacityIsShortestSourceBound");
     TRACE_ID("invariant.Interleave.FailurePolicyIsTyped");
     TRACE_ID("invariant.Interleave.InputsArePreserved");
-    TRACE_ID("entity-fields.Interpose");
-    TRACE_ID("invariant.Interpose.MinimumArityIsTwo");
-    TRACE_ID("invariant.Interpose.MaximumArityIsTwo");
-    TRACE_ID("invariant.Interpose.SeparatorIsFirstArgument");
-    TRACE_ID("invariant.Interpose.SourceIsSecondArgument");
-    TRACE_ID("invariant.Interpose.SeparatorPolicyIsDeclared");
-    TRACE_ID("invariant.Interpose.SourceOrderIsPreserved");
-    TRACE_ID("invariant.Interpose.ReturnsBoundedResult");
-    TRACE_ID("invariant.Interpose.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.Interpose.ResultCapacityIsSourceCapacityPlusSeparatorBound");
-    TRACE_ID("invariant.Interpose.FailurePolicyIsTyped");
-    TRACE_ID("invariant.Interpose.InputIsPreserved");
     TRACE_ID("entity-fields.Partition");
     TRACE_ID("invariant.Partition.MinimumArityIsTwo");
     TRACE_ID("invariant.Partition.MaximumArityIsTwo");
