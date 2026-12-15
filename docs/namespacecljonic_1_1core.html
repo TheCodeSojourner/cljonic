@@ -133,6 +133,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Composed" id="r_Composed"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed.html">Composed</a></td></tr>
 <tr class="memitem:Composed_3C_20First_2C_20Second_2C_20Rest_2E_2E_2E_20_3E" id="r_Composed_3C_20First_2C_20Second_2C_20Rest_2E_2E_2E_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed_3_01_first_00_01_second_00_01_rest_8_8_8_01_4.html">Composed&lt; First, Second, Rest... &gt;</a></td></tr>
 <tr class="memitem:Composed_3C_20Function_20_3E" id="r_Composed_3C_20Function_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed_3_01_function_01_4.html">Composed&lt; Function &gt;</a></td></tr>
+<tr class="memitem:Interleave" id="r_Interleave"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interleave.html">Interleave</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -1212,6 +1213,15 @@ requires (!std::is_nothrow_copy_constructible_v&lt;T&gt;)</td></tr>
 <tr class="memitem:aed5fe1687729ea128bfaaba43ad5af46" id="r_aed5fe1687729ea128bfaaba43ad5af46"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 1U)</td></tr>
 <tr class="memitem:aed5fe1687729ea128bfaaba43ad5af46 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aed5fe1687729ea128bfaaba43ad5af46">identity</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a6a2ab707bc0ca31ce5dd013314bc9368" id="r_a6a2ab707bc0ca31ce5dd013314bc9368"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6a2ab707bc0ca31ce5dd013314bc9368">interleave</a> () noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_interleave.html">core::Interleave</a>&lt;&gt;</td></tr>
+<tr class="memitem:a8098840aa222aa0693a578ed59da612a" id="r_a8098840aa222aa0693a578ed59da612a"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U) &amp;&amp; concepts_detail::InterleaveSourceArguments&lt;Sources...&gt; &amp;&amp;<br class="typebreak" />
+ concepts_detail::InterleaveElementType&lt;Sources...&gt;</td></tr>
+<tr class="memitem:a8098840aa222aa0693a578ed59da612a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8098840aa222aa0693a578ed59da612a">interleave</a> (const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_interleave.html">core::Interleave</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt;</td></tr>
+<tr class="memitem:a3cb346bcf91413a8c61d4081677dd8c1" id="r_a3cb346bcf91413a8c61d4081677dd8c1"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U &amp;&amp; (!concepts_detail::InterleaveSourceArguments&lt;Sources...&gt; ||<br class="typebreak" />
+ !concepts_detail::InterleaveElementType&lt;Sources...&gt;))</td></tr>
+<tr class="memitem:a3cb346bcf91413a8c61d4081677dd8c1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3cb346bcf91413a8c61d4081677dd8c1">interleave</a> (const Sources &amp;... sources) noexcept -&gt; void</td></tr>
 <tr class="memitem:a180fbef1f0faf6742a852760b557db7f" id="r_a180fbef1f0faf6742a852760b557db7f"><td class="memTemplParams" colspan="2">template&lt;typename Dest, typename Source&gt; <br />
 requires concepts_detail::MaterializableSource&lt;Dest, Source&gt;</td></tr>
 <tr class="memitem:a180fbef1f0faf6742a852760b557db7f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a180fbef1f0faf6742a852760b557db7f">into</a> (const Dest &amp;destination, const Source &amp;source) noexcept -&gt; Dest</td></tr>
@@ -13242,6 +13252,95 @@ template&lt;typename... Alternatives&gt; </div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-collection-variant_8hpp_source.html#l00296">296</a> of file <a class="el" href="cljonic-collection-variant_8hpp_source.html">cljonic-collection-variant.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6a2ab707bc0ca31ce5dd013314bc9368" name="a6a2ab707bc0ca31ce5dd013314bc9368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a2ab707bc0ca31ce5dd013314bc9368">&#9670;&#160;</a></span>interleave() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::interleave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_interleave.html">core::Interleave</a>&lt;&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-interleave_8hpp_source.html#l00239">239</a> of file <a class="el" href="cljonic-interleave_8hpp_source.html">cljonic-interleave.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8098840aa222aa0693a578ed59da612a" name="a8098840aa222aa0693a578ed59da612a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8098840aa222aa0693a578ed59da612a">&#9670;&#160;</a></span>interleave() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U) &amp;&amp; concepts_detail::InterleaveSourceArguments&lt;Sources...&gt; &amp;&amp;<br class="typebreak" />
+ concepts_detail::InterleaveElementType&lt;Sources...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::interleave </td>
+          <td>(</td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_interleave.html">core::Interleave</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-interleave_8hpp_source.html#l00246">246</a> of file <a class="el" href="cljonic-interleave_8hpp_source.html">cljonic-interleave.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3cb346bcf91413a8c61d4081677dd8c1" name="a3cb346bcf91413a8c61d4081677dd8c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cb346bcf91413a8c61d4081677dd8c1">&#9670;&#160;</a></span>interleave() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U &amp;&amp; (!concepts_detail::InterleaveSourceArguments&lt;Sources...&gt; ||<br class="typebreak" />
+ !concepts_detail::InterleaveElementType&lt;Sources...&gt;))</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::interleave </td>
+          <td>(</td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-interleave_8hpp_source.html#l00254">254</a> of file <a class="el" href="cljonic-interleave_8hpp_source.html">cljonic-interleave.hpp</a>.</p>
 
 </div>
 </div>
