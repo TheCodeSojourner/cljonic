@@ -1,14 +1,14 @@
 ## Current Session State
 
-- last_session_id: map-producer-convergence
-- current_timestamp: 2026-12-15T15:48:21-07:00
+- last_session_id: map-producer-merged
+- current_timestamp: 2026-12-15T15:49:50-07:00
 - session_complete: true
-- recover: Converted the `map(f, sources...)` free function from a bounded owning `Vector` result to a finite owning `MapProducer`. Upserted requirements, index, architecture, vocabulary, Allium, implementation, tests, no-heap probes, traceability, amalgamation, and Doxygen source examples. Simplified source-domain documentation to refer generally to cljonic collections and producers, and linked the `Map` Producer Types cheatsheet entry to the `MapFunction` free-function anchor. Covered the exhausted-iterator increment branch and restored 100.0% source-line coverage. Ran `/gybis-full-converge-auto` and `/gybis-arch-migrate`; full and focused convergence checks passed, with no remaining stakeholder requirement duplication.
-- task: Implement and converge `map` as a finite owning producer, then migrate and verify architecture boundaries.
+- recover: Converted the `map(f, sources...)` free function from a bounded owning `Vector` result to a finite owning `MapProducer`. Upserted requirements, index, architecture, vocabulary, Allium, implementation, tests, no-heap probes, traceability, amalgamation, and Doxygen source examples. Simplified source-domain documentation to refer generally to cljonic collections and producers, and linked the `Map` Producer Types cheatsheet entry to the `MapFunction` free-function anchor. Covered the exhausted-iterator increment branch and restored 100.0% source-line coverage. Ran `/gybis-full-converge-auto` and `/gybis-arch-migrate`; full and focused convergence checks passed, with no remaining stakeholder requirement duplication. Fast-forward merged `map-producer` into `main` and deleted the merged branch.
+- task: Merge and remove the completed Map Producer branch.
 - questions:
   - None unresolved for the implemented Map Producer contract.
   - Rendered HTML remains deferred unless explicitly requested.
-  - Product changes and generated documentation remain uncommitted.
+  - Product changes are merged locally into `main`.
 - decisions:
   - `map(f, sources...)` returns `MapProducer`, owns copies of the callback and sources, and performs no heap allocation or dynamic traversal state.
   - Producer count is the minimum effective source count, capped at the collection maximum.
@@ -16,9 +16,9 @@
   - Nested Map Producer sources are admitted through the producer-kind model.
   - The cheatsheet links `Map` to `MapFunction`; no separate `MapProducer` Doxygen anchor is needed.
 - next:
-  1. Human reviews and commits the Map Producer and architecture migration work.
+  1. Human reviews and pushes `main` when ready.
   2. Rendered HTML remains deferred until explicitly requested.
-  3. Push or create product commits only through the human-owned git workflow.
+  3. Use the human-owned git workflow for any further commits or pushes.
 - validation:
   - Full CTest suite passed.
   - Modular and single-header Map tests passed.
