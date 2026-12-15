@@ -618,9 +618,9 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | resource_boundary(x) → constexpr_when_underlying_observations_support_it ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | traces_to(REQ-FN-050 ∧ REQ-FN-002A1 ∧ REQ-FN-002A8 ∧ REQ-FN-049 ∧ REQ-DIAG-009)
 
-λ S2_map_function_contract(x). map(transform, sources...) → coordinate_multi_source_transform_traversal_and_materialization
-  | mechanism(x) → share(source_admission_callback_storage_and_capacity_bound_services)
-  | responsibility(x) → terminate_one_step_at_first_source_exhaustion_and_preserve_source_values)
+λ S2_map_function_contract(x). map(transform, sources...) → coordinate_multi_source_transform_traversal_in_an_owning_producer
+  | mechanism(x) → share(source_admission_callback_storage_and_iterator_services)
+  | responsibility(x) → own_callback_and_sources_terminate_at_shortest_source_and_preserve_source_values)
   | traces_to(REQ-FN-032 ∧ REQ-DIAG-009)
 
 λ S2_filter_function_contract(x). filter(predicate, source) → coordinate_predicate_admission_and_filtered_materialization
