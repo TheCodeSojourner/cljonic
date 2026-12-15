@@ -1184,6 +1184,22 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** With source values `1, 2, 4, 1` and predicate `< 3`, traversal yields `4, 1`; the predicate is evaluated on `1, 2, 4` only. An always-true predicate yields an empty producer with count `0`.
 
 
+### Interleave
+- **Definition:** The `interleave(source...)` owning finite Producer that round-robins elements across zero or more admitted cljonic Collection or Producer sources. Zero sources yield an empty producer; one source preserves observation order; two or more sources emit each source position before advancing to the next position and stop at the shortest source. It owns copies of all source values and preserves them. Map and Set traversal order remains semantically unordered. External ranges, containers, arrays, and incompatible element domains are rejected at compile time.
+- **Deprecated Synonyms:** lazy interleave sequence, hidden lazy sequence
+- **Related:** Producer, CljonicSource, Interpose, Traversal, LogicalTraversalOrder, SafeImplicitConversion
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `interleave(vector(1, 2), vector(10, 20))` yields `1, 10, 2, 20`; `interleave()` yields no elements.
+
+
+### Interpose
+- **Definition:** The active `interpose(separator, source)` owning finite Producer that inserts one copy of the separator between adjacent source elements. It accepts exactly two arguments and one admitted cljonic Collection or Producer source. It emits no separator before the first element or after the last element, preserves source observation order, owns copies of the separator and source, uses no heap allocation or dynamic traversal state, and returns no bounded owning collection. The separator and source elements require one lossless common element type. External ranges, containers, arrays, and unsupported sources are rejected at compile time. Map and Set traversal order remains semantically unordered.
+- **Deprecated Synonyms:** lazy interposition sequence, hidden lazy sequence
+- **Related:** Producer, CljonicSource, Interleave, Traversal, LogicalTraversalOrder, SafeImplicitConversion, NothrowCollectionElement
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `interpose(',', vector('a', 'b', 'c'))` yields `'a', ',', 'b', ',', 'c'`; `interpose(0, vector(7))` yields `7`; `interpose(0, range(1, 1))` yields no elements.
+
+
 ### Dedupe
 - **Definition:** The active `dedupe(source)` owning producer that removes consecutive duplicate values from one cljonic source without creating a bounded owning collection result. It owns a copy of the source, yields in source traversal order, and performs no source traversal or materialization during construction. Source elements require stable, non-throwing equality and no-throwing storage. Fresh count and emptiness observations traverse the bounded output window independently. Complete conversion uses `into`; `fits_into` follows existing preflight semantics. Dedupe producers are valid sources for nested Dedupe calls and source-taking free functions.
 - **Deprecated Synonyms:** lazy sequence, hidden lazy sequence
