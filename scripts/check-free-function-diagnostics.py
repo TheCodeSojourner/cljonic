@@ -99,6 +99,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-deref.hpp": "fallback",
     "cljonic-into.hpp": "fallback",
     "cljonic-flatten.hpp": "fallback",
+    "cljonic-interleave.hpp": "fallback",
     "cljonic-is-empty.hpp": "fallback",
     "cljonic-is-zero.hpp": "fallback",
     "cljonic-is-positive.hpp": "fallback",

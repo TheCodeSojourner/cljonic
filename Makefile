@@ -48,6 +48,7 @@ COMPILE_FAIL_TARGETS = \
 	some-compile-fail \
 	has-some-compile-fail \
 	flatten-compile-fail \
+	interleave-compile-fail \
 	ffirst-compile-fail \
 	fnext-compile-fail \
 	has-fnext-compile-fail \
@@ -87,6 +88,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 
 .PHONY: compile-fail compile-fail-registry
 .PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
+.PHONY: interleave-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
 .PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
@@ -354,6 +356,9 @@ has-some-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 
 flatten-compile-fail: cljonic scripts/check-flatten-compile-failures.py
 	@python3 scripts/check-flatten-compile-failures.py
+
+interleave-compile-fail: cljonic scripts/check-interleave-compile-failures.py
+	@python3 scripts/check-interleave-compile-failures.py
 
 ffirst-compile-fail: cljonic scripts/check-ffirst-compile-failures.py
 	@python3 scripts/check-ffirst-compile-failures.py
