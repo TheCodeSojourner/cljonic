@@ -30,6 +30,7 @@
  * - \ref DropWhile "DropWhile"
  * - \ref Flatten "Flatten"
  * - \ref Interleave "Interleave"
+ * - \ref Interpose "Interpose"
  * - \ref Iterate "Iterate"
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
@@ -88,7 +89,8 @@
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
- * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", \ref Interleave "interleave", interpose, \ref Into "into",
+ * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", \ref Interleave "interleave",
+ *   \ref Interpose "interpose", \ref Into "into",
  *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", is_every,
  *   \ref IsNegative "is_negative", \ref IsOdd "is_odd", \ref IsPositive "is_positive",
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
@@ -215,6 +217,7 @@
 #include <cljonic-has-rest.hpp>
 #include <cljonic-identity.hpp>
 #include <cljonic-interleave.hpp>
+#include <cljonic-interpose.hpp>
 #include <cljonic-into.hpp>
 #include <cljonic-is-distinct.hpp>
 #include <cljonic-is-empty.hpp>
