@@ -1,5 +1,57 @@
 ## Current Session State
 
+- last_session_id: take-nth-producer-coverage-closeout
+- current_timestamp: 2026-12-16T11:59:03-07:00
+- session_complete: true
+- recover: Closed TakeNthProducer coverage and downstream convergence. The remaining five uncovered lines were traced to TakeNth iterator/zero-body constructors and Queue default iterator construction. Removed a redundant TakeNth constructor branch, added focused exhausted/default iterator coverage, marked the two standard zero-body defaulted iterator constructors line-excluded with the repository LCOV convention, regenerated the amalgamated header, and achieved 100.0% source-line coverage. Repaired the Allium TakeNth spec, vocabulary example, and test trace IDs, then ran requirements/spec weed convergence. Final validation passed requirements and vocabulary structure, Allium check/analyse, traceability, no-heap, 145 Doxygen examples, focused TakeNth tests, full CTest suite 516/516, and `make upsert-gate-fast`.
+- task: Close TakeNthProducer coverage and downstream convergence.
+- questions:
+  - None unresolved for TakeNthProducer behavior or coverage.
+  - Commit scope remains limited to session memory unless the human requests product commit automation.
+- decisions:
+  - Preserve TakeNth as a lazy finite owning TakeNthProducer.
+  - Exclude only two zero-body defaulted constexpr iterator constructors from lcov.
+  - Keep eager Vector result invariants only on APIs where that behavior is the actual contract.
+  - Record no downstream implementation or requirements changes beyond those already approved in this session history.
+- next:
+  1. Human reviews and commits/pushes product changes when ready.
+  2. This session's Mementum state commit records the closeout automatically.
+- validation:
+  - `make coverage-cli`: PASS at 100.0% source-line coverage.
+  - Full CTest suite: PASS 516/516.
+  - Allium check/analyse: PASS.
+  - Requirements and vocabulary structure: PASS.
+  - Traceability: PASS.
+  - No-heap: PASS.
+  - 145 Doxygen examples: PASS.
+  - `make upsert-gate-fast`: PASS.
+
+- last_session_id: take-nth-producer-upsert
+- current_timestamp: 2026-12-16T10:55:00-07:00
+- session_complete: false
+- recover: Upserting `take_nth(n, source)` from an eager bounded `Vector` result to a finite owning `TakeNthProducer`. The lazy contract uses offsets `0, n, 2n, ...`, construction without traversal or callbacks, `ceil(observed_count / stride)` count capped at the collection maximum, and closed-world producer admission including nested TakeNthProducer composition.
+- task: Complete TakeNthProducer propagation and close verification.
+- questions:
+  - Final product commit was declined; implementation and generated outputs remain uncommitted.
+- decisions:
+  - `take_nth` returns a lazy finite TakeNthProducer.
+  - Count uses `ceil(observed_count / stride)` and is capped at the collection maximum.
+  - TakeNthProducer is admitted wherever existing CljonicProducer sources are admitted.
+  - Callback/state behavior remains owned by the source producer; construction invokes no traversal or callbacks.
+  - A nested TakeNthProducer is explicitly supported.
+- next:
+  1. Human reviews and chooses whether to commit the uncommitted TakeNthProducer propagation.
+  2. If committed, rerun final repository git workflow only by human approval.
+- validation:
+  - Modular and single-header focused TakeNth tests pass.
+  - Dedicated TakeNth compile-failure gate passes.
+  - Allium check/analyse passes.
+  - Requirements structure, vocabulary structure, and traceability pass.
+  - No-heap gate passes.
+  - 145 Doxygen examples pass.
+  - `make upsert-gate-fast` passes.
+  - Working tree remains uncommitted.
+
 - last_session_id: filter-coverage-exhausted-iterator
 - current_timestamp: 2026-12-16T10:25:01-07:00
 - session_complete: true
