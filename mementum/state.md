@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: generic-free-function-source-domain-docs
+- current_timestamp: 2026-12-16T07:03:34-07:00
+- session_complete: true
+- recover: Upserted the `filter` and `filterv` APIs and the identified applicable free-function APIs to describe concept-based source domains generically in Doxygen and compile-time diagnostics. Replaced concrete source inventories with terms such as cljonic source, cljonic collection or producer, and cljonic collection. Preserved concrete type names in examples and type-specific behavioral prose where meaningful. Updated stale compile-failure diagnostic expectations in reduce, primitive, and group-by harnesses. `make docs-examples` passed all 145 examples; targeted `filter`, `reduce`, `group-by`, `has_rest`, `not_empty`, and `next` compile-failure gates passed. The full work remains an incomplete aggregate-convergence cleanup because the broader compile-failure suite still needs final verification and stale expectations may remain in other primitive groups.
+- task: Genericize cljonic free-function source-domain documentation and diagnostics.
+- questions:
+  - Continue final aggregate compile-failure convergence before considering this documentation upsert complete.
+  - No rendered HTML claim is made unless documentation generation is requested and verified.
+  - Product and generated-header changes remain human-owned until commit approval.
+- decisions:
+  - Use generic concept-based source-domain prose for applicable free-function APIs.
+  - Retain named types in examples and in semantics that are truly type-specific.
+  - Use cljonic collection or producer for APIs admitted through both domains, cljonic source for source-taking APIs, and cljonic collection for collection-only APIs.
+  - Update compile-failure harnesses with the same generic diagnostic wording.
+- next:
+  1. Run the remaining primitive and aggregate compile-failure validation.
+  2. Search for any remaining concrete source-domain inventories in the applicable Doxygen prose and diagnostics.
+  3. Review and commit the documentation, generated-header, and harness changes through the human-approved git workflow.
+- validation:
+  - `make docs-examples` passed all 145 examples.
+  - `make filter-compile-fail` passed.
+  - `make reduce-compile-fail` passed.
+  - `make group-by-compile-fail` passed.
+  - `make primitive-compile-fail PRIMITIVE=has_rest` passed.
+  - `make primitive-compile-fail PRIMITIVE=not_empty` passed.
+  - `make primitive-compile-fail PRIMITIVE=next` passed.
+  - `git diff --check` passed.
+  - Full primitive and aggregate compile-failure suites were not completed in this session.
+
 - last_session_id: map-producer-merged
 - current_timestamp: 2026-12-15T15:49:50-07:00
 - session_complete: true
