@@ -32,6 +32,15 @@ specification, and approval gates have passed.
 - Run focused gates before full-convergence gates.
 - Keep `take_last` eager unless a separate future contract approval changes it.
 - Promote or upsert each existing API separately.
+- For every API return-type migration, preserve the repository order:
+  requirements, vocabulary, architecture, Allium specifications, tests,
+  implementation.
+- Separate return-type and callback policy changes from collection method/API
+  surface removal. A free-function migration is not approval to remove member
+  APIs until the API-surface change is separately contracted.
+- A lazy result must own all source and callback state it needs; construction
+  must not traverse or invoke callbacks unless the approved operation contract
+  explicitly says otherwise.
 - Callback traversal assumes pure functions.
 - Pure functions may be called repeatedly by independent traversals or
   recomputation without changing semantic results.
@@ -109,9 +118,9 @@ Step 4:  approved; contract complete
 Step 5:  test work complete
 Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
-Step 8:  deferred decision
-Step 9:  deferred contract
-Step 10: blocked by Steps 1-7
+Step 8:  lazy tail migration proposed; Step 8A contract approval required
+Step 9:  blocked until Step 8 completes
+Step 10: deferred contract
 Step 11: blocked by Step 10
 Step 12: blocked by Step 11
 Step 13: deferred contract
@@ -123,6 +132,7 @@ Step 18: blocked by Steps 1-6
 Step 19: policy only
 Step 20: blocked until approved steps are complete
 Step 21: blocked until Step 20 and required human collaboration
+Step 22: deferred API-surface audit
 ```
 
 ## Step 1: Contract the lazy `TakeProducer`
@@ -367,55 +377,155 @@ Review and update:
 - `interpose`.
 - `flatten`.
 - `distinct` and `dedupe`.
-- `count`, `is_empty`, `seq`, `next`, `rest`, and `has_*`.
+- `count`, `is_empty`, `seq`, and the presence predicates.
 - `fits_into` and `into`.
 - Compile-failure and no-heap gates.
 
 Run the producer-domain convergence gates after the source admission is complete.
+This step establishes DropProducer source admission. It does not define or
+implement the Step 8 lazy `next` result migration.
 
-## Step 8: Upsert `rest` and its direct tail family
+## Step 8: Contract and upsert the lazy `next` tail family
 
-No implementation change is authorized merely by producer `drop`.
-`rest` is already specified as an exact forwarding alias of `next`, and
-changing it to use `drop(1, source)` would alter or duplicate an established
-tail policy.
+Adopt the following general behavior:
 
-Before deciding on an upsert, determine whether it provides measurable
-benefit beyond the existing `next` implementation:
+- `next(source)` is the generic tail API implemented as `drop(1, source)`.
+  It is not a collection-specific, eager materialization operation and is not
+  another specialized producer-tail operation.
+- `rest(source)` remains an exact forwarding alias for `next(source)`.
+- `has_next(source)` reports whether `next(source)` has at least one observable
+  tail element. It uses the generic tail admission and preflight policy; it
+  does not test a collection-specific type or producer-specific tail mechanism.
+- `has_rest(source)` remains an exact forwarding alias for `has_next(source)`.
+- Collections are admitted as sources but do not receive a collection-specific
+  eager tail result or collection-specific `next` implementation.
+- All supported tail results are lazy, owning `DropProducer` values with the
+  source copied by value. The C++ return type and ownership are part of the
+  contract, not an implementation detail.
+- No specialized `next` tail should be retained unless it provides a separately
+  demonstrated memory or contract benefit. Specialized implementations are not
+  added merely to preserve an existing eager or same-kind result.
+- Construction copies the source and count and performs no source traversal or
+  callback invocation.
+- Iteration and exact `count(result)` follow the approved `DropProducer`
+  contract.
+- Callback-backed sources defer callback work to traversal.
+- Repeated pure callback traversals may recompute callback work. Stateful
+  callback assumptions remain outside the contract unless a separate operation
+  explicitly approves them.
+- Existing eager collection and callback-advancement tail semantics are
+  replaced; they are not compatibility exceptions to this migration.
+- Ring buffers and result/source/callback caches are prohibited.
+- The migration may remove or stop using specialized collection `next`/`rest`
+  methods only under a separate API-surface decision. The same is true for
+  specialized producer tail traits and methods. Removing a member API is not
+  an automatic consequence of changing its free-function return type.
 
-- `rest(source)`.
-- `has_rest(source)`.
-- `next(source)`.
-- `has_next(source)`.
+Use this staged ordering:
 
-The target relationship is:
+### Step 8A: Contract migration
 
-- `rest(source)` is equivalent to dropping the first element.
-- `has_rest(source)` is the exact forwarding presence alias for
-  `has_next(source)`.
+Update:
 
-Use `drop(1, source)` as the behavioral building block only after its contract
-is approved and stable.
+- Existing requirements for `next`, `rest`, `has_next`, `has_rest`, collections,
+  sequence sources, callback timing, and result types.
+- Next/rest/has-next/has-rest vocabulary entries.
+- Architecture tail-admission and free-function composition contracts.
+- Dedicated primitive Allium specifications.
+- Traceability obligation IDs and snapshot.
+- Exact collection-source and producer-source admission lists.
+- Exact `has_next`/`has_rest` presence semantics and callback timing.
+- Whether collection member APIs continue as compatibility aliases, are
+  removed, or are deferred for a later API-surface contract.
+- The repository-wide consequence for existing next-tail overload traits,
+  specialized tail access helpers, and downstream documentation.
 
-Stop outcome:
+Stop condition:
 
-- Default outcome: no result-type or implementation change; this step records
-  that producer Take/Drop admission is transitive and `rest` remains forwarding
-  `next`.
-- Alternative outcome: a separate human-approved contract changes the tail API
-  and defines a migration, tests, and diagnostic scope.
+- Do not edit tests or implementation until the contract, diagnostics,
+  collection-source admission, callback timing, and exact count semantics are
+  approved.
 
-Propagate:
+Approval gate:
 
-- Requirements.
-- Vocabulary.
-- Architecture.
-- Allium specifications.
-- Tests.
-- Implementation.
-- Nested producer and callback behavior.
+- Human approval is required before test work.
+
+### Step 8B: Test lazy tail behavior
+
+After contract approval, change or add tests for:
+
+- Collections and every existing admitted producer source.
+- Empty and singleton sources.
+- Presence behavior for `has_next(source)` and `has_rest(source)`.
+- Collection free-function-only behavior and any separately approved member
+  compatibility behavior.
+- Negative and zero counts are not applicable to `next`; the fixed drop count
+  is exactly one.
+- Nested `next`/`rest` calls and nested `DropProducer` sources.
+- Callback timing and state preservation.
+- Independent repeated traversal and callback replay.
+- Map and Set logical traversal.
+- Compile-failure diagnostics for unsupported sources and wrong arity.
+- No-heap behavior.
+- Modular and single-header builds.
+- A traceability entry for every new or changed Allium obligation.
+- Dedicated `next` and tail-family compile-failure infrastructure, created
+  only as test deliverables, if no existing target covers the changed domain.
+
+Run focused validation:
+
+```sh
+make cljonic
+make next-compile-fail
+make traceability-spec-to-code
+make upsert-gate-fast
+```
+
+Stop condition:
+
+- Do not implement until the lazy-tail tests are red against the old behavior
+  and the approved contract is not changed by test mechanics.
+
+Approval gate:
+
+- Human approval is required before implementation.
+
+### Step 8C: Implement lazy tail behavior
+
+After test approval:
+
+- Replace collection-specific and producer-specific eager tail mechanisms with
+  the generic `drop(1, source)` composition for admitted sources.
+- Do not remove collection tail member APIs in this implementation step.
+  Collection member removal is a separate API-surface migration and approval
+  gate, even when the free-function result contract changes here.
+- Reconcile `next`, `rest`, `has_next`, and `has_rest` propagation.
+- Remove specialized `next` trait/admission mechanisms that no longer serve
+  behavior.
+- Update public umbrella exports and the amalgamated header through repository
+  regeneration tools.
+- Reconcile Doxygen and examples.
+
+Run focused validation:
+
+```sh
+make cljonic
+make next-compile-fail
+make no-heap
+make traceability-spec-to-code
+make upsert-gate-fast
+make docs-examples
+```
+
+Stop condition:
+
+- Do not proceed to later plan steps until focused validation passes.
 
 ## Step 9: Define and upsert `nthrest` and `nthnext`
+
+This step remains deferred until the Step 8 lazy `next` contract and
+implementation are complete. It must not reuse or assume any eager tail
+behavior removed by Step 8.
 
 If `nthrest` is promoted:
 
@@ -726,6 +836,75 @@ make traceability-spec-to-code
 make upsert-gate-fast
 ```
 
+## Step 22: Audit collection and producer member APIs
+
+This is a reminder and discovery step, not a standing authorization to remove
+methods or change public APIs.
+
+Audit the member methods of collection and producer classes for candidacy for
+replacement or complement by a free-function API layer.
+
+For each candidate method:
+
+1. Record the owner type, method signature, callers, and observable behavior.
+2. Find or design the equivalent free function.
+3. Compare result type, ownership, laziness, callback timing, diagnostics,
+   complexity, no-heap behavior, and static/constexpr guarantees.
+4. Determine whether replacing the member would duplicate an existing free
+   function or preserve a materially better intrinsic operation.
+5. Classify the method as:
+   - Preserve: intrinsic, faster, or type-safe behavior cannot be replaced
+     without losing an invariant.
+   - Complement: retain the member while adding or completing the free
+     function.
+   - Candidate for migration: behavior is fully representable by an approved
+     free function.
+   - Blocked: requirements or contract evidence is insufficient.
+   - Exclude: replacement would violate no-heap, no-Rtti, bounded-memory,
+     callback, or type-safety rules.
+
+Special attention should be given to:
+
+- Tail, rest, next, has-next, has-rest, and nth-tail operations.
+- Collection-specific wrappers that duplicate generic sequence operations.
+- Methods that eagerly materialize data when a lazy producer is available.
+- Producer methods that are merely specialized forms of free-function
+  composition.
+- Query, presence, first/last, count, empty, sequence, and materialization
+  operations.
+- Mutation and construction methods that are naturally intrinsic to storage.
+- Direct indexing, iterators, begin/end access, and range primitives.
+
+Do not remove a method merely because Clojure implements an operation as a
+free function. The replacement must preserve or improve Cljonic behavior,
+memory use, result type, callback timing, diagnostic quality, and no-heap
+constraints.
+
+For each approved migration, create a separate implementation step with:
+
+- Requirements → vocabulary → architecture → Allium specifications → tests →
+  implementation.
+- A separate compatibility and API-surface decision.
+- Explicit deprecation or removal scope.
+- Ordinary and single-header tests.
+- Compile-failure coverage.
+- No-heap and callback-state verification.
+- Traceability obligations and a Doxygen/umbrella/amalgamation review.
+
+Stop condition:
+
+- Leave member APIs unchanged during this audit.
+- Do not infer removal approval, infer a free-function contract, or implement
+  a replacement without a separate binding step.
+
+Deliverable:
+
+- A prioritized member-method inventory with evidence and one classification
+  per method.
+- A list of approved future migration steps and deferred or excluded methods.
+- A recommendation for the next contract-only audit, not an immediate API
+  removal.
+
 ## Session handoff template
 
 At the end of each work session, update this section:
@@ -895,3 +1074,65 @@ Full CTest suite: PASS 516/516
 Working-tree status:
 Implementation, tests, generated header, and session handoff remain uncommitted.
 ```
+
+## Step 8 plan upsert handoff
+
+```text
+Current step:
+Step 8
+Step status:
+The lazy tail-family migration is specified as a staged contract/test/implementation
+sequence. No implementation, tests, or generated headers were changed.
+Prerequisites confirmed:
+Steps 1-7, the DropProducer contract, the existing next/rest/has-next/has-rest
+contracts, and this session's lazy-tail decisions were read.
+Files changed:
+z-lazy-take-drop-plan.md
+Contract decisions made:
+next(source) is the generic tail API implemented as drop(1, source).
+rest(source) forwards exactly to next(source).
+has_rest(source) forwards exactly to has_next(source).
+Collections are source domains only and do not retain eager same-kind next results.
+All supported tail results are lazy owning DropProducer values.
+Specialized next tails require separate demonstrated memory or contract benefit.
+Construction remains traversal-free and callback-free.
+Callback work is deferred to traversal and may repeat for independent pure traversals.
+Result, source, and callback caching and ring buffers remain prohibited.
+Artifacts complete:
+The plan now has separate Step 8A contract, Step 8B test, and Step 8C
+implementation and validation gates.
+Unresolved questions:
+None for the plan upsert. Human approval remains required before contract
+artifacts, tests, or implementation are changed.
+Approval required:
+Step 8A contract approval, then Step 8B test approval, then Step 8C implementation.
+Next step:
+Start Step 8A only after human authorizes contract work.
+Validation commands run:
+git diff --check
+Validation results:
+Plan diff passes git diff --check.
+Working-tree status:
+Only z-lazy-take-drop-plan.md was changed.
+```
+
+## Step 8 consistency review
+
+The plan is internally consistent with the following boundaries:
+
+- Step 7 admits `DropProducer` through shared source domains; it does not
+  assign the `next` result contract.
+- Step 8A alone may change requirements, vocabulary, architecture, Allium,
+  and traceability.
+- Step 8B is test-only after contract approval.
+- Step 8C is implementation-only after test approval.
+- Collection member API removal is deliberately outside Step 8C and requires
+  its own contract and approval. Step 8 may change collection free-function
+  behavior without changing collection methods.
+- `nthrest` and `nthnext` remain blocked until the lazy `next` contract is
+  complete; they must not preserve eager tail assumptions.
+- Specialized `next` tail mechanisms are excluded as defaults, not because
+  they are already known to be incorrect, but because the plan requires
+  separate demonstrated memory or contract benefit before retention.
+- Step 22 is the deferred API-surface audit. It is discovery-only until each
+  approved member migration receives its own contract and implementation gates.
