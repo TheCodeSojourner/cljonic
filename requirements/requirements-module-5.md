@@ -86,19 +86,20 @@ The `interpose(separator, source)` free-function API is binding under `REQ-FN-07
 ## Collection-Shaping and Traversal Family
 
 λ REQ-FN-037(x).
-  ∀ `take(count, source)`: accepts a count followed by exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer)
+  ∀ `take(count, source)`: accepts a count followed by exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a CljonicProducer)
   ∧ ∀ count: signed or unsigned integer type other than Boolean or character types, whose nonnegative type range fits `std::size_t` ∧ nonpositive counts normalize to zero before unsigned conversion ∧ positive counts are preserved without wrapping or truncation, as for counted Repeat
-  ∧ ∀ result: bounded owning `Vector` with the source element type and compile-time capacity equal to the source's observable-count bound (`Collection`'s `Capacity` ∨ `Producer`'s configured observation cap), saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE` ∧ the runtime count does not change the result type or capacity
-  ∧ ∀ result elements: the first `min(normalized count, observable source traversal length, result capacity)` elements in source observation order ∧ oversized counts return all observable elements without failure ∧ source count is an upper bound and does not replace checking traversal exhaustion
-  ∧ ∀ traversal: terminates at the requested prefix or observable source exhaustion ∧ does not advance to an additional produced value beyond the requested prefix ∧ nonpositive count or zero capacity returns an empty typed Vector without beginning traversal ∧ empty source returns an empty typed Vector without invoking producer callbacks, including Cycle over an empty source despite its nonzero count bound
-  ∧ ∀ producer: callback timing follows its existing traversal contract ∧ Iterate advances only between returned elements ∧ Repeatedly invokes its callback exactly once per returned element ∧ callback state stored by value is preserved in the source, while referenced or static state remains shared
+  ∧ ∀ result: a finite owning `TakeProducer` of the source element type ∧ construction copies count and source by value and invokes neither source traversal nor callbacks
+  ∧ ∀ result count: the exact cardinality of the observable bounded prefix, equal to `min(normalized count, actual source traversal length, CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE)`, determined by independent source traversal ∧ count never returns a cached or upper-bound-only result ∧ zero count, zero configured observation capacity, negative count, and an actual-empty source return exact count zero without callbacks
+  ∧ ∀ result elements: the first normalized-count elements in source observation order, bounded by actual source exhaustion and the collection maximum ∧ oversized counts yield all observable elements; source traversal never advances past the requested prefix or actual source endpoint
+  ∧ ∀ traversal: each independent traversal is fresh and no result cache or ring buffer is used ∧ repeated traversal assumes pure callbacks and may recompute the same result ∧ callback state held by value is preserved in the source copy, while referenced or static callback state remains shared
+  ∧ ∀ producer source: callback timing follows the source's existing traversal contract ∧ Iterate advances only between returned elements ∧ Repeatedly invokes its callback once for each produced result element ∧ count and later independent traversal may repeat callbacks under the pure-callback assumption
   ∧ ∀ `Map` ∨ `Set` source: `LogicalTraversalOrder` is semantically unordered ∧ `Queue` preserves FIFO order ∧ `String` yields characters ∧ `Map` yields value-semantic `MapEntry` elements
   ∧ ∀ source element: satisfies the nothrow element storage contract ∧ no additional equality or ordering capability is required
-  ∧ ∀ result: independently owning bounded prefix, with no nested result, absence sentinel, status wrapper, preflight predicate, or transducer-only arity
+  ∧ ∀ result: independently owning lazy prefix, with no eager `Vector`, nested result, absence sentinel, status wrapper, preflight predicate, transducer-only arity, result cache, or ring buffer
   ∧ ∀ MapEntry input ∨ external C++ range ∨ non-cljonic source ∨ invalid count type ∨ wrong arity: rejected at compile time with a targeted diagnostic naming `take` and its supported count/source domains
   ∧ ∀ operation: constexpr ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ preserves the source value ∧ `NoRttiConstraint`
-  rationale: the human approved activating `take(count, source)` on 2026-11-03 for all cljonic collections and producers, returning an owning Vector with source-bound capacity, reusing Repeat count admission and nonpositive normalization, and bounding oversized requests by the observable source count
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-03, rationale_source: origin_artifact}
+  rationale: `take` becomes a lazy bounded prefix primitive; the operation owns a count and source copy, observes no callbacks during construction, and uses independent exact traversal for result cardinality without caching
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-16, rationale_source: origin_artifact, origin_artifact: z-lazy-take-drop-plan.md, compound_by_design: true}
 
 λ REQ-FN-038(x).
   ∀ `drop(count, source)`: accepts a count followed by exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer)
