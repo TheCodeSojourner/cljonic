@@ -37,7 +37,8 @@ class ValidationBudgetTests(unittest.TestCase):
         result = subprocess.run(
             ["make", "--no-print-directory", "-s", "--eval",
              "_budget_test:;@echo $(VALIDATION_JOBS)", "_budget_test"],
-            cwd=root, env={**os.environ, "VALIDATION_JOBS": "3"},
+            cwd=root,
+            env={**os.environ, "VALIDATION_JOBS": "3", "MAKEFLAGS": ""},
             text=True, capture_output=True, check=True,
         )
         self.assertEqual(result.stdout.strip(), "3")
@@ -470,9 +471,9 @@ class GitGateSchedulingTests(unittest.TestCase):
         self.assertLess(names.index("no-heap"), names.index("cljonic-test"))
         for name, jobs in events:
             if name in profiles[:-1]:
-                self.assertEqual(jobs, "1")
+                self.assertEqual(jobs, "2")
             if name in ("lint-check", "docs-examples"):
-                self.assertEqual(jobs, "1")
+                self.assertEqual(jobs, "2")
         self.assertIn("git:ok", result.stdout)
 
     def test_failure_blocks_dependent_stages_and_success(self):

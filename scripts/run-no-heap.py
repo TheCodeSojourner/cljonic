@@ -26,11 +26,13 @@ def main() -> int:
     make = shlex.split(args.make)
     commands = [
         ("no-heap-src", [*make, "--no-print-directory", "-s", "-j1",
-                         "no-heap-src", "VALIDATION_JOBS=1", "BUILD_JOBS=1"]),
+                         "no-heap-src", f"VALIDATION_JOBS={args.jobs}",
+                         f"BUILD_JOBS={args.build_jobs}"]),
         ("single-threaded-src", [*make, "--no-print-directory", "-s", "-j1",
-                                 "single-threaded-src", "VALIDATION_JOBS=1", "BUILD_JOBS=1"]),
+                                 "single-threaded-src", f"VALIDATION_JOBS={args.jobs}",
+                                 f"BUILD_JOBS={args.build_jobs}"]),
         ("no-heap-build", [*make, "--no-print-directory", "-s", "-j1",
-                           "no-heap-build", "VALIDATION_JOBS=1",
+                           "no-heap-build", f"VALIDATION_JOBS={args.jobs}",
                            f"BUILD_JOBS={args.build_jobs}"]),
     ]
     results = run_commands(commands, args.jobs)

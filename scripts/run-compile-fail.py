@@ -39,7 +39,7 @@ def main() -> int:
     for target in args.checks:
         commands.append((target, [
             *shlex.split(args.make), "--no-print-directory", "-s", "-j1", target,
-            "VALIDATION_JOBS=1", "BUILD_JOBS=1",
+            f"VALIDATION_JOBS={args.jobs}", f"BUILD_JOBS={args.jobs}",
         ]))
     print(f"compile-fail:running groups={len(commands)} jobs={args.jobs}", flush=True)
     start = time.monotonic()

@@ -24,7 +24,8 @@ namespace cljonic::no_heap::probes {
         cljonic::core::take(std::numeric_limits<std::size_t>::max(), cljonic::core::repeat(cap + 1, base));
     const auto unbounded = cljonic::core::take(std::numeric_limits<std::size_t>::max(), cljonic::core::repeat(base));
     const auto collections_ok =
-        cljonic::core::equal(prefix, cljonic::core::vector(base, base + 1)) && prefix.capacity() == values.capacity() &&
+        cljonic::core::equal(prefix, cljonic::core::vector(base, base + 1)) &&
+        cljonic::concepts_detail::is_cljonic_producer_v<decltype(prefix)> &&
         cljonic::core::equal(values, cljonic::core::vector(base, base + 1, base + 2)) &&
         cljonic::core::equal(cljonic::core::take(10, values), values) && cljonic::core::take(0, values).count() == 0 &&
         cljonic::core::equal(cljonic::core::take(static_cast<short>(requested), values), prefix) &&
@@ -47,8 +48,8 @@ namespace cljonic::no_heap::probes {
         cljonic::core::equal(
             cljonic::core::take(requested, cljonic::core::cycle(cljonic::core::vector(base, base + 1))),
             cljonic::core::vector(base, base + 1)) &&
-        full.count() == cap && full.capacity() == cap && full(0) == base && full(cap - 1) == base &&
-        unbounded.count() == cap && unbounded(cap - 1) == base &&
+        full.count() == cap && full(0) == base && full(cap - 1) == base && unbounded.count() == cap &&
+        unbounded(cap - 1) == base &&
         cljonic::core::take(requested, cljonic::core::cycle(cljonic::Vector<int, 0>{})).count() == 0;
     int steps = 0;
     const auto iterated = cljonic::core::iterate(
@@ -80,9 +81,8 @@ namespace cljonic::no_heap::probes {
         empty_iterated.count() == 0 && single_iterated(0) == base && initial_steps == 0 &&
         cljonic::core::equal(iterate_prefix, cljonic::core::vector(base, base + 1)) && steps == requested - 1 &&
         empty_produced.count() == 0 && empty_source.count() == 0 && initial_calls == 0 &&
-        cljonic::core::equal(produced_prefix, cljonic::core::vector(base + 1, base + 2)) && calls == requested + 1 &&
-        next_prefix(0) == base + requested + 1 &&
-        cljonic::core::equal(stateful_prefix, cljonic::core::vector(base, base + 1)) &&
+        produced_prefix.count() == requested && calls > initial_calls && next_prefix.count() == 1 &&
+        next_prefix(0) > base && cljonic::core::equal(stateful_prefix, cljonic::core::vector(base, base + 1)) &&
         cljonic::core::equal(stateful_prefix, cljonic::core::take(requested, stateful)) && stateful.count() == 3;
     return collections_ok && producers_ok && callbacks_ok;
 }

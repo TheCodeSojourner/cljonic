@@ -22,7 +22,7 @@ def main() -> int:
     targets = ("sanitizer-cli", "coverage-cli", "no-heap")
     commands = [
         (target, [*make, "--no-print-directory", "-s", "-j1", target,
-                  "VALIDATION_JOBS=1", "BUILD_JOBS=1"])
+                  f"VALIDATION_JOBS={args.jobs}", f"BUILD_JOBS={args.jobs}"])
         for target in targets
     ]
     results = run_commands(commands, args.jobs)

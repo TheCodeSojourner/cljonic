@@ -34,18 +34,22 @@ TEST_CASE("Take preserves collection prefixes and source-bound result types", "[
     TRACE_ID("invariant.Take.MaximumArityIsTwo");
     TRACE_ID("invariant.Take.CountIsFirstAndSourceIsSecond");
     TRACE_ID("invariant.Take.AllCljonicCollectionsAndProducersAdmitted");
-    TRACE_ID("invariant.Take.ResultIsIndependentlyOwningVectorOfSourceElements");
-    TRACE_ID("invariant.Take.CollectionResultCapacityIsDeclaredCapacity");
-    TRACE_ID("invariant.Take.RuntimeCountDoesNotChangeResultTypeOrCapacity");
-    TRACE_ID("invariant.Take.ResultContainsPrefixInTraversalOrder");
+    TRACE_ID("invariant.Take.ResultIsOwningFiniteTakeProducer");
+    TRACE_ID("invariant.Take.ResultElementTypeIsSourceElementType");
+    TRACE_ID("invariant.Take.ResultIsLazy");
+    TRACE_ID("invariant.Take.ConstructionInvokesNoTraversalOrCallbacks");
+    TRACE_ID("invariant.Take.ResultContainsOnlyBoundedPrefixInTraversalOrder");
     TRACE_ID("invariant.Take.MapSetOrderSemanticallyUnordered");
     TRACE_ID("invariant.Take.QueueFifoStringCharactersAndMapEntriesPreserved");
     TRACE_ID("invariant.Take.NothrowStorageWithoutAdditionalComparisonGate");
     TRACE_ID("invariant.Take.NoNestedResultAbsenceSentinelStatusOrPreflight");
+    TRACE_ID("invariant.Take.NoResultCacheOrRingBuffer");
+    TRACE_ID("invariant.Take.PureCallbacksPermitRepeatedTraversal");
     TRACE_ID("invariant.Take.ConstexprNoexceptNoHeapNoRttiNonmutating");
 
     constexpr auto values = cljonic::core::vector(1, 2, 3);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take(2, values)), cljonic::Vector<int, 3>>);
+    STATIC_REQUIRE(cljonic::concepts_detail::is_cljonic_producer_v<decltype(cljonic::core::take(2, values))>);
+    STATIC_REQUIRE(std::same_as<std::ranges::range_value_t<const decltype(cljonic::core::take(2, values))>, int>);
     STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take(0, values)), decltype(cljonic::core::take(100, values))>);
     STATIC_REQUIRE(noexcept(cljonic::core::take(2, values)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::take(2, values), cljonic::core::vector(1, 2)));
@@ -83,8 +87,8 @@ TEST_CASE("Take preserves collection prefixes and source-bound result types", "[
                     cljonic::core::equal(cljonic::core::take(2, set_adapter_prefix), cljonic::core::vector(2, 1))));
     STATIC_REQUIRE((cljonic::core::equal(cljonic::core::take(2, set_adapter_suffix), cljonic::core::vector(1, 2)) ||
                     cljonic::core::equal(cljonic::core::take(2, set_adapter_suffix), cljonic::core::vector(2, 1))));
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take(1, cljonic::core::hash_map(1, 2))),
-                                cljonic::Vector<cljonic::MapEntry<int, int>, 1>>);
+    STATIC_REQUIRE(cljonic::concepts_detail::is_cljonic_producer_v<decltype(cljonic::core::take(
+                       1, cljonic::core::hash_map(1, 2)))>);
     STATIC_REQUIRE(cljonic::core::take(1, cljonic::core::vector(TakeElement{1}, TakeElement{2}))(0).value == 1);
 
     volatile int base_raw = 1;
@@ -103,10 +107,11 @@ TEST_CASE("Take preserves collection prefixes and source-bound result types", "[
 TEST_CASE("Take normalizes counts and bounds requests by observable capacity", "[take]") {
     TRACE_ID("invariant.Take.CountUsesRepeatIntegerAdmission");
     TRACE_ID("invariant.Take.NonpositiveCountNormalizesBeforeUnsignedConversion");
-    TRACE_ID("invariant.Take.ProducerResultCapacityIsObservationCap");
-    TRACE_ID("invariant.Take.CapacityIsSaturatedAtCollectionMaximum");
-    TRACE_ID("invariant.Take.ResultCountIsMinimumOfRequestTraversalLengthAndCapacity");
-    TRACE_ID("invariant.Take.OversizedRequestReturnsObservableSourceWithoutFailure");
+    TRACE_ID("invariant.Take.CountIsExactBoundedPrefixCardinality");
+    TRACE_ID("invariant.Take.CountUsesFreshIndependentTraversal");
+    TRACE_ID("invariant.Take.CountIsMinimumOfRequestActualLengthAndMaximum");
+    TRACE_ID("invariant.Take.ZeroNegativeZeroCapacityAndEmptySourceCountAsZero");
+    TRACE_ID("invariant.Take.OversizedRequestReturnsObservableSourcePrefix");
     TRACE_ID("invariant.Take.InvalidCountsSourcesAndAritiesHaveTargetedDiagnostics");
 
     constexpr auto values = cljonic::core::vector(1, 2, 3);
@@ -115,8 +120,8 @@ TEST_CASE("Take normalizes counts and bounds requests by observable capacity", "
     STATIC_REQUIRE(cljonic::core::count(cljonic::core::take(std::numeric_limits<int>::min(), values)) == 0);
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::take(std::numeric_limits<std::size_t>::max(), values), values));
     STATIC_REQUIRE(cljonic::core::count(cljonic::core::take(1, cljonic::Vector<int, 0>{})) == 0);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take(2, cljonic::core::repeat(3, 7))),
-                                cljonic::Vector<int, cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE>>);
+    STATIC_REQUIRE(
+        cljonic::concepts_detail::is_cljonic_producer_v<decltype(cljonic::core::take(2, cljonic::core::repeat(3, 7)))>);
 
     volatile int count_raw = 2;
     const auto requested = count_raw;
@@ -130,7 +135,7 @@ TEST_CASE("Take normalizes counts and bounds requests by observable capacity", "
     REQUIRE(cljonic::core::equal(cljonic::core::take(requested + 10, source), source));
     constexpr auto cap = cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE;
     const auto bounded = cljonic::core::take(cap + 1, cljonic::core::repeat(cap + 10, requested));
-    REQUIRE(bounded.capacity() == cap);
+    STATIC_REQUIRE(cljonic::concepts_detail::is_cljonic_producer_v<decltype(bounded)>);
     REQUIRE(bounded.count() == cap);
     REQUIRE(bounded(0) == requested);
     REQUIRE(bounded(cap - 1) == requested);
@@ -140,10 +145,32 @@ TEST_CASE("Take normalizes counts and bounds requests by observable capacity", "
     REQUIRE(unbounded(cap - 1) == requested);
 }
 
+TEST_CASE("Take producer iterator boundary branches", "[take]") {
+    TRACE_ID("invariant.Take.ZeroNegativeZeroCapacityAndEmptySourceCountAsZero");
+    TRACE_ID("invariant.Take.NoAdvancePastPrefixOrActualEndpoint");
+
+    constexpr auto zero = cljonic::core::take(0, cljonic::core::vector(1, 2));
+    STATIC_REQUIRE(zero.count() == 0U);
+    STATIC_REQUIRE(zero(0U) == 0);
+    using ZeroIterator = decltype(zero.begin());
+    constexpr ZeroIterator default_iterator{};
+    STATIC_REQUIRE(default_iterator == zero.end());
+
+    const auto empty = cljonic::core::take(1, cljonic::Vector<int, 0>{});
+    REQUIRE(empty.count() == 0U);
+    REQUIRE(empty(0U) == 0);
+    REQUIRE(empty(1U) == 0);
+    REQUIRE(empty.begin() == empty.end());
+
+    volatile int runtime_count = 0;
+    const auto runtime_zero = cljonic::core::take(runtime_count, cljonic::core::vector(1, 2));
+    REQUIRE(runtime_zero.count() == 0U);
+    REQUIRE(runtime_zero.begin() == runtime_zero.end());
+}
+
 TEST_CASE("Take limits producer evaluation and preserves value-held callback state", "[take]") {
-    TRACE_ID("invariant.Take.NonpositiveRequestOrZeroCapacityDoesNotBeginTraversal");
-    TRACE_ID("invariant.Take.EmptySourceIncludingCycleReturnsTypedEmptyWithoutCallbacks");
-    TRACE_ID("invariant.Take.NoAdvancePastLastReturnedElement");
+    TRACE_ID("invariant.Take.ZeroNegativeZeroCapacityAndEmptySourceCountAsZero");
+    TRACE_ID("invariant.Take.NoAdvancePastPrefixOrActualEndpoint");
     TRACE_ID("invariant.Take.IterateStepsOnlyBetweenReturnedElements");
     TRACE_ID("invariant.Take.RepeatedlyCallbackOncePerReturnedElement");
     TRACE_ID("invariant.Take.SourceAndValueHeldCallbackStatePreserved");
