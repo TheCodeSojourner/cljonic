@@ -649,8 +649,8 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-042 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_take_nth_function_contract(x). take_nth(stride, source) → coordinate_stride_selection_across_one_source_window
-  | mechanism(x) → share_offset_selection_with_bounded_Vector_materialization)
-  | responsibility(x) → preserve_original_window_endpoint_callback_and_source_state_rules)
+  | mechanism(x) → construct_a_finite_owning_TakeNthProducer_with_lazy_offset_iteration)
+  | responsibility(x) → preserve_original_window_endpoint_callback_source_state_and_nested_producer_rules)
   | traces_to(REQ-FN-045 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_drop_last_function_contract(x). drop_last(count, source) → coordinate_original_window_prefix_retention
