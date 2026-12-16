@@ -39,15 +39,13 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     TRACE_ID("invariant.FilterFunction.SourceIsClosedCljonicDomain");
     TRACE_ID("invariant.FilterFunction.StandardRangesAndNonCljonicSourcesRejected");
     TRACE_ID("invariant.FilterFunction.SourceElementSatisfiesNothrowStorage");
-    TRACE_ID("invariant.FilterFunction.ResultIsBoundedOwningVector");
+    TRACE_ID("invariant.FilterFunction.ResultIsOwningFiniteFilterProducer");
     TRACE_ID("invariant.FilterFunction.ResultElementTypeIsSourceElementType");
-    TRACE_ID("invariant.FilterFunction.ResultCapacityIsSourceObservableCountBound");
-    TRACE_ID("invariant.FilterFunction.CollectionCapacityBoundIsDeclaredCapacity");
-    TRACE_ID("invariant.FilterFunction.ProducerCapacityBoundIsObservationCap");
-    TRACE_ID("invariant.FilterFunction.CapacityBoundIsSaturatedAtCollectionMaximum");
+    TRACE_ID("invariant.FilterFunction.ResultIsLazy");
+    TRACE_ID("invariant.FilterFunction.ConstructionInvokesNoCallbacksOrTraversal");
+    TRACE_ID("invariant.FilterFunction.CountIsExactMatchingCardinality");
     TRACE_ID("invariant.FilterFunction.VisitsElementsInTraversalOrder");
     TRACE_ID("invariant.FilterFunction.PredicateEvaluatedOncePerVisitedElement");
-    TRACE_ID("invariant.FilterFunction.MatchingElementsAreAppended");
     TRACE_ID("invariant.FilterFunction.TraversalEndsWhenSourceExhausted");
     TRACE_ID("invariant.FilterFunction.ZeroCapacitySkipsPredicate");
     TRACE_ID("invariant.FilterFunction.PredicateShouldBePure");
@@ -64,8 +62,8 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     TRACE_ID("invariant.FilterFunction.RejectedCallsHaveTargetedFilterDiagnostic");
 
     using Source = cljonic::Vector<int, 4>;
-    using Result = cljonic::Vector<int, 4>;
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::filter(filter_is_even, Source{})), Result>);
+    using Result = decltype(cljonic::core::filter(filter_is_even, Source{}));
+    STATIC_REQUIRE(std::same_as<typename Result::value_type, int>);
     constexpr auto callable_predicate = cljonic::core::vector(true, false, true);
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::filter(callable_predicate, cljonic::core::vector(0, 1, 2)),
                                         cljonic::core::vector(0, 2)));
@@ -158,6 +156,11 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     const auto source = cljonic::core::vector(first, second, third, fourth);
     const auto filtered = cljonic::core::filter(filter_is_even, source);
     REQUIRE(cljonic::core::equal(filtered, cljonic::core::vector(second, fourth)));
+    const auto empty_source = cljonic::Vector<int, 0>{};
+    const auto empty_filtered = cljonic::core::filter(filter_is_even, empty_source);
+    auto exhausted_iterator = empty_filtered.begin();
+    ++exhausted_iterator;
+    REQUIRE(exhausted_iterator == empty_filtered.end());
     const auto runtime_adapter_source = cljonic::core::vector(first, second, fourth);
     const auto runtime_adapter_prefix =
         cljonic::core::take_while([](int value) noexcept { return value < 3; }, runtime_adapter_source);
@@ -168,10 +171,8 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     REQUIRE(cljonic::core::equal(cljonic::core::filter(filter_is_even, runtime_adapter_suffix),
                                  cljonic::core::vector(fourth)));
     REQUIRE(cljonic::core::equal(source, cljonic::core::vector(first, second, third, fourth)));
-    REQUIRE(filtered.capacity() == source.capacity());
-    // Every observed element matches, so the result fills to capacity, which
-    // coincides with source exhaustion rather than a separate stop condition.
-    REQUIRE(cljonic::core::filter(filter_is_positive, source).count() == filtered.capacity());
+    REQUIRE(filtered.count() == 2);
+    REQUIRE(cljonic::core::filter(filter_is_positive, source).count() == source.count());
     REQUIRE(cljonic::core::filter(filter_is_even, cljonic::Range<int>{first, fourth + 1, 1}).count() == 2);
     const auto runtime_filtered_map =
         cljonic::core::filter(filter_entry_value_is_even, cljonic::core::hash_map(first, second, third, fourth));
@@ -226,26 +227,26 @@ TEST_CASE("Filter matches source values in traversal order", "[filter]") {
     REQUIRE(cljonic::core::filter(filter_is_even, cljonic::core::repeatedly(3, filter_repeatedly_two)).count() == 3);
 }
 
-TEST_CASE("Filterv is an alias of filter", "[filterv]") {
+TEST_CASE("Filterv eagerly returns a Vector", "[filterv]") {
     TRACE_ID("entity-fields.FiltervFunction");
-    TRACE_ID("invariant.FiltervFunction.CanonicalAliasOfFilter");
+    TRACE_ID("invariant.FiltervFunction.EagerVectorVariantOfFilter");
     TRACE_ID("invariant.FiltervFunction.MinimumArityIsTwo");
     TRACE_ID("invariant.FiltervFunction.MaximumArityIsTwo");
     TRACE_ID("invariant.FiltervFunction.PredicateIsFirstArgument");
     TRACE_ID("invariant.FiltervFunction.SourceIsSecondArgument");
     TRACE_ID("invariant.FiltervFunction.SameSourceAndPredicateAdmissionAsFilter");
-    TRACE_ID("invariant.FiltervFunction.SameResultTypeCapacityAndLogicalValuesAsFilter");
+    TRACE_ID("invariant.FiltervFunction.BoundedVectorResult");
     TRACE_ID("invariant.FiltervFunction.SameTraversalOrderEmptyBehaviorAndInputPreservationAsFilter");
     TRACE_ID("invariant.FiltervFunction.SameConstexprNoexceptNonallocatingNonmutatingContractAsFilter");
     TRACE_ID("invariant.FiltervFunction.SameRejectionRulesAsFilter");
     TRACE_ID("invariant.FiltervFunction.RejectedCallsNameFilterv");
 
     using Source = cljonic::Vector<int, 4>;
-    using FilterResult = decltype(cljonic::core::filter(filter_is_even, Source{}));
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::filterv(filter_is_even, Source{})), FilterResult>);
+    using FiltervResult = cljonic::Vector<int, 4>;
+    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::filterv(filter_is_even, Source{})), FiltervResult>);
     STATIC_REQUIRE(noexcept(cljonic::core::filterv(filter_is_even, Source{})));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::filterv(filter_is_even, cljonic::core::vector(1, 2, 3, 4)),
-                                        cljonic::core::filter(filter_is_even, cljonic::core::vector(1, 2, 3, 4))));
+                                        cljonic::core::vector(2, 4)));
     STATIC_REQUIRE(cljonic::core::count(cljonic::core::filterv(filter_is_even, cljonic::Vector<int, 0>{})) == 0);
     STATIC_REQUIRE(cljonic::core::filterv(filter_takes_long, cljonic::core::vector(1, 2, 3)).count() == 3);
     STATIC_REQUIRE(
@@ -328,11 +329,10 @@ TEST_CASE("Filterv is an alias of filter", "[filterv]") {
     const auto third = third_raw;
     const auto fourth = fourth_raw;
     const auto source = cljonic::core::vector(first, second, third, fourth);
-    const auto alias_result = cljonic::core::filterv(filter_is_even, source);
-    const auto filter_result = cljonic::core::filter(filter_is_even, source);
-    REQUIRE(cljonic::core::equal(alias_result, filter_result));
+    const auto filterv_result = cljonic::core::filterv(filter_is_even, source);
+    REQUIRE(cljonic::core::equal(filterv_result, cljonic::core::vector(second, fourth)));
     REQUIRE(cljonic::core::equal(source, cljonic::core::vector(first, second, third, fourth)));
-    REQUIRE(alias_result.capacity() == filter_result.capacity());
+    REQUIRE(filterv_result.count() == 2);
     const auto runtime_adapter_source = cljonic::core::vector(first, second, fourth);
     const auto runtime_adapter_prefix =
         cljonic::core::take_while([](int value) noexcept { return value < 3; }, runtime_adapter_source);
