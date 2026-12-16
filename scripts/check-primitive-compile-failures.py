@@ -222,7 +222,7 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::count(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or Repeatedly value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -283,15 +283,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::rest(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::rest(cljonic::MapEntry<int, int>{1, 2});",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::rest(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -314,15 +314,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::seq(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or Repeatedly value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::seq(cljonic::MapEntry<int, int>{1, 2});",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or Repeatedly value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::seq(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or Repeatedly value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -345,15 +345,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::has_next(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::has_next(cljonic::MapEntry<int, int>{1, 2});",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::has_next(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -378,11 +378,11 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::has_first(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, TakeWhile, DropWhile, supported Cycle, or MapEntry value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::has_first(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, TakeWhile, DropWhile, supported Cycle, or MapEntry value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -407,15 +407,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::has_rest(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::has_rest(cljonic::MapEntry<int, int>{1, 2});",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::has_rest(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {
@@ -473,11 +473,11 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::empty(42);",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-producer": (
                 "(void)cljonic::core::empty(cljonic::Range<int>{0, 5});",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
         },
         "pass_cases": {
@@ -493,40 +493,40 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::not_empty(42);",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-producer": (
                 "(void)cljonic::core::not_empty(cljonic::Range<int>{0, 5});",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-repeat": (
                 "(void)cljonic::core::not_empty(cljonic::Repeat{1});",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-cycle": (
                 "(void)cljonic::core::not_empty(cljonic::core::cycle(cljonic::Vector{1}));",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-iterate": (
                 "(void)cljonic::core::not_empty(cljonic::core::iterate([](int x) noexcept { return x; }, 0));",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-repeatedly": (
                 "(void)cljonic::core::not_empty(cljonic::core::repeatedly([]() noexcept { return 1; }));",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::not_empty(cljonic::MapEntry{1, 2});",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::not_empty(values);",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
             "unsupported-count-shaped-type": (
                 "struct CountShaped { auto count() const noexcept -> std::size_t { return 0; } }; "
                 "(void)cljonic::core::not_empty(CountShaped{});",
-                "expected a Vector, Map, Set, Queue, or String value",
+                "expected a cljonic collection",
             ),
         },
         "pass_cases": {
@@ -606,7 +606,7 @@ PRIMITIVES = {
     "try_fnext": {
         "diagnostic_anchor": "cljonic::try_fnext:",
         "diagnostic_cases": {
-            "unsupported-scalar": ("(void)cljonic::core::try_fnext(42);", "Vector, Map, Set, Queue, String"),
+            "unsupported-scalar": ("(void)cljonic::core::try_fnext(42);", "cljonic collection or producer"),
         },
         "pass_cases": {
             "present": "static_assert(cljonic::core::deref(cljonic::core::try_fnext(cljonic::core::vector(10, 20))) == 20);",
@@ -714,9 +714,9 @@ PRIMITIVES = {
     "group_by": {
         "diagnostic_anchor": "cljonic::group_by:",
         "diagnostic_cases": {
-            "scalar-source": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, 42);", "expected a callback followed by exactly one"),
-            "map-entry-source": ("(void)cljonic::core::group_by([](auto) noexcept { return 0; }, cljonic::MapEntry<int, int>{1, 2});", "expected a callback followed by exactly one"),
-            "external-range": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, std::array<int, 2>{1, 2});", "expected a callback followed by exactly one"),
+            "scalar-source": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, 42);", "one cljonic"),
+            "map-entry-source": ("(void)cljonic::core::group_by([](auto) noexcept { return 0; }, cljonic::MapEntry<int, int>{1, 2});", "one cljonic"),
+            "external-range": ("(void)cljonic::core::group_by([](int n) noexcept { return n % 2; }, std::array<int, 2>{1, 2});", "one cljonic"),
             "throwing-callback": ("(void)cljonic::core::group_by([](int n) { return n % 2; }, cljonic::core::vector(1, 2));", "stable, non-throwing equality"),
             "narrowing-parameter": ("(void)cljonic::core::group_by([](short) noexcept { return 0; }, cljonic::core::vector(1L, 2L));", "stable, non-throwing equality"),
             "floating-key": ("(void)cljonic::core::group_by([](int n) noexcept { return n * 0.5; }, cljonic::core::vector(1, 2));", "stable, non-throwing equality"),
@@ -777,15 +777,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::next(42);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-map-entry": (
                 "(void)cljonic::core::next(cljonic::MapEntry<int, int>{1, 100});",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::next(values);",
-                "expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value",
+                "expected a cljonic collection or producer",
             ),
         },
         "pass_cases": {

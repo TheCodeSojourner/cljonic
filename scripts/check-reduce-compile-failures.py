@@ -105,8 +105,7 @@ PASS_CASES = {
 # (REQ-DIAG-009) rather than a raw list of rejected concept candidates. The
 # message content is asserted, not just its stability.
 DIAGNOSTIC_OPERATION = "cljonic::reduce:"
-DIAGNOSTIC_SOURCE_RULE = ("The source must be a Vector, Map, Set, Queue, or String collection, or a Range, "
-                          "Repeat, Cycle, Iterate, or Repeatedly producer")
+DIAGNOSTIC_SOURCE_RULE = "The source must be a cljonic collection or producer"
 DIAGNOSTIC_FUNCTION_RULE = ("The function must be copy-constructible, invoked without throwing as (accumulator, "
                             "element), and return the accumulator type")
 DIAGNOSTIC_ACCUMULATOR_RULE = "The accumulator must be a storable element type"
