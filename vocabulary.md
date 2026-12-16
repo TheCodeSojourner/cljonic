@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 status: draft
 ---
 
@@ -1113,19 +1113,27 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 
 
 ### FilterFunction
-- **Definition:** The filtering free function (`filter`) accepting a predicate and one cljonic source (a `Vector`, `Map`, `Set`, `Queue`, or `String` collection, or a `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, or `DropWhile` producer). It returns a bounded owning `Vector` of source elements whose predicate returns exactly `bool` true, preserving traversal order where the source defines one. Capacity is the source's observable-count bound (declared collection capacity or producer observation cap), saturated at the collection maximum; because that capacity equals the source's observable-count bound, every observed element fits and traversal ends when the source is exhausted. The predicate should be a pure function (i.e., with no side effects) returning a `bool`; it must be copy-constructible and non-throwing; statically inspectable parameter types follow safe implicit-conversion rules, while generic callables are admitted on non-throwing invocation with a const source element and exact `bool` result. `Map` and `Set` traversal order is semantically unordered. Standard-library ranges, containers, non-cljonic sources, throwing predicates, unsafe inspectable parameter conversions, and non-`bool` results are rejected at compile time. The operation is `constexpr`, non-allocating, non-throwing, and preserves its input.
+- **Definition:** The filtering free function (`filter`) accepting a predicate and one cljonic source. It returns an owning finite `FilterProducer` with the source element type, copying the predicate and source without callback invocation or source traversal during construction. Observation lazily visits the bounded source window and yields elements for which the predicate returns exactly `bool` true. `count(result)` independently obtains the exact matching count. The predicate should be pure, copy-constructible without throwing, non-throwing on a const source element, and exactly `bool`; statically inspectable parameter types follow safe implicit-conversion rules, while generic callables are admitted on non-throwing invocation and exact `bool` result. `Map` and `Set` traversal order is semantically unordered. Standard-library ranges, containers, non-cljonic sources, throwing predicates, unsafe parameter conversions, and non-`bool` results are rejected at compile time. The operation is `constexpr`, non-allocating, non-throwing, and preserves its input.
 - **Deprecated Synonyms:** None
-- **Related:** Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, Seqable, Traversal, SafeImplicitConversion, NothrowCollectionElement, BoundedResult
+- **Related:** FilterProducer, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, Seqable, Traversal, SafeImplicitConversion, NothrowCollectionElement, Producer
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
-- **Examples:** `filter(is_even, vector(1, 2, 3, 4))` yields `Vector<int, 4>` containing `2, 4`; filtering an empty source yields an empty vector; filtering an unbounded producer examines only its configured observation cap.
+- **Examples:** `filter(is_even, vector(1, 2, 3, 4))` yields a lazy `FilterProducer`; materializing it yields `2, 4`; an empty source yields no observations.
+
+
+### FilterProducer
+- **Definition:** The owning finite lazy Producer returned by `FilterFunction` for `filter(predicate, source)`. It owns copies of the predicate and source, performs no callback invocation or source traversal during construction, and lazily yields source elements for which the predicate returns exactly `bool` true. Independent observations and `count` traversal follow the source and callback state rules, with no cached result. The element type is the source element type, and Map and Set traversal order remains semantically unordered.
+- **Deprecated Synonyms:** None
+- **Related:** FilterFunction, Producer, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `filter(is_even, vector(1, 2, 3, 4))` yields a `FilterProducer`; materializing or observing it yields `2, 4`.
 
 
 ### FiltervFunction
-- **Definition:** The `filterv` free-function alias of `filter`. It accepts the same predicate and one cljonic source, admits and rejects the same calls, and returns exactly the same bounded owning `Vector` type and logical values under the complete `FilterFunction` contract.
+- **Definition:** The Clojure-style `filterv` free function accepts the same predicate and cljonic source contract as `filter`, but eagerly returns a bounded owning `Vector` containing source elements for which the predicate returns logical true. It does not return a `FilterProducer`. Its result element type is the source element type and its capacity is the source's observable-count bound.
 - **Deprecated Synonyms:** None
 - **Related:** FilterFunction, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
-- **Examples:** `filterv(is_even, vector(1, 2, 3, 4))` is equivalent to `filter(is_even, vector(1, 2, 3, 4))` and yields an owning `Vector<int, 4>` containing `2, 4`.
+- **Examples:** `filterv(is_even, vector(1, 2, 3, 4))` eagerly yields an owning `Vector<int, 4>` containing `2, 4`.
 
 
 ### Take
