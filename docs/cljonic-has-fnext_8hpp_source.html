@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a4cf2e53dbf62bff4cc233c64dc8bd8e8">   53</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#af41cf7ce401c2f20ef8c6692748baa36">has_fnext</a>([[maybe_unused]] <span class="keyword">const</span> C&amp; source) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">concepts_detail::dependent_false&lt;C&gt;</a>,</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                  <span class="stringliteral">&quot;cljonic::has_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.&quot;</span>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                  <span class="stringliteral">&quot;cljonic::has_fnext: expected a cljonic collection or producer.&quot;</span>);</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>

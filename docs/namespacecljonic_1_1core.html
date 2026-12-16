@@ -2988,7 +2988,7 @@ requires (sizeof...(Args) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00101">101</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
@@ -3017,7 +3017,7 @@ requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="ButLast"></a> The <b>butlast</b> free function removes the final element of one cljonic source's bounded observation window and returns all preceding elements as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>butlast(source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer.</p>
+<p><a class="anchor" id="ButLast"></a> The <b>butlast</b> free function removes the final element of one cljonic source's bounded observation window and returns all preceding elements as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>butlast(source)</code> with any cljonic source.</p>
 <p>The result has the source element type and the source-bound result capacity. The original observation window is bounded by source count, result capacity, and actual traversal exhaustion. Sources with fewer than two observable elements and zero-capacity sources return empty typed vectors without callbacks.</p>
 <p>For <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> sources, logical traversal order is semantically unordered. <a class="el" href="classcljonic_1_1_queue.html">Queue</a> and <a class="el" href="classcljonic_1_1_string.html">String</a> order follow their collection traversal, and <a class="el" href="classcljonic_1_1_map.html">Map</a> yields value-semantic <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> elements.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -3038,10 +3038,10 @@ requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a222b1d8ca6cab849b4c87b6b4b04f3e3"><div class="ttname"><a href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">cljonic::core::queue</a></div><div class="ttdeci">constexpr auto queue(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Queue&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-queue_8hpp_source.html#l00335">cljonic-collection-queue.hpp:335</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad562923393f45db39de09a156daad07d"><div class="ttname"><a href="#ad562923393f45db39de09a156daad07d">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-butlast_8hpp_source.html#l00073">cljonic-butlast.hpp:73</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ad562923393f45db39de09a156daad07d"><div class="ttname"><a href="#ad562923393f45db39de09a156daad07d">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-butlast_8hpp_source.html#l00071">cljonic-butlast.hpp:71</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aefd25d10f4f6c107b858532a58ab3baf"><div class="ttname"><a href="#aefd25d10f4f6c107b858532a58ab3baf">cljonic::core::is_empty</a></div><div class="ttdeci">constexpr auto is_empty(const C &amp;collection) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-empty_8hpp_source.html#l00053">cljonic-is-empty.hpp:53</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00073">73</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00071">71</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
@@ -3071,7 +3071,7 @@ requires (!concepts_detail::ButLastSourceArguments&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00095">95</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
@@ -5850,7 +5850,7 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00060">cljonic-take.hpp:60</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00058">cljonic-take.hpp:58</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ac581a6d0365ed746c4584fd98b9e4bde"><div class="ttname"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">cljonic::core::complement</a></div><div class="ttdeci">constexpr auto complement(Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-complement_8hpp_source.html#l00117">cljonic-complement.hpp:117</a></div></div>
 <div class="ttc" id="anamespacecljonic_html_af20d169ef36288b54ca608a14eb6b557"><div class="ttname"><a href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">cljonic::Set</a></div><div class="ttdeci">Set(First, Rest...) -&gt; Set&lt; First, 1+sizeof...(Rest)&gt;</div></div>
 </div><!-- fragment --> 
@@ -7454,7 +7454,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00254">254</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00251">251</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
 
 </div>
 </div>
@@ -7484,7 +7484,7 @@ requires concepts_detail::DistinctSourceArguments&lt;std::remove_cvref_t&lt;Sour
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00249">249</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00246">246</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
 
 </div>
 </div>
@@ -7634,7 +7634,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00111">111</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00107">107</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -7667,7 +7667,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Drop"></a> The <b>drop</b> free function removes a requested prefix from one cljonic source and returns the remaining observable elements as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>drop(count, source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer.</p>
+<p><a class="anchor" id="Drop"></a> The <b>drop</b> free function removes a requested prefix from one cljonic source and returns the remaining observable elements as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>drop(count, source)</code> with any cljonic source.</p>
 <p>Counts follow the <a class="el" href="implicit-conversions.html" title="Safe implicit conversions">safe count conversion rules</a>: signed or unsigned integers whose nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts drop nothing. The result has the source element type and declared collection capacity, or the configured observation cap for a producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Capacity does not depend on the runtime count.</p>
 <p>Dropping consumes the original observation window; it does not start a fresh window for a producer. For example, dropping three elements from an unbounded producer with observation cap 100 returns 97 elements, not 100. Requests covering the original window's count bound return an empty vector without traversal or callbacks. Otherwise skipped and retained values follow the producer's existing traversal callback timing, without advancing beyond the original window. Empty sources invoke no callbacks, including <a class="el" href="classcljonic_1_1_cycle.html">Cycle</a> over an empty source.</p>
 <p>The result follows source traversal order; <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> order is not semantically significant. <a class="el" href="classcljonic_1_1_queue.html">Queue</a> traversal is FIFO, <a class="el" href="classcljonic_1_1_string.html">String</a> yields characters, and <a class="el" href="classcljonic_1_1_map.html">Map</a> yields <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> values. The source value is preserved. <a class="el" href="classcljonic_1_1_repeatedly.html">Repeatedly</a> callback state held by value is preserved; referenced or static state remains shared. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs and external C++ ranges are not supported. The operation is constexpr, non-throwing, and non-allocating.</p>
@@ -7693,9 +7693,9 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a250ae62e4b110d27f164c7f3ac6c6051"><div class="ttname"><a href="#a250ae62e4b110d27f164c7f3ac6c6051">cljonic::core::drop</a></div><div class="ttdeci">constexpr auto drop(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop_8hpp_source.html#l00086">cljonic-drop.hpp:86</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a250ae62e4b110d27f164c7f3ac6c6051"><div class="ttname"><a href="#a250ae62e4b110d27f164c7f3ac6c6051">cljonic::core::drop</a></div><div class="ttdeci">constexpr auto drop(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop_8hpp_source.html#l00083">cljonic-drop.hpp:83</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00083">83</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -7729,7 +7729,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00101">101</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00098">98</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -7759,7 +7759,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00117">117</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00113">113</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -7792,7 +7792,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="DropLast"></a> The <b>drop_last</b> free function removes the requested final elements from one cljonic source and returns the remaining prefix as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>drop_last(count, source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer.</p>
+<p><a class="anchor" id="DropLast"></a> The <b>drop_last</b> free function removes the requested final elements from one cljonic source and returns the remaining prefix as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>drop_last(count, source)</code> with any cljonic source.</p>
 <p>Counts follow the <a class="el" href="implicit-conversions.html" title="Safe implicit conversions">safe count conversion rules</a>: signed or unsigned integers whose nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts retain the complete original observation window. The result has the source element type and the source-bound result capacity, independent of the runtime count.</p>
 <p>The result retains the prefix that remains after removing the normalized count from the end of the original bounded observation window, as presented by source iteration. A count at least the observation-window bound returns an empty typed vector without traversal or callbacks. Empty and zero-capacity sources also return empty vectors without callbacks. For <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> sources, logical traversal order is semantically unordered.</p>
 <p>The source and callback state are preserved according to existing cljonic traversal rules.</p>
@@ -7818,9 +7818,9 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a3a367350cbd1764bc98a20cd82f646f2"><div class="ttname"><a href="#a3a367350cbd1764bc98a20cd82f646f2">cljonic::core::drop_last</a></div><div class="ttdeci">constexpr auto drop_last(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop-last_8hpp_source.html#l00083">cljonic-drop-last.hpp:83</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a3a367350cbd1764bc98a20cd82f646f2"><div class="ttname"><a href="#a3a367350cbd1764bc98a20cd82f646f2">cljonic::core::drop_last</a></div><div class="ttdeci">constexpr auto drop_last(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop-last_8hpp_source.html#l00080">cljonic-drop-last.hpp:80</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00083">83</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00080">80</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -7854,7 +7854,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00106">106</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00103">103</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -7945,7 +7945,7 @@ template&lt;concepts::SequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Empty"></a> The <b>empty</b> free function returns a new, empty collection of the same type as its argument. It works with <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, and <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span>; the argument is left unchanged.</p>
+<p><a class="anchor" id="Empty"></a> The <b>empty</b> free function returns a new, empty collection of the same type as its argument. It accepts any cljonic collection; the argument is left unchanged.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
@@ -8790,7 +8790,7 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="FilterFunction"></a> The <b>filter</b> free function copies matching elements from one cljonic source into a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. The source may be a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, or <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a> producer. Its result element type is the source element type. Its capacity is the source's declared collection capacity, or the configured observation cap for a producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's observable-count bound, every observed element fits; traversal ends when the source is exhausted. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order is not semantically significant.</p>
+<p><a class="anchor" id="FilterFunction"></a> The <b>filter</b> free function copies matching elements from one cljonic source into a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Its source may be any cljonic collection or producer. Its result element type is the source element type. Its capacity is the source's declared collection capacity, or the configured observation cap for a producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's observable-count bound, every observed element fits; traversal ends when the source is exhausted.</p>
 <p>The predicate should be a pure function (i.e., with no side effects) returning a bool. It must be copy-constructible, callable without throwing on each const source element, and return exactly bool. When its parameter type is statically inspectable, it must accept the source element through a safe implicit conversion: an identical type or a value-preserving arithmetic conversion. Narrowing conversions and conversions into or out of the Boolean, character, enumeration, pointer, or user-defined domains are rejected. Generic callables are admitted when their invocation is non-throwing and returns exactly bool. Standard-library ranges and containers are not supported.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
@@ -8833,11 +8833,11 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a2d112b1f93a4379526d4abff8358c4df"><div class="ttname"><a href="#a2d112b1f93a4379526d4abff8358c4df">cljonic::core::iterate</a></div><div class="ttdeci">constexpr auto iterate(Step &amp;&amp;step, T &amp;&amp;initial) noexcept -&gt; Iterate&lt; std::remove_cvref_t&lt; T &gt;, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-iterate_8hpp_source.html#l00207">cljonic-producer-iterate.hpp:207</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a8c651d7f034696f122dddfea3e15a92c"><div class="ttname"><a href="#a8c651d7f034696f122dddfea3e15a92c">cljonic::core::filter</a></div><div class="ttdeci">constexpr auto filter(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00137">cljonic-filter.hpp:137</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a8c651d7f034696f122dddfea3e15a92c"><div class="ttname"><a href="#a8c651d7f034696f122dddfea3e15a92c">cljonic::core::filter</a></div><div class="ttdeci">constexpr auto filter(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00134">cljonic-filter.hpp:134</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a9891c05cf464593f376cf0519e143b7d"><div class="ttname"><a href="#a9891c05cf464593f376cf0519e143b7d">cljonic::core::cycle</a></div><div class="ttdeci">constexpr auto cycle(const Source &amp;source) noexcept -&gt; Cycle&lt; Source &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-cycle_8hpp_source.html#l00248">cljonic-producer-cycle.hpp:248</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aec4589540b2582e483d0e62998c84947"><div class="ttname"><a href="#aec4589540b2582e483d0e62998c84947">cljonic::core::repeatedly</a></div><div class="ttdeci">constexpr auto repeatedly(Step &amp;&amp;step) noexcept -&gt; Repeatedly&lt; T, std::decay_t&lt; Step &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeatedly_8hpp_source.html#l00278">cljonic-producer-repeatedly.hpp:278</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00137">137</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00134">134</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8871,7 +8871,7 @@ requires (!concepts_detail::FilterCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00169">169</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00165">165</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8905,7 +8905,7 @@ requires (sizeof...(Sources) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00159">159</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00156">156</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8961,9 +8961,9 @@ requires concepts_detail::FilterCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a56c57c41b32869a7900b8969d74134fa"><div class="ttname"><a href="#a56c57c41b32869a7900b8969d74134fa">cljonic::core::filterv</a></div><div class="ttdeci">constexpr auto filterv(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00210">cljonic-filter.hpp:210</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a56c57c41b32869a7900b8969d74134fa"><div class="ttname"><a href="#a56c57c41b32869a7900b8969d74134fa">cljonic::core::filterv</a></div><div class="ttdeci">constexpr auto filterv(const F &amp;predicate, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::FilterResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-filter_8hpp_source.html#l00206">cljonic-filter.hpp:206</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00210">210</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00206">206</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -8997,7 +8997,7 @@ requires (!concepts_detail::FilterCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00227">227</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00222">222</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -9031,7 +9031,7 @@ requires (sizeof...(Sources) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00217">217</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-filter_8hpp_source.html#l00213">213</a> of file <a class="el" href="cljonic-filter_8hpp_source.html">cljonic-filter.hpp</a>.</p>
 
 </div>
 </div>
@@ -9183,7 +9183,7 @@ template&lt;concepts::SequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Returns the first logical element of a <a class="el" href="classcljonic_1_1_vector.html">Vector</a>, <a class="el" href="classcljonic_1_1_map.html">Map</a>, <a class="el" href="classcljonic_1_1_set.html">Set</a>, <a class="el" href="classcljonic_1_1_queue.html">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html">String</a> value. </p>
+<p>Returns the first logical element of a cljonic collection or producer. </p>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-first_8hpp_source.html#l00067">67</a> of file <a class="el" href="cljonic-first_8hpp_source.html">cljonic-first.hpp</a>.</p>
 
@@ -9243,7 +9243,7 @@ template&lt;typename KeyType, typename ValueType&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="First"></a> The <b>first</b> free function returns the first logical element of a <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, or <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> value or any cljonic producer, or the key of a <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value.</p>
+<p><a class="anchor" id="First"></a> The <b>first</b> free function returns the first logical element of any cljonic collection or producer, or the key of a <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value.</p>
 <p><span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> yield the element at index zero, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span> yields its front element, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> yields one value-semantic <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value, and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> yields one stored element. <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> traversal order is not semantically significant. An empty collection or producer observation yields its element type's default value. A producer yielding map entries returns a whole entry, not its key.</p>
 <p>Producer access evaluates only what is needed to find the first value, without counting or materializing the sequence first. A <span class="tt"><a class="el" href="#a9baef11bdc8537c36d11e6d2a7edfe77">drop_while</a></span> producer may examine its entire bounded matching prefix. Each call starts a fresh traversal; source and predicate callbacks may run again. A zero observation limit invokes no callbacks.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -9455,7 +9455,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00331">331</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00330">330</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
 
 </div>
 </div>
@@ -9485,7 +9485,7 @@ requires concepts_detail::FlattenSourceArguments&lt;std::remove_cvref_t&lt;Sourc
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Flatten"></a> <code>flatten(source)</code> recursively traverses admitted cljonic sequences in depth-first left-to-right order and returns an owning finite producer that emits each leaf value incrementally. It accepts a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a>, or supported cljonic producer.</p>
+<p><a class="anchor" id="Flatten"></a> <code>flatten(source)</code> recursively traverses admitted cljonic sequences in depth-first left-to-right order and returns an owning finite producer that emits each leaf value incrementally. It accepts any supported cljonic source.</p>
 <p>Nested strings contribute characters. Scalars are leaf values. <a class="el" href="classcljonic_1_1_map.html">Map</a>, <a class="el" href="classcljonic_1_1_set.html">Set</a>, <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>, external ranges and containers, arrays, unsupported nested types, and wrong arity are rejected at compile time.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
@@ -9506,9 +9506,9 @@ requires concepts_detail::FlattenSourceArguments&lt;std::remove_cvref_t&lt;Sourc
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#a1e8b4bfa23a5445e1f6814e67812af2b">flatten</a>(runtime_nested);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 6, 7, 8)) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1e8b4bfa23a5445e1f6814e67812af2b"><div class="ttname"><a href="#a1e8b4bfa23a5445e1f6814e67812af2b">cljonic::core::flatten</a></div><div class="ttdeci">constexpr auto flatten(const Source &amp;source) noexcept -&gt; Flatten&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-flatten_8hpp_source.html#l00326">cljonic-flatten.hpp:326</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1e8b4bfa23a5445e1f6814e67812af2b"><div class="ttname"><a href="#a1e8b4bfa23a5445e1f6814e67812af2b">cljonic::core::flatten</a></div><div class="ttdeci">constexpr auto flatten(const Source &amp;source) noexcept -&gt; Flatten&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-flatten_8hpp_source.html#l00325">cljonic-flatten.hpp:325</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00326">326</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00325">325</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
 
 </div>
 </div>
@@ -9789,7 +9789,7 @@ requires (sizeof...(Args) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00124">124</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -9818,7 +9818,7 @@ requires frequencies_detail::FrequenciesSource&lt;Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Frequencies"></a> The <b>frequencies</b> free function returns a bounded owning <a class="el" href="classcljonic_1_1_map.html">Map</a> from each distinct observed source element to its occurrence count. It accepts a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a>, or an admitted <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, or <a class="el" href="#Flatten" title="Flatten">Flatten</a> producer.</p>
+<p><a class="anchor" id="Frequencies"></a> The <b>frequencies</b> free function returns a bounded owning <a class="el" href="classcljonic_1_1_map.html">Map</a> from each distinct observed source element to its occurrence count. It accepts any cljonic source.</p>
 <p>The result key type is the source element type and the count type is <code>std::size_t</code>. Capacity equals the source's observable-count bound, saturated at <code>CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</code>. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order remains semantically unordered. The source is preserved and the operation performs no heap allocation, throws, or RTTI.</p>
 <p>Source elements require stable, non-throwing equality and storage suitable for <a class="el" href="classcljonic_1_1_map.html">Map</a> keys. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs, floating-point elements, external ranges and containers, arrays, scalars, and unsupported sources are rejected.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -9850,9 +9850,9 @@ requires frequencies_detail::FrequenciesSource&lt;Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad719a97430faf0c76ccf1ff681e7d533"><div class="ttname"><a href="#ad719a97430faf0c76ccf1ff681e7d533">cljonic::core::frequencies</a></div><div class="ttdeci">constexpr auto frequencies(const Source &amp;source) noexcept -&gt; Map&lt; std::ranges::range_value_t&lt; const Source &gt;, std::size_t, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-frequencies_8hpp_source.html#l00099">cljonic-frequencies.hpp:99</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ad719a97430faf0c76ccf1ff681e7d533"><div class="ttname"><a href="#ad719a97430faf0c76ccf1ff681e7d533">cljonic::core::frequencies</a></div><div class="ttdeci">constexpr auto frequencies(const Source &amp;source) noexcept -&gt; Map&lt; std::ranges::range_value_t&lt; const Source &gt;, std::size_t, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-frequencies_8hpp_source.html#l00095">cljonic-frequencies.hpp:95</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00099">99</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00095">95</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -9882,7 +9882,7 @@ requires (!concepts::CljonicSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00122">122</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -9912,7 +9912,7 @@ requires concepts::CljonicSource&lt;Source&gt; &amp;&amp; (!frequencies_detail::
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00112">112</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -11155,7 +11155,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00166">166</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00161">161</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -11188,7 +11188,7 @@ requires group_by_detail::GroupByCallable&lt;F, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="GroupBy"></a> The <b>group_by</b> free function invokes a callback for each observed source element and groups the corresponding elements by callback key. It accepts a callback first and a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or an admitted <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, or <a class="el" href="#Flatten" title="Flatten">Flatten</a> producer second.</p>
+<p><a class="anchor" id="GroupBy"></a> The <b>group_by</b> free function invokes a callback for each observed source element and groups the corresponding elements by callback key. It accepts a callback first and any cljonic source second.</p>
 <p>The result is an owning bounded <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> whose values are owning bounded <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> groups. Both capacities equal the source's observable-count bound, saturated at <code>CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</code>. Elements in each <a class="el" href="classcljonic_1_1_vector.html">Vector</a> preserve source observation order. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> source traversal remains semantically unordered.</p>
 <p>The callback must be copy-constructible and invoke without throwing. Callback keys require stable, non-throwing equality and no-throwing storage. Source elements require no-throwing storage. External ranges and containers, arrays, scalars, <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> sources, unsupported callbacks or elements, and unsuitable callback keys are rejected.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -11237,12 +11237,12 @@ requires group_by_detail::GroupByCallable&lt;F, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aaa366d0b8cf8610ef30ef14ac87c9425"><div class="ttname"><a href="#aaa366d0b8cf8610ef30ef14ac87c9425">cljonic::core::is_even</a></div><div class="ttdeci">constexpr auto is_even(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-even_8hpp_source.html#l00030">cljonic-is-even.hpp:30</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aac5ec7651fdadbbd9c8209f183e790cd"><div class="ttname"><a href="#aac5ec7651fdadbbd9c8209f183e790cd">cljonic::core::group_by</a></div><div class="ttdeci">constexpr auto group_by(const F &amp;callback, const Source &amp;source) noexcept -&gt; Map&lt; group_by_detail::GroupByKey&lt; F, Source &gt;, Vector&lt; group_by_detail::GroupByElement&lt; F, Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-group-by_8hpp_source.html#l00133">cljonic-group-by.hpp:133</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aac5ec7651fdadbbd9c8209f183e790cd"><div class="ttname"><a href="#aac5ec7651fdadbbd9c8209f183e790cd">cljonic::core::group_by</a></div><div class="ttdeci">constexpr auto group_by(const F &amp;callback, const Source &amp;source) noexcept -&gt; Map&lt; group_by_detail::GroupByKey&lt; F, Source &gt;, Vector&lt; group_by_detail::GroupByElement&lt; F, Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-group-by_8hpp_source.html#l00130">cljonic-group-by.hpp:130</a></div></div>
 <div class="ttc" id="anamespacecljonic_html_a2c1c737c352027b41c8f7a0bbfecc2ac"><div class="ttname"><a href="namespacecljonic.html#a2c1c737c352027b41c8f7a0bbfecc2ac">cljonic::Vector</a></div><div class="ttdeci">Vector(First, Rest...) -&gt; Vector&lt; First, 1+sizeof...(Rest)&gt;</div></div>
 <div class="ttc" id="anamespacecljonic_html_a84f433958b6b8b0baf5c3d489d35e36a"><div class="ttname"><a href="namespacecljonic.html#a84f433958b6b8b0baf5c3d489d35e36a">cljonic::MapEntry</a></div><div class="ttdeci">MapEntry(Key, Value) -&gt; MapEntry&lt; Key, Value &gt;</div></div>
 <div class="ttc" id="astructcljonic_1_1_map_entry_html_ad6ce6bddae994010ca731229636d3d95"><div class="ttname"><a href="structcljonic_1_1_map_entry.html#ad6ce6bddae994010ca731229636d3d95">cljonic::MapEntry::key</a></div><div class="ttdeci">KeyType key</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map-entry_8hpp_source.html#l00061">cljonic-collection-map-entry.hpp:61</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00133">133</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00130">130</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -11276,7 +11276,7 @@ requires (!group_by_detail::GroupByCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00154">154</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-group-by_8hpp_source.html#l00151">151</a> of file <a class="el" href="cljonic-group-by_8hpp_source.html">cljonic-group-by.hpp</a>.</p>
 
 </div>
 </div>
@@ -11553,7 +11553,7 @@ template&lt;concepts::SequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Reports whether a <a class="el" href="classcljonic_1_1_vector.html">Vector</a>, <a class="el" href="classcljonic_1_1_map.html">Map</a>, <a class="el" href="classcljonic_1_1_set.html">Set</a>, <a class="el" href="classcljonic_1_1_queue.html">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html">String</a> contains a logical element. </p>
+<p>Reports whether a cljonic collection or producer contains a logical element. </p>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-has-first_8hpp_source.html#l00062">62</a> of file <a class="el" href="cljonic-has-first_8hpp_source.html">cljonic-has-first.hpp</a>.</p>
 
@@ -11798,7 +11798,7 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 </table>
 </div><div class="memdoc">
 <p><a class="anchor" id="HasNext"></a> The <b>has_next</b> free function checks whether a <a class="el" href="#Next" title="Next">next</a> call has a nonempty observable result.</p>
-<p>For a supported <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a>, it returns true when more than one logical element is present, without constructing the result of <a class="el" href="#Next" title="Next">next</a>. For any producer supported by <a class="el" href="#Next" title="Next">Next</a>, it constructs the producer tail and checks whether its first observable element exists, including for <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, and <a class="el" href="#Flatten" title="Flatten">Flatten</a> producers. This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order does not affect the result. Unsupported inputs are rejected at compile time.</p>
+<p>For a cljonic collection or producer, it returns true when more than one logical element is present, without constructing the result of <a class="el" href="#Next" title="Next">next</a>. For any producer supported by <a class="el" href="#Next" title="Next">Next</a>, it constructs the producer tail and checks whether its first observable element exists, including for <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, and <a class="el" href="#Flatten" title="Flatten">Flatten</a> producers. This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order does not affect the result. Unsupported inputs are rejected at compile time.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
@@ -12005,7 +12005,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00349">349</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00341">341</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12073,9 +12073,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             : 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasscljonic_1_1_string_html"><div class="ttname"><a href="classcljonic_1_1_string.html">cljonic::String</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-string_8hpp_source.html#l00113">cljonic-collection-string.hpp:113</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00325">cljonic-some.hpp:325</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00317">cljonic-some.hpp:317</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00325">325</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00317">317</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12109,7 +12109,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00343">343</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00335">335</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12143,7 +12143,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00337">337</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00329">329</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -13531,7 +13531,7 @@ requires concepts_detail::MaterializableSource&lt;Dest, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a180fbef1f0faf6742a852760b557db7f"><div class="ttname"><a href="#a180fbef1f0faf6742a852760b557db7f">cljonic::core::into</a></div><div class="ttdeci">constexpr auto into(const Dest &amp;destination, const Source &amp;source) noexcept -&gt; Dest</div><div class="ttdef"><b>Definition</b> <a href="cljonic-into_8hpp_source.html#l00076">cljonic-into.hpp:76</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00249">cljonic-distinct.hpp:249</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00246">cljonic-distinct.hpp:246</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-into_8hpp_source.html#l00076">76</a> of file <a class="el" href="cljonic-into_8hpp_source.html">cljonic-into.hpp</a>.</p>
 
@@ -14439,7 +14439,7 @@ template&lt;concepts::SequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Returns the last logical element of a <a class="el" href="classcljonic_1_1_vector.html">Vector</a>, <a class="el" href="classcljonic_1_1_map.html">Map</a>, <a class="el" href="classcljonic_1_1_set.html">Set</a>, <a class="el" href="classcljonic_1_1_queue.html">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html">String</a> value. </p>
+<p>Returns the last logical element of a cljonic collection or producer. </p>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-last_8hpp_source.html#l00069">69</a> of file <a class="el" href="cljonic-last_8hpp_source.html">cljonic-last.hpp</a>.</p>
 
@@ -14499,7 +14499,7 @@ template&lt;typename KeyType, typename ValueType&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Last"></a> The <b>last</b> free function returns the last logical element of a <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, or <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> value or any cljonic producer, or the value of a <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value.</p>
+<p><a class="anchor" id="Last"></a> The <b>last</b> free function returns the last logical element of any cljonic collection or producer, or the value of a <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value.</p>
 <p><span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> yield the element at the final logical index, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span> yields its final FIFO element without removal, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> yields one value-semantic <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value, and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> yields one stored element. <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> traversal order is not semantically significant. An empty collection or producer observation yields its element type's default value. A producer yielding map entries returns a whole entry, not its value.</p>
 <p>Producer access evaluates only what is needed to reach the final observable element, without counting or materializing the sequence first. A <span class="tt"><a class="el" href="#a9baef11bdc8537c36d11e6d2a7edfe77">drop_while</a></span> producer may examine its entire bounded matching prefix. Each call starts a fresh traversal; source and predicate callbacks may run again. A zero observation limit invokes no callbacks.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -16161,7 +16161,7 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Next"></a> The <b>next</b> free function returns the logical tail of a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> as a value of the same collection kind, or of a supported producer as an owning value of the same producer kind. The input remains unchanged.</p>
+<p><a class="anchor" id="Next"></a> The <b>next</b> free function returns the logical tail of any cljonic collection or producer. Collection tails retain the collection kind; producer tails retain the producer kind. The input remains unchanged.</p>
 <p>The result has a static capacity of one less than the source (zero when the source capacity is zero) and contains every logical element after the first in the source's traversal order. An empty or singleton input returns an empty value of the result type.</p>
 <p>Supported producers are <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, and <a class="el" href="#Flatten" title="Flatten">Flatten</a>. Each producer-specific tail retains that producer type, source ownership, and observation policy.</p>
 <p>A map's elements remain value-semantic <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> values. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order is not semantically significant, while <a class="el" href="classcljonic_1_1_queue.html">Queue</a> retains FIFO order.</p>
@@ -16299,10 +16299,10 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a20b0b81c9b3ef50e83d0aa271dab097a"><div class="ttname"><a href="#a20b0b81c9b3ef50e83d0aa271dab097a">cljonic::core::next</a></div><div class="ttdeci">constexpr auto next(const C &amp;collection) noexcept -&gt; concepts_detail::NextResult&lt; C &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-next_8hpp_source.html#l00404">cljonic-next.hpp:404</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a20b0b81c9b3ef50e83d0aa271dab097a"><div class="ttname"><a href="#a20b0b81c9b3ef50e83d0aa271dab097a">cljonic::core::next</a></div><div class="ttdeci">constexpr auto next(const C &amp;collection) noexcept -&gt; concepts_detail::NextResult&lt; C &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-next_8hpp_source.html#l00403">cljonic-next.hpp:403</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a8a66f58aec858e29cbae48ad7fc364be"><div class="ttname"><a href="#a8a66f58aec858e29cbae48ad7fc364be">cljonic::core::map</a></div><div class="ttdeci">constexpr auto map(const F &amp;function, const Sources &amp;... sources) noexcept -&gt; core::MapProducer&lt; std::remove_cvref_t&lt; F &gt;, std::remove_cvref_t&lt; Sources &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-map_8hpp_source.html#l00267">cljonic-map.hpp:267</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00404">404</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00403">403</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
 
 </div>
 </div>
@@ -16332,7 +16332,7 @@ requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !conc
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00448">448</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00447">447</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
 
 </div>
 </div>
@@ -16361,7 +16361,7 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00419">419</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00418">418</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
 
 </div>
 </div>
@@ -16389,7 +16389,7 @@ template&lt;concepts::SequenceableCollection C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="NotEmpty"></a> The <b>not_empty</b> free function returns an independent owning copy of a nonempty collection, or an empty value of the same type when the input is empty. It accepts <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, and <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span>, preserves their type and capacity, and leaves the input unchanged.</p>
+<p><a class="anchor" id="NotEmpty"></a> The <b>not_empty</b> free function returns an independent owning copy of a nonempty collection, or an empty value of the same type when the input is empty. It accepts any cljonic collection and preserves the collection type and capacity, and leaves the input unchanged.</p>
 <p>This is not a boolean emptiness predicate; use <a class="el" href="#IsEmpty" title="IsEmpty">is_empty</a> for that purpose.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
@@ -17213,7 +17213,7 @@ requires concepts_detail::ReduceCallableWithInitial&lt;F, Initial, Source&gt;</d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00251">251</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00249">249</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -17252,7 +17252,7 @@ requires (!concepts_detail::ReduceCallableWithInitial&lt;F, Initial, Source&gt;)
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00280">280</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00278">278</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -17285,7 +17285,7 @@ requires concepts_detail::ReduceCallable&lt;F, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="ReduceFunction"></a> The <b>reduce</b> free function folds a cljonic source into a single value. Two forms are available: <span class="tt">reduce(f, source)</span> starts from the source's first element, and <span class="tt">reduce(f, initial, source)</span> starts from an initial value. The source is a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, or <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a> producer.</p>
+<p><a class="anchor" id="ReduceFunction"></a> The <b>reduce</b> free function folds a cljonic source into a single value. Two forms are available: <span class="tt">reduce(f, source)</span> starts from the source's first element, and <span class="tt">reduce(f, initial, source)</span> starts from an initial value. The source may be any cljonic source.</p>
 <p>The reducing function is called as <span class="tt">f(accumulator, element)</span> from left to right and must return the accumulator type. Its result type is therefore always the same as its first parameter type. The accumulator must be a storable element type, and the function must be copyable and non-throwing.</p>
 <p>The accumulator type is the function's first parameter type when its parameters can be inspected. Because the first form has no initial value to supply that type, its function must be inspectable: a generic callable whose parameter types cannot be inspected must use the form with an explicit initial value, where the initial value's type becomes the accumulator type.</p>
 <p><span class="tt"><a class="el" href="#af8385fb83c4cf9f578e34e77472d1088">reduce</a></span> visits <span class="tt">count(source)</span> elements, capped at <span class="tt"><a class="el" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a></span>, so an unbounded producer is folded over its observable traversal cap and every call terminates. It never stops early. Over an empty source, the form without an initial value returns the accumulator's default value; the form with an initial value returns that initial value. <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> traversal order is not semantically significant, so a fold over those sources depends on the function's own commutativity. Every source value is preserved.</p>
@@ -17348,9 +17348,9 @@ requires concepts_detail::ReduceCallable&lt;F, Source&gt;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> (runtime_sum == 6 &amp;&amp; runtime_seeded == 16) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_af8385fb83c4cf9f578e34e77472d1088"><div class="ttname"><a href="#af8385fb83c4cf9f578e34e77472d1088">cljonic::core::reduce</a></div><div class="ttdeci">constexpr auto reduce(const F &amp;function, const Source &amp;source) noexcept -&gt; concepts_detail::ReduceAccumulatorFromSignature&lt; F &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-reduce_8hpp_source.html#l00235">cljonic-reduce.hpp:235</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_af8385fb83c4cf9f578e34e77472d1088"><div class="ttname"><a href="#af8385fb83c4cf9f578e34e77472d1088">cljonic::core::reduce</a></div><div class="ttdeci">constexpr auto reduce(const F &amp;function, const Source &amp;source) noexcept -&gt; concepts_detail::ReduceAccumulatorFromSignature&lt; F &gt;::type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-reduce_8hpp_source.html#l00233">cljonic-reduce.hpp:233</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00235">235</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00233">233</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -17384,7 +17384,7 @@ requires (!concepts_detail::ReduceCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-reduce_8hpp_source.html#l00261">261</a> of file <a class="el" href="cljonic-reduce_8hpp_source.html">cljonic-reduce.hpp</a>.</p>
 
 </div>
 </div>
@@ -18093,7 +18093,7 @@ template&lt;concepts::SequenceableProducer C&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00107">107</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -18123,7 +18123,7 @@ requires (!concepts::CljonicVector&lt;C&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00102">102</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -18151,7 +18151,7 @@ template&lt;concepts::CljonicVector C&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Seq"></a> The <b>seq</b> free function returns the logical traversal elements of a <span class="tt"><a class="el" href="classcljonic_1_1_vector.html">Vector</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span>, <span class="tt"><a class="el" href="classcljonic_1_1_queue.html">Queue</a></span>, or <span class="tt"><a class="el" href="classcljonic_1_1_string.html">String</a></span> value, or of a supported <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer, as an owning, value-semantic <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> in traversal order.</p>
+<p><a class="anchor" id="Seq"></a> The <b>seq</b> free function returns the logical traversal elements of any cljonic source as an owning, value-semantic <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> in traversal order.</p>
 <p>A <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a> input returns a by-value copy of itself. A <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> input yields a vector of value-semantic <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> values. A <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> or <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a> input yields a vector of its stored elements. A <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> input yields a vector of its characters. A producer input materializes its observable traversal into a vector of <b>CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</b> capacity; a bounded producer contributes exactly its count, and an unbounded producer contributes the full observation cap. <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> traversal order is not semantically significant. The result is independently valid: it uses bounded automatic or static storage and never retains a dependency on the source value. The input is preserved.</p>
 <p><a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> values and external C++ ranges are not supported.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -18205,9 +18205,9 @@ template&lt;concepts::CljonicVector C&gt; </div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ac0530d9b4c0d04f6ce083a6ab4fb62d9"><div class="ttname"><a href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">cljonic::core::seq</a></div><div class="ttdeci">constexpr auto seq(const C &amp;value) noexcept -&gt; C</div><div class="ttdef"><b>Definition</b> <a href="cljonic-seq_8hpp_source.html#l00098">cljonic-seq.hpp:98</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac0530d9b4c0d04f6ce083a6ab4fb62d9"><div class="ttname"><a href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">cljonic::core::seq</a></div><div class="ttdeci">constexpr auto seq(const C &amp;value) noexcept -&gt; C</div><div class="ttdef"><b>Definition</b> <a href="cljonic-seq_8hpp_source.html#l00096">cljonic-seq.hpp:96</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00098">98</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -18237,7 +18237,7 @@ requires (!concepts::CljonicSource&lt;C&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-seq_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-seq_8hpp_source.html">cljonic-seq.hpp</a>.</p>
 
 </div>
 </div>
@@ -18267,7 +18267,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00214">214</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00206">206</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -18301,7 +18301,7 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 </table>
 </div><div class="memdoc">
 <p><a class="anchor" id="Some"></a> The <b>some</b> free function invokes a predicate once for each observed source element until the predicate result is logically true. It returns the first logical-true predicate result. If no result is logically true or the source is empty, it returns the predicate-result type's default value.</p>
-<p>It accepts a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a>, or an admitted <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Dedupe" title="Dedupe">Dedupe</a>, <a class="el" href="namespacecljonic_1_1concepts__detail.html#Distinct" title="Distinct">Distinct</a>, or <a class="el" href="#Flatten" title="Flatten">Flatten</a> producer. Predicate results must be storable without throwing and have a nothrow Boolean conversion. A callable <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection can also be the predicate; it is invoked with each source element and returns lookup values or typed defaults.</p>
+<p>It accepts any cljonic source. Predicate results must be storable without throwing and have a nothrow Boolean conversion. A callable <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection can also be the predicate; it is invoked with each source element and returns lookup values or typed defaults.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
@@ -18342,9 +18342,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00187">cljonic-some.hpp:187</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00179">cljonic-some.hpp:179</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00187">187</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00179">179</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -18378,7 +18378,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00208">208</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00200">200</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -18412,7 +18412,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00202">202</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00194">194</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -19017,7 +19017,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00090">90</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
@@ -19050,7 +19050,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Take"></a> The <b>take</b> free function returns the first requested elements of one cljonic source as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take(count, source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer.</p>
+<p><a class="anchor" id="Take"></a> The <b>take</b> free function returns the first requested elements of one cljonic source as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take(count, source)</code> with any cljonic source.</p>
 <p>Counts follow the <a class="el" href="implicit-conversions.html" title="Safe implicit conversions">safe count conversion rules</a>: signed or unsigned integers whose nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty vector. A request larger than the source's observable count returns all observable elements. The result has the source element type and its declared collection capacity, or the configured observation cap for a producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Capacity does not depend on the runtime count.</p>
 <p>The result follows source traversal order; <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> order is not semantically significant. <a class="el" href="classcljonic_1_1_queue.html">Queue</a> traversal is FIFO, <a class="el" href="classcljonic_1_1_string.html">String</a> yields characters, and <a class="el" href="classcljonic_1_1_map.html">Map</a> yields <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> values. Empty requests do not start traversal, and no producer is advanced past the last returned element. The source value is preserved. <a class="el" href="classcljonic_1_1_repeatedly.html">Repeatedly</a> callback state held by value is preserved; referenced or static state remains shared. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs and external C++ ranges are not supported. The operation is constexpr, non-throwing, and non-allocating.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -19077,7 +19077,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00058">58</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
@@ -19111,7 +19111,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00083">83</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00081">81</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
@@ -19141,7 +19141,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00111">111</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00107">107</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -19174,7 +19174,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="TakeLast"></a> The <b>take_last</b> free function returns up to count elements from the end of one cljonic source's logical traversal window as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take_last(count, source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a <a class="el" href="classcljonic_1_1_range.html#Range" title="Range">Range</a>, <a class="el" href="classcljonic_1_1_repeat.html#Repeat" title="Repeat">Repeat</a>, <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a>, <a class="el" href="classcljonic_1_1_iterate.html#Iterate" title="Iterate">Iterate</a>, <a class="el" href="classcljonic_1_1_repeatedly.html#Repeatedly" title="Repeatedly">Repeatedly</a>, <a class="el" href="namespacecljonic.html#TakeWhile" title="TakeWhile">TakeWhile</a>, or <a class="el" href="namespacecljonic.html#DropWhile" title="DropWhile">DropWhile</a> producer.</p>
+<p><a class="anchor" id="TakeLast"></a> The <b>take_last</b> free function returns up to count elements from the end of one cljonic source's logical traversal window as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take_last(count, source)</code> with any cljonic source.</p>
 <p>Counts follow the <a class="el" href="implicit-conversions.html" title="Safe implicit conversions">safe count conversion rules</a>: signed or unsigned integers whose nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty typed vector. The result has the source element type and the source-bound result capacity, independent of the runtime count.</p>
 <p>The result contains the trailing portion of the original bounded observation window, as produced by iterating the source. An oversized count returns the complete window. For <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> sources, logical traversal order is semantically unordered. Empty and zero-capacity sources return empty vectors without traversal or callbacks. The source and callback state are preserved according to existing cljonic traversal rules.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
@@ -19199,9 +19199,9 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ab4fa10735d51cc93d06c56ddc49ed4bb"><div class="ttname"><a href="#ab4fa10735d51cc93d06c56ddc49ed4bb">cljonic::core::take_last</a></div><div class="ttdeci">constexpr auto take_last(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take-last_8hpp_source.html#l00082">cljonic-take-last.hpp:82</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ab4fa10735d51cc93d06c56ddc49ed4bb"><div class="ttname"><a href="#ab4fa10735d51cc93d06c56ddc49ed4bb">cljonic::core::take_last</a></div><div class="ttdeci">constexpr auto take_last(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take-last_8hpp_source.html#l00079">cljonic-take-last.hpp:79</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00082">82</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -19235,7 +19235,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00100">100</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-last_8hpp_source.html#l00097">97</a> of file <a class="el" href="cljonic-take-last_8hpp_source.html">cljonic-take-last.hpp</a>.</p>
 
 </div>
 </div>
@@ -19265,7 +19265,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00088">88</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -19298,7 +19298,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="TakeNth"></a> The <b>take_nth</b> free function returns elements at every requested zero-based stride from one cljonic source as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take_nth(n, source)</code> with a <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>, <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a>, <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a>, <a class="el" href="classcljonic_1_1_queue.html#Queue" title="Queue">Queue</a>, or <a class="el" href="classcljonic_1_1_string.html#String" title="String">String</a> collection, or a supported cljonic producer.</p>
+<p><a class="anchor" id="TakeNth"></a> The <b>take_nth</b> free function returns elements at every requested zero-based stride from one cljonic source as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take_nth(n, source)</code> with any cljonic source.</p>
 <p>The result begins with the first observed element and then includes offsets <code>n</code>, <code>2n</code>, and so on within the source's original bounded observation window. A stride of one returns the complete window. Zero or negative strides return an empty typed vector. <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> traversal order is semantically unordered.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
@@ -19317,9 +19317,9 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_af7f5e9bcaabe9ba9a39f3f28c088eee5"><div class="ttname"><a href="#af7f5e9bcaabe9ba9a39f3f28c088eee5">cljonic::core::take_nth</a></div><div class="ttdeci">constexpr auto take_nth(Count stride, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take-nth_8hpp_source.html#l00061">cljonic-take-nth.hpp:61</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_af7f5e9bcaabe9ba9a39f3f28c088eee5"><div class="ttname"><a href="#af7f5e9bcaabe9ba9a39f3f28c088eee5">cljonic::core::take_nth</a></div><div class="ttdeci">constexpr auto take_nth(Count stride, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take-nth_8hpp_source.html#l00060">cljonic-take-nth.hpp:60</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -19353,7 +19353,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00077">77</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take-nth_8hpp_source.html#l00076">76</a> of file <a class="el" href="cljonic-take-nth_8hpp_source.html">cljonic-take-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -19932,9 +19932,9 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(runtime_result) &amp;&amp; <a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(runtime_result) == runtime_value ? 0</div>
 <div class="line">                                                                           : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_acd640a5b158cd665e43aa445a5c41a2a"><div class="ttname"><a href="#acd640a5b158cd665e43aa445a5c41a2a">cljonic::core::try_fnext</a></div><div class="ttdeci">constexpr auto try_fnext(const C &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(fnext(source))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00100">cljonic-fnext.hpp:100</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_acd640a5b158cd665e43aa445a5c41a2a"><div class="ttname"><a href="#acd640a5b158cd665e43aa445a5c41a2a">cljonic::core::try_fnext</a></div><div class="ttdeci">constexpr auto try_fnext(const C &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(fnext(source))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00099">cljonic-fnext.hpp:99</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00100">100</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00099">99</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -19964,7 +19964,7 @@ requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !conc
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00119">119</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -19993,7 +19993,7 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00108">108</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -20417,7 +20417,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00276">276</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00268">268</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -20476,9 +20476,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(runtime_result) &amp;&amp; <a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(runtime_result) == runtime_value ? 0</div>
 <div class="line">                                                                           : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a027e040b9e850a6a57f335d996b22c1a"><div class="ttname"><a href="#a027e040b9e850a6a57f335d996b22c1a">cljonic::core::try_some</a></div><div class="ttdeci">constexpr auto try_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00253">cljonic-some.hpp:253</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a027e040b9e850a6a57f335d996b22c1a"><div class="ttname"><a href="#a027e040b9e850a6a57f335d996b22c1a">cljonic::core::try_some</a></div><div class="ttdeci">constexpr auto try_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00245">cljonic-some.hpp:245</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00253">253</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00245">245</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -20512,7 +20512,7 @@ requires (!some_detail::SomeCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00268">268</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00260">260</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
