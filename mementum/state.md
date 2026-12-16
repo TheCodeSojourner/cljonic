@@ -1,5 +1,128 @@
 ## Current Session State
 
+- last_session_id: gybis-drop-api-closeout
+- current_timestamp: 2026-12-16T14:57:38-07:00
+- session_complete: true
+- recover: Completed the full Lazy DropProducer API slice, including Step 7 shared producer-domain propagation. Updated REQ-FN-038, the Drop vocabulary, architecture, Allium spec, obligation snapshot, tests, no-heap probe, source implementation, public producer-kind lists, README, amalgamation, and rendered Doxygen. Verified 520/520 tests, 40 focused Drop assertions in both modular and single-header builds, 100.0% targeted Drop coverage, docs examples 145/145, Drop compile-failure, no-heap, strict traceability, and upsert-gate-fast. Ran /gybis-req-check, /gybis-req-refine, and /gybis-req-weed; requirements integrity passed with no findings, refinement made no changes, and requirements divergence converged with zero unresolved decisions. Product and memory changes remain uncommitted unless commit authorization is completed.
+- task: Finalize and hand off the complete Lazy DropProducer API implementation.
+- questions:
+  - No unresolved DropProducer implementation or requirements questions.
+  - Rest/nthrest/nthnext remain separate future plan decisions.
+- decisions:
+  - DropProducer is an owning finite lazy producer with independent exact count traversal and no cache or ring buffer.
+  - Reconcile Drop across requirements, vocabulary, architecture, specs, tests, implementation, and docs.
+  - Preserve the existing eager Drop-last and unrelated API behavior.
+- next:
+  1. Review and commit/push the accumulated product and documentation changes.
+  2. Start Step 8 rest/nthrest/nthnext work only under a separate explicit contract decision.
+- validation:
+  - full CTest suite: PASS 520/520.
+  - focused Drop tests: PASS 40 assertions in modular and single-header builds.
+  - targeted Drop coverage: PASS 100.0%.
+  - docs-examples: PASS 145/145.
+  - docs: PASS.
+  - drop-compile-fail: PASS.
+  - no-heap: PASS.
+  - strict traceability: PASS.
+  - upsert-gate-fast: PASS.
+  - req-check: PASS with 426 unique clauses and zero findings.
+  - req-refine: COMPLETE_NO_WRITE.
+  - req-weed: CONVERGED, zero divergences.
+
+- last_session_id: lazy-drop-complete-api
+- current_timestamp: 2026-12-16T14:33:49-07:00
+- session_complete: true
+- recover: Completed the full Lazy DropProducer API surface. Updated requirements, vocabulary, architecture, Drop Allium, TRACE_ID snapshot, Drop tests, no-heap probe, source implementation, producer-kind/list propagation, amalgamation, README, and rendered Doxygen. Modular and single-header focused Drop tests pass 40 assertions. Targeted Drop coverage reaches 100.0% lines. Drop compile-failure, docs examples (145), docs generation, strict traceability, no-heap, and upsert-gate-fast pass.
+- task: Complete DropProducer return implementation across the repository.
+- questions:
+  - None unresolved for the DropProducer API slice.
+- decisions:
+  - DropProducer is a finite owning producer admitted across explicit closed-world producer source lists.
+  - Preserve lazy independent traversal, no cache/ring buffer, callback state, and original-window semantics.
+  - Treat the defensive iterator fallback as an LCOV-excluded unreachable branch.
+- next:
+  1. Human may review and commit/push the accumulated product changes.
+  2. Rest/nthrest/nthnext work remains a separate later plan slice.
+- validation:
+  - modular Drop tests: PASS 40 assertions.
+  - single-header Drop tests: PASS 40 assertions.
+  - targeted coverage: PASS 100.0%.
+  - drop-compile-fail: PASS.
+  - docs-examples: PASS 145.
+  - docs: PASS.
+  - traceability-spec-to-code: PASS.
+  - no-heap: PASS.
+  - upsert-gate-fast: PASS.
+
+- last_session_id: lazy-drop-implementation-step-6
+- current_timestamp: 2026-12-16T14:19:30-07:00
+- session_complete: true
+- recover: Completed and verified Step 6 for the Lazy DropProducer. Added DropProducer, producer trait/kind admission, lazy bounded iterator/count behavior, and the public factory; regenerated cljonic.hpp. Replaced eager test assumptions with lazy producer assertions and updated the no-heap Drop probe. Modular and single-header focused Drop tests pass 35 assertions. Drop compile-failure and strict traceability pass. Upsert-gate-fast passes, including no-heap. Step 7 shared producer-domain convergence is the next plan slice.
+- task: Implement and verify the lazy DropProducer.
+- questions:
+  - Step 7 propagation requires a separate implementation decision under the plan; no further API propagation was performed in Step 6.
+- decisions:
+  - Keep DropProducer as a finite owning producer separate from eager Vector materialization.
+  - Count uses fresh bounded traversal and the window bound.
+  - Iteration owns the source/count, skips lazily, and uses no cache or ring buffer.
+- next:
+  1. Human approves or selects the Step 7 producer-domain convergence scope.
+  2. Git commit/push remains human-owned.
+- validation:
+  - modular Drop tests: PASS 35 assertions.
+  - single-header Drop tests: PASS 35 assertions.
+  - drop-compile-fail: PASS.
+  - traceability-spec-to-code: PASS.
+  - upsert-gate-fast: PASS.
+  - no-heap: PASS.
+
+- last_session_id: lazy-drop-test-step-5
+- current_timestamp: 2026-12-16T14:19:30-07:00
+- session_complete: false
+- recover: Completed Step 5 test-only work for the Lazy DropProducer. Replaced eager Drop specifications with lazy producer assertions, added Drop compile-failure infrastructure and a dedicated Make target, and added producer admission to the existing no-heap Drop probe. Strict traceability passes and upsert-gate-fast passes. The modular Drop test suite is intentionally red on four eager-result producer-trait static assertions; no implementation changes were made.
+- task: Test the lazy DropProducer contract under z-lazy-take-drop-plan.md Step 5.
+- questions:
+  - Human implementation approval is required for Step 6.
+- decisions:
+  - Preserve test-only scope and do not implement DropProducer in Step 5.
+  - Use the existing Drop test file and no-heap probe.
+  - Add a dedicated drop-compile-fail target and script.
+- next:
+  1. Human approves or amends the Step 6 implementation slice.
+  2. On approval, implement and verify DropProducer.
+- validation:
+  - cljonic: PASS.
+  - drop-compile-fail: PASS.
+  - traceability-spec-to-code: PASS.
+  - upsert-gate-fast: PASS.
+  - modular Drop tests: RED on eager-to-producer static assertions.
+  - implementation: unchanged.
+
+- last_session_id: lazy-drop-contract-step-4
+- current_timestamp: 2026-12-16T14:19:30-07:00
+- session_complete: false
+- recover: Drafted the Lazy DropProducer contract in Step 4. REQ-FN-038, the Drop vocabulary entry, the S2 Drop architecture lambda, and the dedicated Drop Allium entity now describe an owning finite lazy producer. Count is exact through fresh independent bounded traversal; construction has no traversal or callbacks; traversal has no cache or ring buffer; Step 4 stops before tests and implementation. Requirements and vocabulary structure pass. Allium check and analyse pass. The traceability snapshot was refreshed.
+- task: Contract the lazy DropProducer under z-lazy-take-drop-plan.md Step 4.
+- questions:
+  - Human approval is required before tests or implementation.
+- decisions:
+  - Drop returns a finite owning DropProducer.
+  - Count is the exact bounded suffix cardinality under independent fresh traversal.
+  - Counts covering the observation-window bound or zero capacity return exact count zero without traversal or callbacks.
+  - Independent pure-callback traversals may repeat callback/state behavior.
+  - Result caching and ring buffers are prohibited.
+- next:
+  1. Human approves or amends the DropProducer contract.
+  2. On approval, execute Step 5 test-only work.
+- validation:
+  - requirements-structure: PASS 426/426.
+  - vocabulary-structure: PASS 262 terms.
+  - Allium check: PASS.
+  - Allium analyse: PASS.
+  - traceability snapshot update: PASS.
+  - git diff --check: PASS.
+  - implementation and tests: unchanged.
+
 - last_session_id: lazy-take-git-resource-and-coverage-closeout
 - current_timestamp: 2026-12-16T14:14:41-07:00
 - session_complete: true
