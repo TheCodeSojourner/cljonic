@@ -634,8 +634,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-036 ∧ REQ-FN-035 ∧ REQ-DIAG-009)
 
 λ S2_take_function_contract(x). take(count, source) → coordinate_bounded_prefix_materialization
-  | mechanism(x) → share(SourceBound_normalization_iterator_exhaustion_and_output_Vector_construction)
-  | responsibility(x) → stop_at_requested_prefix_or_original_source_window_endpoint)
+  | mechanism(x) → construct_a_finite_owning_TakeProducer_from(normalized_count ∧ source_copy)
+  | responsibility(x) → lazily_stop_at(requested_prefix ∨ original_source_window_endpoint)
+  | count(x) → exact(min(normalized_count ∧ actual_traversal_length ∧ observation_cap))
+  | construction(x) → invoke(no_traversal ∧ no_callback)
+  | traversal(x) → use(fresh_independent_passes) ∧ ¬cache(result) ∧ ¬ring_buffer(result)
+  | callback(x) → repeatedly_once_per_returned_element ∧ iterate_between_returned_elements
+  | state(x) → preserve_owned_source_and_callback_state ∧ share_authorized_references_and_static_state
+  | purity(x) → require(pure_callback_recomputation) ∧ permit_independent_retraversal
   | traces_to(REQ-FN-037 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_drop_function_contract(x). drop(count, source) → coordinate_original_window_skip_and_suffix_materialization
