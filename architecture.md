@@ -645,8 +645,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-037 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_drop_function_contract(x). drop(count, source) → coordinate_original_window_skip_and_suffix_materialization
-  | mechanism(x) → reuse(SourceBound_and_one_window_traversal_services)
-  | responsibility(x) → retain_suffix_without_fresh_producer_observation)
+  | mechanism(x) → create(DropProducer) → own(normalized_count ∧ source) → use(fresh_independent_bounded_traversal)
+  | responsibility(x) → lazily_skip_requested_prefix ∧ retain_original_window_suffix_without_fresh_observation
+  | count(x) → exact(max(min(actual_traversal_length ∧ collection_maximum) − normalized_count ∧ 0))
+  | construction(x) → invoke(no_traversal ∧ no_callback)
+  | traversal(x) → use(fresh_independent_passes) ∧ ¬cache(result) ∧ ¬ring_buffer(result)
+  | callback(x) → repeatedly_once_per_visited_value_including_skipped ∧ iterate_between_visited_values
+  | state(x) → preserve_owned_source_and_callback_state ∧ share_authorized_references_and_static_state
+  | purity(x) → require(pure_callback_recomputation) ∧ permit_independent_retraversal
   | traces_to(REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_take_last_function_contract(x). take_last(count, source) → coordinate_bounded_suffix_selection
