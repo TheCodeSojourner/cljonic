@@ -105,7 +105,7 @@ class Queue {
         using iterator_category = std::forward_iterator_tag;
         using iterator_concept = std::forward_iterator_tag;
 
-        constexpr const_iterator() noexcept = default;
+        constexpr const_iterator() noexcept = default; // LCOV_EXCL_LINE
 
         [[nodiscard]] constexpr auto operator*() const noexcept -> const value_type& {
             return queue_->elements_[(queue_->head_ + offset_) % CapacityValue];

@@ -280,6 +280,7 @@ enum class producer_kind {
     interpose,
     map,
     filter,
+    take_nth,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
