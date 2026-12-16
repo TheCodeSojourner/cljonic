@@ -2387,6 +2387,7 @@ enum class producer_kind {
     filter,
     take_nth,
     take,
+    drop,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
@@ -10982,7 +10983,8 @@ concept DistinctSourceArguments =
        producer_kind_of_v<Source> == producer_kind::take_while ||
        producer_kind_of_v<Source> == producer_kind::drop_while || producer_kind_of_v<Source> == producer_kind::dedupe ||
        producer_kind_of_v<Source> == producer_kind::distinct || producer_kind_of_v<Source> == producer_kind::map ||
-       producer_kind_of_v<Source> == producer_kind::filter || producer_kind_of_v<Source> == producer_kind::take_nth)));
+       producer_kind_of_v<Source> == producer_kind::filter || producer_kind_of_v<Source> == producer_kind::take_nth ||
+       producer_kind_of_v<Source> == producer_kind::take || producer_kind_of_v<Source> == producer_kind::drop)));
 
 template <typename Source>
     requires DistinctSourceArguments<Source>
@@ -11318,44 +11320,20 @@ constexpr auto drop_last([[maybe_unused]] const Args&... args) noexcept -> void 
 #include <ranges>
 
 
-namespace cljonic::core {} // namespace cljonic::core
-
-namespace cljonic::concepts_detail {
-
-template <typename Source, typename Result>
-constexpr auto copy_drop_suffix(const Source& source, std::size_t observed_count, Result& result,
-                                std::size_t skipped_count) noexcept -> void {
-    auto iterator = source.begin();
-    const auto end = source.end();
-    for (std::size_t index = 0; iterator != end; ++index) {
-        if (index >= skipped_count) {
-            result = result.conj(*iterator);
-        }
-        if (index + 1 == observed_count) {
-            break;
-        }
-        std::ranges::advance(iterator, 1);
-    }
-}
-
-} // namespace cljonic::concepts_detail
-
 namespace cljonic::core {
 
 /** \anchor Drop
- * The \b drop free function removes a requested prefix from one cljonic source and returns the remaining observable
- * elements as a bounded owning \ref Vector "Vector". Use \c drop(count, source) with any cljonic source.
+ * The \b drop free function removes a requested prefix from one cljonic source and returns a finite owning \b
+ * DropProducer. Use \c drop(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts drop nothing. The
- * result has the source element type and declared collection capacity, or the configured observation cap for a
- * producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Capacity does not depend on the runtime
- * count.
+ * result is lazy and has the source element type.
  *
  * Dropping consumes the original observation window; it does not start a fresh window for a producer. For example,
  * dropping three elements from an unbounded producer with observation cap 100 returns 97 elements, not 100. Requests
- * covering the original window's count bound return an empty vector without traversal or callbacks. Otherwise skipped
- * and retained values follow the producer's existing traversal callback timing, without advancing beyond the original
+ * covering the original window's count bound yield no elements without traversal or callbacks. Otherwise skipped and
+ * retained values follow the producer's existing traversal callback timing, without advancing beyond the original
  * window. Empty sources invoke no callbacks, including Cycle over an empty source.
  *
  * The result follows source traversal order; Map and Set order is not semantically significant. Queue traversal is
@@ -11391,17 +11369,144 @@ namespace cljonic::core {
  */
 template <typename Count, typename Source>
     requires concepts_detail::CountedSourceArguments<Count, Source>
-[[nodiscard]] constexpr auto drop(Count count, const Source& source) noexcept
-    -> Vector<std::ranges::range_value_t<const Source>, concepts_detail::SourceResultCapacity<Source>> {
-    constexpr auto capacity = concepts_detail::SourceResultCapacity<Source>;
-    const auto observed_count = std::min<std::size_t>(source.count(), capacity);
-    const auto skipped_count = concepts_detail::normalize_producer_count(count);
-    Vector<std::ranges::range_value_t<const Source>, capacity> result{};
-    if (skipped_count >= observed_count) {
-        return result;
+class DropProducer;
+
+} // namespace cljonic::core
+
+namespace cljonic::concepts_detail {
+
+template <typename Count, typename Source>
+struct producer_traits<cljonic::core::DropProducer<Count, Source>> {
+    static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = false;
+    static constexpr producer_kind kind = producer_kind::drop;
+};
+
+} // namespace cljonic::concepts_detail
+
+namespace cljonic::core {
+
+template <typename Count, typename Source>
+    requires concepts_detail::CountedSourceArguments<Count, Source>
+class DropProducer {
+  public:
+    using value_type = std::ranges::range_value_t<const Source>;
+
+    class const_iterator {
+      public:
+        using value_type = DropProducer::value_type;
+        using difference_type = std::ptrdiff_t;
+
+        constexpr const_iterator() noexcept = default; // LCOV_EXCL_LINE
+
+        constexpr const_iterator(const Source& source, const DropProducer& producer) noexcept
+            : iterator_(std::ranges::begin(source)), end_(std::ranges::end(source)),
+              remaining_(producer.window_bound() - producer.count_) {
+            std::ranges::advance(iterator_, producer.count_, end_);
+        }
+
+        [[nodiscard]] constexpr auto operator*() const noexcept -> value_type {
+            return *iterator_;
+        }
+
+        constexpr auto operator++() noexcept -> const_iterator& {
+            if (remaining_ <= 1U) {
+                remaining_ = 0U;
+                return *this;
+            }
+            ++iterator_;
+            --remaining_;
+            if (iterator_ == end_) {
+                remaining_ = 0U; // LCOV_EXCL_LINE
+            }
+            return *this;
+        }
+
+        constexpr auto operator++(int) noexcept -> const_iterator {
+            const_iterator previous = *this;
+            ++(*this);
+            return previous;
+        }
+
+        [[nodiscard]] friend constexpr auto operator==(const const_iterator& iterator,
+                                                       std::default_sentinel_t sentinel) noexcept -> bool {
+            (void)sentinel;
+            return iterator.remaining_ == 0U || iterator.iterator_ == iterator.end_;
+        }
+
+      private:
+        std::ranges::iterator_t<const Source> iterator_{};
+        std::ranges::sentinel_t<const Source> end_{};
+        std::size_t remaining_{0U};
+    };
+
+    constexpr explicit DropProducer(Count count, const Source& source) noexcept
+        : count_(concepts_detail::normalize_producer_count(count)), source_(source) {
     }
-    concepts_detail::copy_drop_suffix(source, observed_count, result, skipped_count);
-    return result;
+
+    [[nodiscard]] constexpr auto begin() const noexcept -> const_iterator {
+        if (count_ >= window_bound()) {
+            return const_iterator{};
+        }
+        return const_iterator{source_, *this};
+    }
+
+    [[nodiscard]] constexpr auto end() const noexcept -> std::default_sentinel_t {
+        return std::default_sentinel;
+    }
+
+    [[nodiscard]] constexpr auto is_finite() const noexcept -> bool {
+        return true;
+    }
+
+    [[nodiscard]] constexpr auto operator()(std::size_t index) const noexcept -> value_type {
+        if (index >= count()) {
+            return value_type{};
+        }
+        std::size_t observed = 0U;
+        for (const_iterator iterator = begin(); iterator != end(); ++iterator) {
+            if (observed++ == index) {
+                return *iterator;
+            }
+        }
+        return value_type{}; // LCOV_EXCL_LINE
+    }
+
+    [[nodiscard]] constexpr auto count() const noexcept -> std::size_t {
+        const auto bound = window_bound();
+        if (count_ >= bound) {
+            return 0U;
+        }
+        const auto actual = observed_count(bound);
+        return actual > count_ ? actual - count_ : 0U;
+    }
+
+  private:
+    [[nodiscard]] constexpr auto observed_count(std::size_t bound) const noexcept -> std::size_t {
+        std::size_t actual = 0U;
+        for (const auto& element : source_) {
+            (void)element;
+            ++actual;
+            if (actual == bound) {
+                break;
+            }
+        }
+        return actual;
+    }
+
+    [[nodiscard]] constexpr auto window_bound() const noexcept -> std::size_t {
+        return std::min<std::size_t>(source_.count(), CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE);
+    }
+
+    std::size_t count_{0U};
+    std::remove_cvref_t<Source> source_{};
+};
+
+template <typename Count, typename Source>
+    requires concepts_detail::CountedSourceArguments<Count, Source>
+[[nodiscard]] constexpr auto drop(Count count, const Source& source) noexcept
+    -> DropProducer<std::remove_cvref_t<Count>, std::remove_cvref_t<Source>> {
+    return DropProducer<std::remove_cvref_t<Count>, std::remove_cvref_t<Source>>{count, source};
 }
 
 template <typename Count, typename Source>
@@ -13650,7 +13755,8 @@ concept FlattenSupportedProducer =
     concepts::CljonicProducer<std::remove_cvref_t<T>> &&
     ((producer_kind_of_v<T> >= producer_kind::range && producer_kind_of_v<T> <= producer_kind::distinct) ||
      producer_kind_of_v<T> == producer_kind::flatten || producer_kind_of_v<T> == producer_kind::map ||
-     producer_kind_of_v<T> == producer_kind::filter || producer_kind_of_v<T> == producer_kind::take_nth);
+     producer_kind_of_v<T> == producer_kind::filter || producer_kind_of_v<T> == producer_kind::take_nth ||
+     producer_kind_of_v<T> == producer_kind::take || producer_kind_of_v<T> == producer_kind::drop);
 
 template <typename T>
 concept FlattenNestedArguments = FlattenScalarLeaf<T> || concepts::CljonicVector<std::remove_cvref_t<T>> ||
@@ -16370,7 +16476,9 @@ concept FrequenciesSource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
 
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
@@ -17494,7 +17602,9 @@ concept GroupBySource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
 
 template <typename F, typename Source>
 inline constexpr bool group_by_parameters_safe_v = [] constexpr {
@@ -20675,7 +20785,9 @@ concept SomeSource = concepts::CljonicSource<Source> &&
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth)));
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
 
 template <typename F, typename Source>
 struct SomePredicateParametersSafe : std::false_type {};

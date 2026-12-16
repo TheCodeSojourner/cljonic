@@ -30,7 +30,9 @@ concept FrequenciesSource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
 
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
