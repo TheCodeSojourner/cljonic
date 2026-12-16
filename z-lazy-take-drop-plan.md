@@ -101,9 +101,10 @@ Never silently:
 ## Step status
 
 ```text
-Step 1:  planned
-Step 2:  blocked by Step 1 approval
-Step 3:  blocked by Steps 1-2
+Step 1:  approved; complete
+Step 2:  test work complete
+Step 3:  implementation complete
+Step 3 coverage: 100.0% source-line coverage
 Step 4:  planned
 Step 5:  blocked by Step 4 approval
 Step 6:  blocked by Steps 4-5
@@ -742,4 +743,155 @@ Next step:
 Validation commands run:
 Validation results:
 Working-tree status:
+```
+
+## Step 1 session handoff
+
+```text
+Current step:
+Step 1
+Step status:
+Contract drafted; implementation blocked by human approval
+Prerequisites confirmed:
+The existing eager Take contract and implementation, Step 1 scope, and repository
+requirements/vocabulary/architecture/Allium conventions were read.
+Files changed:
+requirements/requirements-module-5.md
+vocabulary.md
+architecture.md
+specs/sequences/take.allium
+Contract decisions made:
+Take returns a finite owning TakeProducer.
+Construction copies count and source without traversal or callback invocation.
+Exact count is the normalized request bounded by actual traversal length and
+CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE; independent traversals are fresh
+and may repeat callbacks.
+Repeatedly invokes once per returned element; Iterate advances between returned
+elements. Pure callbacks are assumed. Result caching and ring buffers are excluded.
+Artifacts complete:
+REQ-FN-037, Take vocabulary, architecture lambda, and Take Allium entity/invariants
+are drafted.
+Unresolved questions:
+None for the Step 1 contract as written.
+Approval required before implementation:
+Human approval of the TakeProducer contract and downstream traceability snapshot.
+Next step:
+On approval, Step 2 adds tests before TakeProducer implementation.
+Validation commands run:
+git diff --check
+make requirements-structure
+allium check specs
+allium analyse specs
+make traceability-spec-to-code-update-snapshot
+Validation results:
+requirements-structure: PASS (426/426 unique clauses)
+vocabulary-structure: PASS after adding the canonical TakeProducer term
+allium check specs: PASS
+allium analyse specs: PASS
+traceability snapshot: updated
+Working-tree status:
+Contract artifacts remain uncommitted.
+```
+
+## Step 2 session handoff
+
+```text
+Current step:
+Step 2
+Step status:
+Test-only work started after human approval of the Step 1 TakeProducer contract.
+Prerequisites confirmed:
+Step 1 contract, existing Take tests, no-heap probe, compile-failure patterns,
+and the plan stop gate were read.
+Files changed:
+tests/cljonic-take-spec-tests.cpp
+tests/no_heap/cljonic-take-probes.cpp
+scripts/check-take-compile-failures.py
+Makefile
+Contract decisions made:
+No implementation or approved contract meaning changed in Step 2.
+Test additions require Take to return a finite owning producer and cover exact
+count, callback timing/state, nested/lazy sources, and compile-time rejection.
+Artifacts complete:
+In progress: ordinary modular/single-header tests, dedicated compile-failure
+target, TRACE_ID coverage, and no-heap coverage.
+Unresolved questions:
+None unless the test changes require implementation details beyond the approved
+TakeProducer contract.
+Approval required before implementation:
+No implementation approval for Step 3. Step 2 remains test-only.
+Next step:
+Run focused validation; stop if contract ambiguity or test drift appears.
+Validation commands run:
+make cljonic
+make take-compile-fail
+make compile-fail-registry
+make traceability-spec-to-code
+make no-heap
+make upsert-gate-fast
+cmake --build build --target cljonic_tests cljonic_single_header_tests
+Validation results:
+make cljonic: PASS
+make take-compile-fail: PASS
+make compile-fail-registry: PASS
+make traceability-spec-to-code: PASS
+No-heap source/build/symbol gates: PASS
+No-heap runtime: FAIL as expected until TakeProducer implementation replaces eager Vector behavior
+Rebuilt modular Take tests: FAIL on four producer-type static assertions
+Rebuilt single-header Take tests: not run after modular build failure
+make upsert-gate-fast: FAIL at no-heap-runtime
+Working-tree status:
+Test and test-infrastructure changes remain uncommitted.
+```
+
+## Step 3 session handoff
+
+```text
+Current step:
+Step 3
+Step status:
+Implementation complete; product changes remain uncommitted.
+Prerequisites confirmed:
+The approved Step 1 TakeProducer contract and completed Step 2 tests were read.
+Files changed:
+src/cljonic-concepts.hpp
+src/cljonic-take.hpp
+cljonic.hpp
+tests/cljonic-take-spec-tests.cpp
+tests/no_heap/cljonic-take-probes.cpp
+Makefile
+scripts/check-take-compile-failures.py
+Contract decisions made:
+Take returns a finite owning TakeProducer.
+Construction copies the normalized count and source without traversal or callbacks.
+Count performs independent exact bounded traversal without caching.
+Iteration checks source exhaustion and stops at the requested prefix.
+Implementation details remain no-heap, no-exception, no-RTTI, and constexpr.
+Artifacts complete:
+TakeProducer type, producer trait/kind integration, no-heap iterator behavior,
+Doxygen contract, amalgamated header, tests, compile-failure gate, and handoff.
+Unresolved questions:
+None for the approved TakeProducer contract.
+Approval required before implementation:
+No further implementation approval remains for Step 3.
+Next step:
+Human reviews the implementation, then separately choose Step 4 or another plan step.
+Validation commands run:
+make cljonic
+make upsert-gate-fast
+make no-heap
+make take-compile-fail
+make traceability-spec-to-code
+ctest --test-dir build --output-on-failure -j <CPU count>
+Validation results:
+make cljonic: PASS
+make upsert-gate-fast: PASS
+make no-heap: PASS
+make take-compile-fail: PASS
+make traceability-spec-to-code: PASS
+Focused modular Take tests: PASS 88 assertions
+Focused single-header Take tests: PASS 88 assertions
+Full CTest suite: PASS 516/516
+Working-tree status:
+Implementation, tests, generated header, and session handoff remain uncommitted.
 ```
