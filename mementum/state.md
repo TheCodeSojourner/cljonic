@@ -1,5 +1,32 @@
 ## Current Session State
 
+- last_session_id: filter-coverage-exhausted-iterator
+- current_timestamp: 2026-12-16T10:25:01-07:00
+- session_complete: true
+- recover: Completed the filter convergence follow-up by correcting stale downstream alias wording, adding the canonical FilterProducer vocabulary term, refining the architecture and Allium/spec surfaces, updating the filter test to eagerly verify filterv as a Vector, and covering the exhausted FilterProducer iterator branch. The full CTest suite passed 516/516; Allium check/analyse passed 105 specs; vocabulary structure passed 261 terms; requirements structure passed 426 clauses; traceability passed; no-heap passed; and coverage-cli passed at 100.0% source-line coverage.
+- task: Converge filter and filterv result contracts and close the remaining filter coverage branch.
+- questions:
+  - None unresolved for the filter/filterv result distinction or exhausted-iterator coverage.
+- decisions:
+  - filter returns a lazy owning FilterProducer.
+  - filterv eagerly returns a bounded owning Vector and is not a result alias of filter.
+  - Cover the exhausted FilterProducer iterator branch with a runtime test.
+  - Preserve existing no-heap, obligation, implementation, and requirement behavior.
+- next:
+  1. Human reviews and commits the product and documentation changes if no further correction is requested.
+  2. Push or publish only when the human chooses.
+- validation:
+  - Full CTest suite passed 516/516.
+  - Allium check/analyse passed for 105 specs.
+  - `make filter-compile-fail` passed.
+  - `[filter]` passed 50 assertions.
+  - `[filterv]` passed 43 assertions.
+  - `make coverage-cli` passed at 100.0%.
+  - `make no-heap` passed.
+  - Requirements structure passed 426 unique clauses.
+  - Vocabulary structure passed 261 terms.
+  - Spec-to-code traceability passed.
+
 - last_session_id: generic-free-function-source-domain-docs
 - current_timestamp: 2026-12-16T07:03:34-07:00
 - session_complete: true
