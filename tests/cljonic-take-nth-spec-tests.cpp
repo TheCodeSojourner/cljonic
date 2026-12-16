@@ -24,11 +24,14 @@ void check_take_nth(const Source& source, int stride) {
         }
     }
     REQUIRE(result.count() == expected);
-    std::size_t result_index = 0;
-    for (std::size_t index = 0; index < before.count(); ++index) {
-        if (index % stride_size == 0) {
-            REQUIRE(result(result_index++) == before(index));
+    std::size_t source_index = 0U;
+    for (const auto& value : result) {
+        while (source_index < before.count() && source_index % stride_size != 0U) {
+            ++source_index;
         }
+        REQUIRE(source_index < before.count());
+        REQUIRE(value == before(source_index));
+        ++source_index;
     }
     REQUIRE(cljonic::core::equal(cljonic::core::seq(source), before));
 }
@@ -40,9 +43,11 @@ TEST_CASE("TakeNth preserves collection striding and source-bound result types",
     TRACE_ID("invariant.TakeNth.MaximumArityIsTwo");
     TRACE_ID("invariant.TakeNth.StrideIsFirstAndSourceIsSecond");
     TRACE_ID("invariant.TakeNth.AllCljonicCollectionsAndProducersAdmitted");
-    TRACE_ID("invariant.TakeNth.ResultIsIndependentlyOwningVectorOfSourceElements");
-    TRACE_ID("invariant.TakeNth.CollectionResultCapacityIsDeclaredCapacity");
-    TRACE_ID("invariant.TakeNth.RuntimeStrideDoesNotChangeResultTypeOrCapacity");
+    TRACE_ID("invariant.TakeNth.ResultIsOwningFiniteTakeNthProducer");
+    TRACE_ID("invariant.TakeNth.ResultElementTypeIsSourceElementType");
+    TRACE_ID("invariant.TakeNth.ResultIsLazy");
+    TRACE_ID("invariant.TakeNth.ConstructionInvokesNoTraversalOrCallbacks");
+    TRACE_ID("invariant.TakeNth.CountIsStridedOriginalWindowCardinality");
     TRACE_ID("invariant.TakeNth.ZeroBasedOffsetsBeginAtFirstObservedElement");
     TRACE_ID("invariant.TakeNth.ResultUsesEveryStrideOffset");
     TRACE_ID("invariant.TakeNth.MapSetOrderSemanticallyUnordered");
@@ -52,7 +57,16 @@ TEST_CASE("TakeNth preserves collection striding and source-bound result types",
     TRACE_ID("invariant.TakeNth.ConstexprNoexceptNoHeapNoRttiNonmutating");
 
     constexpr auto values = cljonic::core::vector(1, 2, 3, 4, 5);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take_nth(2, values)), cljonic::Vector<int, 5>>);
+    typename decltype(cljonic::core::take_nth(2, values))::const_iterator default_iterator{};
+    auto exhausted_iterator = cljonic::core::take_nth(0, values).begin();
+    ++exhausted_iterator;
+    exhausted_iterator++;
+    REQUIRE(default_iterator == std::default_sentinel);
+    cljonic::Queue<int, 4>::const_iterator queue_iterator{};
+    cljonic::Queue<int, 4>::const_iterator queue_iterator_other{};
+    REQUIRE(queue_iterator == queue_iterator_other);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(cljonic::core::take_nth(2, values))>);
+    STATIC_REQUIRE(std::same_as<typename decltype(cljonic::core::take_nth(2, values))::value_type, int>);
     STATIC_REQUIRE(noexcept(cljonic::core::take_nth(2, values)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::take_nth(2, values), cljonic::core::vector(1, 3, 5)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::take_nth(1, values), values));
@@ -75,7 +89,6 @@ TEST_CASE("TakeNth preserves collection striding and source-bound result types",
 TEST_CASE("TakeNth normalizes strides and bounds producer observation windows", "[take-nth]") {
     TRACE_ID("invariant.TakeNth.StrideUsesRepeatIntegerAdmission");
     TRACE_ID("invariant.TakeNth.NonpositiveStrideNormalizesBeforeUnsignedConversion");
-    TRACE_ID("invariant.TakeNth.ProducerResultCapacityIsObservationCap");
     TRACE_ID("invariant.TakeNth.CapacityIsSaturatedAtCollectionMaximum");
     TRACE_ID("invariant.TakeNth.OriginalWindowIsBoundedBySourceCountCapacityAndEndpoint");
     TRACE_ID("invariant.TakeNth.UnitStrideReturnsCompleteObservationWindow");
@@ -88,8 +101,12 @@ TEST_CASE("TakeNth normalizes strides and bounds producer observation windows", 
     STATIC_REQUIRE(cljonic::core::take_nth(std::numeric_limits<int>::min(), values).count() == 0);
     STATIC_REQUIRE(cljonic::core::take_nth(std::numeric_limits<std::size_t>::max(), values).count() == 1);
     STATIC_REQUIRE(cljonic::core::take_nth(2, cljonic::Vector<int, 0>{}).count() == 0);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::take_nth(2, cljonic::core::repeat(3, 7))),
-                                cljonic::Vector<int, cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE>>);
+    STATIC_REQUIRE(
+        cljonic::concepts::CljonicProducer<decltype(cljonic::core::take_nth(2, cljonic::core::repeat(3, 7)))>);
+    constexpr auto nested =
+        cljonic::core::take_nth(2, cljonic::core::take_nth(2, cljonic::core::vector(1, 2, 3, 4, 5, 6)));
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(nested)>);
+    STATIC_REQUIRE(cljonic::core::equal(nested, cljonic::core::vector(1, 5)));
 
     volatile int stride_raw = 2;
     const auto stride = stride_raw;

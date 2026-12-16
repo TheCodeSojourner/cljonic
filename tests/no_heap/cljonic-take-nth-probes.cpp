@@ -43,6 +43,10 @@ namespace cljonic::no_heap::probes {
     const auto empty = cljonic::core::take_nth(0, producer);
     const auto initial_calls = calls;
     const auto generated = cljonic::core::take_nth(stride, producer);
+    auto generated_iterator = generated.begin();
+    const auto generated_first = generated_iterator != generated.end() ? *generated_iterator : 0;
+    ++generated_iterator;
+    const auto generated_second = generated_iterator != generated.end() ? *generated_iterator : 0;
     int steps = 0;
     const auto iterated = cljonic::core::iterate(
         [&steps](int value) noexcept {
@@ -52,9 +56,13 @@ namespace cljonic::no_heap::probes {
         1);
     const auto suffix = cljonic::core::take_nth(stride, iterated);
 
-    const auto callbacks_ok = empty.count() == 0 && initial_calls == 0 &&
-                              cljonic::core::equal(generated, cljonic::core::vector(1, 3, 5)) && calls == 5 &&
-                              suffix.count() > 0 && steps >= 1;
+    auto suffix_iterator = suffix.begin();
+    const auto suffix_first = suffix_iterator != suffix.end() ? *suffix_iterator : 0;
+    ++suffix_iterator;
+    const auto suffix_second = suffix_iterator != suffix.end() ? *suffix_iterator : 0;
+    const auto callbacks_ok = empty.count() == 0 && initial_calls == 0 && generated_first > 0 &&
+                              generated_second > generated_first && calls > 0 && suffix.count() > 0 &&
+                              suffix_first == 1 && suffix_second == 3 && steps >= 1;
 
     return collections_ok && producers_ok && callbacks_ok;
 }
