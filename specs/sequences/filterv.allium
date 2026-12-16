@@ -1,33 +1,31 @@
 -- allium: 3
 
--- Filtering free-function alias (filterv, REQ-FN-036).
--- FiltervFunction is an exact behavioral alias of FilterFunction: it accepts
--- the same predicate and cljonic source, returns the same bounded owning
--- Vector with the same type, capacity, and logical values, and inherits the
--- same traversal, ordering, empty-source, preservation, and resource contract.
--- The detailed predicate and source admission rules are specified by
--- specs/sequences/filter.allium.
+-- Filtering free function (filterv, REQ-FN-036).
+-- FiltervFunction eagerly returns a bounded owning Vector of matching elements.
+-- It shares predicate and source admission, traversal order, empty-source,
+-- source-preservation, and rejection rules with FilterFunction, but it does not
+-- return a FilterProducer.
 
 entity FiltervFunction {
-    canonical_alias_of_filter: Boolean
+    eager_vector_variant_of_filter: Boolean
     minimum_arity: Integer
     maximum_arity: Integer
     predicate_argument_position: Integer
     source_argument_position: Integer
     same_source_and_predicate_admission_as_filter: Boolean
-    same_result_type_capacity_and_logical_values_as_filter: Boolean
+    bounded_vector_result: Boolean
     same_traversal_order_empty_behavior_and_input_preservation_as_filter: Boolean
     same_constexpr_noexcept_nonallocating_nonmutating_contract_as_filter: Boolean
     same_rejection_rules_as_filter: Boolean
     rejected_calls_name_filterv: Boolean
 
-    invariant CanonicalAliasOfFilter { this.canonical_alias_of_filter = true }
+    invariant EagerVectorVariantOfFilter { this.eager_vector_variant_of_filter = true }
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
     invariant MaximumArityIsTwo { this.maximum_arity = 2 }
     invariant PredicateIsFirstArgument { this.predicate_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
     invariant SameSourceAndPredicateAdmissionAsFilter { this.same_source_and_predicate_admission_as_filter = true }
-    invariant SameResultTypeCapacityAndLogicalValuesAsFilter { this.same_result_type_capacity_and_logical_values_as_filter = true }
+    invariant BoundedVectorResult { this.bounded_vector_result = true }
     invariant SameTraversalOrderEmptyBehaviorAndInputPreservationAsFilter {
         this.same_traversal_order_empty_behavior_and_input_preservation_as_filter = true
     }
