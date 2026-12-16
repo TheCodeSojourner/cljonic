@@ -98,9 +98,7 @@ template <typename F, typename Source>
 constexpr auto diagnose_some_source() noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::some: expected a copy-constructible, pure, non-throwing predicate "
-                  "followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer.");
+                  "followed by exactly one cljonic source.");
 }
 
 template <typename... Args>
@@ -113,9 +111,7 @@ template <typename F, typename Source>
 constexpr auto diagnose_has_some() noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::has_some: expected a copy-constructible, pure, non-throwing predicate "
-                  "followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer.");
+                  "followed by exactly one cljonic source.");
 }
 
 template <typename... Args>
@@ -131,13 +127,9 @@ constexpr auto diagnose_has_some_arity() noexcept -> void {
  * logically true. It returns the first logical-true predicate result. If no result is logically true or the source is
  * empty, it returns the predicate-result type's default value.
  *
- * It accepts a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String", or
- * an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly
- * "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe "Dedupe", \ref Distinct
- * "Distinct", or \ref Flatten "Flatten" producer. Predicate results must be storable without throwing and have a
- * nothrow Boolean conversion. A callable \ref Map "Map", \ref Vector "Vector", \ref Set "Set", or \ref String "String"
- * collection can also be the predicate; it is invoked with each source element and returns lookup values or typed
- * defaults.
+ * It accepts any cljonic source. Predicate results must be storable without throwing and have a nothrow Boolean
+ * conversion. A callable \ref Map "Map", \ref Vector "Vector", \ref Set "Set", or \ref String "String" collection can
+ * also be the predicate; it is invoked with each source element and returns lookup values or typed defaults.
  *
 ~~~~~{.cpp}
 #include "cljonic.hpp"

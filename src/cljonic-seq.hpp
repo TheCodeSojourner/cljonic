@@ -24,10 +24,8 @@ template <typename Result, typename C>
 namespace cljonic::core {
 
 /** \anchor Seq
- * The \b seq free function returns the logical traversal elements of a `Vector`, `Map`, `Set`, `Queue`, or `String`
- * value, or of a supported \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref
- * Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer, as an owning,
- * value-semantic \ref Vector "Vector" in traversal order.
+ * The \b seq free function returns the logical traversal elements of any cljonic source as an owning, value-semantic
+ * \ref Vector "Vector" in traversal order.
  *
  * A \ref Vector "Vector" input returns a by-value copy of itself. A \ref Map "Map" input yields a vector of
  * value-semantic \ref MapEntryFactory "map_entry" values. A \ref Set "Set" or \ref Queue "Queue" input yields a vector
@@ -116,8 +114,7 @@ template <concepts::SequenceableProducer C>
 template <typename C>
     requires(!concepts::CljonicSource<C>)
 constexpr auto seq([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>, "cljonic::seq: expected a Vector, Map, Set, Queue, String, "
-                                                       "Range, Repeat, Cycle, Iterate, or Repeatedly value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::seq: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core

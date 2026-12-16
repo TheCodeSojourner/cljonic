@@ -66,10 +66,7 @@ using GroupByElement = std::ranges::range_value_t<const Source>;
 
 /** \anchor GroupBy
  * The \b group_by free function invokes a callback for each observed source element and groups the corresponding
- * elements by callback key. It accepts a callback first and a \ref Vector "Vector", \ref Map "Map", \ref Set "Set",
- * \ref Queue "Queue", or \ref String "String" collection, or an admitted \ref Range "Range", \ref Repeat "Repeat",
- * \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile
- * "DropWhile", \ref Dedupe "Dedupe", \ref Distinct "Distinct", or \ref Flatten "Flatten" producer second.
+ * elements by callback key. It accepts a callback first and any cljonic source second.
  *
  * The result is an owning bounded \ref Map "Map" whose values are owning bounded \ref Vector "Vector" groups. Both
  * capacities equal the source's observable-count bound, saturated at \c
@@ -153,10 +150,8 @@ template <typename F, typename Source>
     requires(!group_by_detail::GroupByCallable<F, Source>)
 constexpr auto group_by([[maybe_unused]] const F& callback, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
-                  "cljonic::group_by: expected a callback followed by exactly one cljonic source: a pure, "
-                  "non-allocating, non-throwing callback followed by a Vector, Map, Set, Queue, or String collection, "
-                  "or an admitted Range, Repeat, "
-                  "Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer. Callback "
+                  "cljonic::group_by: expected a pure, non-allocating, non-throwing callback followed by one cljonic "
+                  "source. Callback "
                   "keys must have stable, non-throwing equality and storage; source elements must have no-throwing "
                   "storage.");
 }

@@ -5,8 +5,8 @@
 namespace cljonic::core {
 
 /** \anchor Empty
- * The \b empty free function returns a new, empty collection of the same type as its argument. It works with `Vector`,
- * `Map`, `Set`, `Queue`, and `String`; the argument is left unchanged.
+ * The \b empty free function returns a new, empty collection of the same type as its argument. It accepts any cljonic
+ * collection; the argument is left unchanged.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -41,8 +41,7 @@ template <concepts::SequenceableCollection C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C>)
 constexpr auto empty([[maybe_unused]] const C& collection) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::empty: expected a Vector, Map, Set, Queue, or String value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::empty: expected a cljonic collection.");
 }
 
 } // namespace cljonic::core

@@ -11,10 +11,7 @@ namespace cljonic {
 
 /** \anchor Distinct
  * \c distinct(source) returns an owning producer that yields every source element once, preserving source order and
- * removing later repetitions according to stable equality. It accepts a \ref Vector "Vector", \ref Queue "Queue", or
- * \ref String "String", or an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe
- * "Dedupe", or \ref Distinct "Distinct" producer.
+ * removing later repetitions according to stable equality. It accepts any supported cljonic source.
  *
  * Creating the producer copies the source and does not traverse or materialize it. Every traversal starts from the
  * source copy. \ref Count "count" and \ref IsEmpty "is_empty" perform fresh bounded traversals.
@@ -253,7 +250,7 @@ template <typename Source>
 template <typename... Args>
 constexpr auto distinct([[maybe_unused]] const Args&... args) noexcept -> concepts_detail::RejectedProducerFactory {
     static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::distinct: expected exactly one Vector, Queue, String, or supported cljonic producer. "
+                  "cljonic::distinct: expected exactly one supported cljonic source. "
                   "Map, Set, MapEntry, external ranges, containers, arrays, and elements without stable "
                   "non-throwing equality are not supported.");
     return {};

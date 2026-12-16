@@ -210,9 +210,8 @@ struct NextResult<String<N>> {
 namespace cljonic::core {
 
 /** \anchor Next
- * The \b next free function returns the logical tail of a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref
- * Queue "Queue", or \ref String "String" as a value of the same collection kind, or of a supported producer as an
- * owning value of the same producer kind. The input remains unchanged.
+ * The \b next free function returns the logical tail of any cljonic collection or producer. Collection tails retain
+ * the collection kind; producer tails retain the producer kind. The input remains unchanged.
  *
  * The result has a static capacity of one less than the source (zero when the source capacity is zero) and contains
  * every logical element after the first in the source's traversal order. An empty or singleton input returns an empty
@@ -446,9 +445,7 @@ namespace cljonic::core {
 template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::next: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core

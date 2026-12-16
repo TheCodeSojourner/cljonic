@@ -291,8 +291,7 @@ namespace cljonic::core {
 
 /** \anchor Flatten
  * \c flatten(source) recursively traverses admitted cljonic sequences in depth-first left-to-right order and returns
- * an owning finite producer that emits each leaf value incrementally. It accepts a \ref Vector "Vector", \ref Queue
- * "Queue", \ref String "String", or supported cljonic producer.
+ * an owning finite producer that emits each leaf value incrementally. It accepts any supported cljonic source.
  *
  * Nested strings contribute characters. Scalars are leaf values. Map, Set, MapEntry, external ranges and containers,
  * arrays, unsupported nested types, and wrong arity are rejected at compile time.
@@ -330,7 +329,7 @@ template <typename Source>
 template <typename... Args>
 constexpr auto flatten([[maybe_unused]] const Args&... args) noexcept -> concepts_detail::RejectedProducerFactory {
     static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::flatten: expected exactly one Vector, Queue, String, or supported cljonic producer. "
+                  "cljonic::flatten: expected exactly one supported cljonic source. "
                   "Map, Set, MapEntry, external ranges, containers, arrays, unsupported nested types, and "
                   "scalar top-level values are not supported.");
     return {};

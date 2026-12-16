@@ -7,8 +7,8 @@
 namespace cljonic::core {
 
 /** \anchor Last
- * The \b last free function returns the last logical element of a `Vector`, `Map`, `Set`, `Queue`, or `String` value
- * or any cljonic producer, or the value of a \ref MapEntryFactory "map_entry" value.
+ * The \b last free function returns the last logical element of any cljonic collection or producer, or the value of a
+ * \ref MapEntryFactory "map_entry" value.
  *
  * `Vector` and `String` yield the element at the final logical index, `Queue` yields its final FIFO element without
  * removal, `Map` yields one value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored
@@ -64,7 +64,7 @@ template <typename KeyType, typename ValueType>
     return entry.value;
 }
 
-/** Returns the last logical element of a Vector, Map, Set, Queue, or String value. */
+/** Returns the last logical element of a cljonic collection or producer. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto last(const C& collection) noexcept -> C::value_type {
     if (collection.count() == 0U) {

@@ -52,7 +52,7 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_fnext([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+                  "cljonic::has_fnext: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core

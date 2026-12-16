@@ -7,8 +7,8 @@
 namespace cljonic::core {
 
 /** \anchor First
- * The \b first free function returns the first logical element of a `Vector`, `Map`, `Set`, `Queue`, or `String` value
- * or any cljonic producer, or the key of a \ref MapEntryFactory "map_entry" value.
+ * The \b first free function returns the first logical element of any cljonic collection or producer, or the key of a
+ * \ref MapEntryFactory "map_entry" value.
  *
  * `Vector` and `String` yield the element at index zero, `Queue` yields its front element, `Map` yields one
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`
@@ -62,7 +62,7 @@ template <typename KeyType, typename ValueType>
     return entry.key;
 }
 
-/** Returns the first logical element of a Vector, Map, Set, Queue, or String value. */
+/** Returns the first logical element of a cljonic collection or producer. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto first(const C& collection) noexcept -> C::value_type {
     if (collection.count() == 0U) {

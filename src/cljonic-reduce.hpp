@@ -140,10 +140,8 @@ namespace cljonic::core {
 
 /** \anchor ReduceFunction
  * The \b reduce free function folds a cljonic source into a single value. Two forms are available: `reduce(f, source)`
- * starts from the source's first element, and `reduce(f, initial, source)` starts from an initial value. The source is
- * a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a
- * \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", or \ref Repeatedly
- * "Repeatedly" producer.
+ * starts from the source's first element, and `reduce(f, initial, source)` starts from an initial value. The source
+ * may be any cljonic source.
  *
  * The reducing function is called as `f(accumulator, element)` from left to right and must return the accumulator
  * type. Its result type is therefore always the same as its first parameter type. The accumulator must be a storable
@@ -264,8 +262,8 @@ constexpr auto reduce([[maybe_unused]] const F& function, [[maybe_unused]] const
     static_assert(
         concepts_detail::dependent_false<F, Source>,
         "cljonic::reduce: expected a reducing function followed by one cljonic source, or a reducing function, an "
-        "initial value, and one cljonic source. The source must be a Vector, Map, Set, Queue, or String collection, "
-        "or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. The function must be copy-constructible, invoked "
+        "initial value, and one cljonic source. The source must be a cljonic collection or producer. The function must "
+        "be copy-constructible, invoked "
         "without throwing as (accumulator, element), and return the accumulator type. The form without an initial "
         "value requires a function whose parameter types can be inspected, because its first parameter type is the "
         "accumulator type; use the form with an initial value for a generic callable. The accumulator must be a "
@@ -282,7 +280,7 @@ constexpr auto reduce([[maybe_unused]] const F& function, [[maybe_unused]] const
     static_assert(
         concepts_detail::dependent_false<F, Initial, Source>,
         "cljonic::reduce: expected a reducing function, an initial value, and one cljonic source. The source must be "
-        "a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. "
+        "a cljonic collection or producer. "
         "The function must be copy-constructible, invoked without throwing as (accumulator, element), and return the "
         "accumulator type. The initial value must convert safely to the accumulator type: an identical type or a "
         "value-preserving conversion, never a narrowing conversion and never a cross into or out of the Boolean, "

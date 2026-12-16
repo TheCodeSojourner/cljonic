@@ -36,10 +36,8 @@ namespace cljonic::core {
 
 /** \anchor ButLast
  * The \b butlast free function removes the final element of one cljonic source's bounded observation window and
- * returns all preceding elements as a bounded owning \ref Vector "Vector". Use \c butlast(source) with a \ref Vector
- * "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range
- * "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref
- * TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * returns all preceding elements as a bounded owning \ref Vector "Vector". Use \c butlast(source) with any cljonic
+ * source.
  *
  * The result has the source element type and the source-bound result capacity. The original observation window is
  * bounded by source count, result capacity, and actual traversal exhaustion. Sources with fewer than two observable
@@ -94,17 +92,14 @@ template <typename Source>
     requires(!concepts_detail::ButLastSourceArguments<Source>)
 constexpr auto butlast([[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Source>,
-                  "cljonic::butlast: expected exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+                  "cljonic::butlast: expected exactly one cljonic source. "
                   "MapEntry inputs and external C++ ranges are not supported.");
 }
 
 template <typename... Args>
     requires(sizeof...(Args) != 1)
 constexpr auto butlast([[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::butlast: expected exactly one argument: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer.");
+    static_assert(concepts_detail::dependent_false<Args...>, "cljonic::butlast: expected exactly one cljonic source.");
 }
 
 } // namespace cljonic::core

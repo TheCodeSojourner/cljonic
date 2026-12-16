@@ -12,9 +12,7 @@ namespace cljonic::core {
 
 /** \anchor Take
  * The \b take free function returns the first requested elements of one cljonic source as a bounded owning \ref Vector
- * "Vector". Use \c take(count, source) with a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue
- * "Queue", or \ref String "String" collection, or a \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref
- * Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * "Vector". Use \c take(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty
@@ -83,8 +81,7 @@ template <typename Count, typename Source>
 constexpr auto take([[maybe_unused]] Count count, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Count, Source>,
                   "cljonic::take: expected a non-boolean, non-character integer count whose nonnegative range fits "
-                  "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. MapEntry inputs and "
+                  "std::size_t, followed by exactly one cljonic source. MapEntry inputs and "
                   "external C++ ranges are not supported.");
 }
 
@@ -93,8 +90,7 @@ template <typename... Args>
 constexpr auto take([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::take: expected exactly two arguments: a non-boolean, non-character integer count whose "
-                  "nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer.");
+                  "nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core

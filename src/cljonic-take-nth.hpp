@@ -28,8 +28,7 @@ namespace cljonic::core {
 
 /** \anchor TakeNth
  * The \b take_nth free function returns elements at every requested zero-based stride from one cljonic source as a
- * bounded owning \ref Vector "Vector". Use \c take_nth(n, source) with a \ref Vector "Vector", \ref Map "Map", \ref
- * Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a supported cljonic producer.
+ * bounded owning \ref Vector "Vector". Use \c take_nth(n, source) with any cljonic source.
  *
  * The result begins with the first observed element and then includes offsets \c n, \c 2n, and so on within the
  * source's original bounded observation window. A stride of one returns the complete window. Zero or negative strides
@@ -78,8 +77,7 @@ constexpr auto take_nth([[maybe_unused]] Count stride, [[maybe_unused]] const So
     static_assert(
         concepts_detail::dependent_false<Count, Source>,
         "cljonic::take_nth: expected a non-boolean, non-character integer stride whose nonnegative range fits "
-        "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-        "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+        "std::size_t, followed by exactly one cljonic source. "
         "MapEntry inputs and external C++ ranges are not supported.");
 }
 
@@ -88,9 +86,7 @@ template <typename... Args>
 constexpr auto take_nth([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::take_nth: expected exactly two arguments: a non-boolean, non-character integer stride "
-                  "whose nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or "
-                  "String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile "
-                  "producer.");
+                  "whose nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core

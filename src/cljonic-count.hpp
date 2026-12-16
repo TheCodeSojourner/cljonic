@@ -54,9 +54,7 @@ template <typename C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C> && !concepts::SequenceableProducer<C>)
 [[nodiscard]] constexpr auto count([[maybe_unused]] const C& collection) noexcept -> std::size_t {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::count: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or "
-                  "Repeatedly value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::count: expected a cljonic collection or producer.");
     return 0U;
 }
 

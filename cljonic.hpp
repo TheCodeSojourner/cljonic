@@ -4947,10 +4947,8 @@ namespace cljonic::core {
 
 /** \anchor ButLast
  * The \b butlast free function removes the final element of one cljonic source's bounded observation window and
- * returns all preceding elements as a bounded owning \ref Vector "Vector". Use \c butlast(source) with a \ref Vector
- * "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range
- * "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref
- * TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * returns all preceding elements as a bounded owning \ref Vector "Vector". Use \c butlast(source) with any cljonic
+ * source.
  *
  * The result has the source element type and the source-bound result capacity. The original observation window is
  * bounded by source count, result capacity, and actual traversal exhaustion. Sources with fewer than two observable
@@ -5005,17 +5003,14 @@ template <typename Source>
     requires(!concepts_detail::ButLastSourceArguments<Source>)
 constexpr auto butlast([[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Source>,
-                  "cljonic::butlast: expected exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+                  "cljonic::butlast: expected exactly one cljonic source. "
                   "MapEntry inputs and external C++ ranges are not supported.");
 }
 
 template <typename... Args>
     requires(sizeof...(Args) != 1)
 constexpr auto butlast([[maybe_unused]] const Args&... args) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::butlast: expected exactly one argument: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer.");
+    static_assert(concepts_detail::dependent_false<Args...>, "cljonic::butlast: expected exactly one cljonic source.");
 }
 
 } // namespace cljonic::core
@@ -10298,9 +10293,7 @@ template <typename C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C> && !concepts::SequenceableProducer<C>)
 [[nodiscard]] constexpr auto count([[maybe_unused]] const C& collection) noexcept -> std::size_t {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::count: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, or "
-                  "Repeatedly value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::count: expected a cljonic collection or producer.");
     return 0U;
 }
 
@@ -10946,10 +10939,7 @@ namespace cljonic {
 
 /** \anchor Distinct
  * \c distinct(source) returns an owning producer that yields every source element once, preserving source order and
- * removing later repetitions according to stable equality. It accepts a \ref Vector "Vector", \ref Queue "Queue", or
- * \ref String "String", or an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe
- * "Dedupe", or \ref Distinct "Distinct" producer.
+ * removing later repetitions according to stable equality. It accepts any supported cljonic source.
  *
  * Creating the producer copies the source and does not traverse or materialize it. Every traversal starts from the
  * source copy. \ref Count "count" and \ref IsEmpty "is_empty" perform fresh bounded traversals.
@@ -11188,7 +11178,7 @@ template <typename Source>
 template <typename... Args>
 constexpr auto distinct([[maybe_unused]] const Args&... args) noexcept -> concepts_detail::RejectedProducerFactory {
     static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::distinct: expected exactly one Vector, Queue, String, or supported cljonic producer. "
+                  "cljonic::distinct: expected exactly one supported cljonic source. "
                   "Map, Set, MapEntry, external ranges, containers, arrays, and elements without stable "
                   "non-throwing equality are not supported.");
     return {};
@@ -11232,10 +11222,7 @@ namespace cljonic::core {
 
 /** \anchor DropLast
  * The \b drop_last free function removes the requested final elements from one cljonic source and returns the
- * remaining prefix as a bounded owning \ref Vector "Vector". Use \c drop_last(count, source) with a \ref Vector
- * "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range
- * "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref
- * TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * remaining prefix as a bounded owning \ref Vector "Vector". Use \c drop_last(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts retain the
@@ -11304,8 +11291,7 @@ constexpr auto drop_last([[maybe_unused]] Count count, [[maybe_unused]] const So
     static_assert(
         concepts_detail::dependent_false<Count, Source>,
         "cljonic::drop_last: expected a non-boolean, non-character integer count whose nonnegative range fits "
-        "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-        "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+        "std::size_t, followed by exactly one cljonic source. "
         "MapEntry inputs and external C++ ranges are not supported.");
 }
 
@@ -11314,9 +11300,7 @@ template <typename... Args>
 constexpr auto drop_last([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::drop_last: expected exactly two arguments: a non-boolean, non-character integer count "
-                  "whose nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or "
-                  "String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile "
-                  "producer.");
+                  "whose nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core
@@ -11355,10 +11339,7 @@ namespace cljonic::core {
 
 /** \anchor Drop
  * The \b drop free function removes a requested prefix from one cljonic source and returns the remaining observable
- * elements as a bounded owning \ref Vector "Vector". Use \c drop(count, source) with a \ref Vector "Vector", \ref Map
- * "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range "Range", \ref Repeat
- * "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", or
- * \ref DropWhile "DropWhile" producer.
+ * elements as a bounded owning \ref Vector "Vector". Use \c drop(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts drop nothing. The
@@ -11423,8 +11404,7 @@ template <typename Count, typename Source>
 constexpr auto drop([[maybe_unused]] Count count, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Count, Source>,
                   "cljonic::drop: expected a non-boolean, non-character integer count whose nonnegative range fits "
-                  "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. MapEntry inputs and "
+                  "std::size_t, followed by exactly one cljonic source. MapEntry inputs and "
                   "external C++ ranges are not supported.");
 }
 
@@ -11433,8 +11413,7 @@ template <typename... Args>
 constexpr auto drop([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::drop: expected exactly two arguments: a non-boolean, non-character integer count whose "
-                  "nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer.");
+                  "nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core
@@ -11446,8 +11425,8 @@ constexpr auto drop([[maybe_unused]] const Args&... args) noexcept -> void {
 namespace cljonic::core {
 
 /** \anchor Empty
- * The \b empty free function returns a new, empty collection of the same type as its argument. It works with `Vector`,
- * `Map`, `Set`, `Queue`, and `String`; the argument is left unchanged.
+ * The \b empty free function returns a new, empty collection of the same type as its argument. It accepts any cljonic
+ * collection; the argument is left unchanged.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -11482,8 +11461,7 @@ template <concepts::SequenceableCollection C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C>)
 constexpr auto empty([[maybe_unused]] const C& collection) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::empty: expected a Vector, Map, Set, Queue, or String value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::empty: expected a cljonic collection.");
 }
 
 } // namespace cljonic::core
@@ -12108,8 +12086,8 @@ constexpr auto every_pred([[maybe_unused]] Predicates&&... predicates) noexcept 
 namespace cljonic::core {
 
 /** \anchor First
- * The \b first free function returns the first logical element of a `Vector`, `Map`, `Set`, `Queue`, or `String` value
- * or any cljonic producer, or the key of a \ref MapEntryFactory "map_entry" value.
+ * The \b first free function returns the first logical element of any cljonic collection or producer, or the key of a
+ * \ref MapEntryFactory "map_entry" value.
  *
  * `Vector` and `String` yield the element at index zero, `Queue` yields its front element, `Map` yields one
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`
@@ -12163,7 +12141,7 @@ template <typename KeyType, typename ValueType>
     return entry.key;
 }
 
-/** Returns the first logical element of a Vector, Map, Set, Queue, or String value. */
+/** Returns the first logical element of a cljonic collection or producer. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto first(const C& collection) noexcept -> C::value_type {
     if (collection.count() == 0U) {
@@ -12317,7 +12295,7 @@ template <typename KeyType, typename ValueType>
     return true;
 }
 
-/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
+/** Reports whether a cljonic collection or producer contains a logical element. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
     return collection.count() != 0U;
@@ -12339,8 +12317,7 @@ template <typename C>
              !concepts_detail::is_cljonic_map_entry_v<C>)
 constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
+                  "cljonic::has_first: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -12586,13 +12563,10 @@ namespace cljonic::core {
 
 /** \anchor FilterFunction
  * The \b filter free function copies matching elements from one cljonic source into a bounded owning \ref Vector
- * "Vector". The source may be a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref
- * String "String" collection, or a \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", or \ref Repeatedly "Repeatedly" producer. Its result element type is the source element type. Its
- * capacity is the source's declared collection capacity, or the configured observation cap for a producer, saturated
- * at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's observable-count bound,
- * every observed element fits; traversal ends when the source is exhausted. Map and Set traversal order is not
- * semantically significant.
+ * "Vector". Its source may be any cljonic collection or producer. Its result element type is the source element type.
+ * Its capacity is the source's declared collection capacity, or the configured observation cap for a producer,
+ * saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's
+ * observable-count bound, every observed element fits; traversal ends when the source is exhausted.
  *
  * The predicate should be a pure function (i.e., with no side effects) returning a bool. It must be
  * copy-constructible, callable without throwing on each const source element, and return exactly bool. When its
@@ -12672,8 +12646,7 @@ constexpr auto filter([[maybe_unused]] const F& predicate, [[maybe_unused]] cons
     -> void {
     static_assert(concepts_detail::dependent_false<F, Sources...>,
                   "cljonic::filter: expected a copy-constructible predicate and exactly one cljonic "
-                  "source. The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, "
-                  "Cycle, Iterate, or Repeatedly producer.");
+                  "source.");
 }
 
 template <typename F, typename Source>
@@ -12681,8 +12654,8 @@ template <typename F, typename Source>
 constexpr auto filter([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::filter: expected a copy-constructible predicate and one cljonic source. "
-                  "The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, "
-                  "Iterate, or Repeatedly producer. The predicate must be non-throwing on a const source element "
+                  "The source must be a cljonic collection or producer. The predicate must be non-throwing on a const "
+                  "source element "
                   "and return exactly bool. An inspectable parameter must accept the source element through a safe "
                   "implicit conversion; standard-library ranges and containers are not supported.");
 }
@@ -12730,8 +12703,7 @@ constexpr auto filterv([[maybe_unused]] const F& predicate, [[maybe_unused]] con
     -> void {
     static_assert(concepts_detail::dependent_false<F, Sources...>,
                   "cljonic::filterv: expected a copy-constructible predicate and exactly one cljonic "
-                  "source. The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, "
-                  "Cycle, Iterate, or Repeatedly producer.");
+                  "source.");
 }
 
 template <typename F, typename Source>
@@ -12739,8 +12711,8 @@ template <typename F, typename Source>
 constexpr auto filterv([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::filterv: expected a copy-constructible predicate and one cljonic source. "
-                  "The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, "
-                  "Iterate, or Repeatedly producer. The predicate must be non-throwing on a const source element "
+                  "The source must be a cljonic collection or producer. The predicate must be non-throwing on a const "
+                  "source element "
                   "and return exactly bool. An inspectable parameter must accept the source element through a safe "
                   "implicit conversion; standard-library ranges and containers are not supported.");
 }
@@ -13752,8 +13724,7 @@ namespace cljonic::core {
 
 /** \anchor Flatten
  * \c flatten(source) recursively traverses admitted cljonic sequences in depth-first left-to-right order and returns
- * an owning finite producer that emits each leaf value incrementally. It accepts a \ref Vector "Vector", \ref Queue
- * "Queue", \ref String "String", or supported cljonic producer.
+ * an owning finite producer that emits each leaf value incrementally. It accepts any supported cljonic source.
  *
  * Nested strings contribute characters. Scalars are leaf values. Map, Set, MapEntry, external ranges and containers,
  * arrays, unsupported nested types, and wrong arity are rejected at compile time.
@@ -13791,7 +13762,7 @@ template <typename Source>
 template <typename... Args>
 constexpr auto flatten([[maybe_unused]] const Args&... args) noexcept -> concepts_detail::RejectedProducerFactory {
     static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::flatten: expected exactly one Vector, Queue, String, or supported cljonic producer. "
+                  "cljonic::flatten: expected exactly one supported cljonic source. "
                   "Map, Set, MapEntry, external ranges, containers, arrays, unsupported nested types, and "
                   "scalar top-level values are not supported.");
     return {};
@@ -15508,9 +15479,8 @@ struct NextResult<String<N>> {
 namespace cljonic::core {
 
 /** \anchor Next
- * The \b next free function returns the logical tail of a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref
- * Queue "Queue", or \ref String "String" as a value of the same collection kind, or of a supported producer as an
- * owning value of the same producer kind. The input remains unchanged.
+ * The \b next free function returns the logical tail of any cljonic collection or producer. Collection tails retain
+ * the collection kind; producer tails retain the producer kind. The input remains unchanged.
  *
  * The result has a static capacity of one less than the source (zero when the source capacity is zero) and contains
  * every logical element after the first in the source's traversal order. An empty or singleton input returns an empty
@@ -15744,9 +15714,7 @@ namespace cljonic::core {
 template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::next: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -15757,12 +15725,12 @@ namespace cljonic::core {
 /** \anchor HasNext
  * The \b has_next free function checks whether a \ref Next "next" call has a nonempty observable result.
  *
- * For a supported \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String",
- * it returns true when more than one logical element is present, without constructing the result of \ref Next "next".
- * For any producer supported by \ref Next, it constructs the producer tail and checks whether its first observable
- * element exists, including for \ref Dedupe "Dedupe", \ref Distinct "Distinct", and \ref Flatten "Flatten" producers.
- * This follows the producer's observation policy and callback rules, so callback-backed producers may be traversed.
- * Map and Set traversal order does not affect the result. Unsupported inputs are rejected at compile time.
+ * For a cljonic collection or producer, it returns true when more than one logical element is present, without
+ * constructing the result of \ref Next "next". For any producer supported by \ref Next, it constructs the producer
+ * tail and checks whether its first observable element exists, including for \ref Dedupe "Dedupe", \ref Distinct
+ * "Distinct", and \ref Flatten "Flatten" producers. This follows the producer's observation policy and callback rules,
+ * so callback-backed producers may be traversed. Map and Set traversal order does not affect the result. Unsupported
+ * inputs are rejected at compile time.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -15815,9 +15783,7 @@ template <concepts_detail::NextSequenceableProducer P>
 template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_next([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_next: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::has_next: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -15873,7 +15839,7 @@ template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_fnext([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+                  "cljonic::has_fnext: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -15940,8 +15906,7 @@ template <concepts_detail::NextSequenceableProducer P>
 template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::fnext: expected a cljonic collection or producer.");
 }
 
 /** \anchor TryFnext
@@ -15992,7 +15957,7 @@ template <typename C>
     requires(!concepts_detail::NextSequenceableCollection<C> && !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto try_fnext([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::try_fnext: expected a cljonic Vector, Map, Set, Queue, String, or supported producer.");
+                  "cljonic::try_fnext: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -16282,9 +16247,8 @@ concept FrequenciesSource =
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
     static_assert(concepts_detail::dependent_false<Source>,
-                  "cljonic::frequencies: expected exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, "
-                  "Dedupe, Distinct, or Flatten producer. Source elements must have stable, non-throwing equality "
+                  "cljonic::frequencies: expected exactly one cljonic source. Source elements must have stable, "
+                  "non-throwing equality "
                   "and be usable as Map keys.");
 }
 
@@ -16298,10 +16262,7 @@ constexpr auto diagnose_frequencies_arity() noexcept -> void {
 
 /** \anchor Frequencies
  * The \b frequencies free function returns a bounded owning Map from each distinct observed source element to its
- * occurrence count. It accepts a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref
- * String "String", or an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe
- * "Dedupe", \ref Distinct "Distinct", or \ref Flatten "Flatten" producer.
+ * occurrence count. It accepts any cljonic source.
  *
  * The result key type is the source element type and the count type is \c std::size_t. Capacity equals the source's
  * observable-count bound, saturated at \c CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Map and Set traversal order
@@ -17440,10 +17401,7 @@ using GroupByElement = std::ranges::range_value_t<const Source>;
 
 /** \anchor GroupBy
  * The \b group_by free function invokes a callback for each observed source element and groups the corresponding
- * elements by callback key. It accepts a callback first and a \ref Vector "Vector", \ref Map "Map", \ref Set "Set",
- * \ref Queue "Queue", or \ref String "String" collection, or an admitted \ref Range "Range", \ref Repeat "Repeat",
- * \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile
- * "DropWhile", \ref Dedupe "Dedupe", \ref Distinct "Distinct", or \ref Flatten "Flatten" producer second.
+ * elements by callback key. It accepts a callback first and any cljonic source second.
  *
  * The result is an owning bounded \ref Map "Map" whose values are owning bounded \ref Vector "Vector" groups. Both
  * capacities equal the source's observable-count bound, saturated at \c
@@ -17527,10 +17485,8 @@ template <typename F, typename Source>
     requires(!group_by_detail::GroupByCallable<F, Source>)
 constexpr auto group_by([[maybe_unused]] const F& callback, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
-                  "cljonic::group_by: expected a callback followed by exactly one cljonic source: a pure, "
-                  "non-allocating, non-throwing callback followed by a Vector, Map, Set, Queue, or String collection, "
-                  "or an admitted Range, Repeat, "
-                  "Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer. Callback "
+                  "cljonic::group_by: expected a pure, non-allocating, non-throwing callback followed by one cljonic "
+                  "source. Callback "
                   "keys must have stable, non-throwing equality and storage; source elements must have no-throwing "
                   "storage.");
 }
@@ -17705,9 +17661,7 @@ template <concepts_detail::NextSequenceable C>
 template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto has_rest([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::has_rest: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -18821,8 +18775,8 @@ constexpr auto is_zero([[maybe_unused]] const T& value) noexcept -> void {
 namespace cljonic::core {
 
 /** \anchor Last
- * The \b last free function returns the last logical element of a `Vector`, `Map`, `Set`, `Queue`, or `String` value
- * or any cljonic producer, or the value of a \ref MapEntryFactory "map_entry" value.
+ * The \b last free function returns the last logical element of any cljonic collection or producer, or the value of a
+ * \ref MapEntryFactory "map_entry" value.
  *
  * `Vector` and `String` yield the element at the final logical index, `Queue` yields its final FIFO element without
  * removal, `Map` yields one value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored
@@ -18878,7 +18832,7 @@ template <typename KeyType, typename ValueType>
     return entry.value;
 }
 
-/** Returns the last logical element of a Vector, Map, Set, Queue, or String value. */
+/** Returns the last logical element of a cljonic collection or producer. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto last(const C& collection) noexcept -> C::value_type {
     if (collection.count() == 0U) {
@@ -19673,8 +19627,8 @@ namespace cljonic::core {
 
 /** \anchor NotEmpty
  * The \b not_empty free function returns an independent owning copy of a nonempty collection, or an empty value of the
- * same type when the input is empty. It accepts `Vector`, `Map`, `Set`, `Queue`, and `String`, preserves their type
- * and capacity, and leaves the input unchanged.
+ * same type when the input is empty. It accepts any cljonic collection and preserves the collection type and capacity,
+ * and leaves the input unchanged.
  *
  * This is not a boolean emptiness predicate; use \ref IsEmpty "is_empty" for that purpose.
  *
@@ -19711,8 +19665,7 @@ template <concepts::SequenceableCollection C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C>)
 constexpr auto not_empty([[maybe_unused]] const C& collection) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::not_empty: expected a Vector, Map, Set, Queue, or String value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::not_empty: expected a cljonic collection.");
 }
 
 } // namespace cljonic::core
@@ -20210,10 +20163,8 @@ namespace cljonic::core {
 
 /** \anchor ReduceFunction
  * The \b reduce free function folds a cljonic source into a single value. Two forms are available: `reduce(f, source)`
- * starts from the source's first element, and `reduce(f, initial, source)` starts from an initial value. The source is
- * a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a
- * \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", or \ref Repeatedly
- * "Repeatedly" producer.
+ * starts from the source's first element, and `reduce(f, initial, source)` starts from an initial value. The source
+ * may be any cljonic source.
  *
  * The reducing function is called as `f(accumulator, element)` from left to right and must return the accumulator
  * type. Its result type is therefore always the same as its first parameter type. The accumulator must be a storable
@@ -20334,8 +20285,8 @@ constexpr auto reduce([[maybe_unused]] const F& function, [[maybe_unused]] const
     static_assert(
         concepts_detail::dependent_false<F, Source>,
         "cljonic::reduce: expected a reducing function followed by one cljonic source, or a reducing function, an "
-        "initial value, and one cljonic source. The source must be a Vector, Map, Set, Queue, or String collection, "
-        "or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. The function must be copy-constructible, invoked "
+        "initial value, and one cljonic source. The source must be a cljonic collection or producer. The function must "
+        "be copy-constructible, invoked "
         "without throwing as (accumulator, element), and return the accumulator type. The form without an initial "
         "value requires a function whose parameter types can be inspected, because its first parameter type is the "
         "accumulator type; use the form with an initial value for a generic callable. The accumulator must be a "
@@ -20352,7 +20303,7 @@ constexpr auto reduce([[maybe_unused]] const F& function, [[maybe_unused]] const
     static_assert(
         concepts_detail::dependent_false<F, Initial, Source>,
         "cljonic::reduce: expected a reducing function, an initial value, and one cljonic source. The source must be "
-        "a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. "
+        "a cljonic collection or producer. "
         "The function must be copy-constructible, invoked without throwing as (accumulator, element), and return the "
         "accumulator type. The initial value must convert safely to the accumulator type: an identical type or a "
         "value-preserving conversion, never a narrowing conversion and never a cross into or out of the Boolean, "
@@ -20440,9 +20391,7 @@ template <concepts_detail::NextSequenceable C>
 template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::rest: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -20471,10 +20420,8 @@ template <typename Result, typename C>
 namespace cljonic::core {
 
 /** \anchor Seq
- * The \b seq free function returns the logical traversal elements of a `Vector`, `Map`, `Set`, `Queue`, or `String`
- * value, or of a supported \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref
- * Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer, as an owning,
- * value-semantic \ref Vector "Vector" in traversal order.
+ * The \b seq free function returns the logical traversal elements of any cljonic source as an owning, value-semantic
+ * \ref Vector "Vector" in traversal order.
  *
  * A \ref Vector "Vector" input returns a by-value copy of itself. A \ref Map "Map" input yields a vector of
  * value-semantic \ref MapEntryFactory "map_entry" values. A \ref Set "Set" or \ref Queue "Queue" input yields a vector
@@ -20563,8 +20510,7 @@ template <concepts::SequenceableProducer C>
 template <typename C>
     requires(!concepts::CljonicSource<C>)
 constexpr auto seq([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>, "cljonic::seq: expected a Vector, Map, Set, Queue, String, "
-                                                       "Range, Repeat, Cycle, Iterate, or Repeatedly value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::seq: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core
@@ -20668,9 +20614,7 @@ template <typename F, typename Source>
 constexpr auto diagnose_some_source() noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::some: expected a copy-constructible, pure, non-throwing predicate "
-                  "followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer.");
+                  "followed by exactly one cljonic source.");
 }
 
 template <typename... Args>
@@ -20683,9 +20627,7 @@ template <typename F, typename Source>
 constexpr auto diagnose_has_some() noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::has_some: expected a copy-constructible, pure, non-throwing predicate "
-                  "followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, Dedupe, Distinct, or Flatten producer.");
+                  "followed by exactly one cljonic source.");
 }
 
 template <typename... Args>
@@ -20701,13 +20643,9 @@ constexpr auto diagnose_has_some_arity() noexcept -> void {
  * logically true. It returns the first logical-true predicate result. If no result is logically true or the source is
  * empty, it returns the predicate-result type's default value.
  *
- * It accepts a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String", or
- * an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly
- * "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe "Dedupe", \ref Distinct
- * "Distinct", or \ref Flatten "Flatten" producer. Predicate results must be storable without throwing and have a
- * nothrow Boolean conversion. A callable \ref Map "Map", \ref Vector "Vector", \ref Set "Set", or \ref String "String"
- * collection can also be the predicate; it is invoked with each source element and returns lookup values or typed
- * defaults.
+ * It accepts any cljonic source. Predicate results must be storable without throwing and have a nothrow Boolean
+ * conversion. A callable \ref Map "Map", \ref Vector "Vector", \ref Set "Set", or \ref String "String" collection can
+ * also be the predicate; it is invoked with each source element and returns lookup values or typed defaults.
  *
 ~~~~~{.cpp}
 #include "cljonic.hpp"
@@ -20959,10 +20897,7 @@ namespace cljonic::core {
 
 /** \anchor TakeLast
  * The \b take_last free function returns up to count elements from the end of one cljonic source's logical traversal
- * window as a bounded owning \ref Vector "Vector". Use \c take_last(count, source) with a \ref Vector "Vector", \ref
- * Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a \ref Range "Range", \ref
- * Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile
- * "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * window as a bounded owning \ref Vector "Vector". Use \c take_last(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty
@@ -21024,8 +20959,7 @@ constexpr auto take_last([[maybe_unused]] Count count, [[maybe_unused]] const So
     static_assert(
         concepts_detail::dependent_false<Count, Source>,
         "cljonic::take_last: expected a non-boolean, non-character integer count whose nonnegative range fits "
-        "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-        "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+        "std::size_t, followed by exactly one cljonic source. "
         "MapEntry inputs and external C++ ranges are not supported.");
 }
 
@@ -21034,9 +20968,7 @@ template <typename... Args>
 constexpr auto take_last([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::take_last: expected exactly two arguments: a non-boolean, non-character integer count "
-                  "whose nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or "
-                  "String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile "
-                  "producer.");
+                  "whose nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core
@@ -21070,8 +21002,7 @@ namespace cljonic::core {
 
 /** \anchor TakeNth
  * The \b take_nth free function returns elements at every requested zero-based stride from one cljonic source as a
- * bounded owning \ref Vector "Vector". Use \c take_nth(n, source) with a \ref Vector "Vector", \ref Map "Map", \ref
- * Set "Set", \ref Queue "Queue", or \ref String "String" collection, or a supported cljonic producer.
+ * bounded owning \ref Vector "Vector". Use \c take_nth(n, source) with any cljonic source.
  *
  * The result begins with the first observed element and then includes offsets \c n, \c 2n, and so on within the
  * source's original bounded observation window. A stride of one returns the complete window. Zero or negative strides
@@ -21120,8 +21051,7 @@ constexpr auto take_nth([[maybe_unused]] Count stride, [[maybe_unused]] const So
     static_assert(
         concepts_detail::dependent_false<Count, Source>,
         "cljonic::take_nth: expected a non-boolean, non-character integer stride whose nonnegative range fits "
-        "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-        "collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer. "
+        "std::size_t, followed by exactly one cljonic source. "
         "MapEntry inputs and external C++ ranges are not supported.");
 }
 
@@ -21130,9 +21060,7 @@ template <typename... Args>
 constexpr auto take_nth([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::take_nth: expected exactly two arguments: a non-boolean, non-character integer stride "
-                  "whose nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or "
-                  "String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile "
-                  "producer.");
+                  "whose nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core
@@ -21149,9 +21077,7 @@ namespace cljonic::core {
 
 /** \anchor Take
  * The \b take free function returns the first requested elements of one cljonic source as a bounded owning \ref Vector
- * "Vector". Use \c take(count, source) with a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue
- * "Queue", or \ref String "String" collection, or a \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref
- * Iterate "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", or \ref DropWhile "DropWhile" producer.
+ * "Vector". Use \c take(count, source) with any cljonic source.
  *
  * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
  * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty
@@ -21220,8 +21146,7 @@ template <typename Count, typename Source>
 constexpr auto take([[maybe_unused]] Count count, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Count, Source>,
                   "cljonic::take: expected a non-boolean, non-character integer count whose nonnegative range fits "
-                  "std::size_t, followed by exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer. MapEntry inputs and "
+                  "std::size_t, followed by exactly one cljonic source. MapEntry inputs and "
                   "external C++ ranges are not supported.");
 }
 
@@ -21230,8 +21155,7 @@ template <typename... Args>
 constexpr auto take([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
                   "cljonic::take: expected exactly two arguments: a non-boolean, non-character integer count whose "
-                  "nonnegative range fits std::size_t and one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or a Range, Repeat, Cycle, Iterate, or Repeatedly producer.");
+                  "nonnegative range fits std::size_t and one cljonic source.");
 }
 
 } // namespace cljonic::core

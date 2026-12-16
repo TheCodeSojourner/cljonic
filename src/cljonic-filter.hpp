@@ -74,13 +74,10 @@ namespace cljonic::core {
 
 /** \anchor FilterFunction
  * The \b filter free function copies matching elements from one cljonic source into a bounded owning \ref Vector
- * "Vector". The source may be a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref
- * String "String" collection, or a \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", or \ref Repeatedly "Repeatedly" producer. Its result element type is the source element type. Its
- * capacity is the source's declared collection capacity, or the configured observation cap for a producer, saturated
- * at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's observable-count bound,
- * every observed element fits; traversal ends when the source is exhausted. Map and Set traversal order is not
- * semantically significant.
+ * "Vector". Its source may be any cljonic collection or producer. Its result element type is the source element type.
+ * Its capacity is the source's declared collection capacity, or the configured observation cap for a producer,
+ * saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Because that capacity equals the source's
+ * observable-count bound, every observed element fits; traversal ends when the source is exhausted.
  *
  * The predicate should be a pure function (i.e., with no side effects) returning a bool. It must be
  * copy-constructible, callable without throwing on each const source element, and return exactly bool. When its
@@ -160,8 +157,7 @@ constexpr auto filter([[maybe_unused]] const F& predicate, [[maybe_unused]] cons
     -> void {
     static_assert(concepts_detail::dependent_false<F, Sources...>,
                   "cljonic::filter: expected a copy-constructible predicate and exactly one cljonic "
-                  "source. The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, "
-                  "Cycle, Iterate, or Repeatedly producer.");
+                  "source.");
 }
 
 template <typename F, typename Source>
@@ -169,8 +165,8 @@ template <typename F, typename Source>
 constexpr auto filter([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::filter: expected a copy-constructible predicate and one cljonic source. "
-                  "The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, "
-                  "Iterate, or Repeatedly producer. The predicate must be non-throwing on a const source element "
+                  "The source must be a cljonic collection or producer. The predicate must be non-throwing on a const "
+                  "source element "
                   "and return exactly bool. An inspectable parameter must accept the source element through a safe "
                   "implicit conversion; standard-library ranges and containers are not supported.");
 }
@@ -218,8 +214,7 @@ constexpr auto filterv([[maybe_unused]] const F& predicate, [[maybe_unused]] con
     -> void {
     static_assert(concepts_detail::dependent_false<F, Sources...>,
                   "cljonic::filterv: expected a copy-constructible predicate and exactly one cljonic "
-                  "source. The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, "
-                  "Cycle, Iterate, or Repeatedly producer.");
+                  "source.");
 }
 
 template <typename F, typename Source>
@@ -227,8 +222,8 @@ template <typename F, typename Source>
 constexpr auto filterv([[maybe_unused]] const F& predicate, [[maybe_unused]] const Source& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<F, Source>,
                   "cljonic::filterv: expected a copy-constructible predicate and one cljonic source. "
-                  "The source must be a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, "
-                  "Iterate, or Repeatedly producer. The predicate must be non-throwing on a const source element "
+                  "The source must be a cljonic collection or producer. The predicate must be non-throwing on a const "
+                  "source element "
                   "and return exactly bool. An inspectable parameter must accept the source element through a safe "
                   "implicit conversion; standard-library ranges and containers are not supported.");
 }

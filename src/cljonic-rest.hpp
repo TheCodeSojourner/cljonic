@@ -76,9 +76,7 @@ template <concepts_detail::NextSequenceable C>
 template <typename C>
     requires(!concepts_detail::NextSequenceable<C>)
 constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::rest: expected a Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, "
-                  "Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, or Flatten value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::rest: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core

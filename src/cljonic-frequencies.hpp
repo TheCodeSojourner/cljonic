@@ -33,9 +33,8 @@ concept FrequenciesSource =
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
     static_assert(concepts_detail::dependent_false<Source>,
-                  "cljonic::frequencies: expected exactly one cljonic source: a Vector, Map, Set, Queue, or String "
-                  "collection, or an admitted Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, "
-                  "Dedupe, Distinct, or Flatten producer. Source elements must have stable, non-throwing equality "
+                  "cljonic::frequencies: expected exactly one cljonic source. Source elements must have stable, "
+                  "non-throwing equality "
                   "and be usable as Map keys.");
 }
 
@@ -49,10 +48,7 @@ constexpr auto diagnose_frequencies_arity() noexcept -> void {
 
 /** \anchor Frequencies
  * The \b frequencies free function returns a bounded owning Map from each distinct observed source element to its
- * occurrence count. It accepts a \ref Vector "Vector", \ref Map "Map", \ref Set "Set", \ref Queue "Queue", or \ref
- * String "String", or an admitted \ref Range "Range", \ref Repeat "Repeat", \ref Cycle "Cycle", \ref Iterate
- * "Iterate", \ref Repeatedly "Repeatedly", \ref TakeWhile "TakeWhile", \ref DropWhile "DropWhile", \ref Dedupe
- * "Dedupe", \ref Distinct "Distinct", or \ref Flatten "Flatten" producer.
+ * occurrence count. It accepts any cljonic source.
  *
  * The result key type is the source element type and the count type is \c std::size_t. Capacity equals the source's
  * observable-count bound, saturated at \c CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Map and Set traversal order

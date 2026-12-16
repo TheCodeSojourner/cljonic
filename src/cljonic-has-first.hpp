@@ -57,7 +57,7 @@ template <typename KeyType, typename ValueType>
     return true;
 }
 
-/** Reports whether a Vector, Map, Set, Queue, or String contains a logical element. */
+/** Reports whether a cljonic collection or producer contains a logical element. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
     return collection.count() != 0U;
@@ -79,8 +79,7 @@ template <typename C>
              !concepts_detail::is_cljonic_map_entry_v<C>)
 constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_first: expected a Vector, Map, Set, Queue, String, Range, Repeat, Iterate, Repeatedly, "
-                  "TakeWhile, DropWhile, supported Cycle, or MapEntry value.");
+                  "cljonic::has_first: expected a cljonic collection or producer.");
 }
 
 } // namespace cljonic::core

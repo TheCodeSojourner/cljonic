@@ -6,8 +6,8 @@ namespace cljonic::core {
 
 /** \anchor NotEmpty
  * The \b not_empty free function returns an independent owning copy of a nonempty collection, or an empty value of the
- * same type when the input is empty. It accepts `Vector`, `Map`, `Set`, `Queue`, and `String`, preserves their type
- * and capacity, and leaves the input unchanged.
+ * same type when the input is empty. It accepts any cljonic collection and preserves the collection type and capacity,
+ * and leaves the input unchanged.
  *
  * This is not a boolean emptiness predicate; use \ref IsEmpty "is_empty" for that purpose.
  *
@@ -44,8 +44,7 @@ template <concepts::SequenceableCollection C>
 template <typename C>
     requires(!concepts::SequenceableCollection<C>)
 constexpr auto not_empty([[maybe_unused]] const C& collection) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::not_empty: expected a Vector, Map, Set, Queue, or String value.");
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::not_empty: expected a cljonic collection.");
 }
 
 } // namespace cljonic::core
