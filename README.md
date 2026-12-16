@@ -222,6 +222,28 @@ traverse independently without shared caching; the prediction applies only if
 the later traversal produces the same values. Callback effects through references
 or static storage can remain observable between calls.
 
+### Lazy bounded producers
+
+`take(count, source)` and `drop(count, source)` return owning, finite
+`TakeProducer` and `DropProducer` values. Construction copies the count and source
+and does no source traversal or callback invocation. Each result yields from the
+source's original bounded observation window; `count` uses a fresh exact bounded
+traversal and no result cache or ring buffer is retained.
+
+```cpp
+constexpr auto values = cljonic::core::vector(1, 2, 3, 4);
+static_assert(cljonic::core::equal(cljonic::core::take(2, values),
+                                   cljonic::core::vector(1, 2)));
+static_assert(cljonic::core::equal(cljonic::core::drop(2, values),
+                                   cljonic::core::vector(3, 4)));
+static_assert(cljonic::core::count(cljonic::core::drop(10, values)) == 0);
+```
+
+Both producers admit all cljonic collections and producers, including nested
+Take/Drop producer sources. Map and Set traversal order is semantically unordered.
+Unsupported external ranges, MapEntry sources, invalid counts, and wrong arities
+are rejected with targeted compile-time diagnostics.
+
 ### Predicate-bounded producers
 
 `take_while(predicate, source)` yields the initial matching prefix.

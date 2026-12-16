@@ -296,6 +296,7 @@ Classes</h2></td></tr>
 <tr class="memitem:PredicateProducer" id="r_PredicateProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1concepts__detail_1_1_predicate_producer.html">PredicateProducer</a></td></tr>
 <tr class="memitem:PredicateProducerNextAccess" id="r_PredicateProducerNextAccess"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1_predicate_producer_next_access.html">PredicateProducerNextAccess</a></td></tr>
 <tr class="memitem:producer_5Ftraits" id="r_producer_5Ftraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits.html">producer_traits</a></td></tr>
+<tr class="memitem:producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3ADropProducer_3C_20Count_2C_20Source_20_3E_20_3E" id="r_producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3ADropProducer_3C_20Count_2C_20Source_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits_3_01cljonic_1_1core_1_1_drop_producer_3_01_count_00_01_source_01_4_01_4.html">producer_traits&lt; cljonic::core::DropProducer&lt; Count, Source &gt; &gt;</a></td></tr>
 <tr class="memitem:producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AFilterProducer_3C_20F_2C_20Source_20_3E_20_3E" id="r_producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AFilterProducer_3C_20F_2C_20Source_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits_3_01cljonic_1_1core_1_1_filter_producer_3_01_f_00_01_source_01_4_01_4.html">producer_traits&lt; cljonic::core::FilterProducer&lt; F, Source &gt; &gt;</a></td></tr>
 <tr class="memitem:producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AInterleave_3C_20Sources_2E_2E_2E_20_3E_20_3E" id="r_producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AInterleave_3C_20Sources_2E_2E_2E_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits_3_01cljonic_1_1core_1_1_interleave_3_01_sources_8_8_8_01_4_01_4.html">producer_traits&lt; cljonic::core::Interleave&lt; Sources... &gt; &gt;</a></td></tr>
 <tr class="memitem:producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AInterleave_3C_3E_20_3E" id="r_producer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3AInterleave_3C_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits_3_01cljonic_1_1core_1_1_interleave_3_4_01_4.html">producer_traits&lt; cljonic::core::Interleave&lt;&gt; &gt;</a></td></tr>
@@ -550,6 +551,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ae7b205beabb5ee36d468e0b1ca49b74caf31c3902a03b15d2313cafc91888a344">take_nth</a>
 , <br />
 &#160;&#160;<a class="el" href="#ae7b205beabb5ee36d468e0b1ca49b74ca600d6af0f320a021dc494cfa2daca569">take</a>
+, <a class="el" href="#ae7b205beabb5ee36d468e0b1ca49b74ca6e9d25362c485bc3c90c818dfac5dc49">drop</a>
 <br />
  }</td></tr>
 <tr class="memitem:ac021cea1f07aaa9ffdaf2830762bea39" id="r_ac021cea1f07aaa9ffdaf2830762bea39"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ac021cea1f07aaa9ffdaf2830762bea39">equality_family</a> { <br />
@@ -670,8 +672,6 @@ requires (!std::same_as&lt;std::remove_cvref_t&lt;LhsElement&gt;, std::remove_cv
 <tr class="memitem:a72f0ff1075e9feb8fd11e460324cc2c0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a72f0ff1075e9feb8fd11e460324cc2c0">copy_drop_last_window</a> (const Source &amp;source, std::size_t observed_count, Window &amp;window) noexcept -&gt; void</td></tr>
 <tr class="memitem:a57e2e919a1c807732e9657d5111d482b" id="r_a57e2e919a1c807732e9657d5111d482b"><td class="memTemplParams" colspan="2">template&lt;typename Window, typename Result&gt; </td></tr>
 <tr class="memitem:a57e2e919a1c807732e9657d5111d482b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a57e2e919a1c807732e9657d5111d482b">copy_drop_last_prefix</a> (const Window &amp;window, std::size_t requested_count, Result &amp;result) noexcept -&gt; void</td></tr>
-<tr class="memitem:ace0e30486247690ae5e2f84b10840d2b" id="r_ace0e30486247690ae5e2f84b10840d2b"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Result&gt; </td></tr>
-<tr class="memitem:ace0e30486247690ae5e2f84b10840d2b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ace0e30486247690ae5e2f84b10840d2b">copy_drop_suffix</a> (const Source &amp;source, std::size_t observed_count, Result &amp;result, std::size_t skipped_count) noexcept -&gt; void</td></tr>
 <tr class="memitem:aa5211efa94af71b323cf0a5e407e0564" id="r_aa5211efa94af71b323cf0a5e407e0564"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs&gt; </td></tr>
 <tr class="memitem:aa5211efa94af71b323cf0a5e407e0564 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa5211efa94af71b323cf0a5e407e0564">equal_prefix_walk</a> (const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</td></tr>
 <tr class="memitem:abc5e9e8467b9efde3114c86bd6c88f42" id="r_abc5e9e8467b9efde3114c86bd6c88f42"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; </td></tr>
@@ -925,7 +925,7 @@ Variables</h2></td></tr>
 <div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">distinct</a>(<a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, runtime_value, 1, 3, runtime_value));</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(runtime_values, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3)) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00247">cljonic-distinct.hpp:247</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00248">cljonic-distinct.hpp:248</a></div></div>
 </div><!-- fragment --> </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a21d18a5fa2793a101149643b79c1684f" name="a21d18a5fa2793a101149643b79c1684f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21d18a5fa2793a101149643b79c1684f">&#9670;&#160;</a></span>CallableParameterTypes</h2>
@@ -1201,7 +1201,7 @@ template&lt;typename Separator, typename SourceElement&gt; </div>
 <div class="line">       std::conditional_t&lt;</div>
 <div class="line">           <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">concepts::SafeImplicitConversion&lt;std::remove_cvref_t&lt;Separator&gt;</a>, std::remove_cvref_t&lt;SourceElement&gt;&gt;,</div>
 <div class="line">           std::remove_cvref_t&lt;Separator&gt;, <span class="keywordtype">void</span>&gt;&gt;&gt;</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00437">cljonic-concepts.hpp:437</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00438">cljonic-concepts.hpp:438</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="cljonic-interpose_8hpp_source.html#l00013">13</a> of file <a class="el" href="cljonic-interpose_8hpp_source.html">cljonic-interpose.hpp</a>.</p>
 
@@ -1489,6 +1489,7 @@ template&lt;typename RequestedElementType, typename... Args&gt; </div>
 <tr><td class="fieldname"><a id="ae7b205beabb5ee36d468e0b1ca49b74cab2c97ae425dd751b0e48a3acae79cf4a" name="ae7b205beabb5ee36d468e0b1ca49b74cab2c97ae425dd751b0e48a3acae79cf4a"></a>filter&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ae7b205beabb5ee36d468e0b1ca49b74caf31c3902a03b15d2313cafc91888a344" name="ae7b205beabb5ee36d468e0b1ca49b74caf31c3902a03b15d2313cafc91888a344"></a>take_nth&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ae7b205beabb5ee36d468e0b1ca49b74ca600d6af0f320a021dc494cfa2daca569" name="ae7b205beabb5ee36d468e0b1ca49b74ca600d6af0f320a021dc494cfa2daca569"></a>take&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ae7b205beabb5ee36d468e0b1ca49b74ca6e9d25362c485bc3c90c818dfac5dc49" name="ae7b205beabb5ee36d468e0b1ca49b74ca6e9d25362c485bc3c90c818dfac5dc49"></a>drop&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00267">267</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
@@ -2432,7 +2433,7 @@ requires FlattenNestedSequence&lt;Source&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00139">139</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00140">140</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
 
 </div>
 </div>
@@ -2476,7 +2477,7 @@ requires (!FlattenNestedSequence&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00127">127</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
 
 </div>
 </div>
@@ -2862,49 +2863,6 @@ template&lt;typename Source, typename Window&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-drop-last_8hpp_source.html#l00013">13</a> of file <a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>.</p>
-
-</div>
-</div>
-<a id="ace0e30486247690ae5e2f84b10840d2b" name="ace0e30486247690ae5e2f84b10840d2b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace0e30486247690ae5e2f84b10840d2b">&#9670;&#160;</a></span>copy_drop_suffix()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename Source, typename Result&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto cljonic::concepts_detail::copy_drop_suffix </td>
-          <td>(</td>
-          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>observed_count</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Result &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>skipped_count</em></span>&#160;) -&gt; void</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00015">15</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -4596,7 +4554,7 @@ template&lt;typename Dest, typename Value&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00744">744</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00745">745</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -5000,7 +4958,7 @@ template&lt;ProducerCount Count&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00719">719</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00720">720</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -5677,8 +5635,8 @@ template&lt;typename T&gt; </div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7d83ba6852ebd9e236d4e8098aa4938daaa7ac8cd5e0a6993a177746279cc00d2"><div class="ttname"><a href="#a7d83ba6852ebd9e236d4e8098aa4938daaa7ac8cd5e0a6993a177746279cc00d2">cljonic::concepts_detail::compare_family::variant</a></div><div class="ttdeci">@ variant</div><div class="ttdef"><b>Definition</b> <a href="cljonic-compare_8hpp_source.html#l00014">cljonic-compare.hpp:14</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7d83ba6852ebd9e236d4e8098aa4938dacdaeeeba9b4a4c5ebf042c0215a7bb0e"><div class="ttname"><a href="#a7d83ba6852ebd9e236d4e8098aa4938dacdaeeeba9b4a4c5ebf042c0215a7bb0e">cljonic::concepts_detail::compare_family::set</a></div><div class="ttdeci">@ set</div><div class="ttdef"><b>Definition</b> <a href="cljonic-compare_8hpp_source.html#l00014">cljonic-compare.hpp:14</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7d83ba6852ebd9e236d4e8098aa4938dad4fb0779e8e1d494b49e47d03405c9d7"><div class="ttname"><a href="#a7d83ba6852ebd9e236d4e8098aa4938dad4fb0779e8e1d494b49e47d03405c9d7">cljonic::concepts_detail::compare_family::map_entry</a></div><div class="ttdeci">@ map_entry</div><div class="ttdef"><b>Definition</b> <a href="cljonic-compare_8hpp_source.html#l00014">cljonic-compare.hpp:14</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7ee8f3a9044769c0e47cdc29d0df68f6"><div class="ttname"><a href="#a7ee8f3a9044769c0e47cdc29d0df68f6">cljonic::concepts_detail::is_cljonic_variant_v</a></div><div class="ttdeci">constexpr bool is_cljonic_variant_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00313">cljonic-concepts.hpp:313</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7f57e54306cbb24bed58228def93466f"><div class="ttname"><a href="#a7f57e54306cbb24bed58228def93466f">cljonic::concepts_detail::is_cljonic_producer_v</a></div><div class="ttdeci">constexpr bool is_cljonic_producer_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00298">cljonic-concepts.hpp:298</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7ee8f3a9044769c0e47cdc29d0df68f6"><div class="ttname"><a href="#a7ee8f3a9044769c0e47cdc29d0df68f6">cljonic::concepts_detail::is_cljonic_variant_v</a></div><div class="ttdeci">constexpr bool is_cljonic_variant_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00314">cljonic-concepts.hpp:314</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a7f57e54306cbb24bed58228def93466f"><div class="ttname"><a href="#a7f57e54306cbb24bed58228def93466f">cljonic::concepts_detail::is_cljonic_producer_v</a></div><div class="ttdeci">constexpr bool is_cljonic_producer_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00299">cljonic-concepts.hpp:299</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_aa28e715182329ded226fe9e4779dd265"><div class="ttname"><a href="#aa28e715182329ded226fe9e4779dd265">cljonic::concepts_detail::collection_kind_of_v</a></div><div class="ttdeci">constexpr collection_kind collection_kind_of_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00240">cljonic-concepts.hpp:240</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="cljonic-compare_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-compare_8hpp_source.html">cljonic-compare.hpp</a>.</p>
@@ -5707,7 +5665,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00344">344</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00345">345</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -5733,7 +5691,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00338">338</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00339">339</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -5759,7 +5717,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00374">374</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00375">375</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6028,8 +5986,8 @@ template&lt;typename T&gt; </div>
 <div class="line"> </div>
 <div class="line"> </div>
 <div class="line"> (std::is_class_v&lt;T&gt; &amp;&amp; !<a class="code hl_variable" href="#a765be20452e6c299fabd87a0818a78a9">is_std_variant_v&lt;T&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_nothrow_equality_comparable.html">concepts::NothrowEqualityComparable&lt;T&gt;</a>))</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_nothrow_equality_comparable_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_nothrow_equality_comparable.html">cljonic::concepts::NothrowEqualityComparable</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00474">cljonic-concepts.hpp:474</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a765be20452e6c299fabd87a0818a78a9"><div class="ttname"><a href="#a765be20452e6c299fabd87a0818a78a9">cljonic::concepts_detail::is_std_variant_v</a></div><div class="ttdeci">constexpr bool is_std_variant_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00325">cljonic-concepts.hpp:325</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_nothrow_equality_comparable_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_nothrow_equality_comparable.html">cljonic::concepts::NothrowEqualityComparable</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00475">cljonic-concepts.hpp:475</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a765be20452e6c299fabd87a0818a78a9"><div class="ttname"><a href="#a765be20452e6c299fabd87a0818a78a9">cljonic::concepts_detail::is_std_variant_v</a></div><div class="ttdeci">constexpr bool is_std_variant_v</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00326">cljonic-concepts.hpp:326</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="cljonic-equal_8hpp_source.html#l00019">19</a> of file <a class="el" href="cljonic-equal_8hpp_source.html">cljonic-equal.hpp</a>.</p>
 
@@ -6085,7 +6043,7 @@ template&lt;typename T&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">                                         =</div>
 <div class="line"><a class="code hl_variable" href="#a73f7ff005d9e039617b5e5cebc565db1">is_cljonic_collection_v&lt;T&gt;</a> || <a class="code hl_variable" href="#a7f57e54306cbb24bed58228def93466f">is_cljonic_producer_v&lt;T&gt;</a> || <a class="code hl_variable" href="#a3889b714b08533483ca70718c5f1d55c">is_cljonic_map_entry_v&lt;T&gt;</a> || <a class="code hl_variable" href="#a7ee8f3a9044769c0e47cdc29d0df68f6">is_cljonic_variant_v&lt;T&gt;</a></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00394">394</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00395">395</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6163,7 +6121,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00298">298</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00299">299</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6189,7 +6147,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00313">313</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00314">314</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6215,7 +6173,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00325">325</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00326">326</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6314,7 +6272,7 @@ template&lt;typename T&gt; </div>
 <div class="line">    { left == right } <span class="keyword">noexcept</span> -&gt; std::convertible_to&lt;bool&gt;;</div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00360">360</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00361">361</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6340,7 +6298,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00301">301</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00302">302</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6433,9 +6391,9 @@ template&lt;typename Source&gt; </div>
 <div class="line">        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a>;</div>
 <div class="line">    }</div>
 <div class="line">}()</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_cljonic_collection_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_cljonic_collection.html">cljonic::concepts::CljonicCollection</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00531">cljonic-concepts.hpp:531</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_cljonic_collection_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_cljonic_collection.html">cljonic::concepts::CljonicCollection</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00532">cljonic-concepts.hpp:532</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00728">728</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00729">729</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6658,7 +6616,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00398">398</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00399">399</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
@@ -6684,7 +6642,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00403">403</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-concepts_8hpp_source.html#l00404">404</a> of file <a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>.</p>
 
 </div>
 </div>
