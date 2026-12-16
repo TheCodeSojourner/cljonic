@@ -105,11 +105,10 @@ Step 1:  approved; complete
 Step 2:  test work complete
 Step 3:  implementation complete
 Step 3 coverage: 100.0% source-line coverage
-Step 4:  contract drafted; awaiting human approval
+Step 4:  approved; contract complete
 Step 5:  test work complete
 Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
-Step 7:  blocked by Steps 1-6
 Step 8:  deferred decision
 Step 9:  deferred contract
 Step 10: blocked by Steps 1-7
