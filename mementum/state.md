@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: lazy-take-drop-plan
+- current_timestamp: 2026-12-16T13:07:22-07:00
+- session_complete: true
+- recover: Authored z-lazy-take-drop-plan.md as a 21-step, approval-gated roadmap for upserting eager take/drop APIs to lazy producers and propagating benefits transitively. Included pure-callback repeated-traversal assumptions, memory-over-performance priority, rejection of ring buffers and caches, Clojure-only implementation guidance, repository validation commands, and a final deferred-requirement convergence step requiring human collaboration for ambiguous contracts.
+- task: Create a durable lazy take/drop upsert and deferred-API convergence plan.
+- questions:
+  - None unresolved for the plan itself.
+  - Step 1 requires human approval before the TakeProducer contract and implementation are authorized.
+  - Step 4 similarly requires human approval before the DropProducer contract and implementation are authorized.
+- decisions:
+  - Leave take_last eager.
+  - Leave drop_last eager until Step 10 receives a separate binding contract approval.
+  - Assume pure callbacks for repeated independent traversals.
+  - Optimize memory over execution time.
+  - Prohibit ring buffers, result caching, and cross-traversal caching.
+  - Use Clojure implementations only during src implementation steps, never to define Cljonic requirements, vocabulary, architecture, specifications, or tests.
+  - Keep deferred API inventory items unimplemented until they receive explicit binding requirements.
+- next:
+  1. Human selects the next step to execute, normally Step 1.
+  2. Future sessions read z-lazy-take-drop-plan.md and the repository status before editing.
+  3. Complete each step in repository order: requirements, vocabulary, architecture, Allium, tests, implementation.
+- validation:
+  - Plan verification pass: PASS.
+  - git diff --check for z-lazy-take-drop-plan.md: PASS.
+  - Working tree contains the untracked plan file only from this planning session.
+
 - last_session_id: take-nth-producer-coverage-closeout
 - current_timestamp: 2026-12-16T11:59:03-07:00
 - session_complete: true
