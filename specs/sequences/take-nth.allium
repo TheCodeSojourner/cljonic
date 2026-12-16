@@ -1,7 +1,7 @@
 -- allium: 3
 
--- REQ-FN-045 / REQ-SEQ-022: take_nth(n, source) returns elements at
--- zero-based offsets 0, n, 2n, ... in the original bounded observation window.
+-- REQ-FN-045 / REQ-SEQ-022: take_nth(n, source) returns an owning finite
+-- TakeNthProducer that emits zero-based offsets 0, n, 2n, ... lazily.
 
 entity TakeNth {
     minimum_arity: Integer
@@ -10,11 +10,12 @@ entity TakeNth {
     all_cljonic_collections_and_producers_admitted: Boolean
     stride_uses_repeat_integer_admission: Boolean
     nonpositive_stride_normalizes_before_unsigned_conversion: Boolean
-    result_is_independently_owning_vector_of_source_elements: Boolean
-    collection_result_capacity_is_declared_capacity: Boolean
-    producer_result_capacity_is_observation_cap: Boolean
+    result_is_owning_finite_take_nth_producer: Boolean
+    result_element_type_is_source_element_type: Boolean
+    result_is_lazy: Boolean
+    construction_invokes_no_traversal_or_callbacks: Boolean
+    count_is_strided_original_window_cardinality: Boolean
     capacity_is_saturated_at_collection_maximum: Boolean
-    runtime_stride_does_not_change_result_type_or_capacity: Boolean
     original_window_is_bounded_by_source_count_capacity_and_endpoint: Boolean
     zero_based_offsets_begin_at_first_observed_element: Boolean
     result_uses_every_stride_offset: Boolean
@@ -39,11 +40,12 @@ entity TakeNth {
     invariant AllCljonicCollectionsAndProducersAdmitted { this.all_cljonic_collections_and_producers_admitted = true }
     invariant StrideUsesRepeatIntegerAdmission { this.stride_uses_repeat_integer_admission = true }
     invariant NonpositiveStrideNormalizesBeforeUnsignedConversion { this.nonpositive_stride_normalizes_before_unsigned_conversion = true }
-    invariant ResultIsIndependentlyOwningVectorOfSourceElements { this.result_is_independently_owning_vector_of_source_elements = true }
-    invariant CollectionResultCapacityIsDeclaredCapacity { this.collection_result_capacity_is_declared_capacity = true }
-    invariant ProducerResultCapacityIsObservationCap { this.producer_result_capacity_is_observation_cap = true }
+    invariant ResultIsOwningFiniteTakeNthProducer { this.result_is_owning_finite_take_nth_producer = true }
+    invariant ResultElementTypeIsSourceElementType { this.result_element_type_is_source_element_type = true }
+    invariant ResultIsLazy { this.result_is_lazy = true }
+    invariant ConstructionInvokesNoTraversalOrCallbacks { this.construction_invokes_no_traversal_or_callbacks = true }
+    invariant CountIsStridedOriginalWindowCardinality { this.count_is_strided_original_window_cardinality = true }
     invariant CapacityIsSaturatedAtCollectionMaximum { this.capacity_is_saturated_at_collection_maximum = true }
-    invariant RuntimeStrideDoesNotChangeResultTypeOrCapacity { this.runtime_stride_does_not_change_result_type_or_capacity = true }
     invariant OriginalWindowIsBoundedBySourceCountCapacityAndEndpoint { this.original_window_is_bounded_by_source_count_capacity_and_endpoint = true }
     invariant ZeroBasedOffsetsBeginAtFirstObservedElement { this.zero_based_offsets_begin_at_first_observed_element = true }
     invariant ResultUsesEveryStrideOffset { this.result_uses_every_stride_offset = true }
