@@ -281,6 +281,7 @@ enum class producer_kind {
     map,
     filter,
     take_nth,
+    take,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
