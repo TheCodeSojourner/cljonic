@@ -623,14 +623,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → own_callback_and_sources_terminate_at_shortest_source_and_preserve_source_values)
   | traces_to(REQ-FN-032 ∧ REQ-DIAG-009)
 
-λ S2_filter_function_contract(x). filter(predicate, source) → coordinate_predicate_admission_and_filtered_materialization
-  | mechanism(x) → share(predicate_inspection_source_bound_and_output_capacity_services)
-  | responsibility(x) → evaluate_and_append_through_one_original_source_observation)
+λ S2_filter_function_contract(x). filter(predicate, source) → coordinate_predicate_admission_and_lazy_filtered_producer
+  | mechanism(x) → share(predicate_inspection_source_bound_and_owning_producer_services)
+  | responsibility(x) → own_predicate_and_source_and_evaluate_matches_during_observation)
   | traces_to(REQ-FN-035 ∧ REQ-DIAG-009)
 
-λ S2_filterv_alias_contract(x). filterv(predicate, source) → delegation_boundary_for_filter
-  | mechanism(x) → delegate_alias_arguments_and_preserve_result_capacity_and_traversal_pipeline)
-  | responsibility(x) → maintain_one_contract_surface_for_filter_and_filterv)
+λ S2_filterv_eager_vector_contract(x). filterv(predicate, source) → eager_owning_Vector_boundary
+  | mechanism(x) → share_predicate_source_admission_and_traversal_with_filter
+  | responsibility(x) → eagerly_append_matching_elements_to_a_source_bounded_Vector)
   | traces_to(REQ-FN-036 ∧ REQ-FN-035 ∧ REQ-DIAG-009)
 
 λ S2_take_function_contract(x). take(count, source) → coordinate_bounded_prefix_materialization
