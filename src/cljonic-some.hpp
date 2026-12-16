@@ -27,7 +27,8 @@ concept SomeSource = concepts::CljonicSource<Source> &&
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
                         concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
+                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter)));
 
 template <typename F, typename Source>
 struct SomePredicateParametersSafe : std::false_type {};

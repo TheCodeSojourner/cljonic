@@ -29,7 +29,8 @@ concept GroupBySource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter)));
 
 template <typename F, typename Source>
 inline constexpr bool group_by_parameters_safe_v = [] constexpr {

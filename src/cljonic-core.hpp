@@ -29,6 +29,7 @@
  * - \ref Distinct "Distinct"
  * - \ref DropWhile "DropWhile"
  * - \ref Flatten "Flatten"
+ * - \ref FilterFunction "Filter"
  * - \ref Interleave "Interleave"
  * - \ref Interpose "Interpose"
  * - \ref Iterate "Iterate"

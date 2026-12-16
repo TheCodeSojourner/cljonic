@@ -28,7 +28,8 @@ concept FrequenciesSource =
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map)));
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
+       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter)));
 
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {

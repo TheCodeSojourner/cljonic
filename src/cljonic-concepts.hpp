@@ -279,6 +279,7 @@ enum class producer_kind {
     interleave,
     interpose,
     map,
+    filter,
 };
 
 // The unspecialized form rejects types by default. Each supported producer

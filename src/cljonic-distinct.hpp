@@ -49,7 +49,8 @@ concept DistinctSourceArguments =
        producer_kind_of_v<Source> == producer_kind::repeatedly ||
        producer_kind_of_v<Source> == producer_kind::take_while ||
        producer_kind_of_v<Source> == producer_kind::drop_while || producer_kind_of_v<Source> == producer_kind::dedupe ||
-       producer_kind_of_v<Source> == producer_kind::distinct || producer_kind_of_v<Source> == producer_kind::map)));
+       producer_kind_of_v<Source> == producer_kind::distinct || producer_kind_of_v<Source> == producer_kind::map ||
+       producer_kind_of_v<Source> == producer_kind::filter)));
 
 template <typename Source>
     requires DistinctSourceArguments<Source>
