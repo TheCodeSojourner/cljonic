@@ -138,6 +138,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Interpose" id="r_Interpose"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interpose.html">Interpose</a></td></tr>
 <tr class="memitem:MapProducer" id="r_MapProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_map_producer.html">MapProducer</a></td></tr>
 <tr class="memitem:TakeNthProducer" id="r_TakeNthProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">TakeNthProducer</a></td></tr>
+<tr class="memitem:TakeProducer" id="r_TakeProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -1585,9 +1586,9 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:a0479faab1f6a88b13321907bdcb1dae2" id="r_a0479faab1f6a88b13321907bdcb1dae2"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:a0479faab1f6a88b13321907bdcb1dae2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0479faab1f6a88b13321907bdcb1dae2">take_nth</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
-<tr class="memitem:a9bdd943245e854b4085c5bd6a7a9168b" id="r_a9bdd943245e854b4085c5bd6a7a9168b"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
+<tr class="memitem:a9c2517eecced42a7d50d46805bcb7ced" id="r_a9c2517eecced42a7d50d46805bcb7ced"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
-<tr class="memitem:a9bdd943245e854b4085c5bd6a7a9168b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a> (Count count, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a9c2517eecced42a7d50d46805bcb7ced template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a9c2517eecced42a7d50d46805bcb7ced">take</a> (Count count, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
 <tr class="memitem:aa3d6c82f57f1fc03bf8b8a69abd01681" id="r_aa3d6c82f57f1fc03bf8b8a69abd01681"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></tr>
 <tr class="memitem:aa3d6c82f57f1fc03bf8b8a69abd01681 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa3d6c82f57f1fc03bf8b8a69abd01681">take</a> (Count count, const Source &amp;source) noexcept -&gt; void</td></tr>
@@ -5830,7 +5831,7 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> is_not_three =</div>
 <div class="line">      <a class="code hl_function" href="#ac581a6d0365ed746c4584fd98b9e4bde">complement</a>([](std::size_t value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == 3; });</div>
 <div class="line">  <span class="keyword">static_assert</span>(!is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(observed)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(2, observed))));</div>
+<div class="line">  <span class="keyword">static_assert</span>(is_not_three(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a9c2517eecced42a7d50d46805bcb7ced">take</a>(2, observed))));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_value = 5;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = odd_value(runtime_value);</div>
@@ -5852,7 +5853,7 @@ requires std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predicat
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a9bdd943245e854b4085c5bd6a7a9168b"><div class="ttname"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00058">cljonic-take.hpp:58</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a9c2517eecced42a7d50d46805bcb7ced"><div class="ttname"><a href="#a9c2517eecced42a7d50d46805bcb7ced">cljonic::core::take</a></div><div class="ttdeci">constexpr auto take(Count count, const Source &amp;source) noexcept -&gt; TakeProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-take_8hpp_source.html#l00185">cljonic-take.hpp:185</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ac581a6d0365ed746c4584fd98b9e4bde"><div class="ttname"><a href="#ac581a6d0365ed746c4584fd98b9e4bde">cljonic::core::complement</a></div><div class="ttdeci">constexpr auto complement(Predicate &amp;&amp;predicate) noexcept(std::is_nothrow_constructible_v&lt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;, std::remove_cvref_t&lt; Predicate &gt; &gt;) -&gt; complement_detail::ComplementCallable&lt; std::remove_cvref_t&lt; Predicate &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-complement_8hpp_source.html#l00117">cljonic-complement.hpp:117</a></div></div>
 <div class="ttc" id="anamespacecljonic_html_af20d169ef36288b54ca608a14eb6b557"><div class="ttname"><a href="namespacecljonic.html#af20d169ef36288b54ca608a14eb6b557">cljonic::Set</a></div><div class="ttdeci">Set(First, Rest...) -&gt; Set&lt; First, 1+sizeof...(Rest)&gt;</div></div>
 </div><!-- fragment --> 
@@ -18974,12 +18975,12 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00090">90</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00201">201</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a9bdd943245e854b4085c5bd6a7a9168b" name="a9bdd943245e854b4085c5bd6a7a9168b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9bdd943245e854b4085c5bd6a7a9168b">&#9670;&#160;</a></span>take() <span class="overload">[2/3]</span></h2>
+<a id="a9c2517eecced42a7d50d46805bcb7ced" name="a9c2517eecced42a7d50d46805bcb7ced"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c2517eecced42a7d50d46805bcb7ced">&#9670;&#160;</a></span>take() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -18998,7 +18999,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td>
         </tr>
       </table>
   </td>
@@ -19007,34 +19008,8 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Take"></a> The <b>take</b> free function returns the first requested elements of one cljonic source as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>take(count, source)</code> with any cljonic source.</p>
-<p>Counts follow the <a class="el" href="implicit-conversions.html" title="Safe implicit conversions">safe count conversion rules</a>: signed or unsigned integers whose nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts return an empty vector. A request larger than the source's observable count returns all observable elements. The result has the source element type and its declared collection capacity, or the configured observation cap for a producer, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE. Capacity does not depend on the runtime count.</p>
-<p>The result follows source traversal order; <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> order is not semantically significant. <a class="el" href="classcljonic_1_1_queue.html">Queue</a> traversal is FIFO, <a class="el" href="classcljonic_1_1_string.html">String</a> yields characters, and <a class="el" href="classcljonic_1_1_map.html">Map</a> yields <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> values. Empty requests do not start traversal, and no producer is advanced past the last returned element. The source value is preserved. <a class="el" href="classcljonic_1_1_repeatedly.html">Repeatedly</a> callback state held by value is preserved; referenced or static state remains shared. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs and external C++ ranges are not supported. The operation is constexpr, non-throwing, and non-allocating.</p>
-<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
-<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
-<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> prefix = <a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(2, values);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(10, values), values));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(-1, values)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(values, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4)));</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> requested = 3;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> source = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_prefix = <a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(requested, source);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> generated =</div>
-<div class="line">      <a class="code hl_function" href="#a9bdd943245e854b4085c5bd6a7a9168b">take</a>(requested, <a class="code hl_function" href="#a2d112b1f93a4379526d4abff8358c4df">iterate</a>([](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value + 1; }, 5));</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30)) &amp;&amp;</div>
-<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(generated, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 6, 7)) &amp;&amp;</div>
-<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(source, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40))</div>
-<div class="line">             ? 0</div>
-<div class="line">             : 1;</div>
-<div class="line">}</div>
-</div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00058">58</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00185">185</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
@@ -19068,7 +19043,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00081">81</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-take_8hpp_source.html#l00192">192</a> of file <a class="el" href="cljonic-take_8hpp_source.html">cljonic-take.hpp</a>.</p>
 
 </div>
 </div>
