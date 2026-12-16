@@ -256,7 +256,7 @@ template&lt;typename Source&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00238">238</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00239">239</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
 
 </div>
 </div>
@@ -274,7 +274,7 @@ template&lt;typename Predicate, typename Source&gt; </div>
       </table>
 </div><div class="memdoc">
 <p><a class="anchor" id="DropWhile"></a> <code>drop_while(predicate, source)</code> returns a producer that skips values from the start of <code>source</code> while <code>predicate</code> returns <code>true</code>. It keeps the first value for which the predicate returns <code>false</code> and every value after it, without calling the predicate again. An empty source or a predicate that returns <code>true</code> for every inspected value gives an empty result.</p>
-<p>Pass any cljonic collection or producer as the source. The predicate must return <code>bool</code>, accept a const source element without throwing, and must not allocate. Declare lambdas <code>noexcept</code> and avoid side effects, as with <a class="el" href="namespacecljonic_1_1core.html#FilterFunction" title="FilterFunction">filter</a>. Source and predicate must be copyable without throwing; captured lambdas are supported.</p>
+<p>Pass any cljonic collection or producer as the source. The predicate must return <code>bool</code>, accept a const source element without throwing, and must not allocate. Declare lambdas <code>noexcept</code> and avoid side effects, as with <a class="el" href="classcljonic_1_1core_1_1_filter_producer.html#FilterFunction" title="FilterFunction">filter</a>. Source and predicate must be copyable without throwing; captured lambdas are supported.</p>
 <p>The result keeps its own copies of the inputs and leaves them unchanged. Creating it does not evaluate values; accessing its first value may scan all initial values for which the predicate returns <code>true</code>. Each traversal starts again, so <a class="el" href="namespacecljonic_1_1core.html#Count" title="Count">count</a> followed by consumption can run callbacks twice. If a source callback depends on changing external data, the two traversals may give different results.</p>
 <p>Even an unbounded source is inspected only up to the configured collection maximum. Skipped values count toward that limit: with a limit of 100 and three skipped values, at most 97 values remain. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> have no guaranteed traversal order, so use an ordered source when a particular suffix matters. External C++ ranges and individual <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> values are not accepted as sources.</p>
 <p><a class="el" href="namespacecljonic_1_1core.html#Next" title="Next">next</a> and <a class="el" href="namespacecljonic_1_1core.html#Rest" title="Rest">rest</a> preserve the producer type and defer omitting one output element, without evaluating callbacks at tail creation. Observation replays the original prefix removal, then skips output; it never reapplies prefix removal to the retained suffix. A <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a> over this producer also supports tails, determining its bounded source length eagerly.</p>
@@ -356,7 +356,7 @@ template&lt;typename Source&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00286">286</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-flatten_8hpp_source.html#l00287">287</a> of file <a class="el" href="cljonic-flatten_8hpp_source.html">cljonic-flatten.hpp</a>.</p>
 
 </div>
 </div>
@@ -374,7 +374,7 @@ template&lt;typename Predicate, typename Source&gt; </div>
       </table>
 </div><div class="memdoc">
 <p><a class="anchor" id="TakeWhile"></a> <code>take_while(predicate, source)</code> returns a producer yielding consecutive values from the start of <code>source</code> while <code>predicate</code> returns <code>true</code>. The first value for which the predicate returns <code>false</code> and all later values are excluded. An empty source or a predicate that returns <code>false</code> for the first value gives an empty result.</p>
-<p>Pass any cljonic collection or producer as the source. The predicate must return <code>bool</code>, accept a const source element without throwing, and must not allocate. Declare lambdas <code>noexcept</code> and avoid side effects, as with <a class="el" href="namespacecljonic_1_1core.html#FilterFunction" title="FilterFunction">filter</a>. Source and predicate must be copyable without throwing; captured lambdas are supported.</p>
+<p>Pass any cljonic collection or producer as the source. The predicate must return <code>bool</code>, accept a const source element without throwing, and must not allocate. Declare lambdas <code>noexcept</code> and avoid side effects, as with <a class="el" href="classcljonic_1_1core_1_1_filter_producer.html#FilterFunction" title="FilterFunction">filter</a>. Source and predicate must be copyable without throwing; captured lambdas are supported.</p>
 <p>The result keeps its own copies of the inputs and leaves them unchanged. Creating it does not evaluate values; evaluation happens when you traverse it or call an observation such as <a class="el" href="namespacecljonic_1_1core.html#Count" title="Count">count</a>. Each traversal starts again, so counting and then consuming can run callbacks twice. If a source callback depends on changing external data, the two traversals may give different results.</p>
 <p>Even an unbounded source is inspected only up to the configured collection maximum. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> have no guaranteed traversal order, so use an ordered source when a particular prefix matters. External C++ ranges and individual <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> values are not accepted as sources.</p>
 <p><a class="el" href="namespacecljonic_1_1core.html#Next" title="Next">next</a> and <a class="el" href="namespacecljonic_1_1core.html#Rest" title="Rest">rest</a> preserve the producer type and defer omitting one output element, without evaluating callbacks at tail creation. Observation replays the original prefix within the same bounded window. A <a class="el" href="classcljonic_1_1_cycle.html#Cycle" title="Cycle">Cycle</a> over this producer also supports tails, determining its bounded source length eagerly.</p>
