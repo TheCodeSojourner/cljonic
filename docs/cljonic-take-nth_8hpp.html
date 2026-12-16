@@ -101,32 +101,37 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">cljonic-take-nth.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;cstddef&gt;</code><br />
+<div class="textblock"><code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-collection-vector_8hpp_source.html">cljonic-collection-vector.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-take-nth_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:cljonic_3A_3Aconcepts_5Fdetail_3A_3Aproducer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E_20_3E" id="r_cljonic_3A_3Aconcepts_5Fdetail_3A_3Aproducer_5Ftraits_3C_20cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1concepts__detail_1_1producer__traits_3_01cljonic_1_1core_1_1_take_nth_producer_1950f6f7a8a11b889ac1f5c6c4ba4e68.html">cljonic::concepts_detail::producer_traits&lt; cljonic::core::TakeNthProducer&lt; Count, Source &gt; &gt;</a></td></tr>
+<tr class="memitem:cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E" id="r_cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">cljonic::core::TakeNthProducer&lt; Count, Source &gt;</a></td></tr>
+<tr class="memitem:cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E_3A_3Aconst_5Fiterator" id="r_cljonic_3A_3Acore_3A_3ATakeNthProducer_3C_20Count_2C_20Source_20_3E_3A_3Aconst_5Fiterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer_1_1const__iterator.html">cljonic::core::TakeNthProducer&lt; Count, Source &gt;::const_iterator</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:cljonic" id="r_cljonic"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic.html">cljonic</a></td></tr>
-<tr class="memitem:cljonic_3A_3Aconcepts_5Fdetail" id="r_cljonic_3A_3Aconcepts_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html">cljonic::concepts_detail</a></td></tr>
 <tr class="memitem:cljonic_3A_3Acore" id="r_cljonic_3A_3Acore"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html">cljonic::core</a></td></tr>
+<tr class="memitem:cljonic_3A_3Aconcepts_5Fdetail" id="r_cljonic_3A_3Aconcepts_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html">cljonic::concepts_detail</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8b00c601f7a97a035b9d5877a9b93163" id="r_a8b00c601f7a97a035b9d5877a9b93163"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Result&gt; </td></tr>
-<tr class="memitem:a8b00c601f7a97a035b9d5877a9b93163 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#a8b00c601f7a97a035b9d5877a9b93163">cljonic::concepts_detail::copy_take_nth_stride</a> (const Source &amp;source, std::size_t stride, Result &amp;result) noexcept -&gt; void</td></tr>
-<tr class="memitem:af7f5e9bcaabe9ba9a39f3f28c088eee5" id="r_af7f5e9bcaabe9ba9a39f3f28c088eee5"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
+<tr class="memitem:a98825e90f7bcd46b025129cc0b676edb" id="r_a98825e90f7bcd46b025129cc0b676edb"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
-<tr class="memitem:af7f5e9bcaabe9ba9a39f3f28c088eee5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#af7f5e9bcaabe9ba9a39f3f28c088eee5">cljonic::core::take_nth</a> (Count stride, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a98825e90f7bcd46b025129cc0b676edb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a98825e90f7bcd46b025129cc0b676edb">cljonic::core::take_nth</a> (Count stride, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">TakeNthProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
 <tr class="memitem:abe161c9b8cf387d4c09fd21b56e02b76" id="r_abe161c9b8cf387d4c09fd21b56e02b76"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></tr>
 <tr class="memitem:abe161c9b8cf387d4c09fd21b56e02b76 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#abe161c9b8cf387d4c09fd21b56e02b76">cljonic::core::take_nth</a> (Count stride, const Source &amp;source) noexcept -&gt; void</td></tr>
