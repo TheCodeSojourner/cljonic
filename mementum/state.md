@@ -1,5 +1,107 @@
 ## Current Session State
 
+- last_session_id: lazy-take-git-resource-and-coverage-closeout
+- current_timestamp: 2026-12-16T14:14:41-07:00
+- session_complete: true
+- recover: Closed the remaining Step 3 coverage and accelerated make git resource profiles. Added boundary tests for the TakeProducer default iterator, zero-count begin, invalid positional access, and runtime zero count. Coverage reached 100.0% source-line coverage; modular and single-header Take tests pass 97 assertions; traceability passes. Updated the validation runners so sanitizer, coverage, no-heap, lint, docs, and compile-failure work receive the configured CPU/memory job budget instead of hardcoded single-worker budgets. Added scheduler/self-test coverage and fixed budget-test environment isolation. Running make git with 9 jobs progressed through compile-failure and documentation checks, then coverage passed after the Take coverage closeout.
+- task: Close TakeProducer coverage and speed make git resource profiles.
+- questions:
+  - Step 4 has not been approved or implemented.
+  - Product changes and documentation remain human-owned until commit/push.
+- decisions:
+  - Use the repository-derived VALIDATION_JOBS/BUILD_JOBS budget consistently.
+  - Preserve bounded concurrent resource profiles without fixed child limits.
+  - Mark the default zero-body TakeProducer iterator constructor with the repository LCOV convention.
+  - Leave Step 4 for a separate human-approved contract slice.
+- next:
+  1. Human reviews and commits/pushes the accumulated product and tooling changes.
+  2. Step 4 contract work starts only after explicit approval.
+- validation:
+  - coverage-cli: PASS 100.0%.
+  - modular Take tests: PASS 97 assertions.
+  - single-header Take tests: PASS 97 assertions.
+  - traceability-spec-to-code: PASS.
+  - validation-tools self-tests: PASS 33/33.
+  - upsert-gate-fast: PASS earlier in this closeout.
+  - no-heap: PASS earlier in this closeout.
+
+- last_session_id: lazy-take-producer-step-3
+- current_timestamp: 2026-12-16T13:20:54-07:00
+- session_complete: true
+- recover: Human approved Step 3 and the Lazy TakeProducer is implemented. take(count, source) now returns a finite owning TakeProducer with copied normalized count/source, no construction traversal, exact independent count traversal, lazy bounded iteration, existing callback-state behavior, and no caching/ring-buffer state. Added the take producer kind/trait, Doxygen, amalgamated header, and compile-failure integration. Verification passed upsert-gate-fast, no-heap, Take compile-failure, traceability, 88 focused assertions in both modular/single-header suites, and 516/516 CTest tests.
+- task: Implement and verify the lazy TakeProducer.
+- questions:
+  - None unresolved for the approved Step 3 contract.
+- decisions:
+  - Keep TakeProducer as a finite owning producer separate from IndexedProducer.
+  - Preserve positional operator() read compatibility without claiming IndexedProducer admission.
+  - Count uses fresh independent bounded traversal.
+  - No result cache or ring buffer is used.
+- next:
+  1. Human reviews and chooses whether to proceed to Step 4.
+  2. Git commit/push remains human-owned.
+- validation:
+  - upsert-gate-fast: PASS.
+  - no-heap: PASS.
+  - take-compile-fail: PASS.
+  - traceability-spec-to-code: PASS.
+  - modular Take tests: PASS 88 assertions.
+  - single-header Take tests: PASS 88 assertions.
+  - full CTest: PASS 516/516.
+
+- last_session_id: lazy-take-contract-step-2
+- current_timestamp: 2026-12-16T13:17:15-07:00
+- session_complete: false
+- recover: Human approved the Lazy TakeProducer contract and authorized Step 2 test-only work. Added producer-type static assertions and TRACE_ID coverage to the Take suite, updated the no-heap probe, and added a dedicated Take compile-failure script/Make target. Rebuild validation is red at the four eager-Vector static assertions, confirming the current implementation violates the approved producer contract. Traceability, compile-failure, compile-failure registry, and source/build no-heap gates pass; no-heap runtime and upsert-gate-fast fail until Step 3 implementation.
+- task: Add tests for the lazy TakeProducer contract.
+- questions:
+  - None unresolved in the approved contract.
+  - Step 3 implementation remains separately authorized only after Step 2 test-only work is reviewed.
+- decisions:
+  - No implementation changes were made in Step 2.
+  - Test the producer via nominal producer traits and exact count/callback behavior.
+  - Use the dedicated take-compile-fail target for rejection/acceptance coverage.
+- next:
+  1. Human reviews the red Step 2 test state.
+  2. Explicitly approve Step 3 implementation only after test review.
+- validation:
+  - requirements-structure: PASS.
+  - vocabulary-structure: PASS.
+  - Allium check/analyse: PASS.
+  - take-compile-fail: PASS.
+  - traceability-spec-to-code: PASS.
+  - compile-fail-registry: PASS.
+  - no-heap source/build/symbol: PASS.
+  - no-heap runtime: FAIL against eager implementation.
+  - upsert-gate-fast: FAIL at no-heap runtime.
+  - Rebuilt modular Take tests: FAIL on four eager-Vector producer-trait assertions.
+
+- last_session_id: lazy-take-contract-step-1
+- current_timestamp: 2026-12-16T13:09:08-07:00
+- session_complete: false
+- recover: Drafted and validated the Step 1 lazy TakeProducer contract. REQ-FN-037, the Take/TakeProducer vocabulary, the architecture take lambda, and the Take Allium entity/invariants now describe a finite owning lazy producer; construction has no traversal or callbacks, count is exact through fresh independent traversal, repeated pure callback traversals are permitted, and caching/ring buffers are excluded. Traceability obligations and their snapshot were updated. Implementation and tests remain untouched.
+- task: Contract the lazy TakeProducer under z-lazy-take-drop-plan.md Step 1.
+- questions:
+  - Human approval is required before implementation.
+  - No unresolved callback or count rules remain in the drafted contract.
+- decisions:
+  - Take returns a finite owning TakeProducer.
+  - Count is normalized and exact within actual traversal length and the collection maximum.
+  - Repeatedly invokes once per returned element; Iterate steps between returned elements.
+  - Independent pure-callback traversals may repeat callback/state behavior.
+  - Result caching and ring buffers are prohibited.
+- next:
+  1. Human approves or amends the TakeProducer contract.
+  2. On approval, execute Step 2 test-only work.
+- validation:
+  - requirements-structure: PASS 426/426.
+  - vocabulary-structure: PASS 262 terms.
+  - Allium check: PASS.
+  - Allium analyse: PASS.
+  - traceability snapshot update: PASS.
+  - git diff --check: PASS.
+  - Implementation and tests: unchanged.
+
 - last_session_id: lazy-take-drop-plan
 - current_timestamp: 2026-12-16T13:07:22-07:00
 - session_complete: true
