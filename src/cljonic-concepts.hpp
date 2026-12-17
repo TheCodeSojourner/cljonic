@@ -283,6 +283,7 @@ enum class producer_kind {
     take_nth,
     take,
     drop,
+    drop_last,
 };
 
 // The unspecialized form rejects types by default. Each supported producer

@@ -38,6 +38,8 @@
  * - \ref Cycle "Cycle"
  * - \ref Dedupe "Dedupe"
  * - \ref Distinct "Distinct"
+ * - \ref Drop "Drop"
+ * - \ref DropLast "DropLast"
  * - \ref DropWhile "DropWhile"
  * - \ref Flatten "Flatten"
  * - \ref FilterFunction "Filter"
@@ -48,6 +50,8 @@
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
  * - \ref Repeatedly "Repeatedly"
+ * - \ref Take "Take"
+ * - \ref TakeNth "TakeNth"
  * - \ref TakeWhile "TakeWhile"
  *
  * ## State Type
@@ -2388,6 +2392,7 @@ enum class producer_kind {
     take_nth,
     take,
     drop,
+    drop_last,
 };
 
 // The unspecialized form rejects types by default. Each supported producer
@@ -11201,95 +11206,198 @@ constexpr auto distinct([[maybe_unused]] const Args&... args) noexcept -> concep
 #include <ranges>
 
 
+namespace cljonic::core {
+
+/** \anchor DropLast
+ * The \b drop_last free function removes the requested final elements from one cljonic source and lazily returns the
+ * retained prefix in a finite owning \b DropLastProducer. Use \c drop_last(count, source), or \c drop_last(source) to
+ * remove the final element.
+ *
+ * Counts follow the \ref implicit-conversions "safe count conversion rules". Zero or negative counts retain the
+ * complete observation window. Construction copies the source and count without source traversal or callbacks.
+ * Independent count and iteration traversals may repeat pure callback work and use no cache or ring buffer.
+ *
+ * Map and Set traversal is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry
+ * values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted
+ * compile-time diagnostics. The operation is constexpr, non-throwing, non-allocating, and uses no RTTI.
+ *
+\b Examples
+~~~~~{.cpp}
+#include "cljonic.hpp"
+using namespace cljonic;
+using namespace cljonic::core;
+
+int main() {
+  constexpr auto values = vector(1, 2, 3, 4);
+  constexpr auto result = drop_last(2, values);
+  static_assert(result.count() == 2);
+  static_assert(equal(result, vector(1, 2)));
+  static_assert(equal(drop_last(values), vector(1, 2, 3)));
+  static_assert(equal(drop_last(-1, values), values));
+
+  const auto source = queue(10, 20, 30, 40);
+  const auto runtime_result = drop_last(2, source);
+  return equal(runtime_result, vector(10, 20)) &&
+                 equal(drop_last(source), vector(10, 20, 30))
+             ? 0
+             : 1;
+}
+~~~~~
+*/
+template <typename Count, typename Source>
+    requires concepts_detail::CountedSourceArguments<Count, Source>
+class DropLastProducer;
+
+} // namespace cljonic::core
+
 namespace cljonic::concepts_detail {
 
-template <typename Source, typename Window>
-constexpr auto copy_drop_last_window(const Source& source, std::size_t observed_count, Window& window) noexcept
-    -> void {
-    auto iterator = source.begin();
-    const auto end = source.end();
-    for (std::size_t index = 0; iterator != end && index < observed_count; ++index) {
-        window = window.conj(*iterator);
-        ++iterator;
-    }
-}
-
-template <typename Window, typename Result>
-constexpr auto copy_drop_last_prefix(const Window& window, std::size_t requested_count, Result& result) noexcept
-    -> void {
-    const auto retained_count = requested_count >= window.count() ? 0 : window.count() - requested_count;
-    for (std::size_t index = 0; index < retained_count; ++index) {
-        result = result.conj(window(index));
-    }
-}
+template <typename Count, typename Source>
+struct producer_traits<cljonic::core::DropLastProducer<Count, Source>> {
+    static constexpr bool is_cljonic_producer = true;
+    static constexpr bool supports_next_tail = true;
+    static constexpr producer_kind kind = producer_kind::drop_last;
+};
 
 } // namespace cljonic::concepts_detail
 
 namespace cljonic::core {
 
-/** \anchor DropLast
- * The \b drop_last free function removes the requested final elements from one cljonic source and returns the
- * remaining prefix as a bounded owning \ref Vector "Vector". Use \c drop_last(count, source) with any cljonic source.
- *
- * Counts follow the \ref implicit-conversions "safe count conversion rules": signed or unsigned integers whose
- * nonnegative ranges fit std::size_t, excluding Boolean and character types. Zero or negative counts retain the
- * complete original observation window. The result has the source element type and the source-bound result capacity,
- * independent of the runtime count.
- *
- * The result retains the prefix that remains after removing the normalized count from the end of the original bounded
- * observation window, as presented by source iteration. A count at least the observation-window bound returns an empty
- * typed vector without traversal or callbacks. Empty and zero-capacity sources also return empty vectors without
- * callbacks. For \ref Map "Map" and \ref Set "Set" sources, logical traversal order is semantically unordered.
- *
- * The source and callback state are preserved according to existing cljonic traversal rules.
- *
- \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
+template <typename Count, typename Source>
+    requires concepts_detail::CountedSourceArguments<Count, Source>
+class DropLastProducer {
+  public:
+    using value_type = std::ranges::range_value_t<const Source>;
 
- int main() {
-   constexpr auto values = vector(1, 2, 3, 4);
-   constexpr auto prefix = drop_last(2, values);
-   static_assert(equal(prefix, vector(1, 2)));
-   static_assert(equal(drop_last(0, values), values));
-   static_assert(is_empty(drop_last(100, values)));
-   static_assert(equal(values, vector(1, 2, 3, 4)));
+    class const_iterator {
+      public:
+        using value_type = DropLastProducer::value_type;
+        using difference_type = std::ptrdiff_t;
 
-   const auto requested = 2;
-   const auto source = queue(10, 20, 30, 40);
-   const auto runtime_prefix = drop_last(requested, source);
-   const auto generated = drop_last(requested, range(1, 5));
-   return equal(runtime_prefix, vector(10, 20)) &&
-                  equal(generated, vector(1, 2)) &&
-                  equal(source, queue(10, 20, 30, 40))
-              ? 0
-              : 1;
- }
- ~~~~~
- */
+        constexpr const_iterator() noexcept = default; // LCOV_EXCL_LINE
+
+        constexpr const_iterator(const Source& source, std::size_t retained) noexcept
+            : iterator_(std::ranges::begin(source)), end_(std::ranges::end(source)), remaining_(retained) {
+            if (iterator_ == end_) {
+                remaining_ = 0U;
+            }
+        }
+
+        [[nodiscard]] constexpr auto operator*() const noexcept -> value_type {
+            return *iterator_;
+        }
+
+        [[nodiscard]] constexpr auto operator[](std::size_t index) const noexcept -> value_type {
+            return *std::ranges::next(iterator_, index, end_);
+        }
+
+        constexpr auto operator++() noexcept -> const_iterator& {
+            if (remaining_ <= 1U) {
+                remaining_ = 0U;
+                return *this;
+            }
+            ++iterator_;
+            --remaining_;
+            if (iterator_ == end_) {
+                remaining_ = 0U; // LCOV_EXCL_LINE
+            }
+            return *this;
+        }
+
+        constexpr auto operator++(int) noexcept -> const_iterator {
+            const_iterator previous = *this;
+            ++(*this);
+            return previous;
+        }
+
+        [[nodiscard]] friend constexpr auto operator==(const const_iterator& iterator,
+                                                       std::default_sentinel_t sentinel) noexcept -> bool {
+            (void)sentinel;
+            return iterator.remaining_ == 0U || iterator.iterator_ == iterator.end_;
+        }
+
+      private:
+        std::ranges::iterator_t<const Source> iterator_{};
+        std::ranges::sentinel_t<const Source> end_{};
+        std::size_t remaining_{0U};
+    };
+
+    constexpr explicit DropLastProducer(Count count, const Source& source) noexcept
+        : count_(concepts_detail::normalize_producer_count(count)), source_(source) {
+    }
+
+    [[nodiscard]] constexpr auto begin() const noexcept -> const_iterator {
+        return const_iterator{source_, retained_count()};
+    }
+
+    [[nodiscard]] constexpr auto end() const noexcept -> std::default_sentinel_t {
+        return std::default_sentinel;
+    }
+
+    [[nodiscard]] constexpr auto is_finite() const noexcept -> bool {
+        return true;
+    }
+
+    [[nodiscard]] constexpr auto operator()(std::size_t index) const noexcept -> value_type {
+        if (index >= count()) {
+            return value_type{};
+        }
+        std::size_t observed = 0U;
+        for (const_iterator iterator = begin(); iterator != end(); ++iterator) {
+            if (observed++ == index) {
+                return *iterator;
+            }
+        }
+        return value_type{}; // LCOV_EXCL_LINE
+    }
+
+    [[nodiscard]] constexpr auto count() const noexcept -> std::size_t {
+        return retained_count();
+    }
+
+  private:
+    [[nodiscard]] constexpr auto window_bound() const noexcept -> std::size_t {
+        return std::min<std::size_t>(source_.count(), CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE);
+    }
+
+    [[nodiscard]] constexpr auto observed_count(std::size_t bound) const noexcept -> std::size_t {
+        std::size_t actual = 0U;
+        for (const auto& element : source_) {
+            (void)element;
+            ++actual;
+            if (actual == bound) {
+                break;
+            }
+        }
+        return actual;
+    }
+
+    [[nodiscard]] constexpr auto retained_count() const noexcept -> std::size_t {
+        const auto bound = window_bound();
+        if (bound == 0U) {
+            return 0U;
+        }
+        const auto actual = observed_count(bound);
+        return actual > count_ ? actual - count_ : 0U;
+    }
+
+    std::size_t count_{0U};
+    std::remove_cvref_t<Source> source_{};
+};
+
 template <typename Count, typename Source>
     requires concepts_detail::CountedSourceArguments<Count, Source>
 [[nodiscard]] constexpr auto drop_last(Count count, const Source& source) noexcept
-    -> Vector<std::ranges::range_value_t<const Source>, concepts_detail::SourceResultCapacity<Source>> {
-    constexpr auto capacity = concepts_detail::SourceResultCapacity<Source>;
-    using Element = std::ranges::range_value_t<const Source>;
-    const auto requested_count = concepts_detail::normalize_producer_count(count);
-    Vector<Element, capacity> result{};
-    if (capacity == 0) {
-        return result;
-    }
+    -> DropLastProducer<std::remove_cvref_t<Count>, std::remove_cvref_t<Source>> {
+    return DropLastProducer<std::remove_cvref_t<Count>, std::remove_cvref_t<Source>>{count, source};
+}
 
-    const auto observed_count = std::min<std::size_t>(source.count(), capacity);
-    if (requested_count >= observed_count) {
-        return result;
-    }
-
-    Vector<Element, capacity> window{};
-    concepts_detail::copy_drop_last_window(source, observed_count, window);
-    concepts_detail::copy_drop_last_prefix(window, requested_count, result);
-    return result;
+template <typename Source>
+    requires concepts::CljonicSource<Source> &&
+             concepts::NothrowCollectionElement<std::ranges::range_value_t<const Source>>
+[[nodiscard]] constexpr auto drop_last(const Source& source) noexcept
+    -> DropLastProducer<int, std::remove_cvref_t<Source>> {
+    return DropLastProducer<int, std::remove_cvref_t<Source>>{1, source};
 }
 
 template <typename Count, typename Source>
@@ -11302,12 +11410,18 @@ constexpr auto drop_last([[maybe_unused]] Count count, [[maybe_unused]] const So
         "MapEntry inputs and external C++ ranges are not supported.");
 }
 
+template <typename Source>
+    requires(!concepts::CljonicSource<Source>)
+constexpr auto drop_last([[maybe_unused]] const Source& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Source>,
+                  "cljonic::drop_last: expected exactly one cljonic source for the default-one overload.");
+}
+
 template <typename... Args>
-    requires(sizeof...(Args) != 2)
+    requires(sizeof...(Args) != 1 && sizeof...(Args) != 2)
 constexpr auto drop_last([[maybe_unused]] const Args&... args) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Args...>,
-                  "cljonic::drop_last: expected exactly two arguments: a non-boolean, non-character integer count "
-                  "whose nonnegative range fits std::size_t and one cljonic source.");
+                  "cljonic::drop_last: expected (count, source) or exactly one source.");
 }
 
 } // namespace cljonic::core
