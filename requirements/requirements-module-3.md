@@ -381,9 +381,9 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
 
 λ REQ-SEQ-002B(x).
   ∀ `rest(value)` where `next(value)` is supported: return exactly `next(value)`, including its result type, tail contents, producer observation policy, and callback timing and effects ∧ preserve the source value
-  ∧ ∀ supported collection: preserve the relative logical order of retained elements and return the same collection kind with static capacity `C::capacity() == 0 ? 0 : C::capacity() - 1`
+  ∧ ∀ supported collection: return exactly the lazy `DropProducer` result of `next(value)` ∧ preserve relative logical traversal order
   ∧ ∀ maps: retained elements are value-semantic `MapEntry` values ∧ ∀ (`Set` ∧ `Map`): implementation `LogicalTraversalOrder` MAY be repeatable but remains semantically unordered ∧ ∀ `Queue`: retained elements remain in FIFO order
-  ∧ ∀ supported producer: preserve its producer kind and all producer-tail behavior specified for `next` under `REQ-FN-002A4`–`002A7`
+  ∧ ∀ supported producer: return the lazy `DropProducer` tail specified for `next` under `REQ-FN-002A4`–`002A7` and `REQ-FN-002A9`
   ∧ `constexpr` ∧ `noexcept` ∧ non-allocating ∧ non-mutating ∧ ¬∃ RTTI
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
 
@@ -404,7 +404,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   {source: stakeholder_decided, decided_by: original_spec_author}
 
 λ REQ-SEQ-007(x).
-  ∀ `rest`: supports `Vector`, `Map`, `Set`, `Queue`, and `String` input from the `Collection` family, and every `Producer` input admitted by `next`
+  ∀ `rest`: supports `Vector`, `Map`, `Set`, `Queue`, and `String` input from the `Collection` family, and every `Producer` input admitted by `drop(1, source)` through the shared source domain
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
 
 λ REQ-SEQ-008(x).
@@ -490,12 +490,14 @@ The clauses in this section define the active `seq` contract. The human approved
 
 λ REQ-FN-002A2(x).
   ∀ `next(collection)`: require(`Vector` ∨ `Map` ∨ `Set` ∨ `Queue` ∨ `String`)
-  ∧ ∀ supported `Collection` `C`: return the same collection kind as `C` with the same element, key, and value types and static capacity `C::capacity() == 0 ? 0 : C::capacity() - 1`, containing every logical element after the first in `C`'s documented `LogicalTraversalOrder`
-  ∧ ∀ result: independently owning ∧ value-semantic ∧ preserves the relative logical order of retained elements
-  ∧ ∀ (empty_collection ∨ singleton_collection): return an empty value of the result type
-  ∧ ∀ `Map` input: retain map elements as value-semantic `MapEntry` values
+  ∧ ∀ supported `Collection`: implement as `drop(1, collection)` ∧ return the lazy, owning `DropProducer` with the collection's element type
+  ∧ ∀ result: preserve the collection's logical traversal and original bounded observation window ∧ contain every logical element after the first
+  ∧ ∀ (empty_collection ∨ singleton_collection): return an empty typed `DropProducer` observation
+  ∧ ∀ `Map` input: traverse value-semantic `MapEntry` values under the Map's existing logical traversal policy
   ∧ ∀ (`Map` ∧ `Set`): do not make the unspecified `LogicalTraversalOrder` semantically significant
-  ∧ ∀ `Queue`: preserve FIFO order among retained elements
+  ∧ ∀ `Queue`: preserve FIFO order and `String`: preserve character order in traversal
+  ∧ ∀ result: construction copies the source and fixed drop count without traversal or callback invocation ∧ repeated independent traversal uses fresh source traversal
+  ∧ ∀ result: ¬∃ result cache, ring buffer, or implicit materialization
   ∧ ∀ `next`: preserve the input ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
@@ -504,7 +506,7 @@ The clauses in this section define the active `seq` contract. The human approved
 
 λ REQ-FN-002A3(x).
   ∀ `has_next(collection)`: require(`Vector` ∨ `Map` ∨ `Set` ∨ `Queue` ∨ `String`)
-  ∧ ∀ supported_collection: return true iff its logical element count is greater than one, meaning its logical tail contains at least one element
+  ∧ ∀ supported_collection: return true iff `drop(1, collection)` has at least one observable element ∧ MAY determine this by logical count greater than one without constructing a tail result
   ∧ ∀ empty_or_singleton_collection: return false
   ∧ ∀ `has_next(producer)`: require a producer admitted by `next` under `REQ-FN-002A4`–`REQ-FN-002A7` ∧ return true iff `next(producer)` has at least one observable element under its configured observation policy
   ∧ ∀ producer preflight: construct the `next` producer result and determine whether its first observable element exists, without counting the entire result
@@ -533,67 +535,50 @@ The clauses in this section define the active `seq` contract. The human approved
 ### Producer Sequence Tail Access (Binding)
 
 λ REQ-FN-002A4(x).
-  ∀ `next(producer)`: admit `Repeat`, with the existing extensions in `REQ-FN-002A5`–`002A7`, and `TakeWhile` and `DropWhile` as specified below
-  ∧ ∀ supported_producer `P`: return an owning producer value of the same producer kind as `P` with the same parameter and element types, containing every logical element after the first of `P`'s logical result under `P`'s documented generation order
-  ∧ ∀ supported_producer `P` whose result is unbounded: the returned producer remains logically unbounded with its ordinary observation cap applied to the advanced producer, so repeated `next` never exhausts a logically unbounded producer
+  ∀ `next(producer)`: implement as `drop(1, producer)` ∧ admit every producer accepted by `DropProducer`
+  ∧ ∀ supported_producer `P`: return an owning finite `DropProducer` with `P`'s element type, containing every logical element after the first in `P`'s original bounded observation window
+  ∧ ∀ supported producer: construction copies the fixed count and source without producer traversal or callback invocation
   ∧ ∀ result: independently owning ∧ self-contained ∧ value-semantic ∧ preserves the relative logical order of retained elements ∧ ¬∃ implicit materialization
+  ∧ ∀ result: exact count uses independent fresh bounded traversal of the original window without caching
+  ∧ ∀ repeated observations: MAY replay callback/source work; idiomatic callbacks are pure while authorized impure callbacks retain existing effect scope and no snapshot guarantee
+  ∧ ∀ result: ¬∃ result cache, ring buffer, or storage proportional to the observation cap
   ∧ ∀ `next(producer)`: preserve the input ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
-  ∧ ∀ callback invocation during `next`: governed by the producer-specific tail contract
-  ∧ ∀ producer_tail_result: works coherently with `count`, `is_finite`, `is_empty`, `into`, and `fits_into` under their existing producer contracts
-  ∧ ∀ `TakeWhile` ∨ `DropWhile`, including nested adapters over any admitted cljonic source: `next` returns the exact same producer type, owning its source, predicate, and a compact deferred output-skip position ∧ no public tail wrapper
-  ∧ ∀ adapter `next` call: copies the owned values and increases the deferred number of output elements to omit without traversal, exact counting, or callback invocation ∧ the position saturates at the configured observation cap without overflow
-  ∧ ∀ adapter tail observation: starts a fresh traversal of the original adapter under its existing source/predicate traversal-state rules, then omits the recorded number of adapter output elements ∧ removes output elements rather than an equal number of underlying source elements
-  ∧ ∀ adapter tail: preserves the original capped source window, smaller source windows, actual endpoint, and nested adapter boundaries ∧ prefix skipping and output omission never replenish the window ∧ empty or exhausted tails remain empty ∧ the result remains finite
-  ∧ ∀ `DropWhile` tail: prefix removal is logically completed before output omission ∧ do not reapply the predicate to the retained suffix ∧ ∀ `TakeWhile` tail: never resume after its original first false boundary
-  ∧ ∀ repeated observations: MAY replay prefix/source work ∧ callbacks should idiomatically be pure, making replay primarily a runtime cost ∧ authorized impure callbacks retain their existing referenced/static effect scope and traversal-state rules ∧ no cache or snapshot guarantee across observations
-  ∧ ∀ adapter tail at zero observation cap: no traversal or callbacks, including during observation ∧ ∀ captured predicate: default construction or assignment is not required merely to take a tail
-  ∧ ∀ adapter tail: no materialization, borrowed iterator state, additional element equality/ordering requirement, or storage proportional to the configured cap
-  ∧ ∀ `rest`: delegates to `next` over the extended domain, preserving the exact result type and callback timing under `REQ-SEQ-002B` ∧ `has_next` admits this producer domain under `REQ-FN-002A3`
-  ∧ ∀ lifecycle: adapter and adapter-dependent Cycle tail support is active after separate explicit human implementation approval and verification
+  ∧ ∀ `rest`: delegates exactly to `next` for every admitted producer ∧ `has_next` derives presence from `next` under `REQ-FN-002A3`
+  ∧ ∀ lifecycle: the lazy tail migration is active only after separate explicit human contract, test, and implementation approval
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-04, compound_by_design: true}
 
 λ REQ-FN-002A5(x).
-  ∀ `next(producer)`: extend the producer domain in `REQ-FN-002A4` to include `Range`
-  ∧ ∀ supported `Range`: return an independently owning, self-contained `Range` value with the same element type, containing every logical element after the first under the original range's generation order
-  ∧ ∀ result: preserve the original endpoint and step ∧ preserve the input ∧ ¬∃ implicit materialization ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
+  ∀ `next(Range)`: use the generic `drop(1, Range)` producer-tail contract in `REQ-FN-002A4`
+  ∧ ∀ result: an owning finite `DropProducer` over the Range's original bounded observation ∧ preserve input value and Range traversal semantics
+  ∧ ∀ result: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
 
 λ REQ-FN-002A6(x).
-  ∀ `next(producer)`: extend the producer domain in `REQ-FN-002A4` to include `Cycle` values whose source is a supported collection or a producer type with an admitted `next`
-  ∧ ∀ supported `Cycle`: return an independently owning `Cycle` value of the same type, preserving its unbounded observation policy and containing every logical element after the first under the original Cycle's generation order
-  ∧ ∀ `Cycle` with a finite, nonempty source: advance its starting position by one modulo the source's observed count without materializing the source
-  ∧ ∀ existing non-adapter finite-source Cycle tail: preserve its existing callback timing
-  ∧ ∀ newly admitted finite predicate-adapter source: eagerly determine the exact length of the source's finite output during `next` and normalize the existing starting offset before advancing once modulo that length ∧ callback evaluation for this bounded traversal is permitted ∧ retain the complete owned source rather than cycling its shortened tail
-  ∧ ∀ `Cycle` with an empty finite source: preserve its empty observation
-  ∧ ∀ `Cycle` with an unbounded source: replace its owned source with `next(source)` and reset its starting position, preserving the configured observation cap
-  ∧ ∀ `Cycle` with an unbounded source: callback timing and effects follow the `next(source)` contract
-  ∧ ∀ adapter-dependent Cycle, including nested Cycles: recursively admit the source's `Next` result under these contracts ∧ preserve the exact Cycle type, unbounded observation policy, and full source period
-  ∧ ∀ zero observation cap: no source traversal or callbacks ∧ ∀ finite adapter source whose bounded traversal yields empty: preserve empty observation
-  ∧ ∀ rotation bookkeeping: compact ordinary bounded offset ∧ normalize before incrementing to prevent overflow ∧ no large counters, remainder tables, cap-proportional metadata, allocation, or materialization
-  ∧ ∀ length determination and subsequent observation: separate traversals MAY replay callbacks ∧ preserve stored value-held source/predicate state and existing authorized external effect scope ∧ stable rotation/content predictions require equivalent outputs across those traversals ∧ no snapshot guarantee for authorized impure sources
-  ∧ ∀ observation after tail creation: retain `REQ-FN-002A1` only-needed first access without a preliminary exact-count pass ∧ length determination is part of `next`, not a hidden first-access prepass
+  ∀ `next(Cycle)`: use the generic `drop(1, Cycle)` producer-tail contract in `REQ-FN-002A4`
+  ∧ ∀ result: an owning finite `DropProducer` over the Cycle's original bounded observation ∧ preserve its source and logical traversal semantics
+  ∧ ∀ Cycle tail: construction performs no traversal or callback invocation ∧ independent observations may replay source/callback work
   ∧ ∀ result: preserve the input ∧ preserve logical generation order ∧ ¬∃ implicit materialization ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-04, compound_by_design: true}
 
 λ REQ-FN-002A7(x).
-  ∀ `next(producer)`: extend the producer domain in `REQ-FN-002A4` to include `Iterate` and `Repeatedly`, and admit them as `Cycle` sources when the source's own `next` is admitted
-  ∧ ∀ supported callback producer: `next` advances it by exactly one logical element and returns an `OwningValue` of the same producer type
-  ∧ ∀ result: preserve the input value and configured observation policy ∧ do not materialize the remaining sequence
+  ∀ `next(Iterate)` ∨ `next(Repeatedly)`: use the generic `drop(1, producer)` contract in `REQ-FN-002A4`
+  ∧ ∀ callback producer: construction invokes no callback ∧ traversal skips exactly one original window element and may replay callback work across independent observations
+  ∧ ∀ result: an owning finite `DropProducer`; preserve the input value and configured observation policy ∧ do not materialize the remaining sequence
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
 
 λ REQ-FN-002A9(x).
-  ∀ producer tail capability: admission is capability-based through the cljonic producer trait protocol
-  ∧ ∀ cljonic producer `P`: `P` participates in `next`, `rest`, `has_next`, and `has_rest` when `P` exposes `supports_next_tail = true`
-  ∧ ∀ admitted producer: `P` also satisfies sequenceable producer and nothrow const-input-range requirements
-  ∧ ∀ tail implementation: belongs to the producer-specific next-tail mechanism and returns the same owning producer type
-  ∧ ∀ future producer: adding the capability and tail mechanism is sufficient for shared Next-domain admission
-  ∧ ∀ rest: delegates to next for every capability-admitted producer
-  ∧ ∀ has_next and has_rest: derive their domain from the same capability-admitted Next producer domain
-  ∧ ∀ unsupported producer or absent tail capability: rejected at compile time with a targeted diagnostic naming next, rest, has_next, or has_rest
+  ∀ producer tail capability: `next(producer)` uses the shared closed `CljonicSource` domain through `drop(1, producer)`
+  ∧ ∀ cljonic producer `P`: `P` participates in `next`, `rest`, `has_next`, and `has_rest` when `P` is admitted by `DropProducer`
+  ∧ ∀ admitted producer: `P` satisfies the existing sequenceable producer and source requirements
+  ∧ ∀ tail result: is the same finite owning `DropProducer` shape for every producer source ∧ specialized producer-tail mechanisms are not required
+  ∧ ∀ future producer: shared source admission is sufficient only when the producer is admitted by `DropProducer` and its traversal contract is complete
+  ∧ ∀ rest: delegates exactly to next for every admitted source
+  ∧ ∀ has_next and has_rest: derive their domain and presence semantics from the same `DropProducer` tail result
+  ∧ ∀ unsupported producer: rejected at compile time with a targeted diagnostic naming next, rest, has_next, or has_rest
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-08, compound_by_design: true}
 
 ### Map and Entry Sequence Access (Deferred, Non-binding)
