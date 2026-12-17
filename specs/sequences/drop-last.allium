@@ -1,31 +1,28 @@
 -- allium: 3
 
--- REQ-FN-043 / REQ-SEQ-022: drop_last(count, source) removes the final
--- normalized count from the original bounded traversal window and returns
--- the remaining prefix as an owning Vector.
+-- REQ-FN-043 / REQ-SEQ-022: drop_last(count, source) returns a finite owning
+-- DropLastProducer. drop_last(source) is the source-only default-one overload.
 
 entity DropLast {
     minimum_arity: Integer
     maximum_arity: Integer
     count_is_first_and_source_is_second: Boolean
+    source_only_default_count_is_one: Boolean
     all_cljonic_collections_and_producers_admitted: Boolean
     count_uses_repeat_integer_admission: Boolean
     nonpositive_count_normalizes_before_unsigned_conversion: Boolean
-    result_is_independently_owning_vector_of_source_elements: Boolean
-    collection_result_capacity_is_declared_capacity: Boolean
-    producer_result_capacity_is_observation_cap: Boolean
-    capacity_is_saturated_at_collection_maximum: Boolean
-    runtime_count_does_not_change_result_type_or_capacity: Boolean
-    original_window_is_bounded_by_source_count_capacity_and_endpoint: Boolean
-    removal_does_not_start_fresh_producer_observation_window: Boolean
-    result_is_original_window_prefix_before_requested_suffix: Boolean
+    result_is_finite_owning_drop_last_producer: Boolean
+    construction_copies_source_and_count_without_traversal: Boolean
+    no_result_cache_or_ring_buffer: Boolean
+    exact_count_is_independent_bounded_observation: Boolean
+    original_window_is_bounded_by_source_count_and_endpoint: Boolean
+    retained_prefix_excludes_final_normalized_count: Boolean
     nonpositive_count_retains_entire_original_window: Boolean
-    count_covering_window_bound_or_zero_capacity_skips_traversal: Boolean
-    actual_empty_source_including_cycle_returns_empty_without_callbacks: Boolean
-    prefix_and_removed_suffix_use_one_original_window_traversal: Boolean
-    no_advance_past_window_bound_or_actual_endpoint: Boolean
-    repeatedly_callback_once_per_visited_value: Boolean
-    iterate_steps_only_between_visited_values: Boolean
+    count_covering_window_bound_yields_empty_producer: Boolean
+    actual_empty_source_yields_empty_without_callbacks: Boolean
+    independent_traversals_may_repeat_pure_callback_work: Boolean
+    repeatedly_callback_timing_preserved: Boolean
+    iterate_step_timing_preserved: Boolean
     source_and_value_held_callback_state_preserved: Boolean
     referenced_or_static_callback_state_remains_shared: Boolean
     map_set_order_semantically_unordered: Boolean
@@ -35,27 +32,25 @@ entity DropLast {
     invalid_counts_sources_and_arities_have_targeted_diagnostics: Boolean
     constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
 
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
     invariant MaximumArityIsTwo { this.maximum_arity = 2 }
     invariant CountIsFirstAndSourceIsSecond { this.count_is_first_and_source_is_second = true }
+    invariant SourceOnlyDefaultCountIsOne { this.source_only_default_count_is_one = true }
     invariant AllCljonicCollectionsAndProducersAdmitted { this.all_cljonic_collections_and_producers_admitted = true }
     invariant CountUsesRepeatIntegerAdmission { this.count_uses_repeat_integer_admission = true }
     invariant NonpositiveCountNormalizesBeforeUnsignedConversion { this.nonpositive_count_normalizes_before_unsigned_conversion = true }
-    invariant ResultIsIndependentlyOwningVectorOfSourceElements { this.result_is_independently_owning_vector_of_source_elements = true }
-    invariant CollectionResultCapacityIsDeclaredCapacity { this.collection_result_capacity_is_declared_capacity = true }
-    invariant ProducerResultCapacityIsObservationCap { this.producer_result_capacity_is_observation_cap = true }
-    invariant CapacityIsSaturatedAtCollectionMaximum { this.capacity_is_saturated_at_collection_maximum = true }
-    invariant RuntimeCountDoesNotChangeResultTypeOrCapacity { this.runtime_count_does_not_change_result_type_or_capacity = true }
-    invariant OriginalWindowIsBoundedBySourceCountCapacityAndEndpoint { this.original_window_is_bounded_by_source_count_capacity_and_endpoint = true }
-    invariant RemovalDoesNotStartFreshProducerObservationWindow { this.removal_does_not_start_fresh_producer_observation_window = true }
-    invariant ResultIsOriginalWindowPrefixBeforeRequestedSuffix { this.result_is_original_window_prefix_before_requested_suffix = true }
+    invariant ResultIsFiniteOwningDropLastProducer { this.result_is_finite_owning_drop_last_producer = true }
+    invariant ConstructionCopiesSourceAndCountWithoutTraversal { this.construction_copies_source_and_count_without_traversal = true }
+    invariant NoResultCacheOrRingBuffer { this.no_result_cache_or_ring_buffer = true }
+    invariant ExactCountIsIndependentBoundedObservation { this.exact_count_is_independent_bounded_observation = true }
+    invariant OriginalWindowIsBoundedBySourceCountAndEndpoint { this.original_window_is_bounded_by_source_count_and_endpoint = true }
+    invariant RetainedPrefixExcludesFinalNormalizedCount { this.retained_prefix_excludes_final_normalized_count = true }
     invariant NonpositiveCountRetainsEntireOriginalWindow { this.nonpositive_count_retains_entire_original_window = true }
-    invariant CountCoveringWindowBoundOrZeroCapacitySkipsTraversal { this.count_covering_window_bound_or_zero_capacity_skips_traversal = true }
-    invariant ActualEmptySourceIncludingCycleReturnsEmptyWithoutCallbacks { this.actual_empty_source_including_cycle_returns_empty_without_callbacks = true }
-    invariant PrefixAndRemovedSuffixUseOneOriginalWindowTraversal { this.prefix_and_removed_suffix_use_one_original_window_traversal = true }
-    invariant NoAdvancePastWindowBoundOrActualEndpoint { this.no_advance_past_window_bound_or_actual_endpoint = true }
-    invariant RepeatedlyCallbackOncePerVisitedValue { this.repeatedly_callback_once_per_visited_value = true }
-    invariant IterateStepsOnlyBetweenVisitedValues { this.iterate_steps_only_between_visited_values = true }
+    invariant CountCoveringWindowBoundYieldsEmptyProducer { this.count_covering_window_bound_yields_empty_producer = true }
+    invariant ActualEmptySourceYieldsEmptyWithoutCallbacks { this.actual_empty_source_yields_empty_without_callbacks = true }
+    invariant IndependentTraversalsMayRepeatPureCallbackWork { this.independent_traversals_may_repeat_pure_callback_work = true }
+    invariant RepeatedlyCallbackTimingPreserved { this.repeatedly_callback_timing_preserved = true }
+    invariant IterateStepTimingPreserved { this.iterate_step_timing_preserved = true }
     invariant SourceAndValueHeldCallbackStatePreserved { this.source_and_value_held_callback_state_preserved = true }
     invariant ReferencedOrStaticCallbackStateRemainsShared { this.referenced_or_static_callback_state_remains_shared = true }
     invariant MapSetOrderSemanticallyUnordered { this.map_set_order_semantically_unordered = true }
