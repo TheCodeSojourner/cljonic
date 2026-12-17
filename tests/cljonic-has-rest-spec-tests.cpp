@@ -25,6 +25,7 @@ TEST_CASE("has_rest exactly forwards has_next across its domain", "[has_rest]") 
     using cljonic::core::has_next;
     using cljonic::core::has_rest;
 
+    TRACE_ID("invariant.HasRest.ExactForwardingAliasForHasNext");
     TRACE_ID("entity-fields.HasRest");
     TRACE_ID("invariant.HasRest.HasRestFreeFunctionSupported");
     TRACE_ID("invariant.HasRest.SupportsExactHasNextDomain");

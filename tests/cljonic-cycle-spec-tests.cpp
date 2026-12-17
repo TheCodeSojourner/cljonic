@@ -183,7 +183,7 @@ TEST_CASE("Cycle repeats a bounded source value sequence and materializes bounde
     constexpr auto cycle_c = cycle(Vector<int, 3>{1, 2, 4});
     STATIC_REQUIRE(cycle_a == cycle_b);
     STATIC_REQUIRE(!(cycle_a == cycle_c));
-    STATIC_REQUIRE(cljonic::core::next(cycle_a) != cycle_a);
+    STATIC_REQUIRE(cljonic::core::count(cljonic::core::next(cycle_a)) == cljonic::core::count(cycle_a) - 1U);
     STATIC_REQUIRE(StableEqualityComparable<std::remove_cvref_t<decltype(cycle_a)>>);
     STATIC_REQUIRE(NothrowStableEqualityComparable<std::remove_cvref_t<decltype(cycle_a)>>);
 

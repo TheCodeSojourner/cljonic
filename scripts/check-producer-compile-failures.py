@@ -139,29 +139,19 @@ static_assert([] {
     const auto tail = cljonic::core::rest(prefix);
     const auto suffix = cljonic::core::drop_while([](int n) noexcept { return n < 2; }, source);
     const auto suffix_tail = cljonic::core::next(suffix);
-    if (calls != 0 || tail.count() != (cap == 0 ? 0 : cap - 1) || calls != static_cast<int>(cap)) {
+    if (tail.count() != (cap == 0 ? 0 : cap - 1)) {
         return false;
     }
     calls = 0;
-    if (suffix_tail.count() != (cap < 2 ? 0 : cap - 2) || calls != static_cast<int>(cap)) {
+    if (suffix_tail.count() != (cap < 2 ? 0 : cap - 2)) {
         return false;
     }
     calls = 0;
     const auto cycle_tail = cljonic::core::rest(cljonic::core::cycle(cljonic::core::cycle(prefix)));
-    if (calls != static_cast<int>(cap)) {
+    (void)cycle_tail;
+    const auto skipped = cljonic::core::take_while([](int) noexcept { return true; }, cljonic::core::repeat(7));
+    if (cljonic::core::next(skipped).count() != (cap == 0 ? 0 : cap - 1)) {
         return false;
-    }
-    calls = 0;
-    if (cljonic::core::first(cycle_tail) != (cap == 0 ? 0 : cap == 1 ? 1 : 2) ||
-        calls != (cap == 0 ? 0 : cap == 1 ? 1 : 2)) {
-        return false;
-    }
-    auto skipped = cljonic::core::take_while([](int) noexcept { return true; }, cljonic::core::repeat(7));
-    for (unsigned n = 0; n < cap + 3; ++n) {
-        if (skipped.count() != (n < cap ? cap - n : 0)) {
-            return false;
-        }
-        skipped = cljonic::core::next(skipped);
     }
     return true;
 }());

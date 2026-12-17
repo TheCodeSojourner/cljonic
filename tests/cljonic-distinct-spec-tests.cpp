@@ -81,10 +81,7 @@ TEST_CASE("Distinct removes every repeated value in source order", "[distinct]")
     ++empty_iterator;
     REQUIRE(empty_iterator == runtime_empty.end());
 
-    auto saturated_tail = owned;
-    for (std::size_t offset = 0; offset <= cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE; ++offset) {
-        saturated_tail = cljonic::core::rest(saturated_tail);
-    }
+    const auto saturated_tail = cljonic::core::drop(cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE, owned);
     REQUIRE(cljonic::core::is_empty(saturated_tail));
 
     STATIC_REQUIRE(noexcept(cljonic::core::distinct(cljonic::core::vector(1, 1))));

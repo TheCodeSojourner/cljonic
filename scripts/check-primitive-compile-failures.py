@@ -7,6 +7,7 @@ import os
 import argparse
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 PRIMITIVES = {
     "comp": {
@@ -1101,7 +1102,8 @@ for adapter in ("take_while", "drop_while"):
         PRIMITIVES[tail]["pass_cases"][f"{adapter}-tail"] = (
             f"const auto p = cljonic::core::{adapter}([limit = 3](int n) noexcept {{ return n < limit; }}, "
             "cljonic::core::vector(1, 2, 4, 1));"
-            f" static_assert(std::same_as<decltype(cljonic::core::{tail}(p)), std::remove_cv_t<decltype(p)>>);"
+            f" static_assert(std::same_as<std::remove_cv_t<decltype(cljonic::core::{tail}(p))>, "
+            f"std::remove_cv_t<decltype(cljonic::core::drop(1, p))>>);"
             f" (void)cljonic::core::{tail}(cljonic::core::cycle(cljonic::core::cycle(p)));"
         )
 
@@ -1186,6 +1188,7 @@ def main() -> int:
         ("single-header", root, "cljonic.hpp"),
     )
     failures: list[str] = []
+    tasks: list[tuple[str, str, str, str, str, bool, str | None]] = []
 
     for configuration, include_dir, header in configurations:
         for primitive, cases in PRIMITIVES.items():
@@ -1193,18 +1196,44 @@ def main() -> int:
                 continue
             anchor = cases["diagnostic_anchor"]
             for name, (body, message) in cases["diagnostic_cases"].items():
-                result = compile_source(compiler, include_dir, build_source(header, body))
-                if result.returncode == 0:
-                    failures.append(f"{configuration}/{primitive}/{name}: expected compile failure, but compiled")
-                    continue
+                tasks.append((configuration, primitive, name, include_dir, header, False, build_source(header, body)))
+            for name, body in cases["pass_cases"].items():
+                tasks.append((configuration, primitive, name, include_dir, header, True, build_source(header, body)))
+
+    try:
+        workers = int(os.environ.get("VALIDATION_JOBS", "0"))
+    except ValueError:
+        workers = 0
+    if workers < 1:
+        workers = max(1, os.cpu_count() or 1)
+
+    def run_task(task: tuple[str, str, str, str, str, bool, str]) -> list[str]:
+        configuration, primitive, name, include_dir, header, is_pass, source = task
+        result = compile_source(compiler, include_dir, source)
+        task_failures: list[str] = []
+        if is_pass:
+            if result.returncode != 0:
+                task_failures.append(f"{configuration}/{primitive}/{name}: expected to compile, but failed")
+        else:
+            if result.returncode == 0:
+                task_failures.append(f"{configuration}/{primitive}/{name}: expected compile failure, but compiled")
+            else:
+                cases = PRIMITIVES[primitive]
+                anchor = cases["diagnostic_anchor"]
+                _, message = cases["diagnostic_cases"][name]
                 output = normalized(result.stdout + result.stderr)
                 if anchor not in output or normalized(message) not in output:
-                    failures.append(f"{configuration}/{primitive}/{name}: targeted diagnostic content not reported")
+                    task_failures.append(f"{configuration}/{primitive}/{name}: targeted diagnostic content not reported")
+        return task_failures
 
-            for name, body in cases["pass_cases"].items():
-                result = compile_source(compiler, include_dir, build_source(header, body))
-                if result.returncode != 0:
-                    failures.append(f"{configuration}/{primitive}/{name}: expected to compile, but failed")
+    if args.primitive:
+        for task in tasks:
+            failures.extend(run_task(task))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [executor.submit(run_task, task) for task in tasks]
+            for future in as_completed(futures):
+                failures.extend(future.result())
 
     if failures:
         print("primitive-compile-fail:failures:")

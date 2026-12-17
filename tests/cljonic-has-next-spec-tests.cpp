@@ -34,6 +34,8 @@ TEST_CASE("has_next reports whether next has an observable result", "[has_next]"
     using cljonic::core::repeatedly;
     using cljonic::core::take_while;
 
+    TRACE_ID("invariant.HasNext.PresenceUsesLazyNextTail");
+    TRACE_ID("invariant.HasNext.CollectionPresenceMayUseCountWithoutTail");
     TRACE_ID("entity-fields.HasNext");
     TRACE_ID("invariant.HasNext.HasNextFreeFunctionSupported");
     TRACE_ID("invariant.HasNext.SupportsNextCollectionDomain");
