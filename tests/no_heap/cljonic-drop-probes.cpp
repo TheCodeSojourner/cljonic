@@ -14,6 +14,8 @@ namespace cljonic::no_heap::probes {
         cljonic::concepts_detail::is_cljonic_producer_v<decltype(mapped)> &&
         cljonic::concepts_detail::is_cljonic_producer_v<decltype(unique)> &&
         cljonic::core::equal(cljonic::core::drop(requested, values), cljonic::core::vector(2, 3)) &&
+        cljonic::core::equal(cljonic::core::nthnext(values, requested), cljonic::core::vector(2, 3)) &&
+        cljonic::core::equal(cljonic::core::nthrest(values, requested), cljonic::core::vector(2, 3)) &&
         cljonic::core::equal(cljonic::core::drop(-requested, values), values) &&
         cljonic::core::drop(100, values).count() == 0 &&
         cljonic::core::equal(cljonic::core::drop(requested, cljonic::core::queue(1, 2, 3)),

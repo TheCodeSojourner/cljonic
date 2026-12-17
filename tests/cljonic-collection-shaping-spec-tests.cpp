@@ -225,18 +225,18 @@ TEST_CASE("Collection shaping lookup and ordering contracts", "[collection-shapi
     TRACE_ID("invariant.Nth.ResultIsScalarElementOrFallback");
     TRACE_ID("invariant.Nth.InputIsPreserved");
     TRACE_ID("invariant.Nth.FailurePolicyIsTyped");
-    TRACE_ID("entity-fields.NthNext");
-    TRACE_ID("invariant.NthNext.MinimumArityIsTwo");
-    TRACE_ID("invariant.NthNext.MaximumArityIsTwo");
-    TRACE_ID("invariant.NthNext.SourceIsFirstArgument");
-    TRACE_ID("invariant.NthNext.CountIsSecondArgument");
-    TRACE_ID("invariant.NthNext.SkippingIsBounded");
-    TRACE_ID("invariant.NthNext.RemainingResultIsDeclared");
-    TRACE_ID("invariant.NthNext.SourceOrderIsPreserved");
-    TRACE_ID("invariant.NthNext.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.NthNext.ResultCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.NthNext.FailurePolicyIsTyped");
-    TRACE_ID("invariant.NthNext.InputIsPreserved");
+    TRACE_ID("entity-fields.NthNextTail");
+    TRACE_ID("invariant.NthNextTail.MinimumArityIsTwo");
+    TRACE_ID("invariant.NthNextTail.MaximumArityIsTwo");
+    TRACE_ID("invariant.NthNextTail.SourceIsFirstArgument");
+    TRACE_ID("invariant.NthNextTail.CountIsSecondArgument");
+    TRACE_ID("invariant.NthNextTail.ResultIsDropAlias");
+    TRACE_ID("invariant.NthNextTail.ResultIsLazyOwningDropProducer");
+    TRACE_ID("invariant.NthNextTail.NegativeCountMatchesDrop");
+    TRACE_ID("invariant.NthNextTail.ExcessCountMatchesDrop");
+    TRACE_ID("invariant.NthNextTail.SourceOrderIsPreserved");
+    TRACE_ID("invariant.NthNextTail.FailurePolicyIsTyped");
+    TRACE_ID("invariant.NthNextTail.InputIsPreserved");
 
     constexpr int subvec_source_argument = 1;
     constexpr int subvec_start_argument = 2;
@@ -277,18 +277,16 @@ TEST_CASE("Collection shaping lookup and ordering contracts", "[collection-shapi
 }
 
 TEST_CASE("Collection shaping positional traversal contracts", "[collection-shaping][sequences]") {
-    TRACE_ID("entity-fields.NthRest");
-    TRACE_ID("invariant.NthRest.MinimumArityIsTwo");
-    TRACE_ID("invariant.NthRest.MaximumArityIsTwo");
-    TRACE_ID("invariant.NthRest.SourceIsFirstArgument");
-    TRACE_ID("invariant.NthRest.CountIsSecondArgument");
-    TRACE_ID("invariant.NthRest.SkippingIsBounded");
-    TRACE_ID("invariant.NthRest.RemainingResultIsDeclared");
-    TRACE_ID("invariant.NthRest.SourceOrderIsPreserved");
-    TRACE_ID("invariant.NthRest.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.NthRest.ResultCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.NthRest.FailurePolicyIsTyped");
-    TRACE_ID("invariant.NthRest.InputIsPreserved");
+    TRACE_ID("entity-fields.NthRestTail");
+    TRACE_ID("invariant.NthRestTail.MinimumArityIsTwo");
+    TRACE_ID("invariant.NthRestTail.MaximumArityIsTwo");
+    TRACE_ID("invariant.NthRestTail.SourceIsFirstArgument");
+    TRACE_ID("invariant.NthRestTail.CountIsSecondArgument");
+    TRACE_ID("invariant.NthRestTail.IsExactAliasOfNthNext");
+    TRACE_ID("invariant.NthRestTail.ResultIsLazyOwningDropProducer");
+    TRACE_ID("invariant.NthRestTail.SourceOrderIsPreserved");
+    TRACE_ID("invariant.NthRestTail.FailurePolicyIsTyped");
+    TRACE_ID("invariant.NthRestTail.InputIsPreserved");
     TRACE_ID("entity-fields.ButLast");
     TRACE_ID("invariant.ButLast.MinimumArityIsOne");
     TRACE_ID("invariant.ButLast.MaximumArityIsOne");

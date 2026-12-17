@@ -125,6 +125,8 @@ REGISTRY: dict[str, str] = {
     "cljonic-collection-map-entry.hpp": "excluded",   # aggregate-like; domain is type-argument gated
     "cljonic-collection-variant.hpp": "excluded",     # free-function API deferred (Slice B)
     "cljonic-next.hpp": "fallback",
+    "cljonic-nth-next.hpp": "fallback",
+    "cljonic-nth-rest.hpp": "fallback",
     "cljonic-not-empty.hpp": "fallback",
     "cljonic-seq.hpp": "fallback",
     # Infrastructure / type-only headers: no public free-function subject.
