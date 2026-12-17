@@ -160,7 +160,7 @@ class cljonic::core::DropProducer&lt; Count, Source &gt;</div><p><a class="ancho
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a10bb37017fb997694418fdc5cc328afe"><div class="ttname"><a href="namespacecljonic_1_1core.html#a10bb37017fb997694418fdc5cc328afe">cljonic::core::range</a></div><div class="ttdeci">constexpr auto range(Args &amp;&amp;... args) noexcept -&gt; Range&lt; concepts_detail::range_factory_element_t&lt; RequestedElementType, Args... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-range_8hpp_source.html#l00366">cljonic-producer-range.hpp:366</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a222b1d8ca6cab849b4c87b6b4b04f3e3"><div class="ttname"><a href="namespacecljonic_1_1core.html#a222b1d8ca6cab849b4c87b6b4b04f3e3">cljonic::core::queue</a></div><div class="ttdeci">constexpr auto queue(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Queue&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-queue_8hpp_source.html#l00335">cljonic-collection-queue.hpp:335</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a485cad71f1cdae88553d59466ac85076"><div class="ttname"><a href="namespacecljonic_1_1core.html#a485cad71f1cdae88553d59466ac85076">cljonic::core::drop</a></div><div class="ttdeci">constexpr auto drop(Count count, const Source &amp;source) noexcept -&gt; DropProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop_8hpp_source.html#l00194">cljonic-drop.hpp:194</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a485cad71f1cdae88553d59466ac85076"><div class="ttname"><a href="namespacecljonic_1_1core.html#a485cad71f1cdae88553d59466ac85076">cljonic::core::drop</a></div><div class="ttdeci">constexpr auto drop(Count count, const Source &amp;source) noexcept -&gt; DropProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop_8hpp_source.html#l00198">cljonic-drop.hpp:198</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a640db1afe4f1644b0ecd12a1b88f2e6a"><div class="ttname"><a href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">cljonic::core::vector</a></div><div class="ttdeci">constexpr auto vector(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Vector&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00405">cljonic-collection-vector.hpp:405</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aefd25d10f4f6c107b858532a58ab3baf"><div class="ttname"><a href="namespacecljonic_1_1core.html#aefd25d10f4f6c107b858532a58ab3baf">cljonic::core::is_empty</a></div><div class="ttdeci">constexpr auto is_empty(const C &amp;collection) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-empty_8hpp_source.html#l00053">cljonic-is-empty.hpp:53</a></div></div>
@@ -216,7 +216,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00130">130</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00134">134</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -246,7 +246,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00134">134</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -275,7 +275,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00162">162</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00166">166</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -304,7 +304,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00141">141</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00145">145</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -333,7 +333,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00145">145</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00149">149</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -362,7 +362,7 @@ template&lt;typename Count, typename Source&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00149">149</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00153">153</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
