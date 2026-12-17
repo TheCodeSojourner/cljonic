@@ -673,8 +673,8 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-045 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_drop_last_function_contract(x). drop_last(count, source) → coordinate_original_window_prefix_retention
-  | mechanism(x) → share_suffix_exclusion_with_bounded_prefix_materialization)
-  | responsibility(x) → avoid_second_traversal_or_result_cache)
+  | mechanism(x) → construct_a_finite_owning_DropLastProducer_with_independent_original_window_views)
+  | responsibility(x) → preserve_source_count_callback_state_without_materialized_suffix_cache_or_ring_buffer)
   | traces_to(REQ-FN-043 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_last_function_contract(x). last(source) → coordinate_one_result_last_access_across_collections_MapEntry_and_producers
