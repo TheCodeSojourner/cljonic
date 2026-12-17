@@ -119,7 +119,7 @@ Step 5:  test work complete
 Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
 Step 8:  complete; contract, tests, implementation, specs, traceability, probes, and docs evidence converged
-Step 9:  blocked until Step 8 completes
+Step 9:  contract complete; implementation approval separate
 Step 10: deferred contract
 Step 11: blocked by Step 10
 Step 12: blocked by Step 11
@@ -523,24 +523,21 @@ Stop condition:
 
 ## Step 9: Define and upsert `nthrest` and `nthnext`
 
-This step remains deferred until the Step 8 lazy `next` contract and
-implementation are complete. It must not reuse or assume any eager tail
-behavior removed by Step 8.
+This step contracts both APIs after Step 8 completion. It does not implement
+or test either API.
 
-If `nthrest` is promoted:
+`nthnext(source, n)` is a tail result. It is exactly `drop(n, source)`:
 
-- Add a separate binding contract.
-- Model `nthrest(n, source)` as a producer wrapper around `drop(n, source)`.
-- Define invalid counts and sources.
-- Specify callback behavior and exact count.
+- Add binding requirement `REQ-FN-071`.
+- Return a lazy owning `DropProducer` of the source element type.
+- Use source-first, count-second argument order.
+- Inherit all source admission, count normalization, observation-window,
+  callback, exact-count, and diagnostic behavior from `drop(n, source)`.
+- Negative counts and counts beyond the source window return the same result as
+  `drop(n, source)`.
 
-If `nthnext` is promoted:
-
-- Define whether it is a value or a tail result separately.
-- Do not assume it has the same contract as `nthrest`.
-
-Do not implement either API merely because its name appears in the future
-collection-shaping inventory.
+`nthrest(source, n)` is an exact alias of `nthnext(source, n)` and therefore
+of `drop(n, source)`.
 
 ## Step 10: Reconsider `drop_last`
 
@@ -1269,6 +1266,53 @@ Working-tree status:
 Implementation, tests, generated header, and session handoff remain uncommitted.
 ```
 
+## Step 9 contract handoff
+
+```text
+Current step:
+Step 9
+Step status:
+Contract, specifications, implementation, and focused tests complete.
+Files changed:
+requirements/requirements-module-5.md
+vocabulary.md
+architecture.md
+specs/sequences/collection-shaping.allium
+specs/sequences/nthnext-nthrest.allium
+src/cljonic-nth-next.hpp
+src/cljonic-nth-rest.hpp
+src/cljonic-core.hpp
+tests/cljonic-nth-next-rest-spec-tests.cpp
+tests/cljonic-collection-shaping-spec-tests.cpp
+spec-to-code-traceability/
+z-lazy-take-drop-plan.md
+mementum/state.md
+Contract decisions made:
+nthnext(source, n) is exactly drop(n, source).
+nthrest(source, n) is an exact alias of nthnext(source, n).
+Argument order is source, count.
+Negative counts and counts beyond the source window inherit drop(n, source) behavior.
+Unresolved questions:
+None for the Step 9 contract.
+Approval state:
+Human approved proceeding with both handoffs.
+Validation commands run:
+make requirements-structure
+make vocabulary-structure
+allium check specs
+allium analyse specs
+make traceability-spec-to-code-update-snapshot
+make traceability-spec-to-code
+git diff --check
+Validation results:
+Requirements structure PASS 427/427.
+Vocabulary structure PASS 264 terms.
+Allium check/analysis PASS.
+Traceability snapshot refresh and strict gate PASS.
+Working-tree status:
+Contract and traceability changes remain uncommitted.
+```
+
 ## Step 8 consistency review
 
 The plan is internally consistent with the following boundaries:
@@ -1282,8 +1326,8 @@ The plan is internally consistent with the following boundaries:
 - Collection member API removal is deliberately outside Step 8C and requires
   its own contract and approval. Step 8 may change collection free-function
   behavior without changing collection methods.
-- `nthrest` and `nthnext` remain blocked until the lazy `next` contract is
-  complete; they must not preserve eager tail assumptions.
+- The Step 9 `nthrest` and `nthnext` contract is complete. Both are lazy
+  `DropProducer` aliases of `drop(n, source)`; implementation and tests remain separate.
 - Specialized `next` tail mechanisms are excluded as defaults, not because
   they are already known to be incorrect, but because the plan requires
   separate demonstrated memory or contract benefit before retention.
