@@ -120,8 +120,8 @@ Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
 Step 8:  complete; contract, tests, implementation, specs, traceability, probes, and docs evidence converged
 Step 9:  contract complete; implementation approval separate
-Step 10: deferred contract
-Step 11: blocked by Step 10
+Step 10: contract and implementation complete
+Step 11: complete for the selected DropLastProducer contract
 Step 12: blocked by Step 11
 Step 13: deferred contract
 Step 14: deferred contract
