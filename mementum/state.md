@@ -1,5 +1,52 @@
 ## Current Session State
 
+- last_session_id: gybis-cheatsheet-producer-completeness
+- current_timestamp: 2026-12-17T11:27:40-07:00
+- session_complete: true
+- recover: Completed the Producer Types cheat-sheet completeness correction. Added Drop, DropLast, Take, and TakeNth entries in src/cljonic-core.hpp, each linked to the corresponding free-function Doxygen anchor. Regenerated cljonic.hpp. Also resolved drop_last line coverage by adding empty-producer iterator and out-of-range indexed-access assertions, bringing make coverage-cli to 100.0% line coverage. Verified GCC -Wall -Wextra -Werror and docs examples. Confirmed Clang 23 -Wall -Wextra -Wpedantic -Werror is not currently green due to an unused parameter and logical-operator-parentheses warning in existing code.
+- task: Complete producer-cheat-sheet documentation and close validation follow-ups.
+- questions:
+  - None unresolved for the cheat-sheet links.
+- decisions:
+  - Producer cheat-sheet entries use free-function Doxygen anchors: Drop links to drop, DropLast links to drop_last, Take links to take, and TakeNth links to take_nth.
+  - Defensive unreachable coverage branches require explicit LCOV exclusion or observable test coverage according to repository pattern.
+- next:
+  1. Clang warning-as-error cleanup remains a separate issue.
+  2. HTML rendering and commit/push require explicit human action.
+- validation:
+  - make docs-examples: PASS 147/147.
+  - make cljonic-test: PASS with GCC -Wall -Wextra -Werror.
+  - make coverage-cli: PASS 100.0%.
+  - git diff --check: PASS.
+  - Direct Clang 23 warnings-as-errors probe: FAIL on existing warning locations.
+
+- last_session_id: cljonic-api-complete-drop-last
+- current_timestamp: 2026-12-17T10:41:54-07:00
+- session_complete: true
+- recover: Completed the approved lazy DropLastProducer upsert for drop_last across requirements, vocabulary, architecture, Allium, tests, compile-failure coverage, no-heap probes, implementation, amalgamation, and docs examples. Added drop_last(source) as the default-one overload. Preserved drop_last(count, source). Implemented a finite owning DropLastProducer with independent bounded-window traversal, exact count, no cache/ring buffer, and existing callback-state rules. Verified requirements, vocabulary, Allium, traceability, modular/single-header focused tests, 100-group compile-failure suite, no-heap, 147 docs examples, full make test, and make upsert-gate-fast.
+- task: Complete the drop_last free-function API upsert.
+- questions:
+  - None unresolved for the approved lazy contract.
+- decisions:
+  - drop_last(count, source) remains count-first.
+  - drop_last(source) removes the final one element.
+  - DropLastProducer owns source/count copies and performs no construction-time traversal.
+  - Independent traversals may repeat pure callback work; no cache or ring buffer is retained.
+- next:
+  1. Step 11 drop_last test/implementation handoff is complete.
+  2. Step 12 butlast remains a separate future contract decision.
+- validation:
+  - make requirements-structure: PASS 427/427.
+  - make vocabulary-structure: PASS 265 terms.
+  - Allium check/analyse: PASS.
+  - focused modular/single-header drop_last tests: PASS 47 assertions each.
+  - make compile-fail: PASS.
+  - make no-heap: PASS.
+  - make docs-examples: PASS 147/147.
+  - make test: PASS.
+  - make traceability-spec-to-code: PASS.
+  - make upsert-gate-fast: PASS.
+
 - last_session_id: cljonic-api-converge-nthnext-nthrest
 - current_timestamp: 2026-12-17T10:25:15-07:00
 - session_complete: true
