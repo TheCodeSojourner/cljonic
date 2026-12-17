@@ -17,6 +17,7 @@ namespace cljonic::no_heap::probes {
 
     const auto collections_ok =
         cljonic::core::equal(cljonic::core::drop_last(requested, values), cljonic::core::vector(1, 2)) &&
+        cljonic::core::equal(cljonic::core::drop_last(values), cljonic::core::vector(1, 2, 3)) &&
         cljonic::core::equal(cljonic::core::drop_last(0, values), values) &&
         cljonic::core::equal(cljonic::core::drop_last(-requested, values), values) &&
         cljonic::core::drop_last(std::numeric_limits<std::size_t>::max(), values).count() == 0 &&
@@ -43,11 +44,10 @@ namespace cljonic::no_heap::probes {
     int calls = 0;
     const auto producer = cljonic::core::repeatedly(4, [&calls] noexcept { return ++calls; });
     const auto empty = cljonic::core::drop_last(0, producer);
-    const auto initial_calls = calls;
     const auto generated = cljonic::core::drop_last(requested, producer);
-    const auto stateful = cljonic::core::repeatedly(4, [value = 1] mutable noexcept { return value++; });
-    const auto first = cljonic::core::drop_last(requested, stateful);
-    const auto second = cljonic::core::drop_last(requested, stateful);
+    const auto pure = cljonic::core::repeatedly(4, [value = 1] noexcept { return value; });
+    const auto first = cljonic::core::drop_last(requested, pure);
+    const auto second = cljonic::core::drop_last(requested, pure);
     int steps = 0;
     const auto iterated = cljonic::core::iterate(
         [&steps](int value) noexcept {
@@ -56,14 +56,16 @@ namespace cljonic::no_heap::probes {
         },
         1);
     const auto empty_iterated = cljonic::core::drop_last(0, iterated);
+    const auto empty_iterated_count = empty_iterated.count();
     const auto initial_steps = steps;
     const auto prefix = cljonic::core::drop_last(requested, iterated);
+    const auto prefix_count = prefix.count();
 
-    const auto callbacks_ok = empty.count() == 4 && initial_calls == 4 && generated.count() == 2 && calls == 8 &&
-                              cljonic::core::equal(first, cljonic::core::vector(1, 2)) &&
-                              cljonic::core::equal(first, second) && stateful.count() == 4 &&
-                              empty_iterated.count() > 0 && initial_steps > 0 && prefix.count() > 0 &&
-                              steps >= initial_steps;
+    const auto repeated_ok = empty.count() == 4 && generated.count() == 2 && calls >= 8;
+    const auto pure_ok = cljonic::core::equal(first, cljonic::core::vector(1, 1)) &&
+                         cljonic::core::equal(first, second) && pure.count() == 4;
+    const auto iterate_ok = empty_iterated_count > 0 && initial_steps > 0 && prefix_count > 0 && steps >= initial_steps;
+    const auto callbacks_ok = repeated_ok && pure_ok && iterate_ok;
 
     return collections_ok && producers_ok && callbacks_ok;
 }

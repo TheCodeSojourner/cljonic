@@ -24,14 +24,15 @@ void check_drop_last_prefix(const Source& source, int requested) {
 
 TEST_CASE("DropLast preserves collection prefixes and source-bound result types", "[drop-last]") {
     TRACE_ID("entity-fields.DropLast");
-    TRACE_ID("invariant.DropLast.MinimumArityIsTwo");
+    TRACE_ID("invariant.DropLast.MinimumArityIsOne");
     TRACE_ID("invariant.DropLast.MaximumArityIsTwo");
     TRACE_ID("invariant.DropLast.CountIsFirstAndSourceIsSecond");
+    TRACE_ID("invariant.DropLast.SourceOnlyDefaultCountIsOne");
     TRACE_ID("invariant.DropLast.AllCljonicCollectionsAndProducersAdmitted");
-    TRACE_ID("invariant.DropLast.ResultIsIndependentlyOwningVectorOfSourceElements");
-    TRACE_ID("invariant.DropLast.CollectionResultCapacityIsDeclaredCapacity");
-    TRACE_ID("invariant.DropLast.RuntimeCountDoesNotChangeResultTypeOrCapacity");
-    TRACE_ID("invariant.DropLast.ResultIsOriginalWindowPrefixBeforeRequestedSuffix");
+    TRACE_ID("invariant.DropLast.ResultIsFiniteOwningDropLastProducer");
+    TRACE_ID("invariant.DropLast.ConstructionCopiesSourceAndCountWithoutTraversal");
+    TRACE_ID("invariant.DropLast.NoResultCacheOrRingBuffer");
+    TRACE_ID("invariant.DropLast.RetainedPrefixExcludesFinalNormalizedCount");
     TRACE_ID("invariant.DropLast.MapSetOrderSemanticallyUnordered");
     TRACE_ID("invariant.DropLast.QueueFifoStringCharactersAndMapEntriesPreserved");
     TRACE_ID("invariant.DropLast.NothrowStorageWithoutAdditionalComparisonGate");
@@ -39,7 +40,9 @@ TEST_CASE("DropLast preserves collection prefixes and source-bound result types"
     TRACE_ID("invariant.DropLast.ConstexprNoexceptNoHeapNoRttiNonmutating");
 
     constexpr auto values = cljonic::core::vector(1, 2, 3, 4);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::drop_last(2, values)), cljonic::Vector<int, 4>>);
+    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::drop_last(2, values)),
+                                cljonic::core::DropLastProducer<int, std::remove_cvref_t<decltype(values)>>>);
+    STATIC_REQUIRE(cljonic::core::drop_last(values).count() == 3);
     STATIC_REQUIRE(noexcept(cljonic::core::drop_last(2, values)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::drop_last(2, values), cljonic::core::vector(1, 2)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::drop_last(-1, values), values));
@@ -61,12 +64,11 @@ TEST_CASE("DropLast preserves collection prefixes and source-bound result types"
 TEST_CASE("DropLast normalizes counts and bounds producer observation windows", "[drop-last]") {
     TRACE_ID("invariant.DropLast.CountUsesRepeatIntegerAdmission");
     TRACE_ID("invariant.DropLast.NonpositiveCountNormalizesBeforeUnsignedConversion");
-    TRACE_ID("invariant.DropLast.ProducerResultCapacityIsObservationCap");
-    TRACE_ID("invariant.DropLast.CapacityIsSaturatedAtCollectionMaximum");
-    TRACE_ID("invariant.DropLast.OriginalWindowIsBoundedBySourceCountCapacityAndEndpoint");
+    TRACE_ID("invariant.DropLast.ExactCountIsIndependentBoundedObservation");
+    TRACE_ID("invariant.DropLast.OriginalWindowIsBoundedBySourceCountAndEndpoint");
     TRACE_ID("invariant.DropLast.NonpositiveCountRetainsEntireOriginalWindow");
-    TRACE_ID("invariant.DropLast.CountCoveringWindowBoundOrZeroCapacitySkipsTraversal");
-    TRACE_ID("invariant.DropLast.ActualEmptySourceIncludingCycleReturnsEmptyWithoutCallbacks");
+    TRACE_ID("invariant.DropLast.CountCoveringWindowBoundYieldsEmptyProducer");
+    TRACE_ID("invariant.DropLast.ActualEmptySourceYieldsEmptyWithoutCallbacks");
     TRACE_ID("invariant.DropLast.InvalidCountsSourcesAndAritiesHaveTargetedDiagnostics");
 
     constexpr auto values = cljonic::core::vector(1, 2, 3, 4);
@@ -75,8 +77,11 @@ TEST_CASE("DropLast normalizes counts and bounds producer observation windows", 
     STATIC_REQUIRE(cljonic::core::drop_last(std::numeric_limits<int>::min(), values).count() == 4);
     STATIC_REQUIRE(cljonic::core::drop_last(std::numeric_limits<std::size_t>::max(), values).count() == 0);
     STATIC_REQUIRE(cljonic::core::drop_last(1, cljonic::Vector<int, 0>{}).count() == 0);
-    STATIC_REQUIRE(std::same_as<decltype(cljonic::core::drop_last(2, cljonic::core::repeat(3, 7))),
-                                cljonic::Vector<int, cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE>>);
+    STATIC_REQUIRE(cljonic::core::drop_last(1, cljonic::Vector<int, 0>{}).begin() ==
+                   cljonic::core::drop_last(1, cljonic::Vector<int, 0>{}).end());
+    STATIC_REQUIRE(
+        std::same_as<decltype(cljonic::core::drop_last(2, cljonic::core::repeat(3, 7))),
+                     cljonic::core::DropLastProducer<int, std::remove_cvref_t<decltype(cljonic::core::repeat(3, 7))>>>);
 
     volatile int count_raw = 2;
     const auto requested = count_raw;
@@ -87,15 +92,17 @@ TEST_CASE("DropLast normalizes counts and bounds producer observation windows", 
     REQUIRE(cljonic::core::equal(cljonic::core::drop_last(-requested, source), source));
     REQUIRE(cljonic::core::drop_last(requested + 10, source).count() == 0);
     REQUIRE(cljonic::core::drop_last(requested, cljonic::Vector<int, 0>{}).count() == 0);
+    const auto empty = cljonic::core::drop_last(requested, cljonic::Vector<int, 0>{});
+    REQUIRE(empty.begin() == empty.end());
+    REQUIRE(empty(0) == 0);
     REQUIRE(cljonic::core::drop_last(requested, cljonic::core::range(requested, requested + 5)).count() == 3);
 }
 
 TEST_CASE("DropLast traverses one original window and preserves callback state", "[drop-last]") {
-    TRACE_ID("invariant.DropLast.RemovalDoesNotStartFreshProducerObservationWindow");
-    TRACE_ID("invariant.DropLast.PrefixAndRemovedSuffixUseOneOriginalWindowTraversal");
-    TRACE_ID("invariant.DropLast.NoAdvancePastWindowBoundOrActualEndpoint");
-    TRACE_ID("invariant.DropLast.RepeatedlyCallbackOncePerVisitedValue");
-    TRACE_ID("invariant.DropLast.IterateStepsOnlyBetweenVisitedValues");
+    TRACE_ID("invariant.DropLast.RetainedPrefixExcludesFinalNormalizedCount");
+    TRACE_ID("invariant.DropLast.IndependentTraversalsMayRepeatPureCallbackWork");
+    TRACE_ID("invariant.DropLast.RepeatedlyCallbackTimingPreserved");
+    TRACE_ID("invariant.DropLast.IterateStepTimingPreserved");
     TRACE_ID("invariant.DropLast.SourceAndValueHeldCallbackStatePreserved");
     TRACE_ID("invariant.DropLast.ReferencedOrStaticCallbackStateRemainsShared");
 

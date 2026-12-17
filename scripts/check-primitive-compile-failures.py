@@ -30,6 +30,7 @@ PRIMITIVES = {
             ),
         },
         "pass_cases": {
+            "source-only-vector": "(void)cljonic::core::drop_last(cljonic::core::vector(1, 2));",
             "identity": "(void)cljonic::core::comp()(42);",
             "one": "(void)cljonic::core::comp([](int value) noexcept { return value + 1; })(5);",
             "two": "(void)cljonic::core::comp([](int value) noexcept { return value + 1; }, "
@@ -118,9 +119,9 @@ PRIMITIVES = {
             "float-count": ("(void)cljonic::core::drop_last(1.5, cljonic::core::vector(1, 2));", "non-boolean, non-character integer"),
             "enum-count": ("enum Count { two = 2 }; (void)cljonic::core::drop_last(two, cljonic::core::vector(1, 2));", "non-boolean, non-character integer"),
             "converted-count": ("struct Count { operator int() const noexcept { return 2; } }; (void)cljonic::core::drop_last(Count{}, cljonic::core::vector(1, 2));", "non-boolean, non-character integer"),
-            "missing-source": ("(void)cljonic::core::drop_last(2);", "exactly two arguments"),
-            "missing-count": ("(void)cljonic::core::drop_last();", "exactly two arguments"),
-            "extra-source": ("(void)cljonic::core::drop_last(2, cljonic::core::vector(1), cljonic::core::vector(2));", "exactly two arguments"),
+            "missing-source": ("(void)cljonic::core::drop_last(2);", "expected exactly one cljonic source"),
+            "missing-count": ("(void)cljonic::core::drop_last();", "expected (count, source) or exactly one source"),
+            "extra-source": ("(void)cljonic::core::drop_last(2, cljonic::core::vector(1), cljonic::core::vector(2));", "expected (count, source) or exactly one source"),
             "swapped-arguments": ("(void)cljonic::core::drop_last(cljonic::core::vector(1, 2), 2);", "non-boolean, non-character integer"),
         },
         "pass_cases": {
