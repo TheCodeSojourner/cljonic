@@ -8,11 +8,11 @@ namespace cljonic::core {
 /** \anchor HasNext
  * The \b has_next free function checks whether a \ref Next "next" call has a nonempty observable result.
  *
- * For a cljonic collection or producer, it returns true when more than one logical element is present, without
- * constructing the result of \ref Next "next". For any producer supported by \ref Next, it constructs the producer
- * tail and checks whether its first observable element exists, including for \ref Dedupe "Dedupe", \ref Distinct
- * "Distinct", and \ref Flatten "Flatten" producers. This follows the producer's observation policy and callback rules,
- * so callback-backed producers may be traversed. Map and Set traversal order does not affect the result. Unsupported
+ * For a cljonic collection, it returns true when more than one logical element is present, without constructing the
+ * lazy result of \ref Next "next". For any producer supported by \ref Next, it constructs the lazy producer tail and
+ * checks whether its first observable element exists, including for \ref Dedupe "Dedupe", \ref Distinct "Distinct",
+ * and \ref Flatten "Flatten" producers. This follows the producer's observation policy and callback rules, so
+ * callback-backed producers may be traversed. Map and Set traversal order does not affect the result. Unsupported
  * inputs are rejected at compile time.
  *
  * \b Examples

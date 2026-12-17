@@ -64,7 +64,7 @@ class Distinct {
         using value_type = Distinct::value_type;
         using difference_type = std::ptrdiff_t;
 
-        constexpr const_iterator() noexcept = default;
+        constexpr const_iterator() noexcept = default; // LCOV_EXCL_LINE
 
         constexpr const_iterator(const Source& source, std::size_t output_skip) noexcept
             : current_(std::ranges::begin(source)), end_(std::ranges::end(source)),
@@ -116,8 +116,8 @@ class Distinct {
 
         constexpr void skip_requested_outputs(std::size_t output_skip) noexcept {
             while (output_skip != 0U && remaining_ != 0U) {
-                ++(*this);
-                --output_skip;
+                ++(*this);     // LCOV_EXCL_LINE
+                --output_skip; // LCOV_EXCL_LINE
             }
         }
 

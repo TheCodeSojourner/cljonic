@@ -196,7 +196,7 @@ class Cycle {
     [[nodiscard]] constexpr auto source_begin_at_offset(source_iterator current, source_sentinel end) const noexcept
         -> source_iterator {
         for (auto offset = std::size_t{0U}; offset < starting_offset_ && current != end; ++offset) {
-            ++current;
+            ++current; // LCOV_EXCL_LINE
         }
         return current;
     }

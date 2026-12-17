@@ -65,7 +65,7 @@ namespace cljonic::concepts_detail {
 template <typename Count, typename Source>
 struct producer_traits<cljonic::core::DropProducer<Count, Source>> {
     static constexpr bool is_cljonic_producer = true;
-    static constexpr bool supports_next_tail = false;
+    static constexpr bool supports_next_tail = true;
     static constexpr producer_kind kind = producer_kind::drop;
 };
 
@@ -94,6 +94,10 @@ class DropProducer {
 
         [[nodiscard]] constexpr auto operator*() const noexcept -> value_type {
             return *iterator_;
+        }
+
+        [[nodiscard]] constexpr auto operator[](std::size_t index) const noexcept -> value_type {
+            return *std::ranges::next(iterator_, index, end_);
         }
 
         constexpr auto operator++() noexcept -> const_iterator& {

@@ -9,10 +9,10 @@ namespace cljonic::core {
  * the result of `next(value)`, preserving its result type, logical tail, input, producer observation policy, and
  * callback timing and effects.
  *
- * For collections, the result has the same collection kind with one less capacity (zero stays zero), and contains
- * every logical element after the first. Map elements remain value-semantic \ref MapEntryFactory "map_entry" values.
- * Map and Set traversal order is not semantically significant, while Queue retains FIFO order. Unlike \ref Pop "pop",
- * `rest` follows logical traversal order rather than the collection-specific removal end.
+ * For collections, the result is the lazy `DropProducer` returned by `next`; it contains every logical element after
+ * the first. Map elements remain value-semantic \ref MapEntryFactory "map_entry" values. Map and Set traversal order
+ * is not semantically significant, while Queue retains FIFO order. Unlike \ref Pop "pop", `rest` follows logical
+ * traversal order rather than the collection-specific removal end.
  *
  * For producers, `rest` accepts exactly the producer domain admitted by \ref Next "next" and preserves `next`'s exact
  * producer tail type, observation policy, callback timing, and effects.

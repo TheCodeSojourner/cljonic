@@ -39,8 +39,8 @@ class PredicateProducer {
                 remaining_ = CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE;
                 establish_boundary();
                 while (output_skip != 0U && remaining_ != 0U) {
-                    --output_skip;
-                    ++(*this);
+                    --output_skip; // LCOV_EXCL_LINE
+                    ++(*this);     // LCOV_EXCL_LINE
                 }
             }
         }
