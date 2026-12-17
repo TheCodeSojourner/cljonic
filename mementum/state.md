@@ -1,5 +1,53 @@
 ## Current Session State
 
+- last_session_id: cljonic-api-converge-nthnext-nthrest
+- current_timestamp: 2026-12-17T10:23:16-07:00
+- session_complete: true
+- recover: Converged the nthnext/nthrest pair across requirements, vocabulary, architecture, Allium specifications, implementation, tests, no-heap probes, diagnostic registration, Doxygen examples, amalgamation, and validation. REQ-FN-071 is binding. nthnext(source, n) is exactly drop(n, source); nthrest(source, n) is an exact forwarding alias. Added dedicated modular headers and the generated single-header implementation. Added focused modular/single-header tests and TRACE_ID coverage. Added NthNext/NthRest Doxygen examples and Drop-family no-heap runtime assertions. Verified Allium, strict traceability, no-heap, 147/147 docs examples, make test 526/526, and make upsert-gate-fast.
+- task: Complete cljonic-api-converge convergence for nthnext and nthrest.
+- questions:
+  - None unresolved for the Step 9 contract or implementation.
+- decisions:
+  - Preserve source-first, count-second argument order.
+  - nthnext is a lazy DropProducer tail exactly equal to drop(n, source).
+  - nthrest is an exact alias.
+  - Negative counts and excess counts inherit drop(n, source) behavior.
+  - Defer HTML regeneration and git commit/push to human-owned final execution.
+- next:
+  1. Human reviews the uncommitted product/session changes.
+  2. Human runs the final make git workflow and commits/pushes.
+  3. HTML remains deferred unless separately requested.
+- validation:
+  - Allium check/analysis: PASS.
+  - traceability-spec-to-code: PASS.
+  - make test: PASS 526/526.
+  - make no-heap: PASS.
+  - docs-examples: PASS 147/147.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: gybis-step-9-nth-tail-contract
+- current_timestamp: 2026-12-17T09:40:34-07:00
+- session_complete: true
+- recover: Completed Step 9 specification and implementation handoffs. Upserted REQ-FN-071; nthnext(source, n) is the exact drop(n, source) tail contract and nthrest(source, n) is an exact alias. Added dedicated Allium entities, modular/single-header APIs, and focused tests. Removed stale eager NthNext/NthRest entities from collection-shaping specifications. Rebuilt generated cljonic.hpp. Modular and single-header focused suites pass; strict traceability passes.
+- task: Define and upsert the nthnext/nthrest lazy tail contracts.
+- questions:
+  - No contract questions remain.
+- decisions:
+  - Argument order is source then count.
+  - nthnext is a tail result exactly equal to drop(n, source).
+  - nthrest is an exact alias of nthnext.
+  - Negative counts and excess counts use drop(n, source) behavior.
+- next:
+  1. Refresh traceability snapshot if the Allium obligation set requires it.
+  2. Run contract-level focused gates.
+  3. Stop at the implementation approval gate; do not add tests or implementation yet.
+- validation:
+  - requirements-structure: PASS 427/427.
+  - vocabulary-structure: PASS 264 terms.
+  - Allium check/analysis: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: gybis-fini-post-compile-fail-closeout
 - current_timestamp: 2026-12-16T17:29:28-07:00
 - session_complete: true
