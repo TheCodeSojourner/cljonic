@@ -1,289 +1,100 @@
 -- allium: 3
--- REQ-FN-002A4: next(producer) is extended to Repeat in the current slice.
--- REQ-FN-013E: a finite counted Repeat tail has count max(count - 1, 0); an
--- unbounded Repeat tail remains unbounded. Results invoke no callbacks and do
--- not materialize producer results.
--- REQ-FN-002A5 and REQ-FN-013F: next(producer) also supports Range while
--- preserving its endpoint and step, including overflow-safe empty-tail cases.
--- REQ-FN-002A6 and REQ-FN-013G: next(producer) supports Cycle. Finite-source
--- cycles advance their starting offset; unbounded-source cycles tail their
--- owned source and reset the offset. Source must itself support next unless
--- it is a collection.
--- REQ-FN-002A7 and REQ-FN-013H: next(producer) supports Iterate and Repeatedly.
--- Iterate and Repeatedly eagerly advance once when nonempty; Iterate uses
--- the advanced value as its new initial value, while Repeatedly discards one
--- generated value and retains the advanced callback state in the tail.
--- REQ-FN-002A4/002A6: adapter and dependent Cycle tails below are approved
--- active after separate explicit implementation approval and verification.
--- REQ-FN-052: Flatten is an owning finite producer tail domain. next(flattened)
--- removes one observable flattened leaf and returns the same Flatten type.
--- REQ-FN-002A9: producer tail admission is capability-based through producer_traits.
+-- REQ-FN-002A2: next(collection) is drop(1, collection).
+-- REQ-FN-002A4: next(producer) is drop(1, producer).
+-- REQ-FN-002A5, REQ-FN-002A6, REQ-FN-002A7: Range, Cycle, Iterate, and
+-- Repeatedly use the shared lazy tail contract.
+-- REQ-FN-002A9: producer tail admission follows the shared CljonicSource domain.
 
 entity Next {
+    is_generic_drop_one_composition: Boolean
     supports_next_free_function: Boolean
     supports_sequenceable_collection_domain: Boolean
-    supports_producer_tail_domain: Boolean
-    producer_tail_domain_includes_range: Boolean
-    producer_tail_domain_includes_cycle: Boolean
-    producer_tail_domain_includes_iterate: Boolean
-    producer_tail_domain_includes_repeatedly: Boolean
-    producer_tail_domain_includes_flatten: Boolean
-    returns_same_producer_kind_as_source: Boolean
-    returns_elements_after_first_of_producer_result: Boolean
-    unbounded_producer_tail_remains_unbounded: Boolean
-    repeated_next_never_exhausts_unbounded_producer: Boolean
-    producer_tail_result_is_self_contained_and_owning: Boolean
-    producer_tail_does_not_materialize_producer_results: Boolean
-    iterate_or_repeatedly_tail_invokes_one_callback_when_nonempty: Boolean
-    tail_domain_includes_take_while_drop_while_and_dependent_cycles: Boolean
-    nested_adapter_tail_preserves_exact_type_and_owns_source_predicate: Boolean
-    adapter_tail_creation_defers_traversal_count_and_callbacks: Boolean
-    adapter_observation_replays_original_adapter_then_skips_outputs_not_source_elements: Boolean
-    adapter_tail_preserves_original_window_smaller_windows_and_actual_endpoint: Boolean
-    adapter_output_skips_do_not_replenish_source_budget: Boolean
-    adapter_offset_saturates_at_cap_without_overflow_and_empty_tails_stay_empty: Boolean
-    take_while_tail_never_resumes_after_original_false_boundary: Boolean
-    drop_while_tail_never_reapplies_prefix_removal_to_retained_suffix: Boolean
-    adapter_tail_requires_no_default_predicate_assignment_or_added_element_comparison: Boolean
-    replay_preserves_owned_state_and_authorized_external_effects_without_snapshot: Boolean
-    zero_cap_adapter_and_dependent_cycle_tails_invoke_no_callbacks_or_traversal: Boolean
-    finite_adapter_cycle_tail_eagerly_counts_bounded_source_with_permitted_callbacks: Boolean
-    finite_adapter_cycle_tail_normalizes_offset_before_overflow_safe_modulo_advance: Boolean
-    finite_adapter_cycle_retains_complete_source_not_shortened_source_tail: Boolean
-    nested_cycles_follow_recursive_source_tail_callback_timing: Boolean
-    tail_metadata_is_compact_without_large_counters_tables_or_cap_proportional_storage: Boolean
-    cycle_length_counting_does_not_add_first_observation_count_prepass: Boolean
-    has_next_domain_matches_next_producer_domain: Boolean
-    iterate_tail_uses_advanced_value_as_initial: Boolean
-    repeatedly_tail_discards_one_value_and_preserves_advanced_step_state: Boolean
-    finite_repeatedly_tail_decrements_count: Boolean
-    unbounded_callback_producer_tail_preserves_observation_cap: Boolean
-    empty_callback_producer_tail_does_not_invoke_callback: Boolean
-    producer_tail_coherent_with_count_is_finite_is_empty_into_and_fits_into: Boolean
-    range_tail_preserves_endpoint_and_step: Boolean
-    zero_step_range_tail_remains_unbounded_with_same_observation_cap: Boolean
-    empty_nonzero_step_range_tail_preserves_parameters: Boolean
-    singleton_nonzero_step_range_tail_is_empty_at_endpoint_without_step_addition: Boolean
-    multi_element_nonzero_step_range_tail_advances_start_by_step: Boolean
-    finite_cycle_tail_advances_starting_offset_modulo_observed_source_count: Boolean
-    empty_finite_cycle_tail_preserves_empty_observation: Boolean
-    unbounded_cycle_tail_advances_source_and_resets_starting_offset: Boolean
-    returns_same_collection_kind_as_source: Boolean
-    returns_elements_after_first: Boolean
-    result_capacity_is_source_capacity_minus_one_saturating_at_zero: Boolean
-    empty_or_singleton_returns_empty_result: Boolean
-    map_entries_remain_value_semantic: Boolean
-    map_set_order_is_not_semantically_significant: Boolean
-    queue_preserves_fifo_order: Boolean
-    preserves_input: Boolean
+    supports_sequenceable_producer_domain: Boolean
+    collection_result_is_lazy_drop_producer: Boolean
+    producer_result_is_lazy_drop_producer: Boolean
+    result_element_type_is_source_element_type: Boolean
+    construction_invokes_no_traversal_or_callbacks: Boolean
+    count_is_exact_bounded_suffix_cardinality: Boolean
+    count_uses_fresh_independent_traversal: Boolean
+    traversal_skips_one_original_window_element: Boolean
+    no_result_cache_or_ring_buffer: Boolean
+    map_set_order_semantically_unordered: Boolean
+    queue_fifo_and_string_character_order_preserved: Boolean
+    value_held_state_preserved: Boolean
+    pure_callbacks_permit_repeated_traversal: Boolean
+    impure_callback_state_has_no_snapshot_guarantee: Boolean
+    rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     no_heap_allocation: Boolean
     no_rtti: Boolean
     no_exceptions: Boolean
     constexpr_capable: Boolean
-    rejects_unsupported_domain_with_targeted_diagnostic: Boolean
-    diagnostic_names_supported_domains: Boolean
-    flatten_tail_preserves_source_and_observation_policy: Boolean
-    producer_tail_admission_is_capability_based: Boolean
 
+    invariant GenericDropOneComposition {
+        this.is_generic_drop_one_composition = true
+    }
     invariant NextFreeFunctionSupported {
         this.supports_next_free_function = true
     }
-
     invariant SupportsSequenceableCollectionDomain {
         this.supports_sequenceable_collection_domain = true
     }
-
-    invariant ReturnsSameCollectionKindAsSource {
-        this.returns_same_collection_kind_as_source = true
+    invariant SupportsSequenceableProducerDomain {
+        this.supports_sequenceable_producer_domain = true
     }
-
-    invariant ReturnsElementsAfterFirst {
-        this.returns_elements_after_first = true
+    invariant CollectionResultIsLazyDropProducer {
+        this.collection_result_is_lazy_drop_producer = true
     }
-
-    invariant ResultCapacityIsSourceCapacityMinusOneSaturatingAtZero {
-        this.result_capacity_is_source_capacity_minus_one_saturating_at_zero = true
+    invariant ProducerResultIsLazyDropProducer {
+        this.producer_result_is_lazy_drop_producer = true
     }
-
-    invariant EmptyOrSingletonReturnsEmptyResult {
-        this.empty_or_singleton_returns_empty_result = true
+    invariant ResultElementTypeIsSourceElementType {
+        this.result_element_type_is_source_element_type = true
     }
-
-    invariant MapEntriesRemainValueSemantic {
-        this.map_entries_remain_value_semantic = true
+    invariant ConstructionDefersTraversalAndCallbacks {
+        this.construction_invokes_no_traversal_or_callbacks = true
     }
-
-    invariant MapSetOrderIsNotSemanticallySignificant {
-        this.map_set_order_is_not_semantically_significant = true
+    invariant CountIsExactBoundedSuffixCardinality {
+        this.count_is_exact_bounded_suffix_cardinality = true
     }
-
-    invariant QueuePreservesFifoOrder {
-        this.queue_preserves_fifo_order = true
+    invariant CountUsesFreshIndependentTraversal {
+        this.count_uses_fresh_independent_traversal = true
     }
-
-    invariant PreservesInput {
-        this.preserves_input = true
+    invariant TraversalSkipsOneOriginalWindowElement {
+        this.traversal_skips_one_original_window_element = true
     }
-
-    invariant NoHeapAllocation {
-        this.no_heap_allocation = true
+    invariant NoResultCacheOrRingBuffer {
+        this.no_result_cache_or_ring_buffer = true
     }
-
-    invariant NoRtti {
-        this.no_rtti = true
+    invariant MapSetOrderSemanticallyUnordered {
+        this.map_set_order_semantically_unordered = true
     }
-
-    invariant NoExceptions {
-        this.no_exceptions = true
+    invariant QueueFifoAndStringCharacterOrderPreserved {
+        this.queue_fifo_and_string_character_order_preserved = true
     }
-
-    invariant ConstexprCapable {
-        this.constexpr_capable = true
+    invariant ValueHeldStatePreserved {
+        this.value_held_state_preserved = true
     }
-
-    invariant SupportsProducerTailDomain {
-        this.supports_producer_tail_domain = true
+    invariant PureCallbacksPermitRepeatedTraversal {
+        this.pure_callbacks_permit_repeated_traversal = true
     }
-
-    invariant ProducerTailAdmissionIsCapabilityBased {
-        this.producer_tail_admission_is_capability_based = true
+    invariant ImpureCallbackStateHasNoSnapshotGuarantee {
+        this.impure_callback_state_has_no_snapshot_guarantee = true
     }
-
-    invariant ProducerTailDomainIncludesFlatten {
-        this.producer_tail_domain_includes_flatten = true
-    }
-
-    invariant FlattenTailPreservesSourceAndObservationPolicy {
-        this.flatten_tail_preserves_source_and_observation_policy = true
-    }
-
-    invariant ProducerTailDomainIncludesRange {
-        this.producer_tail_domain_includes_range = true
-    }
-
-    invariant ProducerTailDomainIncludesCycle {
-        this.producer_tail_domain_includes_cycle = true
-    }
-
-    invariant ProducerTailDomainIncludesIterate {
-        this.producer_tail_domain_includes_iterate = true
-    }
-
-    invariant ProducerTailDomainIncludesRepeatedly {
-        this.producer_tail_domain_includes_repeatedly = true
-    }
-
-    invariant ReturnsSameProducerKindAsSource {
-        this.returns_same_producer_kind_as_source = true
-    }
-
-    invariant ReturnsElementsAfterFirstOfProducerResult {
-        this.returns_elements_after_first_of_producer_result = true
-    }
-
-    invariant UnboundedProducerTailRemainsUnbounded {
-        this.unbounded_producer_tail_remains_unbounded = true
-    }
-
-    invariant RepeatedNextNeverExhaustsUnboundedProducer {
-        this.repeated_next_never_exhausts_unbounded_producer = true
-    }
-
-    invariant ProducerTailResultIsSelfContainedAndOwning {
-        this.producer_tail_result_is_self_contained_and_owning = true
-    }
-
-    invariant ProducerTailDoesNotMaterializeProducerResults {
-        this.producer_tail_does_not_materialize_producer_results = true
-    }
-
-    invariant IterateOrRepeatedlyTailInvokesOneCallbackWhenNonempty {
-        this.iterate_or_repeatedly_tail_invokes_one_callback_when_nonempty = true
-    }
-
-    invariant IterateTailUsesAdvancedValueAsInitial {
-        this.iterate_tail_uses_advanced_value_as_initial = true
-    }
-
-    invariant RepeatedlyTailDiscardsOneValueAndPreservesAdvancedStepState {
-        this.repeatedly_tail_discards_one_value_and_preserves_advanced_step_state = true
-    }
-
-    invariant FiniteRepeatedlyTailDecrementsCount {
-        this.finite_repeatedly_tail_decrements_count = true
-    }
-
-    invariant UnboundedCallbackProducerTailPreservesObservationCap {
-        this.unbounded_callback_producer_tail_preserves_observation_cap = true
-    }
-
-    invariant EmptyCallbackProducerTailDoesNotInvokeCallback {
-        this.empty_callback_producer_tail_does_not_invoke_callback = true
-    }
-
-    invariant ProducerTailCoherentWithCountIsFiniteIsEmptyIntoAndFitsInto {
-        this.producer_tail_coherent_with_count_is_finite_is_empty_into_and_fits_into = true
-    }
-
-    invariant RangeTailPreservesEndpointAndStep {
-        this.range_tail_preserves_endpoint_and_step = true
-    }
-
-    invariant ZeroStepRangeTailRemainsUnboundedWithSameObservationCap {
-        this.zero_step_range_tail_remains_unbounded_with_same_observation_cap = true
-    }
-
-    invariant EmptyNonzeroStepRangeTailPreservesParameters {
-        this.empty_nonzero_step_range_tail_preserves_parameters = true
-    }
-
-    invariant SingletonNonzeroStepRangeTailIsEmptyAtEndpointWithoutStepAddition {
-        this.singleton_nonzero_step_range_tail_is_empty_at_endpoint_without_step_addition = true
-    }
-
-    invariant MultiElementNonzeroStepRangeTailAdvancesStartByStep {
-        this.multi_element_nonzero_step_range_tail_advances_start_by_step = true
-    }
-
-    invariant FiniteCycleTailAdvancesStartingOffsetModuloObservedSourceCount {
-        this.finite_cycle_tail_advances_starting_offset_modulo_observed_source_count = true
-    }
-
-    invariant EmptyFiniteCycleTailPreservesEmptyObservation {
-        this.empty_finite_cycle_tail_preserves_empty_observation = true
-    }
-
-    invariant UnboundedCycleTailAdvancesSourceAndResetsStartingOffset {
-        this.unbounded_cycle_tail_advances_source_and_resets_starting_offset = true
-    }
-
     invariant RejectsUnsupportedDomainWithTargetedDiagnostic {
         this.rejects_unsupported_domain_with_targeted_diagnostic = true
     }
-
-    invariant DiagnosticNamesSupportedDomains {
-        this.diagnostic_names_supported_domains = true
+    invariant NoHeapAllocation {
+        this.no_heap_allocation = true
     }
-
-    invariant AdapterAndDependentCycleTailDomain { this.tail_domain_includes_take_while_drop_while_and_dependent_cycles = true }
-    invariant NestedAdapterExactOwningType { this.nested_adapter_tail_preserves_exact_type_and_owns_source_predicate = true }
-    invariant AdapterTailCreationDefersEvaluation { this.adapter_tail_creation_defers_traversal_count_and_callbacks = true }
-    invariant AdapterSkipsOutputsAfterOriginalTraversal { this.adapter_observation_replays_original_adapter_then_skips_outputs_not_source_elements = true }
-    invariant AdapterPreservesOriginalWindowsAndEndpoint { this.adapter_tail_preserves_original_window_smaller_windows_and_actual_endpoint = true }
-    invariant AdapterSkipsNeverReplenishBudget { this.adapter_output_skips_do_not_replenish_source_budget = true }
-    invariant AdapterOffsetSaturatesAndEmptyStaysEmpty { this.adapter_offset_saturates_at_cap_without_overflow_and_empty_tails_stay_empty = true }
-    invariant TakeWhileTailNeverResumesAfterFalse { this.take_while_tail_never_resumes_after_original_false_boundary = true }
-    invariant DropWhileTailDoesNotRestartPrefixRemoval { this.drop_while_tail_never_reapplies_prefix_removal_to_retained_suffix = true }
-    invariant AdapterTailPreservesPredicateAndElementAdmission { this.adapter_tail_requires_no_default_predicate_assignment_or_added_element_comparison = true }
-    invariant ReplayPreservesStateAndEffectScopeWithoutSnapshot { this.replay_preserves_owned_state_and_authorized_external_effects_without_snapshot = true }
-    invariant ZeroCapTailsDoNotEvaluate { this.zero_cap_adapter_and_dependent_cycle_tails_invoke_no_callbacks_or_traversal = true }
-    invariant AdapterCycleTailEagerlyCountsBoundedSource { this.finite_adapter_cycle_tail_eagerly_counts_bounded_source_with_permitted_callbacks = true }
-    invariant AdapterCycleNormalizesBeforeAdvancing { this.finite_adapter_cycle_tail_normalizes_offset_before_overflow_safe_modulo_advance = true }
-    invariant AdapterCycleRetainsCompleteSource { this.finite_adapter_cycle_retains_complete_source_not_shortened_source_tail = true }
-    invariant NestedCycleCallbackTimingFollowsSourceTail { this.nested_cycles_follow_recursive_source_tail_callback_timing = true }
-    invariant TailMetadataStaysCompact { this.tail_metadata_is_compact_without_large_counters_tables_or_cap_proportional_storage = true }
-    invariant FirstObservationStillAvoidsCountPrepass { this.cycle_length_counting_does_not_add_first_observation_count_prepass = true }
-    invariant HasNextDomainMatchesNextProducerDomain { this.has_next_domain_matches_next_producer_domain = true }
+    invariant NoRtti {
+        this.no_rtti = true
+    }
+    invariant NoExceptions {
+        this.no_exceptions = true
+    }
+    invariant ConstexprCapable {
+        this.constexpr_capable = true
+    }
 }
 
 actor NextOperator { identified_by: Next }

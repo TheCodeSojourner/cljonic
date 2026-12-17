@@ -3,6 +3,8 @@
 -- REQ-FN-002A9: HasNext derives its producer domain from capability-admitted Next tails.
 
 entity HasNext {
+    presence_uses_lazy_next_tail: Boolean
+    collection_presence_may_use_count_without_tail: Boolean
     supports_has_next_free_function: Boolean
     supports_next_collection_domain: Boolean
     supports_next_producer_domain: Boolean
@@ -26,6 +28,13 @@ entity HasNext {
 
     invariant HasNextFreeFunctionSupported {
         this.supports_has_next_free_function = true
+    }
+
+    invariant PresenceUsesLazyNextTail {
+        this.presence_uses_lazy_next_tail = true
+    }
+    invariant CollectionPresenceMayUseCountWithoutTail {
+        this.collection_presence_may_use_count_without_tail = true
     }
 
     invariant SupportsNextCollectionDomain {

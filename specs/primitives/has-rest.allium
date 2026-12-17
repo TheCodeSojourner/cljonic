@@ -4,6 +4,7 @@
 -- REQ-FN-002A9: HasRest forwards the capability-admitted HasNext producer domain.
 
 entity HasRest {
+    is_exact_forwarding_alias_for_has_next: Boolean
     supports_has_rest_free_function: Boolean
     supports_exact_has_next_domain: Boolean
     returns_exactly_has_next_result: Boolean
@@ -21,6 +22,10 @@ entity HasRest {
 
     invariant HasRestFreeFunctionSupported {
         this.supports_has_rest_free_function = true
+    }
+
+    invariant ExactForwardingAliasForHasNext {
+        this.is_exact_forwarding_alias_for_has_next = true
     }
 
     invariant SupportsExactHasNextDomain {

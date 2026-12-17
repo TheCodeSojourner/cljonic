@@ -1,131 +1,79 @@
 -- allium: 3
--- REQ-SEQ-002B and REQ-SEQ-007: Rest forwards to Next over Next's collection
--- and producer domains.
--- REQ-SEQ-002B and REQ-FN-002A4–002A7: producer result types, observation
--- policies, and callback timing/effects match Next exactly.
--- Adapter/dependent Cycle tail extension is active after separate explicit
--- implementation approval and verification under REQ-FN-002A4/002A6.
--- REQ-FN-052: Flatten participates through Rest's exact forwarding to Next.
--- REQ-FN-002A9: Rest uses the shared capability-admitted Next producer domain.
+-- REQ-SEQ-002B and REQ-SEQ-007: Rest forwards exactly to Next over collection
+-- and producer sources.
+-- REQ-FN-002A4 through REQ-FN-002A9: Rest uses the shared lazy DropProducer
+-- tail contract and exact forwarding behavior.
 
 entity Rest {
+    is_exact_forwarding_alias_for_next: Boolean
     supports_rest_free_function: Boolean
     supports_sequenceable_collection_domain: Boolean
     supports_sequenceable_producer_domain: Boolean
-    returns_next_result_for_same_collection: Boolean
-    returns_next_result_for_same_producer: Boolean
-    producer_tail_behavior_matches_next: Boolean
-    producer_callback_timing_and_effects_match_next: Boolean
+    collection_result_is_lazy_drop_producer: Boolean
+    producer_result_is_lazy_drop_producer: Boolean
+    result_matches_next_exactly: Boolean
     returns_every_logical_element_after_first: Boolean
     does_not_derive_semantics_from_pop: Boolean
-    result_capacity_is_source_capacity_minus_one_saturating_at_zero: Boolean
-    empty_or_singleton_returns_empty_result: Boolean
-    map_entries_remain_value_semantic: Boolean
-    map_set_order_is_not_semantically_significant: Boolean
-    queue_preserves_fifo_order: Boolean
-    preserves_input: Boolean
+    callback_behavior_matches_next: Boolean
+    preserves_input_value_state: Boolean
     no_heap_allocation: Boolean
     no_rtti: Boolean
     no_exceptions: Boolean
     constexpr_capable: Boolean
     rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     diagnostic_names_supported_domains: Boolean
-    admits_nested_adapters_and_dependent_cycles_with_exact_next_result_type: Boolean
-    adapter_tail_creation_matches_next_deferred_callback_free_behavior: Boolean
-    dependent_cycle_tail_matches_next_eager_bounded_count_and_compact_rotation: Boolean
-    flatten_tail_matches_next_exact_type_and_elements: Boolean
-    producer_domain_matches_capability_admitted_next: Boolean
 
+    invariant ExactForwardingAliasForNext {
+        this.is_exact_forwarding_alias_for_next = true
+    }
     invariant RestFreeFunctionSupported {
         this.supports_rest_free_function = true
     }
-
     invariant SupportsSequenceableCollectionDomain {
         this.supports_sequenceable_collection_domain = true
     }
-
     invariant SupportsSequenceableProducerDomain {
         this.supports_sequenceable_producer_domain = true
     }
-
-    invariant ReturnsNextResultForSameCollection {
-        this.returns_next_result_for_same_collection = true
+    invariant CollectionResultIsLazyDropProducer {
+        this.collection_result_is_lazy_drop_producer = true
     }
-
-    invariant ReturnsNextResultForSameProducer {
-        this.returns_next_result_for_same_producer = true
+    invariant ProducerResultIsLazyDropProducer {
+        this.producer_result_is_lazy_drop_producer = true
     }
-
-    invariant ProducerTailBehaviorMatchesNext {
-        this.producer_tail_behavior_matches_next = true
+    invariant ResultMatchesNextExactly {
+        this.result_matches_next_exactly = true
     }
-
-    invariant ProducerCallbackTimingAndEffectsMatchNext {
-        this.producer_callback_timing_and_effects_match_next = true
-    }
-
     invariant ReturnsEveryLogicalElementAfterFirst {
         this.returns_every_logical_element_after_first = true
     }
-
     invariant DoesNotDeriveSemanticsFromPop {
         this.does_not_derive_semantics_from_pop = true
     }
-
-    invariant ResultCapacityIsSourceCapacityMinusOneSaturatingAtZero {
-        this.result_capacity_is_source_capacity_minus_one_saturating_at_zero = true
+    invariant CallbackBehaviorMatchesNext {
+        this.callback_behavior_matches_next = true
     }
-
-    invariant EmptyOrSingletonReturnsEmptyResult {
-        this.empty_or_singleton_returns_empty_result = true
+    invariant PreservesInputValueState {
+        this.preserves_input_value_state = true
     }
-
-    invariant MapEntriesRemainValueSemantic {
-        this.map_entries_remain_value_semantic = true
-    }
-
-    invariant MapSetOrderIsNotSemanticallySignificant {
-        this.map_set_order_is_not_semantically_significant = true
-    }
-
-    invariant QueuePreservesFifoOrder {
-        this.queue_preserves_fifo_order = true
-    }
-
-    invariant PreservesInput {
-        this.preserves_input = true
-    }
-
     invariant NoHeapAllocation {
         this.no_heap_allocation = true
     }
-
     invariant NoRtti {
         this.no_rtti = true
     }
-
     invariant NoExceptions {
         this.no_exceptions = true
     }
-
     invariant ConstexprCapable {
         this.constexpr_capable = true
     }
-
     invariant RejectsUnsupportedDomainWithTargetedDiagnostic {
         this.rejects_unsupported_domain_with_targeted_diagnostic = true
     }
-
     invariant DiagnosticNamesSupportedDomains {
         this.diagnostic_names_supported_domains = true
     }
-    invariant AdapterAndDependentCycleExactNextType { this.admits_nested_adapters_and_dependent_cycles_with_exact_next_result_type = true }
-    invariant AdapterTailsMatchDeferredNext { this.adapter_tail_creation_matches_next_deferred_callback_free_behavior = true }
-    invariant DependentCycleTailsMatchEagerCompactNext { this.dependent_cycle_tail_matches_next_eager_bounded_count_and_compact_rotation = true }
-    invariant CapabilityAdmittedNextDomain {
-        this.producer_domain_matches_capability_admitted_next = true
-    }
-    invariant FlattenTailMatchesNext { this.flatten_tail_matches_next_exact_type_and_elements = true }
 }
 
 actor RestOperator { identified_by: Rest }
