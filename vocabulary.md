@@ -1160,6 +1160,21 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `drop(2, vector(1, 2, 3))` returns `Vector<int, 3>` containing `3`; `drop(-1, source)` retains the original observable window; dropping three values from an unbounded producer with observation cap 100 retains 97 values, not 100.
 
 
+### NthNext
+- **Definition:** The lazy tail free function `nthnext(source, n)` is exactly `drop(n, source)`. It accepts a source first and count second, then returns the same finite owning `DropProducer` of the source element type as `drop(n, source)`. Argument normalization, source admission, bounded observation window, exact count, traversal, callback timing, callback-state behavior, negative-count behavior, overflow protection, and compile-time rejection are inherited unchanged from `Drop`.
+- **Deprecated Synonyms:** None
+- **Related:** NthRest, Drop, CljonicSource, Producer, BoundedResult, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `nthnext(vector(1, 2, 3), 2)` has exactly the same result as `drop(2, vector(1, 2, 3))`; `nthnext(source, -1)` has exactly the same result as `drop(-1, source)`.
+
+### NthRest
+- **Definition:** The exact forwarding alias `nthrest(source, n)` returns exactly `nthnext(source, n)` and therefore exactly `drop(n, source)`. Its argument order, result type, count normalization, source domain, bounded window, callback behavior, and rejection policy are identical to `NthNext`.
+- **Deprecated Synonyms:** None
+- **Related:** NthNext, Drop, CljonicSource, Producer
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `nthrest(source, n)` is exactly equivalent to `nthnext(source, n)` and `drop(n, source)`.
+
+
 ### DropLast
 - **Definition:** The suffix-removal free function `drop_last(count, source)` accepts count first and exactly one cljonic source. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns an independently owning bounded `Vector` of the source element type, with collection declared capacity or producer observation capacity, saturated at the collection maximum. The runtime count does not change the result type or capacity. It retains the original bounded-window prefix that remains after removing the final normalized count, as presented by iteration. Nonpositive counts retain the complete window. Counts at least the observation-window bound, zero-capacity sources, and actual-empty sources return typed empty vectors without traversal or callbacks where the boundary requires no observation. Producers are observed once within the original window, with existing callback timing and callback-state preservation. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** None
