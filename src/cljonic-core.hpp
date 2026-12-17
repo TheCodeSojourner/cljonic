@@ -237,6 +237,8 @@
 #include <cljonic-next.hpp>
 #include <cljonic-not-empty.hpp>
 #include <cljonic-not-equal.hpp>
+#include <cljonic-nth-next.hpp>
+#include <cljonic-nth-rest.hpp>
 #include <cljonic-peek.hpp>
 #include <cljonic-pop.hpp>
 #include <cljonic-presence.hpp>
