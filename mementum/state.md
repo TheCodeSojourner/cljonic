@@ -1,9 +1,9 @@
 ## Current Session State
 
 - last_session_id: cljonic-api-converge-nthnext-nthrest
-- current_timestamp: 2026-12-17T10:23:16-07:00
+- current_timestamp: 2026-12-17T10:25:15-07:00
 - session_complete: true
-- recover: Converged the nthnext/nthrest pair across requirements, vocabulary, architecture, Allium specifications, implementation, tests, no-heap probes, diagnostic registration, Doxygen examples, amalgamation, and validation. REQ-FN-071 is binding. nthnext(source, n) is exactly drop(n, source); nthrest(source, n) is an exact forwarding alias. Added dedicated modular headers and the generated single-header implementation. Added focused modular/single-header tests and TRACE_ID coverage. Added NthNext/NthRest Doxygen examples and Drop-family no-heap runtime assertions. Verified Allium, strict traceability, no-heap, 147/147 docs examples, make test 526/526, and make upsert-gate-fast.
+- recover: Converged the nthnext/nthrest pair across requirements, vocabulary, architecture, Allium specifications, implementation, tests, no-heap probes, diagnostic registration, Doxygen examples, amalgamation, and validation. REQ-FN-071 is binding. nthnext(source, n) is exactly drop(n, source); nthrest(source, n) is an exact forwarding alias. Added dedicated modular headers and the generated single-header implementation. Added focused modular/single-header tests and TRACE_ID coverage. Added NthNext/NthRest Doxygen examples and Drop-family no-heap runtime assertions. Verified Allium, strict traceability, no-heap, 147/147 docs examples, make test 526/526, and make upsert-gate-fast. Human review, commit/push, and HTML regeneration are complete.
 - task: Complete cljonic-api-converge convergence for nthnext and nthrest.
 - questions:
   - None unresolved for the Step 9 contract or implementation.
@@ -12,11 +12,9 @@
   - nthnext is a lazy DropProducer tail exactly equal to drop(n, source).
   - nthrest is an exact alias.
   - Negative counts and excess counts inherit drop(n, source) behavior.
-  - Defer HTML regeneration and git commit/push to human-owned final execution.
 - next:
-  1. Human reviews the uncommitted product/session changes.
-  2. Human runs the final make git workflow and commits/pushes.
-  3. HTML remains deferred unless separately requested.
+  1. No unresolved nthnext/nthrest implementation work remains.
+  2. Await human direction for the next project task.
 - validation:
   - Allium check/analysis: PASS.
   - traceability-spec-to-code: PASS.
