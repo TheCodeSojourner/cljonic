@@ -118,7 +118,7 @@ Step 4:  approved; contract complete
 Step 5:  test work complete
 Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
-Step 8:  lazy tail migration proposed; Step 8A contract approval required
+Step 8:  complete; contract, tests, implementation, specs, traceability, probes, and docs evidence converged
 Step 9:  blocked until Step 8 completes
 Step 10: deferred contract
 Step 11: blocked by Step 10
@@ -1114,6 +1114,159 @@ Validation results:
 Plan diff passes git diff --check.
 Working-tree status:
 Only z-lazy-take-drop-plan.md was changed.
+```
+
+## Step 8A contract handoff
+
+```text
+Current step:
+Step 8A
+Step status:
+Lazy tail contract drafted; test work and implementation are blocked by human approval.
+Prerequisites confirmed:
+Steps 1-7, the DropProducer contract, existing next/rest/has-next/has-rest requirements,
+vocabulary, architecture, Allium specifications, and traceability conventions were read.
+Files changed:
+requirements/requirements-module-3.md
+vocabulary.md
+architecture.md
+specs/primitives/next.allium
+specs/primitives/rest.allium
+specs/primitives/has-next.allium
+specs/primitives/has-rest.allium
+spec-to-code-traceability/spec-to-code-obligation-ids.snapshot.txt
+z-lazy-take-drop-plan.md
+Contract decisions made:
+next(collection) and next(producer) use drop(1, source).
+All collection and producer tail results are lazy owning DropProducer values.
+rest forwards exactly to next.
+has_next derives collection and producer presence from the lazy tail contract.
+has_rest forwards exactly to has_next.
+Collection member APIs remain unchanged in this step.
+Specialized producer next-tail mechanisms are not the target contract.
+Artifacts complete:
+Requirements, vocabulary, architecture, primitive Allium, and obligation snapshot are updated.
+Unresolved questions:
+None in the contract draft.
+Approval required before test work:
+Human approval of the Step 8A lazy-tail contract.
+Next step:
+On approval, execute Step 8B test-only work.
+Validation commands run:
+make requirements-structure
+make vocabulary-structure
+allium check specs
+allium analyse specs
+make traceability-spec-to-code-update-snapshot
+git diff --check
+Validation results:
+Requirements structure PASS 426/426.
+Vocabulary structure PASS 262 terms.
+Allium check and analyse PASS.
+Traceability snapshot refresh PASS.
+git diff --check PASS.
+Working-tree status:
+Contract-only files remain uncommitted.
+```
+
+## Step 8B test handoff
+
+```text
+Current step:
+Step 8B
+Step status:
+Test-only lazy-tail contract assertions and compile-failure infrastructure added; tests are red against eager tail behavior.
+Prerequisites confirmed:
+Approved Step 8A contract and existing next/rest/has-next/has-rest test suites were read.
+Files changed:
+tests/cljonic-next-spec-tests.cpp
+tests/cljonic-rest-spec-tests.cpp
+tests/cljonic-has-next-spec-tests.cpp
+tests/cljonic-has-rest-spec-tests.cpp
+scripts/check-next-compile-failures.py
+Makefile
+z-lazy-take-drop-plan.md
+Contract decisions made:
+No implementation or existing tail behavior was changed.
+Next and Rest collection/producer results must equal Drop(1, source) result types.
+Trace IDs cover the new lazy-tail Allium invariants and forwarding/presence fields.
+Unresolved questions:
+None for the test-only contract as written.
+Approval required before implementation:
+Human approval of red lazy-tail tests and explicit Step 8C implementation authorization.
+Next step:
+Do not implement. After implementation approval, replace eager tail mechanisms with drop(1, source).
+Validation commands run:
+make cljonic
+make next-compile-fail
+cmake --build build --target cljonic_tests cljonic_single_header_tests
+git diff --check
+Validation results:
+make cljonic PASS.
+next-compile-fail PASS.
+Red test build FAILS at collection and range next-tail static assertions:
+next(Vector) is Vector, not DropProducer.
+next(Range) is Range, not DropProducer.
+Rest and has-next test trace additions are present.
+Working-tree status:
+Contract and test-only files remain uncommitted.
+```
+
+## Step 8C implementation handoff
+
+```text
+Current step:
+Step 8C
+Step status:
+Lazy next/rest tail implementation complete; focused modular/single-header tail suites pass.
+Prerequisites confirmed:
+Approved Step 8A contract and red Step 8B tests were read.
+Files changed:
+src/cljonic-next.hpp
+src/cljonic-rest.hpp
+src/cljonic-has-next.hpp
+src/cljonic-drop.hpp
+cljonic.hpp
+Tail family tests and no-heap probes under tests/
+Makefile and scripts/check-next-compile-failures.py
+z-lazy-take-drop-plan.md
+mementum/state.md
+Contract decisions made:
+next(collection) and next(producer) return drop(1, source).
+DropProducer participates in nested next/rest tails.
+Collection member APIs remain unchanged.
+Public Doxygen and generated cljonic.hpp are reconciled.
+Unresolved questions:
+None for the completed lazy next/rest step.
+Approval required before later plan steps:
+Human selects the next plan step; implementation and verification are complete for Step 8.
+Next step:
+Proceed to Step 9 only under a separate explicit contract/approval decision.
+Validation commands run:
+make cljonic
+make next-compile-fail
+cmake --build build --target cljonic_tests cljonic_single_header_tests
+focused Catch2 next/rest/has-next/has-rest suites in modular and single-header builds
+make traceability-spec-to-code
+make no-heap
+make coverage-cli
+make docs-examples
+make compile-fail
+make upsert-gate-fast
+git diff --check
+Validation results:
+cljonic PASS.
+next-compile-fail PASS.
+Modular focused tail suite PASS.
+Single-header focused tail suite PASS.
+Traceability strict gate PASS.
+Coverage CLI PASS 100.0%.
+No-heap source/build/symbol/runtime PASS.
+Docs examples PASS 145/145.
+Aggregate compile-fail PASS.
+make upsert-gate-fast PASS.
+Working-tree status:
+Implementation, tests, generated header, and session handoff remain uncommitted.
 ```
 
 ## Step 8 consistency review
