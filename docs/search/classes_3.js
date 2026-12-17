@@ -13,5 +13,6 @@ var searchData=
   ['distinct_10',['Distinct',['../classcljonic_1_1concepts__detail_1_1_distinct.html',1,'cljonic::concepts_detail']]],
   ['distinctnextaccess_11',['DistinctNextAccess',['../structcljonic_1_1concepts__detail_1_1_distinct_next_access.html',1,'cljonic::concepts_detail']]],
   ['division_5fresult_5finput_12',['division_result_input',['../structcljonic_1_1core_1_1arithmetic__detail_1_1division__result__input.html',1,'cljonic::core::arithmetic_detail']]],
-  ['dropproducer_13',['DropProducer',['../classcljonic_1_1core_1_1_drop_producer.html',1,'cljonic::core']]]
+  ['droplastproducer_13',['DropLastProducer',['../classcljonic_1_1core_1_1_drop_last_producer.html',1,'cljonic::core']]],
+  ['dropproducer_14',['DropProducer',['../classcljonic_1_1core_1_1_drop_producer.html',1,'cljonic::core']]]
 ];
