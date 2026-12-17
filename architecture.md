@@ -1092,10 +1092,11 @@ concept SequenceableProducer =
   | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics)
 
 λ S2_next_tail_capability(x).
-  producer_tail_admission(x) → producer_trait(supports_next_tail) ∧ SequenceableProducer(x) ∧ NothrowConstInputRange(x)
-  | admitted_next_tail(x) → producer_specific_next_tail(x) → same_owning_producer_type(x)
+  tail_composition(x) → drop(1, source) ∧ source(admitted_by_CljonicSource)
+  | collection_tail(x) → lazy_owning_DropProducer(source_element_type)
+  | producer_tail(x) → lazy_owning_DropProducer(producer_element_type)
   | rest(x) → next(x) ∧ has_next(x) → first_observable(next(x)) ∧ has_rest(x) → has_next(x)
-  | future_producer(x) → add_trait_capability ∧ add_tail_mechanism ∧ no_downstream_tail_whitelist
+  | future_producer(x) → add_shared_source_admission ∧ no_specialized_next_tail_trait
   | flatten(source) → constexpr_when_supported ∧ noexcept ∧ non_mutating ∧ no_RTTI
   → traces_to(REQ-FN-052 ∧ REQ-SEQ-022)
 
