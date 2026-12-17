@@ -1,0 +1,58 @@
+-- allium: 3
+-- REQ-FN-071: nthnext(source, n) returns the lazy DropProducer tail;
+-- nthrest(source, n) is an exact alias of nthnext(source, n).
+
+entity NthNextTail {
+    supports_nthnext_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    count_argument_position: Integer
+    result_is_drop_alias: Boolean
+    result_is_lazy_owning_drop_producer: Boolean
+    negative_count_matches_drop: Boolean
+    excess_count_matches_drop: Boolean
+    preserves_source_order: Boolean
+    failure_policy_is_typed: Boolean
+    preserves_input: Boolean
+
+    invariant NthNextFreeFunctionSupported { this.supports_nthnext_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant CountIsSecondArgument { this.count_argument_position = 2 }
+    invariant ResultIsDropAlias { this.result_is_drop_alias = true }
+    invariant ResultIsLazyOwningDropProducer { this.result_is_lazy_owning_drop_producer = true }
+    invariant NegativeCountMatchesDrop { this.negative_count_matches_drop = true }
+    invariant ExcessCountMatchesDrop { this.excess_count_matches_drop = true }
+    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
+    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+entity NthRestTail {
+    supports_nthrest_free_function: Boolean
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_argument_position: Integer
+    count_argument_position: Integer
+    is_exact_alias_of_nthnext: Boolean
+    result_is_lazy_owning_drop_producer: Boolean
+    preserves_source_order: Boolean
+    failure_policy_is_typed: Boolean
+    preserves_input: Boolean
+
+    invariant NthRestFreeFunctionSupported { this.supports_nthrest_free_function = true }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant CountIsSecondArgument { this.count_argument_position = 2 }
+    invariant IsExactAliasOfNthNext { this.is_exact_alias_of_nthnext = true }
+    invariant ResultIsLazyOwningDropProducer { this.result_is_lazy_owning_drop_producer = true }
+    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
+    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+}
+
+actor NthNextTailOperator { identified_by: NthNextTail }
+actor NthRestTailOperator { identified_by: NthRestTail }

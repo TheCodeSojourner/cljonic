@@ -1,5 +1,7 @@
 -- allium: 3
 -- lifecycle: deferred
+-- REQ-FN-071: nthnext(source, n) exactly aliases drop(n, source);
+-- nthrest(source, n) exactly aliases nthnext(source, n).
 
 -- First-pass behavioral contract shared by the REQ-SEQ-022 operation family.
 -- take_while and drop_while are active under their separate producer contracts
@@ -354,58 +356,6 @@ entity Nth {
     invariant ResultIsScalarElementOrFallback { this.result_is_scalar_element_or_fallback = true }
     invariant InputIsPreserved { this.preserves_input = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-}
-
-entity NthNext {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    source_argument_position: Integer
-    count_argument_position: Integer
-    skips_at_most_requested_count: Boolean
-    returns_remaining_sequence_or_empty: Boolean
-    preserves_source_order: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant CountIsSecondArgument { this.count_argument_position = 2 }
-    invariant SkippingIsBounded { this.skips_at_most_requested_count = true }
-    invariant RemainingResultIsDeclared { this.returns_remaining_sequence_or_empty = true }
-    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
-entity NthRest {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    source_argument_position: Integer
-    count_argument_position: Integer
-    skips_at_most_requested_count: Boolean
-    returns_remaining_sequence_or_empty: Boolean
-    preserves_source_order: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant CountIsSecondArgument { this.count_argument_position = 2 }
-    invariant SkippingIsBounded { this.skips_at_most_requested_count = true }
-    invariant RemainingResultIsDeclared { this.returns_remaining_sequence_or_empty = true }
-    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
 }
 
 entity ButLast {
@@ -1033,8 +983,6 @@ actor TakeOperator { identified_by: Take }
 actor DropLastOperator { identified_by: DropLast }
 actor TakeNthOperator { identified_by: TakeNth }
 actor NthOperator { identified_by: Nth }
-actor NthNextOperator { identified_by: NthNext }
-actor NthRestOperator { identified_by: NthRest }
 actor ButLastOperator { identified_by: ButLast }
 actor MapIndexedOperator { identified_by: MapIndexed }
 actor RseqOperator { identified_by: Rseq }
