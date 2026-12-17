@@ -1441,6 +1441,24 @@ requires (!concepts_detail::EqualPairAdmissible&lt;Lhs, Rhs&gt;)</td></tr>
 <tr class="memitem:a91241ac1bf756a0f26bb1af40bd75742" id="r_a91241ac1bf756a0f26bb1af40bd75742"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename... Rest&gt; <br />
 requires ((sizeof...(Rest) &gt;= 1) &amp;&amp; (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#acd7526228af5a829349aa3e83ee12d45">concepts_detail::all_adjacent_pairs_admissible_v</a>&lt;Lhs, Rhs, Rest...&gt;))</td></tr>
 <tr class="memitem:a91241ac1bf756a0f26bb1af40bd75742 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a91241ac1bf756a0f26bb1af40bd75742">not_equal</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Rest &amp;... rest) -&gt; bool</td></tr>
+<tr class="memitem:a0579c9c1c90ed5fc60eaae2d602945a1" id="r_a0579c9c1c90ed5fc60eaae2d602945a1"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Count&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
+<tr class="memitem:a0579c9c1c90ed5fc60eaae2d602945a1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a> (const Source &amp;source, Count count) noexcept -&gt; decltype(<a class="el" href="#a485cad71f1cdae88553d59466ac85076">drop</a>(count, source))</td></tr>
+<tr class="memitem:aad0e5ec8c63852cc0628c23ca701e8d6" id="r_aad0e5ec8c63852cc0628c23ca701e8d6"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Count&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></tr>
+<tr class="memitem:aad0e5ec8c63852cc0628c23ca701e8d6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aad0e5ec8c63852cc0628c23ca701e8d6">nthnext</a> (const Source &amp;source, Count count) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4ff8a6443a212cc095ca504f1b95438d" id="r_a4ff8a6443a212cc095ca504f1b95438d"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</td></tr>
+<tr class="memitem:a4ff8a6443a212cc095ca504f1b95438d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4ff8a6443a212cc095ca504f1b95438d">nthnext</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac8c89eba7f08b077e9f29a2081e43874" id="r_ac8c89eba7f08b077e9f29a2081e43874"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Count&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
+<tr class="memitem:ac8c89eba7f08b077e9f29a2081e43874 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac8c89eba7f08b077e9f29a2081e43874">nthrest</a> (const Source &amp;source, Count count) noexcept -&gt; decltype(<a class="el" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(source, count))</td></tr>
+<tr class="memitem:a38f64ea96a7990c02a8d319a5fd8d3c2" id="r_a38f64ea96a7990c02a8d319a5fd8d3c2"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Count&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></tr>
+<tr class="memitem:a38f64ea96a7990c02a8d319a5fd8d3c2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a38f64ea96a7990c02a8d319a5fd8d3c2">nthrest</a> (const Source &amp;source, Count count) noexcept -&gt; void</td></tr>
+<tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3" id="r_a3eab1fe934c173068dd9c3ef7447b2d3"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</td></tr>
+<tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3eab1fe934c173068dd9c3ef7447b2d3">nthrest</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:ad9f6320d0a941f6c5fdf1fa611e47628" id="r_ad9f6320d0a941f6c5fdf1fa611e47628"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</td></tr>
 <tr class="memitem:ad9f6320d0a941f6c5fdf1fa611e47628 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad9f6320d0a941f6c5fdf1fa611e47628">peek</a> (const C &amp;collection) noexcept -&gt; C::value_type</td></tr>
@@ -16620,6 +16638,239 @@ requires concepts_detail::EqualPairAdmissible&lt;T, T&gt;</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_adfc9e358bf0a533895a0b8080f63e9a0"><div class="ttname"><a href="#adfc9e358bf0a533895a0b8080f63e9a0">cljonic::core::not_equal</a></div><div class="ttdeci">constexpr auto not_equal(const T &amp;value) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-not-equal_8hpp_source.html#l00060">cljonic-not-equal.hpp:60</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-not-equal_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-not-equal_8hpp_source.html">cljonic-not-equal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4ff8a6443a212cc095ca504f1b95438d" name="a4ff8a6443a212cc095ca504f1b95438d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ff8a6443a212cc095ca504f1b95438d">&#9670;&#160;</a></span>nthnext() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthnext </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-next_8hpp_source.html#l00052">52</a> of file <a class="el" href="cljonic-nth-next_8hpp_source.html">cljonic-nth-next.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0579c9c1c90ed5fc60eaae2d602945a1" name="a0579c9c1c90ed5fc60eaae2d602945a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0579c9c1c90ed5fc60eaae2d602945a1">&#9670;&#160;</a></span>nthnext() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Source, typename Count&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthnext </td>
+          <td>(</td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;) -&gt; decltype(<a class="el" href="#a485cad71f1cdae88553d59466ac85076">drop</a>(<a class="el" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>, source))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="NthNext"></a> The <b>nthnext</b> free function returns exactly <code>drop(n, source)</code>.</p>
+<p>Use source first and count second. Negative counts and counts at or beyond the observable source window use the same result as <span class="tt">drop(n, source)</span>.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30, 40);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> tail = <a class="code hl_function" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(values, 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(tail, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(30, 40)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(values, -1), values));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(<a class="code hl_function" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(values, 100)) == 0);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_tail = <a class="code hl_function" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(runtime_values, 1);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_tail, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(20, 30)) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_values, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30))</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a0579c9c1c90ed5fc60eaae2d602945a1"><div class="ttname"><a href="#a0579c9c1c90ed5fc60eaae2d602945a1">cljonic::core::nthnext</a></div><div class="ttdeci">constexpr auto nthnext(const Source &amp;source, Count count) noexcept -&gt; decltype(drop(count, source))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth-next_8hpp_source.html#l00038">cljonic-nth-next.hpp:38</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-next_8hpp_source.html#l00038">38</a> of file <a class="el" href="cljonic-nth-next_8hpp_source.html">cljonic-nth-next.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aad0e5ec8c63852cc0628c23ca701e8d6" name="aad0e5ec8c63852cc0628c23ca701e8d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad0e5ec8c63852cc0628c23ca701e8d6">&#9670;&#160;</a></span>nthnext() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Source, typename Count&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthnext </td>
+          <td>(</td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-next_8hpp_source.html#l00044">44</a> of file <a class="el" href="cljonic-nth-next_8hpp_source.html">cljonic-nth-next.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3eab1fe934c173068dd9c3ef7447b2d3" name="a3eab1fe934c173068dd9c3ef7447b2d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eab1fe934c173068dd9c3ef7447b2d3">&#9670;&#160;</a></span>nthrest() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthrest </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-rest_8hpp_source.html#l00044">44</a> of file <a class="el" href="cljonic-nth-rest_8hpp_source.html">cljonic-nth-rest.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac8c89eba7f08b077e9f29a2081e43874" name="ac8c89eba7f08b077e9f29a2081e43874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8c89eba7f08b077e9f29a2081e43874">&#9670;&#160;</a></span>nthrest() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Source, typename Count&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthrest </td>
+          <td>(</td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;) -&gt; decltype(<a class="el" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(source, <a class="el" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="NthRest"></a> The <b>nthrest</b> free function is an exact alias for <a class="el" href="#NthNext" title="NthNext">nthnext</a>.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30, 40);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> tail = <a class="code hl_function" href="#ac8c89eba7f08b077e9f29a2081e43874">nthrest</a>(values, 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(tail, <a class="code hl_function" href="#a0579c9c1c90ed5fc60eaae2d602945a1">nthnext</a>(values, 2)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(tail, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(30, 40)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 5);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_tail = <a class="code hl_function" href="#ac8c89eba7f08b077e9f29a2081e43874">nthrest</a>(runtime_values, 2);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_tail, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(3, 4)) ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac8c89eba7f08b077e9f29a2081e43874"><div class="ttname"><a href="#ac8c89eba7f08b077e9f29a2081e43874">cljonic::core::nthrest</a></div><div class="ttdeci">constexpr auto nthrest(const Source &amp;source, Count count) noexcept -&gt; decltype(nthnext(source, count))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth-rest_8hpp_source.html#l00030">cljonic-nth-rest.hpp:30</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-rest_8hpp_source.html#l00030">30</a> of file <a class="el" href="cljonic-nth-rest_8hpp_source.html">cljonic-nth-rest.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a38f64ea96a7990c02a8d319a5fd8d3c2" name="a38f64ea96a7990c02a8d319a5fd8d3c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38f64ea96a7990c02a8d319a5fd8d3c2">&#9670;&#160;</a></span>nthrest() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Source, typename Count&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nthrest </td>
+          <td>(</td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth-rest_8hpp_source.html#l00036">36</a> of file <a class="el" href="cljonic-nth-rest_8hpp_source.html">cljonic-nth-rest.hpp</a>.</p>
 
 </div>
 </div>

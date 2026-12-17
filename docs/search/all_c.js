@@ -43,8 +43,10 @@ var searchData=
   ['nothrowrangetraversal_40',['NothrowRangeTraversal',['../conceptcljonic_1_1concepts__detail_1_1_nothrow_range_traversal.html',1,'cljonic::concepts_detail']]],
   ['nothrowstableequalitycomparable_41',['NothrowStableEqualityComparable',['../conceptcljonic_1_1concepts_1_1_nothrow_stable_equality_comparable.html',1,'cljonic::concepts']]],
   ['nothrowvariantalternative_42',['NothrowVariantAlternative',['../conceptcljonic_1_1concepts_1_1_nothrow_variant_alternative.html',1,'cljonic::concepts']]],
-  ['numbers_20convert_20automatically_43',['When numbers convert automatically',['../implicit-conversions.html#conversion-automatic',1,'']]],
-  ['numerator_44',['numerator',['../structcljonic_1_1core_1_1arithmetic__detail_1_1division__result__input.html#a767967554e9105502b4d09e2c17fad7e',1,'cljonic::core::arithmetic_detail::division_result_input']]],
-  ['numeric_45',['Numeric',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_numeric.html',1,'cljonic::core::conversion_detail']]],
-  ['numericdestination_46',['NumericDestination',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_numeric_destination.html',1,'cljonic::core::conversion_detail']]]
+  ['nthnext_43',['nthnext',['../namespacecljonic_1_1core.html#a0579c9c1c90ed5fc60eaae2d602945a1',1,'cljonic::core::nthnext(const Source &amp;source, Count count) noexcept -&gt; decltype(drop(count, source))'],['../namespacecljonic_1_1core.html#aad0e5ec8c63852cc0628c23ca701e8d6',1,'cljonic::core::nthnext(const Source &amp;source, Count count) noexcept -&gt; void'],['../namespacecljonic_1_1core.html#a4ff8a6443a212cc095ca504f1b95438d',1,'cljonic::core::nthnext(const Args &amp;... args) noexcept -&gt; void']]],
+  ['nthrest_44',['nthrest',['../namespacecljonic_1_1core.html#ac8c89eba7f08b077e9f29a2081e43874',1,'cljonic::core::nthrest(const Source &amp;source, Count count) noexcept -&gt; decltype(nthnext(source, count))'],['../namespacecljonic_1_1core.html#a38f64ea96a7990c02a8d319a5fd8d3c2',1,'cljonic::core::nthrest(const Source &amp;source, Count count) noexcept -&gt; void'],['../namespacecljonic_1_1core.html#a3eab1fe934c173068dd9c3ef7447b2d3',1,'cljonic::core::nthrest(const Args &amp;... args) noexcept -&gt; void']]],
+  ['numbers_20convert_20automatically_45',['When numbers convert automatically',['../implicit-conversions.html#conversion-automatic',1,'']]],
+  ['numerator_46',['numerator',['../structcljonic_1_1core_1_1arithmetic__detail_1_1division__result__input.html#a767967554e9105502b4d09e2c17fad7e',1,'cljonic::core::arithmetic_detail::division_result_input']]],
+  ['numeric_47',['Numeric',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_numeric.html',1,'cljonic::core::conversion_detail']]],
+  ['numericdestination_48',['NumericDestination',['../conceptcljonic_1_1core_1_1conversion__detail_1_1_numeric_destination.html',1,'cljonic::core::conversion_detail']]]
 ];
