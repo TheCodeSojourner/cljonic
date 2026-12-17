@@ -1,5 +1,120 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-post-compile-fail-closeout
+- current_timestamp: 2026-12-16T17:29:28-07:00
+- session_complete: true
+- recover: Closed the remaining compile-fail and coverage convergence issues after `/cljonic-full-converge-auto`. Fixed stale Dedupe/Distinct saturation tests by comparing against the lazy Drop window. Added LCOV exclusions for specialized-tail branches bypassed by lazy next/rest composition. Added adaptive parallelism to the primitive compile-failure harness: limited --primitive runs execute serially, while whole-harness runs use VALIDATION_JOBS. Updated the stale producer compile-failure tail-capability tests. Verified `make compile-fail`, `make coverage-cli` at 100.0%, `make no-heap`, `make docs-examples` at 145/145, focused modular/single-header tail suites, traceability, and `make upsert-gate-fast`.
+- task: Close compile-failure, coverage, no-heap, and final convergence evidence.
+- questions:
+  - None unresolved for the completed Lazy Next/Rest migration.
+  - Step 9 nthrest/nthnext remains a separate contract decision.
+- decisions:
+  - Keep limited primitive compile-failure validation serial; whole-harness validation uses VALIDATION_JOBS.
+  - Saturate Dedupe/Distinct tests through Drop, not specialized eager rest loops.
+  - Preserve lazy next/rest DropProducer behavior and leave collection member APIs unchanged.
+  - Defer HTML regeneration and git commit/push to human-owned make git workflow.
+- next:
+  1. Human reviews and commits/pushes the accumulated product and validation changes.
+  2. Start Step 9 only under a separate nthrest/nthnext contract approval.
+- validation:
+  - coverage-cli: PASS 100.0%.
+  - compile-fail: PASS 58 registered targets and 100 aggregate groups.
+  - primitive-compile-fail: PASS.
+  - producer-compile-fail: PASS.
+  - no-heap: PASS source/build/symbol/runtime.
+  - docs-examples: PASS 145/145.
+  - traceability-spec-to-code: PASS.
+  - upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-full-converge-auto
+- current_timestamp: 2026-12-16T16:08:47-07:00
+- session_complete: true
+- recover: Completed `/cljonic-full-converge-auto` convergence for the Lazy Next/Rest migration. Requirements 426/426 and vocabulary 262 terms pass. Architecture S5-S1 passes. Allium check/analyse are clean across 105 specs. Refreshed the traceability snapshot and added 13 lazy-tail TRACE_ID mappings. Modular and single-header next/rest focused suites pass. No-heap source/build/symbol/runtime pass. Doxygen Next example was corrected to lazy DropProducer semantics and 145 docs examples compile and execute. make upsert-gate-fast passes. Remaining work: no git commit or HTML regeneration was performed.
+- task: Converge the lazy next/rest tail migration across requirements, vocabulary, architecture, specs, tests, implementation, probes, and docs.
+- questions:
+  - None unresolved for this migration.
+- decisions:
+  - Preserve lazy DropProducer next/rest semantics and collection member API scope.
+  - Defer HTML/docs regeneration to make git or an explicit request.
+  - Leave commit and push human-owned.
+- next:
+  1. Human reviews accumulated product changes.
+  2. Run make git and commit/push only under human ownership.
+- validation:
+  - requirements-structure: PASS 426/426.
+  - vocabulary-structure: PASS 262 terms.
+  - Allium check/analyse: PASS.
+  - traceability-spec-to-code: PASS.
+  - focused next/rest suites: PASS modular and single-header.
+  - no-heap: PASS source/build/symbol/runtime.
+  - docs-examples: PASS 145/145.
+  - upsert-gate-fast: PASS.
+
+- last_session_id: gybis-lazy-tail-step-8c
+- current_timestamp: 2026-12-16T15:29:05-07:00
+- session_complete: false
+- recover: Completed Step 8C implementation for lazy next/rest tails. next(collection) and next(producer) now compose drop(1, source); rest forwards exactly; DropProducer admits nested next/rest and is public through generated cljonic.hpp. Modular and single-header focused next/rest/has-next/has-rest suites pass. next compile-failure and strict traceability pass. No-heap source/build/symbol pass, while no-heap runtime probes remain false and need isolation or probe-closeout before declaration of full Step 8 completion.
+- task: Implement and verify lazy next/rest tail family under Step 8C.
+- questions:
+  - No-heap runtime probe cause remains unresolved.
+- decisions:
+  - Use generic drop(1, source) composition.
+  - Keep collection member APIs unchanged.
+  - Leave later plan steps blocked until no-heap runtime is resolved.
+- next:
+  1. Human reviews implementation and remaining no-heap probe mismatch.
+  2. Resolve no-heap runtime probe, then rerun convergence gates.
+- validation:
+  - modular focused tail suite: PASS.
+  - single-header focused tail suite: PASS.
+  - next-compile-fail: PASS.
+  - traceability-spec-to-code: PASS.
+  - no-heap src/build/symbol: PASS.
+  - no-heap runtime: FAIL.
+
+- last_session_id: gybis-lazy-tail-step-8b
+- current_timestamp: 2026-12-16T15:29:05-07:00
+- session_complete: false
+- recover: Completed Step 8B test-only work after Step 8A approval. Added lazy-tail red assertions to next/rest/has-next/has-rest tests and a dedicated next compile-failure gate. make cljonic and next-compile-fail pass. Modular/single-header test build is intentionally red: next(Vector) is an eager Vector and next(Range) is an eager Range instead of the approved DropProducer composition. No implementation changed. Step 8C implementation requires separate human approval.
+- task: Test the lazy next/rest tail contract under Step 8B.
+- questions:
+  - None unresolved in the red test contract.
+- decisions:
+  - Keep implementation unchanged until Step 8C approval.
+  - Red assertions compare next/Drop(1, source) result types.
+  - Preserve collection member APIs.
+- next:
+  1. Human approves red tests and authorizes Step 8C implementation.
+- validation:
+  - make cljonic: PASS.
+  - next-compile-fail: PASS.
+  - focused test build: RED on eager Vector/Range next result types.
+  - git diff --check: PASS.
+
+- last_session_id: gybis-lazy-tail-step-8a
+- current_timestamp: 2026-12-16T15:29:05-07:00
+- session_complete: false
+- recover: Completed Step 8A contract drafting only. Replaced eager collection and specialized producer-tail assumptions in the lazy-tail contract with generic drop(1, source) behavior. next/next-rest tails are now described as lazy owning DropProducer values; rest remains an exact forwarding alias, and has_rest remains an exact forwarding alias for has_next. Collection member APIs remain unchanged. Updated requirements, vocabulary, architecture, primitive Allium specs, and the traceability snapshot. Requirements structure 426/426, vocabulary structure 262 terms, Allium check and analyse, snapshot refresh, and git diff --check pass. No tests or implementation changed. Step 8B test work requires human contract approval.
+- task: Contract the lazy next/rest tail family under Step 8A.
+- questions:
+  - None unresolved in the contract draft.
+- decisions:
+  - next(source) is drop(1, source) for collections and producers.
+  - Tail results are lazy owning DropProducer values.
+  - Member collection APIs are outside this step.
+  - Specialized next-tail mechanisms are replaced rather than retained in the default contract.
+- next:
+  1. Human approves the Step 8A contract.
+  2. Execute only Step 8B test-only work after approval.
+- validation:
+  - requirements-structure: PASS 426/426.
+  - vocabulary-structure: PASS 262 terms.
+  - Allium check: PASS.
+  - Allium analyse: PASS.
+  - traceability snapshot: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: gybis-drop-api-closeout
 - current_timestamp: 2026-12-16T14:57:38-07:00
 - session_complete: true
