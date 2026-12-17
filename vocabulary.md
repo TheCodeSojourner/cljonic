@@ -1176,11 +1176,19 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 
 
 ### DropLast
-- **Definition:** The suffix-removal free function `drop_last(count, source)` accepts count first and exactly one cljonic source. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns an independently owning bounded `Vector` of the source element type, with collection declared capacity or producer observation capacity, saturated at the collection maximum. The runtime count does not change the result type or capacity. It retains the original bounded-window prefix that remains after removing the final normalized count, as presented by iteration. Nonpositive counts retain the complete window. Counts at least the observation-window bound, zero-capacity sources, and actual-empty sources return typed empty vectors without traversal or callbacks where the boundary requires no observation. Producers are observed once within the original window, with existing callback timing and callback-state preservation. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
+- **Definition:** The suffix-removal free function `drop_last(count, source)` accepts count first and exactly one cljonic source. `drop_last(source)` is the source-only default-one overload. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns a finite owning `DropLastProducer` of the source element type. Construction copies the source and normalized count without traversal or callback invocation. The producer independently observes the original bounded window, yields every element except the final normalized count, and uses no result cache or ring buffer. Nonpositive counts retain the complete window. Counts at least the observation-window bound yield no elements. Producers preserve existing callback timing and callback state. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** None
-- **Related:** Take, Drop, TakeLast, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, CljonicSource, BoundedResult, Traversal
+- **Related:** Take, Drop, DropLastProducer, TakeLast, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, CljonicSource, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `drop_last(2, vector(1, 2, 3, 4))` returns `Vector<int, 4>` containing `1, 2`; `drop_last(0, source)` retains the complete observable window; `drop_last(100, source)` is empty when it removes at least the whole window.
+
+
+### DropLastProducer
+- **Definition:** The finite owning lazy producer returned by `drop_last(count, source)` and `drop_last(source)`. It owns copies of the source and normalized count, performs no construction-time traversal, independently observes the original bounded window, and yields the retained prefix with no result cache or ring buffer.
+- **Deprecated Synonyms:** None
+- **Related:** DropLast, Drop, Producer, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `drop_last(2, vector(1, 2, 3, 4))` yields `1, 2` lazily.
 
 
 ### TakeNth
