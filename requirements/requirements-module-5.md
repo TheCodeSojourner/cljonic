@@ -187,23 +187,22 @@ The `interpose(separator, source)` free-function API is binding under `REQ-FN-07
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-19, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-043(x).
-  ∀ `drop_last(count, source)`: accepts a count followed by exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer)
+  ∀ `drop_last(count, source)`: accepts a count followed by exactly one cljonic source ∧ `drop_last(source)` accepts exactly one cljonic source and is equivalent to `drop_last(1, source)`
   ∧ ∀ count: signed or unsigned integer type other than Boolean or character types, whose nonnegative type range fits `std::size_t` ∧ nonpositive counts normalize to zero before unsigned conversion ∧ positive counts are preserved without wrapping or truncation
-  ∧ ∀ result: bounded owning `Vector` with the source element type and compile-time capacity equal to the source's observable-count bound (`Collection`'s `Capacity` ∨ `Producer`'s configured observation cap), saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE` ∧ runtime count does not change the result type or capacity
-  ∧ ∀ observation window: original source traversal bounded by `source.count()` and result capacity, plus actual iterator exhaustion ∧ unbounded producers contribute the configured observation-cap window
-  ∧ ∀ result elements: all elements from that original window except the final `min(normalized count, observable window length)` elements, as presented by source iteration ∧ nonpositive or zero count retains the complete window ∧ a count at least the window length yields an empty typed Vector
-  ∧ ∀ zero count ∨ negative count: retain the complete original observation window
-  ∧ ∀ zero result capacity ∨ actual empty traversal: return an empty typed Vector without beginning traversal or invoking producer callbacks
-  ∧ ∀ normalized count at least the observable window-length bound: return an empty typed Vector without beginning traversal or invoking producer callbacks
-  ∧ ∀ nonempty retained result: traverse the original window once ∧ visit the retained prefix and visit or otherwise exclude the final suffix in the same original window ∧ never begin a second producer observation or cache a traversal result ∧ never advance beyond the actual endpoint or window bound
-  ∧ ∀ producer: callback timing follows its existing traversal contract ∧ Repeatedly invokes its callback once per visited value ∧ Iterate invokes its step only between visited values ∧ callback state stored by value is preserved in the source, while referenced or static callback state remains shared
+  ∧ ∀ source: a Vector, Map, Set, Queue, or String collection, or an admitted producer including Range, Repeat, Cycle, Iterate, Repeatedly, TakeProducer, DropProducer, TakeWhile, or DropWhile
+  ∧ ∀ result: finite owning `DropLastProducer` with the source element type ∧ owns copies of the source and normalized count ∧ neither construction, nor source-only overload normalization, traverses the source or invokes source or callback work
+  ∧ ∀ observation window: original source traversal bounded by `source.count()` and the configured producer or collection observation bound, plus actual iterator exhaustion ∧ unbounded producers contribute the configured observation-cap window
+  ∧ ∀ result elements: all elements from that original window except the final `min(normalized count, observable window length)` elements, as presented by source iteration ∧ nonpositive or zero count retains the complete window ∧ a count at least the window length yields no elements
+  ∧ ∀ count ∨ count(source_only): exact `count(result)` is the number of retained elements in an independent bounded observation of the original window ∧ it does not materialize or cache the suffix or result
+  ∧ ∀ traversal: independently repeated traversals may repeat source and pure callback work ∧ neither a ring buffer nor source, result, callback, or cross-traversal caching is allowed
+  ∧ ∀ producer: callback timing follows the existing traversal contract ∧ Repeatedly may recompute pure callback work ∧ Iterate advances only by existing visitation rules ∧ callback state stored by value is preserved in the source, while referenced or static callback state remains shared
   ∧ ∀ `Map` ∨ `Set` source: `LogicalTraversalOrder` is semantically unordered ∧ `Queue` preserves FIFO order ∧ `String` yields characters ∧ `Map` yields value-semantic `MapEntry` elements
   ∧ ∀ source element: satisfies the nothrow element storage contract ∧ no additional equality or ordering capability is required
-  ∧ ∀ result: independently owning bounded prefix of the original window with no nested result, absence sentinel, status wrapper, preflight predicate, or transducer-only arity
+  ∧ ∀ result: no nested result, absence sentinel, status wrapper, eager collection, or transducer-only arity
   ∧ ∀ MapEntry input ∨ external C++ range ∨ non-cljonic source ∨ invalid count type ∨ wrong arity: rejected at compile time with a targeted diagnostic naming `drop_last` and its supported count/source domains
   ∧ ∀ operation: constexpr ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ preserves the source value ∧ `NoRttiConstraint`
-  rationale: the stakeholder approved `drop_last(count, source)` to complement `take_last(count, source)` within the bounded collection-shaping family, retaining the original source-window prefix after count-normalized suffix removal
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-19, rationale_source: origin_artifact, compound_by_design: true}
+  rationale: the stakeholder approved the lazy `DropLastProducer` upsert of `drop_last(count, source)` and the Clojure-style `drop_last(source)` source-only default-one overload, preserving count-first compatibility while replacing eager bounded-prefix materialization
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-17, rationale_source: origin_artifact, origin_artifact: z-lazy-take-drop-plan.md, compound_by_design: true}
 
 λ REQ-FN-044(x).
   ∀ `butlast(source)`: accepts exactly one cljonic source (a Vector, Map, Set, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, or DropWhile producer)
