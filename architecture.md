@@ -546,7 +546,8 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 λ S2_operation_vocabulary(x). canonical_collection_operations(x) ∧ requirements_backed_operations(x)
   | mechanism(x) → centralize_operation_naming_admission_and_header_taxonomy)
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
-  | deferred_collection_shaping_traversal_family(x) ≡ nth ∧ nthnext ∧ nthrest ∧ map_indexed ∧ rseq ∧ remaining_deferred_operations
+  | deferred_collection_shaping_traversal_family(x) ≡ nth ∧ map_indexed ∧ rseq ∧ remaining_deferred_operations
+  | nthnext_and_nthrest_contract(x) → lazy_drop_aliases ∧ implementation_approval_separate
   | deferred_collection_shaping_traversal_family(x) → remain_outside(current_collection_api(x))
   | traces_to(REQ-SEQ-022 ∧ REQ-DIAG-009)
 
@@ -654,6 +655,12 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | state(x) → preserve_owned_source_and_callback_state ∧ share_authorized_references_and_static_state
   | purity(x) → require(pure_callback_recomputation) ∧ permit_independent_retraversal
   | traces_to(REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_nth_tail_contract(x). nthnext(source, n) → return(drop(n, source))
+  | mechanism(x) → coordinate(nthnext_forwarding ∧ nthrest_alias_forwarding)
+  | responsibility(x) → preserve(requirements_owned_tail_contract ∧ implementation_separate_approval)
+  | boundary(x) → keep(result_contract ∧ argument_contract ∧ count_policy ∧ traversal_policy_authoritative_in(requirements))
+  | traces_to(REQ-FN-071 ∧ REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_take_last_function_contract(x). take_last(count, source) → coordinate_bounded_suffix_selection
   | mechanism(x) → reuse_one_window_traversal_and_bounded_Vector_capacity_services)
