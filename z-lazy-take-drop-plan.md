@@ -122,7 +122,7 @@ Step 8:  complete; contract, tests, implementation, specs, traceability, probes,
 Step 9:  contract complete; implementation approval separate
 Step 10: contract and implementation complete
 Step 11: complete for the selected DropLastProducer contract
-Step 12: blocked by Step 11
+Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; full strict gates report unrelated baseline issues (Allium warnings, trace assertion scan, git cache path)
 Step 13: deferred contract
 Step 14: deferred contract
 Step 15: blocked by Step 14
@@ -610,11 +610,13 @@ make docs-examples
 
 After `drop_last` is complete:
 
-- Define `butlast(source)` as the equivalent of `drop_last(1, source)`.
-- Reuse count and source admission contracts.
-- Add separate Allium obligations and traceability.
-- Implement through the approved producer model or retain eager behavior only
-  if that is explicitly approved.
+- Keep `butlast(source)` as its own API and binding requirement; replace its existing eager Vector result.
+- Return a finite owning `DropLastProducer` that removes exactly one final element from the original bounded observation window.
+- Reuse the approved source-admission, callback-state, traversal, count, and no-cache behavior of `DropLastProducer` while retaining the separately named `butlast` operation and targeted diagnostics.
+- Update requirements, vocabulary, architecture, Allium, tests, implementation, no-heap probes, traceability, modular/single-header exposure, and Doxygen documentation.
+- Stop after the focused/full convergence validation; do not change member APIs.
+
+Step 12 handoff (2026-12-17): The old eager Vector result is retired. `butlast(source)` returns `DropLastProducer<int, Source>` with its own operation contract and targeted diagnostic. Requirements, vocabulary, architecture, dedicated/aggregate Allium specs, implementation, tests, no-heap probe, compile-fail registration, traceability snapshot, amalgamation, and generated docs were updated. `make cljonic-test`, full CTest (526/526), no-heap (both header modes), docs examples (147/147), primitive compile-fail checks, structural gates, lint, coverage (100%), dedicated ButLast trace IDs, and `git diff --check` pass. Full strict convergence is blocked by baseline issues: aggregate Allium check has six unknownField warnings outside Step 12; strict traceability has an assertion-scan failure despite no snapshot drift/missing IDs; upsert-gate-fast audit self-test hits a build-cache path from another host. The Step 12 Allium files individually check clean and sequence analysis is clean. No commit was made.
 
 ## Step 13: Evaluate `split_at`
 
