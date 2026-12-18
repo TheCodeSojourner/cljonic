@@ -1,24 +1,28 @@
 ## Current Session State
 
-- last_session_id: gybis-cheatsheet-producer-completeness
-- current_timestamp: 2026-12-17T11:27:40-07:00
-- session_complete: true
-- recover: Completed the Producer Types cheat-sheet completeness correction. Added Drop, DropLast, Take, and TakeNth entries in src/cljonic-core.hpp, each linked to the corresponding free-function Doxygen anchor. Regenerated cljonic.hpp. Also resolved drop_last line coverage by adding empty-producer iterator and out-of-range indexed-access assertions, bringing make coverage-cli to 100.0% line coverage. Verified GCC -Wall -Wextra -Werror and docs examples. Confirmed Clang 23 -Wall -Wextra -Wpedantic -Werror is not currently green due to an unused parameter and logical-operator-parentheses warning in existing code.
-- task: Complete producer-cheat-sheet documentation and close validation follow-ups.
+- last_session_id: gybis-arch-migrate-incomplete-scan
+- current_timestamp: 2026-12-17T20:49:59-07:00
+- session_complete: false
+- task: Continue the explicitly invoked /gybis-arch-migrate after the user challenged the premature incomplete-analysis blocker; session then ended via /gybis-fini before classification completed.
 - questions:
-  - None unresolved for the cheat-sheet links.
+  - Whether to treat all 334 requirements without direct architecture links as potential semantic mismatches needing clause-level classification, or classify spans and report unlinked coverage without inferring duplication.
 - decisions:
-  - Producer cheat-sheet entries use free-function Doxygen anchors: Drop links to drop, DropLast links to drop_last, Take links to take, and TakeNth links to take_nth.
-  - Defensive unreachable coverage branches require explicit LCOV exclusion or observable test coverage according to repository pattern.
+  - Do not infer duplication solely from absence of a direct trace link; semantic classification is required.
+  - Do not claim NO_DUPLICATION_FOUND before every requirement clause and architecture span is accounted for.
+- completed:
+  - Verified 427 unique requirement clauses across seven modules (29, 85, 119, 46, 41, 57, 50); no duplicate designators.
+  - Counted 165 architecture lambdas across 80,367 bytes.
+  - Found 93 explicit requirement IDs referenced in architecture; all resolve; 334 requirement clauses have no direct explicit link.
+  - Allium 3.10.0 check/analyse gate passed with no diagnostics/findings.
+  - Reviewed architecture sections and VSM reference material; inspected representative requirements and architecture spans. No edits in the migration invocation.
+- unresolved:
+  - Full semantic classification of all architecture spans and requirement clauses is not complete. No migration finding set, before/after proposal, or approval request is ready.
+  - The user's answer to the classification-direction question was interrupted by invocation of /gybis-fini; recover the user's preference before proceeding.
 - next:
-  1. Clang warning-as-error cleanup remains a separate issue.
-  2. HTML rendering and commit/push require explicit human action.
-- validation:
-  - make docs-examples: PASS 147/147.
-  - make cljonic-test: PASS with GCC -Wall -Wextra -Werror.
-  - make coverage-cli: PASS 100.0%.
-  - git diff --check: PASS.
-  - Direct Clang 23 warnings-as-errors probe: FAIL on existing warning locations.
+  1. Resume `/gybis-arch-migrate` and complete full clause/span classification; do not stop at missing-link inventory.
+  2. Report exact duplication/conflict/complementarity findings with evidence and preview any architecture-only edits; ask one approval question if mutable findings exist.
+  3. If no findings, report NO_DUPLICATION_FOUND only after complete accounting.
+  4. Keep all existing uncommitted product/worktree changes untouched; make no unrelated edits.
 
 - last_session_id: cljonic-api-complete-drop-last
 - current_timestamp: 2026-12-17T10:41:54-07:00
