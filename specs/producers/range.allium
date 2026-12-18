@@ -26,6 +26,7 @@ entity Range {
     factory_rejects_untyped_empty_call_and_unsupported_arities: Boolean
     factory_rejects_invalid_types_conversions_and_common_type_promotion: Boolean
     rejected_factory_calls_provide_targeted_operation_diagnostics: Boolean
+    default_constructed_form_is_valid_and_deterministic: Boolean
     default_start_is_zero: Boolean
     default_step_is_one: Boolean
     start_is_inclusive: Boolean

@@ -62,6 +62,7 @@ entity Cycle {
     does_not_satisfy_indexed_producer: Boolean
     satisfies_sequenceable_producer: Boolean
     satisfies_nothrow_collection_element: Boolean
+    default_constructed_form_is_valid_and_deterministic: Boolean
     does_not_expose_callable_operator: Boolean
 
     invariant HeaderOnlyDistribution {
@@ -252,6 +253,10 @@ entity Cycle {
 
     invariant DoesNotExposeCallableOperator {
         this.does_not_expose_callable_operator = true
+    }
+
+    invariant DefaultFormIsValid {
+        this.default_constructed_form_is_valid_and_deterministic = true
     }
 
     invariant SatisfiesNothrowCollectionElement {

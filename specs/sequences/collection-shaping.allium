@@ -365,8 +365,9 @@ entity ButLast {
     returns_all_but_final_element: Boolean
     returns_bounded_result: Boolean
     preserves_source_order: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
+    result_is_finite_owning_drop_last_producer: Boolean
+    exact_count_is_independent_bounded_observation: Boolean
+    construction_is_lazy: Boolean
     failure_policy_is_typed: Boolean
     preserves_input: Boolean
 
@@ -376,8 +377,9 @@ entity ButLast {
     invariant FinalElementIsRemoved { this.returns_all_but_final_element = true }
     invariant ReturnsBoundedResult { this.returns_bounded_result = true }
     invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
+    invariant ResultIsFiniteOwningDropLastProducer { this.result_is_finite_owning_drop_last_producer = true }
+    invariant ExactCountIsIndependentBoundedObservation { this.exact_count_is_independent_bounded_observation = true }
+    invariant ConstructionIsLazy { this.construction_is_lazy = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
@@ -451,7 +453,6 @@ entity Second {
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
-
 
 entity Fnext {
     minimum_arity: Integer
@@ -812,7 +813,6 @@ entity Mapcat {
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
-
 
 entity Partition {
     minimum_arity: Integer

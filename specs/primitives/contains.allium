@@ -11,6 +11,7 @@ entity Contains {
     tests_applicable_lookup_or_indexed_domain: Boolean
     supports_map_and_set_safe_lookup_conversions: Boolean
     supports_vector_and_string_nonboolean_noncharacter_integer_indices: Boolean
+    contains_does_not_perform_default_returning_access: Boolean
     excludes_range_free_function: Boolean
 
     invariant ContainsFreeFunctionSupported {

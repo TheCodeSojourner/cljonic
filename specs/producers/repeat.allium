@@ -49,6 +49,7 @@ entity Repeat {
     next_returns_unbounded_tail_with_unchanged_observation_policy: Boolean
     next_tail_preserves_input_and_repeated_value: Boolean
     next_tail_coherent_with_count_is_finite_is_empty_into_and_fits_into: Boolean
+    default_constructed_form_is_valid_and_deterministic: Boolean
 
     invariant HeaderOnlyDistribution {
         this.supports_header_only_distribution = true

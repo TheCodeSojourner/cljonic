@@ -130,7 +130,6 @@ entity MapFunction {
         this.unbounded_producers_contribute_observation_cap = true
     }
 
-
     invariant CallbackCopyConstructible {
         this.callback_copy_constructible = true
     }
