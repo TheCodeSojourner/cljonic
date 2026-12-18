@@ -119,10 +119,10 @@ Step 5:  test work complete
 Step 6:  implementation complete; focused validation passes
 Step 7:  producer-domain propagation complete
 Step 8:  complete; contract, tests, implementation, specs, traceability, probes, and docs evidence converged
-Step 9:  contract complete; implementation approval separate
+Step 9:  implementation approved; existing implementation verified (2026-12-18)
 Step 10: contract and implementation complete
 Step 11: complete for the selected DropLastProducer contract
-Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; full strict gates report unrelated baseline issues (Allium warnings, trace assertion scan, git cache path)
+Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; follow-up Allium, strict traceability, and upsert-gate-fast verification clears the previously recorded blockers
 Step 13: deferred contract
 Step 14: deferred contract
 Step 15: blocked by Step 14
@@ -523,8 +523,8 @@ Stop condition:
 
 ## Step 9: Define and upsert `nthrest` and `nthnext`
 
-This step contracts both APIs after Step 8 completion. It does not implement
-or test either API.
+This step contracts, implements, and verifies both APIs after Step 8
+completion.
 
 `nthnext(source, n)` is a tail result. It is exactly `drop(n, source)`:
 
@@ -538,6 +538,8 @@ or test either API.
 
 `nthrest(source, n)` is an exact alias of `nthnext(source, n)` and therefore
 of `drop(n, source)`.
+
+Step 9 handoff (2026-12-18): The user approved Step 9 implementation. The `nthnext`/`nthrest` forwarding implementations, focused alias tests, no-heap probes, and documentation examples were already present from earlier work; no product code changes were required. Verified modular and single-header focused tests (2/2), `make no-heap`, `make diagnostic-coverage`, `make docs-examples` (147 examples), `make traceability-spec-to-code`, `make upsert-gate-fast`, and `git diff --check`. Step 9 is complete.
 
 ## Step 10: Reconsider `drop_last`
 
@@ -616,7 +618,9 @@ After `drop_last` is complete:
 - Update requirements, vocabulary, architecture, Allium, tests, implementation, no-heap probes, traceability, modular/single-header exposure, and Doxygen documentation.
 - Stop after the focused/full convergence validation; do not change member APIs.
 
-Step 12 handoff (2026-12-17): The old eager Vector result is retired. `butlast(source)` returns `DropLastProducer<int, Source>` with its own operation contract and targeted diagnostic. Requirements, vocabulary, architecture, dedicated/aggregate Allium specs, implementation, tests, no-heap probe, compile-fail registration, traceability snapshot, amalgamation, and generated docs were updated. `make cljonic-test`, full CTest (526/526), no-heap (both header modes), docs examples (147/147), primitive compile-fail checks, structural gates, lint, coverage (100%), dedicated ButLast trace IDs, and `git diff --check` pass. Full strict convergence is blocked by baseline issues: aggregate Allium check has six unknownField warnings outside Step 12; strict traceability has an assertion-scan failure despite no snapshot drift/missing IDs; upsert-gate-fast audit self-test hits a build-cache path from another host. The Step 12 Allium files individually check clean and sequence analysis is clean. No commit was made.
+Step 12 handoff (2026-12-17): The old eager Vector result is retired. `butlast(source)` returns `DropLastProducer<int, Source>` with its own operation contract and targeted diagnostic. Requirements, vocabulary, architecture, dedicated/aggregate Allium specs, implementation, tests, no-heap probe, compile-fail registration, traceability snapshot, amalgamation, and generated docs were updated. `make cljonic-test`, full CTest (526/526), no-heap (both header modes), docs examples (147/147), primitive compile-fail checks, structural gates, lint, coverage (100%), dedicated ButLast trace IDs, and `git diff --check` pass. The recorded full strict-convergence blockers were aggregate Allium warnings, a traceability assertion-scan failure despite no snapshot drift/missing IDs, and an upsert-gate-fast audit self-test using a build-cache path from another host. The Step 12 Allium files individually checked clean and sequence analysis was clean. No commit was made.
+
+Step 12 follow-up verification (2026-12-18): Re-ran `allium check specs`, `allium analyse specs`, `make traceability-spec-to-code`, and `make upsert-gate-fast` in this checkout. Both Allium commands reported no diagnostics or findings across the spec set; strict traceability passed; and the fast gate passed its self-tests, lint, complexity, traceability, and no-heap checks. The previously recorded six `unknownField` warnings, traced-block assertion-scan failure, and audit self-test build-cache path issue do not reproduce; all three reported blockers are cleared here. No spec or test changes were needed.
 
 ## Step 13: Evaluate `split_at`
 
