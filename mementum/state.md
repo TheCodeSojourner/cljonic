@@ -1,5 +1,29 @@
 ## Current Session State
 
+- last_session_id: cljonic-api-converge-butlast-and-make-git-cache-discussion
+- current_timestamp: 2026-12-17T21:24:32-07:00
+- session_complete: true
+- task: Targeted convergence of the butlast free-function API, followed by discussion of safe caching for the slow `make git` workflow.
+- questions:
+  - Whether to proceed with designing or implementing a validation cache for `make git`; no implementation was authorized.
+- decisions:
+  - Treat the current binding `REQ-FN-044` lazy `DropLastProducer` contract as governing for this targeted run.
+  - A test cache must key on complete inputs, command/configuration, and tool versions, fail closed on missing or invalid cache, and preserve generated-artifact verification. Broad caching of sanitizer, coverage, and no-heap checks is not recommended until dependencies and side effects are precisely modeled.
+  - Do not change source or tests for unrelated existing worktree modifications; do not regenerate committed HTML docs during incremental work.
+- completed:
+  - ButLast contract/spec/test evidence aligned: 21 Allium obligations have exact TRACE_ID coverage in the dedicated test.
+  - Modular and single-header focused tests each passed 51 assertions.
+  - `make no-heap`, `make docs-examples` (147 examples), the extracted ButLast example compile/link/run, traceability, lint, complexity, `make upsert-gate-fast`, and `git diff --check` passed.
+  - Regenerated `cljonic.hpp` from current sources with user authorization; preserved pre-existing generated HTML under `docs/`.
+  - Confirmed the current `make git` validation budget is 6 jobs, driven by the CPU/memory calculation in `scripts/validation_jobs.py`.
+- unresolved:
+  - Full-repository convergence and the earlier full semantic architecture migration are not complete.
+  - No cache dependency graph, cache implementation, or cache invalidation tests exist; the cache idea remains discussion only.
+- next:
+  1. Await explicit direction on whether to prototype a conservative cache, beginning with check timing and precise dependency mapping.
+  2. Keep `make git` as the human-owned final gate; no commit or staging was performed in this work session.
+  3. Preserve and avoid overwriting all existing unrelated working-tree changes.
+
 - last_session_id: gybis-arch-migrate-incomplete-scan
 - current_timestamp: 2026-12-17T20:49:59-07:00
 - session_complete: false
