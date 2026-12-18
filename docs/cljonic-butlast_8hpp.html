@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>cljonic: /home/pauwhi/Downloads/junk/cljonic/src/cljonic-butlast.hpp File Reference</title>
+<title>cljonic: /home/hairfire/Downloads/junk/cljonic/src/cljonic-butlast.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -107,11 +107,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">cljonic-butlast.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;cstddef&gt;</code><br />
-<code>#include &lt;ranges&gt;</code><br />
-<code>#include &lt;<a class="el" href="cljonic-collection-vector_8hpp_source.html">cljonic-collection-vector.hpp</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;ranges&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-drop-last_8hpp_source.html">cljonic-drop-last.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-butlast_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -127,13 +125,9 @@ Concepts</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad132da1185f60062a4c8ac96ca225d2a" id="r_ad132da1185f60062a4c8ac96ca225d2a"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Window&gt; </td></tr>
-<tr class="memitem:ad132da1185f60062a4c8ac96ca225d2a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#ad132da1185f60062a4c8ac96ca225d2a">cljonic::concepts_detail::copy_butlast_window</a> (const Source &amp;source, std::size_t observed_count, Window &amp;window) noexcept -&gt; void</td></tr>
-<tr class="memitem:aa8e66dd4ad9f6103b7945a37b99c3a1d" id="r_aa8e66dd4ad9f6103b7945a37b99c3a1d"><td class="memTemplParams" colspan="2">template&lt;typename Window, typename Result&gt; </td></tr>
-<tr class="memitem:aa8e66dd4ad9f6103b7945a37b99c3a1d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1concepts__detail.html#aa8e66dd4ad9f6103b7945a37b99c3a1d">cljonic::concepts_detail::copy_butlast_prefix</a> (const Window &amp;window, Result &amp;result) noexcept -&gt; void</td></tr>
-<tr class="memitem:ad562923393f45db39de09a156daad07d" id="r_ad562923393f45db39de09a156daad07d"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
+<tr class="memitem:a211aa847225c7706d07a185f7b4d5959" id="r_a211aa847225c7706d07a185f7b4d5959"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
 requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</td></tr>
-<tr class="memitem:ad562923393f45db39de09a156daad07d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">cljonic::core::butlast</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a211aa847225c7706d07a185f7b4d5959 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">cljonic::core::butlast</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer</a>&lt; int, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
 <tr class="memitem:a11408a286775d0e5c75a880f65d99e16" id="r_a11408a286775d0e5c75a880f65d99e16"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
 requires (!concepts_detail::ButLastSourceArguments&lt;Source&gt;)</td></tr>
 <tr class="memitem:a11408a286775d0e5c75a880f65d99e16 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a11408a286775d0e5c75a880f65d99e16">cljonic::core::butlast</a> (const Source &amp;source) noexcept -&gt; void</td></tr>

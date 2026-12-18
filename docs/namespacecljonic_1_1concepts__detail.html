@@ -586,10 +586,6 @@ Functions</h2></td></tr>
 <tr class="memitem:ab8408f0ffc39c74c0c4da31e969a9f23 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ab8408f0ffc39c74c0c4da31e969a9f23">fold_assoc_pairs_into</a> (C &amp;result) noexcept</td></tr>
 <tr class="memitem:a0772443ddf781e2f92adbb2ae712db64" id="r_a0772443ddf781e2f92adbb2ae712db64"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename V, typename... Rest&gt; </td></tr>
 <tr class="memitem:a0772443ddf781e2f92adbb2ae712db64 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a0772443ddf781e2f92adbb2ae712db64">fold_assoc_pairs_into</a> (C &amp;result, const K &amp;key, const V &amp;value, const Rest &amp;... rest) noexcept</td></tr>
-<tr class="memitem:ad132da1185f60062a4c8ac96ca225d2a" id="r_ad132da1185f60062a4c8ac96ca225d2a"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Window&gt; </td></tr>
-<tr class="memitem:ad132da1185f60062a4c8ac96ca225d2a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad132da1185f60062a4c8ac96ca225d2a">copy_butlast_window</a> (const Source &amp;source, std::size_t observed_count, Window &amp;window) noexcept -&gt; void</td></tr>
-<tr class="memitem:aa8e66dd4ad9f6103b7945a37b99c3a1d" id="r_aa8e66dd4ad9f6103b7945a37b99c3a1d"><td class="memTemplParams" colspan="2">template&lt;typename Window, typename Result&gt; </td></tr>
-<tr class="memitem:aa8e66dd4ad9f6103b7945a37b99c3a1d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa8e66dd4ad9f6103b7945a37b99c3a1d">copy_butlast_prefix</a> (const Window &amp;window, Result &amp;result) noexcept -&gt; void</td></tr>
 <tr class="memitem:a27323a1b297a35b6955ec500013d2829" id="r_a27323a1b297a35b6955ec500013d2829"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, typename V, std::size_t PathCapacity&gt; </td></tr>
 <tr class="memitem:a27323a1b297a35b6955ec500013d2829 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a27323a1b297a35b6955ec500013d2829">can_assoc_in_at</a> (const C &amp;collection, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, PathCapacity &gt; &amp;path, std::size_t index, const V &amp;value) -&gt; bool</td></tr>
 <tr class="memitem:a307edde44c94dcef37284e745e065d0e" id="r_a307edde44c94dcef37284e745e065d0e"><td class="memTemplParams" colspan="2">template&lt;typename C, typename V&gt; </td></tr>
@@ -923,7 +919,7 @@ Variables</h2></td></tr>
 <div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">distinct</a>(<a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, runtime_value, 1, 3, runtime_value));</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(runtime_values, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3)) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00248">cljonic-distinct.hpp:248</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="namespacecljonic_1_1core.html#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00249">cljonic-distinct.hpp:249</a></div></div>
 </div><!-- fragment --> </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a21d18a5fa2793a101149643b79c1684f" name="a21d18a5fa2793a101149643b79c1684f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21d18a5fa2793a101149643b79c1684f">&#9670;&#160;</a></span>CallableParameterTypes</h2>
@@ -2715,77 +2711,6 @@ template&lt;typename Lhs, typename Rhs&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-compare_8hpp_source.html#l00129">129</a> of file <a class="el" href="cljonic-compare_8hpp_source.html">cljonic-compare.hpp</a>.</p>
-
-</div>
-</div>
-<a id="aa8e66dd4ad9f6103b7945a37b99c3a1d" name="aa8e66dd4ad9f6103b7945a37b99c3a1d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa8e66dd4ad9f6103b7945a37b99c3a1d">&#9670;&#160;</a></span>copy_butlast_prefix()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename Window, typename Result&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto cljonic::concepts_detail::copy_butlast_prefix </td>
-          <td>(</td>
-          <td class="paramtype">const Window &amp;</td>          <td class="paramname"><span class="paramname"><em>window</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Result &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;) -&gt; void</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00027">27</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
-
-</div>
-</div>
-<a id="ad132da1185f60062a4c8ac96ca225d2a" name="ad132da1185f60062a4c8ac96ca225d2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad132da1185f60062a4c8ac96ca225d2a">&#9670;&#160;</a></span>copy_butlast_window()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename Source, typename Window&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto cljonic::concepts_detail::copy_butlast_window </td>
-          <td>(</td>
-          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>observed_count</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Window &amp;</td>          <td class="paramname"><span class="paramname"><em>window</em></span>&#160;) -&gt; void</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>

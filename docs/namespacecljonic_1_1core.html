@@ -415,9 +415,9 @@ requires (!<a class="el" href="structcljonic_1_1atom__detail_1_1_is_atom.html">a
 <tr class="memitem:ae32439b4097dd92946d5f29f49683063" id="r_ae32439b4097dd92946d5f29f49683063"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) == 0U)</td></tr>
 <tr class="memitem:ae32439b4097dd92946d5f29f49683063 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae32439b4097dd92946d5f29f49683063">swap</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
-<tr class="memitem:ad562923393f45db39de09a156daad07d" id="r_ad562923393f45db39de09a156daad07d"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
+<tr class="memitem:a211aa847225c7706d07a185f7b4d5959" id="r_a211aa847225c7706d07a185f7b4d5959"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
 requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</td></tr>
-<tr class="memitem:ad562923393f45db39de09a156daad07d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad562923393f45db39de09a156daad07d">butlast</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a211aa847225c7706d07a185f7b4d5959 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a211aa847225c7706d07a185f7b4d5959">butlast</a> (const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer</a>&lt; int, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
 <tr class="memitem:a11408a286775d0e5c75a880f65d99e16" id="r_a11408a286775d0e5c75a880f65d99e16"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; <br />
 requires (!concepts_detail::ButLastSourceArguments&lt;Source&gt;)</td></tr>
 <tr class="memitem:a11408a286775d0e5c75a880f65d99e16 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a11408a286775d0e5c75a880f65d99e16">butlast</a> (const Source &amp;source) noexcept -&gt; void</td></tr>
@@ -3017,12 +3017,12 @@ requires (sizeof...(Args) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00101">101</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00068">68</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ad562923393f45db39de09a156daad07d" name="ad562923393f45db39de09a156daad07d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad562923393f45db39de09a156daad07d">&#9670;&#160;</a></span>butlast() <span class="overload">[2/3]</span></h2>
+<a id="a211aa847225c7706d07a185f7b4d5959" name="a211aa847225c7706d07a185f7b4d5959"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a211aa847225c7706d07a185f7b4d5959">&#9670;&#160;</a></span>butlast() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3037,7 +3037,7 @@ requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
           <td class="memname">auto cljonic::core::butlast </td>
           <td>(</td>
           <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
-          <td> -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer</a>&lt; int, std::remove_cvref_t&lt; Source &gt; &gt;</td>
         </tr>
       </table>
   </td>
@@ -3046,8 +3046,8 @@ requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="ButLast"></a> The <b>butlast</b> free function removes the final element of one cljonic source's bounded observation window and returns all preceding elements as a bounded owning <a class="el" href="classcljonic_1_1_vector.html#Vector" title="Vector">Vector</a>. Use <code>butlast(source)</code> with any cljonic source.</p>
-<p>The result has the source element type and the source-bound result capacity. The original observation window is bounded by source count, result capacity, and actual traversal exhaustion. Sources with fewer than two observable elements and zero-capacity sources return empty typed vectors without callbacks.</p>
+<p><a class="anchor" id="ButLast"></a> The <b>butlast</b> free function removes the final element of one cljonic source's bounded observation window and lazily returns all preceding elements in a finite owning <b><a class="el" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer</a></b>. Use <code>butlast(source)</code> with any supported cljonic source.</p>
+<p>Construction copies the source and the count value one without traversal or callbacks. Exact count and iteration independently observe the original bounded window; repeated traversals may repeat pure callback work. No result cache or ring buffer is used.</p>
 <p>For <a class="el" href="classcljonic_1_1_map.html#Map" title="Map">Map</a> and <a class="el" href="classcljonic_1_1_set.html#Set" title="Set">Set</a> sources, logical traversal order is semantically unordered. <a class="el" href="classcljonic_1_1_queue.html">Queue</a> and <a class="el" href="classcljonic_1_1_string.html">String</a> order follow their collection traversal, and <a class="el" href="classcljonic_1_1_map.html">Map</a> yields value-semantic <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> elements.</p>
 <p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
@@ -3055,22 +3055,22 @@ requires concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> prefix = <a class="code hl_function" href="#ad562923393f45db39de09a156daad07d">butlast</a>(values);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> prefix = <a class="code hl_function" href="#a211aa847225c7706d07a185f7b4d5959">butlast</a>(values);</div>
+<div class="line">  <span class="keyword">static_assert</span>(prefix.count() == 3);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#ad562923393f45db39de09a156daad07d">butlast</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 1&gt;</a>(1))));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a211aa847225c7706d07a185f7b4d5959">butlast</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 1&gt;</a>(1)).count() == 0);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(values, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> source = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> result = <a class="code hl_function" href="#ad562923393f45db39de09a156daad07d">butlast</a>(source);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> result = <a class="code hl_function" href="#a211aa847225c7706d07a185f7b4d5959">butlast</a>(source);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(result, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20)) &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(source, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30)) ? 0</div>
 <div class="line">                                                                           : 1;</div>
 <div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a211aa847225c7706d07a185f7b4d5959"><div class="ttname"><a href="#a211aa847225c7706d07a185f7b4d5959">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; DropLastProducer&lt; int, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-butlast_8hpp_source.html#l00053">cljonic-butlast.hpp:53</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a222b1d8ca6cab849b4c87b6b4b04f3e3"><div class="ttname"><a href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">cljonic::core::queue</a></div><div class="ttdeci">constexpr auto queue(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Queue&lt; concepts_detail::queue_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-queue_8hpp_source.html#l00335">cljonic-collection-queue.hpp:335</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad562923393f45db39de09a156daad07d"><div class="ttname"><a href="#ad562923393f45db39de09a156daad07d">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-butlast_8hpp_source.html#l00071">cljonic-butlast.hpp:71</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_aefd25d10f4f6c107b858532a58ab3baf"><div class="ttname"><a href="#aefd25d10f4f6c107b858532a58ab3baf">cljonic::core::is_empty</a></div><div class="ttdeci">constexpr auto is_empty(const C &amp;collection) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-empty_8hpp_source.html#l00053">cljonic-is-empty.hpp:53</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00071">71</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00053">53</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
@@ -3100,7 +3100,7 @@ requires (!concepts_detail::ButLastSourceArguments&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-butlast_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-butlast_8hpp_source.html">cljonic-butlast.hpp</a>.</p>
 
 </div>
 </div>
@@ -7129,6 +7129,7 @@ requires concepts_detail::DisjAdmissible&lt;C, Values...&gt;</div>
 <div class="line">  <span class="keywordflow">return</span> (!<a class="code hl_function" href="#afbe0149a87d079c21fa08548f2ad735a">contains</a>(s1_runtime, 99) &amp;&amp; <a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(s1_runtime)) ? 0 : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a24adf59aa2749d023b6d7cfba720ad91"><div class="ttname"><a href="#a24adf59aa2749d023b6d7cfba720ad91">cljonic::core::disj</a></div><div class="ttdeci">constexpr auto disj(const C &amp;collection, const Values &amp;... values) noexcept -&gt; C</div><div class="ttdef"><b>Definition</b> <a href="cljonic-disj_8hpp_source.html#l00055">cljonic-disj.hpp:55</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aefd25d10f4f6c107b858532a58ab3baf"><div class="ttname"><a href="#aefd25d10f4f6c107b858532a58ab3baf">cljonic::core::is_empty</a></div><div class="ttdeci">constexpr auto is_empty(const C &amp;collection) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-is-empty_8hpp_source.html#l00053">cljonic-is-empty.hpp:53</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-disj_8hpp_source.html#l00055">55</a> of file <a class="el" href="cljonic-disj_8hpp_source.html">cljonic-disj.hpp</a>.</p>
 
@@ -7483,7 +7484,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00253">253</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00254">254</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
 
 </div>
 </div>
@@ -7513,7 +7514,7 @@ requires concepts_detail::DistinctSourceArguments&lt;std::remove_cvref_t&lt;Sour
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00248">248</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-distinct_8hpp_source.html#l00249">249</a> of file <a class="el" href="cljonic-distinct_8hpp_source.html">cljonic-distinct.hpp</a>.</p>
 
 </div>
 </div>
@@ -13520,7 +13521,7 @@ requires concepts_detail::MaterializableSource&lt;Dest, Source&gt;</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a180fbef1f0faf6742a852760b557db7f"><div class="ttname"><a href="#a180fbef1f0faf6742a852760b557db7f">cljonic::core::into</a></div><div class="ttdeci">constexpr auto into(const Dest &amp;destination, const Source &amp;source) noexcept -&gt; Dest</div><div class="ttdef"><b>Definition</b> <a href="cljonic-into_8hpp_source.html#l00076">cljonic-into.hpp:76</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00248">cljonic-distinct.hpp:248</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a1c73a45a5e235cc9166d253f4d3f7d66"><div class="ttname"><a href="#a1c73a45a5e235cc9166d253f4d3f7d66">cljonic::core::distinct</a></div><div class="ttdeci">constexpr auto distinct(const Source &amp;source) noexcept -&gt; Distinct&lt; std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-distinct_8hpp_source.html#l00249">cljonic-distinct.hpp:249</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-into_8hpp_source.html#l00076">76</a> of file <a class="el" href="cljonic-into_8hpp_source.html">cljonic-into.hpp</a>.</p>
 

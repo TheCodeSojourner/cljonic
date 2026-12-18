@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>cljonic: /home/pauwhi/Downloads/junk/cljonic/src/cljonic-butlast.hpp Source File</title>
+<title>cljonic: /home/hairfire/Downloads/junk/cljonic/src/cljonic-butlast.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -105,100 +105,59 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <a href="cljonic-butlast_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;ranges&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;<a class="code" href="cljonic-collection-vector_8hpp.html">cljonic-collection-vector.hpp</a>&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="cljonic-concepts_8hpp.html">cljonic-concepts.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;ranges&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="cljonic-concepts_8hpp.html">cljonic-concepts.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;<a class="code" href="cljonic-drop-last_8hpp.html">cljonic-drop-last.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1concepts__detail.html">cljonic::concepts_detail</a> {</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1concepts__detail.html">cljonic::concepts_detail</a> {</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">   13</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">ButLastSourceArguments</a> =</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_cljonic_source.html">concepts::CljonicSource&lt;Source&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_nothrow_collection_element.html">concepts::NothrowCollectionElement&lt;std::ranges::range_value_t&lt;const Source&gt;</a>&gt;;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">   11</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">ButLastSourceArguments</a> =</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_cljonic_source.html">concepts::CljonicSource&lt;Source&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_nothrow_collection_element.html">concepts::NothrowCollectionElement&lt;std::ranges::range_value_t&lt;const Source&gt;</a>&gt;;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>} <span class="comment">// namespace cljonic::concepts_detail</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source, <span class="keyword">typename</span> Window&gt;</div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1concepts__detail.html#ad132da1185f60062a4c8ac96ca225d2a">   17</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1concepts__detail.html#ad132da1185f60062a4c8ac96ca225d2a">copy_butlast_window</a>(<span class="keyword">const</span> Source&amp; source, std::size_t observed_count, Window&amp; window) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">auto</span> iterator = source.begin();</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keyword">const</span> <span class="keyword">auto</span> end = source.end();</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">for</span> (std::size_t index = 0; iterator != end &amp;&amp; index &lt; observed_count; ++index) {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        window = window.conj(*iterator);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        ++iterator;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    }</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>}</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">requires</span> <a class="code hl_concept" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">concepts_detail::ButLastSourceArguments&lt;Source&gt;</a></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">   53</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">butlast</a>(<span class="keyword">const</span> Source&amp; source) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    -&gt; <a class="code hl_class" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer&lt;int, std::remove_cvref_t&lt;Source&gt;</a>&gt; {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer&lt;int, std::remove_cvref_t&lt;Source&gt;</a>&gt;{1, source};</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Window, <span class="keyword">typename</span> Result&gt;</div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1concepts__detail.html#aa8e66dd4ad9f6103b7945a37b99c3a1d">   27</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1concepts__detail.html#aa8e66dd4ad9f6103b7945a37b99c3a1d">copy_butlast_prefix</a>(<span class="keyword">const</span> Window&amp; window, Result&amp; result) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">for</span> (std::size_t index = 0; index + 1 &lt; window.count(); ++index) {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        result = result.conj(window(index));</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    }</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">requires</span>(!<a class="code hl_concept" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">concepts_detail::ButLastSourceArguments&lt;Source&gt;</a>)</div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a11408a286775d0e5c75a880f65d99e16">   60</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">butlast</a>([[maybe_unused]] <span class="keyword">const</span> Source&amp; source) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">concepts_detail::dependent_false&lt;Source&gt;</a>,</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                  <span class="stringliteral">&quot;cljonic::butlast: expected exactly one cljonic source. &quot;</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                  <span class="stringliteral">&quot;MapEntry inputs and external C++ ranges are not supported.&quot;</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
 </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>} <span class="comment">// namespace cljonic::concepts_detail</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a> {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">requires</span> concepts_detail::ButLastSourceArguments&lt;Source&gt;</div>
-<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">   71</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">butlast</a>(<span class="keyword">const</span> Source&amp; source) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    -&gt; <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;std::ranges::range_value_t&lt;const Source&gt;</a>, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity&lt;Source&gt;</a>&gt; {</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">constexpr</span> <span class="keyword">auto</span> capacity = <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity&lt;Source&gt;</a>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">using </span>Element = std::ranges::range_value_t&lt;const Source&gt;;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;Element, capacity&gt;</a> result{};</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">if</span> (capacity == 0) {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">const</span> <span class="keyword">auto</span> observed_count = std::min&lt;std::size_t&gt;(source.count(), capacity);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (observed_count &lt; 2) {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;Element, capacity&gt;</a> window{};</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_function" href="namespacecljonic_1_1concepts__detail.html#ad132da1185f60062a4c8ac96ca225d2a">concepts_detail::copy_butlast_window</a>(source, observed_count, window);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_function" href="namespacecljonic_1_1concepts__detail.html#aa8e66dd4ad9f6103b7945a37b99c3a1d">concepts_detail::copy_butlast_prefix</a>(window, result);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Args) != 1)</div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a2552e3e965a29751dd6d156cfdf88f91">   68</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">butlast</a>([[maybe_unused]] <span class="keyword">const</span> Args&amp;... args) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">concepts_detail::dependent_false</a>&lt;Args...&gt;, <span class="stringliteral">&quot;cljonic::butlast: expected exactly one cljonic source.&quot;</span>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
 </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Source&gt;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">requires</span>(!<a class="code hl_concept" href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">concepts_detail::ButLastSourceArguments&lt;Source&gt;</a>)</div>
-<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a11408a286775d0e5c75a880f65d99e16">   93</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">butlast</a>([[maybe_unused]] <span class="keyword">const</span> Source&amp; source) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">concepts_detail::dependent_false&lt;Source&gt;</a>,</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                  <span class="stringliteral">&quot;cljonic::butlast: expected exactly one cljonic source. &quot;</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                  <span class="stringliteral">&quot;MapEntry inputs and external C++ ranges are not supported.&quot;</span>);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
-</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Args) != 1)</div>
-<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a2552e3e965a29751dd6d156cfdf88f91">  101</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">butlast</a>([[maybe_unused]] <span class="keyword">const</span> Args&amp;... args) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">concepts_detail::dependent_false</a>&lt;Args...&gt;, <span class="stringliteral">&quot;cljonic::butlast: expected exactly one cljonic source.&quot;</span>);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>}</div>
-</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>} <span class="comment">// namespace cljonic::core</span></div>
-<div class="ttc" id="aclasscljonic_1_1_vector_html"><div class="ttname"><a href="classcljonic_1_1_vector.html">cljonic::Vector</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00149">cljonic-collection-vector.hpp:149</a></div></div>
-<div class="ttc" id="acljonic-collection-vector_8hpp_html"><div class="ttname"><a href="cljonic-collection-vector_8hpp.html">cljonic-collection-vector.hpp</a></div></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <span class="comment">// namespace cljonic::core</span></div>
+<div class="ttc" id="aclasscljonic_1_1core_1_1_drop_last_producer_html"><div class="ttname"><a href="classcljonic_1_1core_1_1_drop_last_producer.html">cljonic::core::DropLastProducer</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-drop-last_8hpp_source.html#l00069">cljonic-drop-last.hpp:69</a></div></div>
 <div class="ttc" id="acljonic-concepts_8hpp_html"><div class="ttname"><a href="cljonic-concepts_8hpp.html">cljonic-concepts.hpp</a></div></div>
+<div class="ttc" id="acljonic-drop-last_8hpp_html"><div class="ttname"><a href="cljonic-drop-last_8hpp.html">cljonic-drop-last.hpp</a></div></div>
 <div class="ttc" id="aconceptcljonic_1_1concepts_1_1_cljonic_source_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_cljonic_source.html">cljonic::concepts::CljonicSource</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00582">cljonic-concepts.hpp:582</a></div></div>
 <div class="ttc" id="aconceptcljonic_1_1concepts_1_1_nothrow_collection_element_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_nothrow_collection_element.html">cljonic::concepts::NothrowCollectionElement</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00429">cljonic-concepts.hpp:429</a></div></div>
-<div class="ttc" id="aconceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments_html"><div class="ttname"><a href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">cljonic::concepts_detail::ButLastSourceArguments</a></div><div class="ttdef"><b>Definition</b> <a href="#l00013">cljonic-butlast.hpp:13</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments_html"><div class="ttname"><a href="conceptcljonic_1_1concepts__detail_1_1_but_last_source_arguments.html">cljonic::concepts_detail::ButLastSourceArguments</a></div><div class="ttdef"><b>Definition</b> <a href="#l00011">cljonic-butlast.hpp:11</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html">cljonic::concepts_detail</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-assoc-in_8hpp_source.html#l00010">cljonic-assoc-in.hpp:10</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a5ac05bfee040e39ad5518f71860d60bc"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">cljonic::concepts_detail::SourceResultCapacity</a></div><div class="ttdeci">constexpr std::size_t SourceResultCapacity</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00730">cljonic-concepts.hpp:730</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_aa8e66dd4ad9f6103b7945a37b99c3a1d"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#aa8e66dd4ad9f6103b7945a37b99c3a1d">cljonic::concepts_detail::copy_butlast_prefix</a></div><div class="ttdeci">constexpr auto copy_butlast_prefix(const Window &amp;window, Result &amp;result) noexcept -&gt; void</div><div class="ttdef"><b>Definition</b> <a href="#l00027">cljonic-butlast.hpp:27</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_ab8fd50010c5a1e2e4f202ac1d645d757"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">cljonic::concepts_detail::dependent_false</a></div><div class="ttdeci">constexpr bool dependent_false</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00077">cljonic-concepts.hpp:77</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_ad132da1185f60062a4c8ac96ca225d2a"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#ad132da1185f60062a4c8ac96ca225d2a">cljonic::concepts_detail::copy_butlast_window</a></div><div class="ttdeci">constexpr auto copy_butlast_window(const Source &amp;source, std::size_t observed_count, Window &amp;window) noexcept -&gt; void</div><div class="ttdef"><b>Definition</b> <a href="#l00017">cljonic-butlast.hpp:17</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad562923393f45db39de09a156daad07d"><div class="ttname"><a href="namespacecljonic_1_1core.html#ad562923393f45db39de09a156daad07d">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; Vector&lt; std::ranges::range_value_t&lt; const Source &gt;, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="#l00071">cljonic-butlast.hpp:71</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a211aa847225c7706d07a185f7b4d5959"><div class="ttname"><a href="namespacecljonic_1_1core.html#a211aa847225c7706d07a185f7b4d5959">cljonic::core::butlast</a></div><div class="ttdeci">constexpr auto butlast(const Source &amp;source) noexcept -&gt; DropLastProducer&lt; int, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="#l00053">cljonic-butlast.hpp:53</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
