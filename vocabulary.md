@@ -10,9 +10,9 @@ status: draft
 
 The current implementation and tests cover the collection and value types
 (`Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String`, and `Variant`), the
-producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, and
-`DropWhile`, and their direct construction, member observation, callable
-collection forms, and factories. The active free-function surface includes
+producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
+`DropWhile`, and `DropLastProducer`, with its direct construction, member
+observation, callable collection forms, and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
 `filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, and `last`; producer
@@ -24,8 +24,7 @@ collections and supported producers to bounded `Vector` values under
 under `REQ-FN-069`; it round-robins one or more cljonic source values and stops
 at the shortest source.
 Const range traversal and read-only C++ interoperability are active
-infrastructure.
-active infrastructure. Module 3 establishes the concrete, array-backed,
+infrastructure. Module 3 establishes the concrete, array-backed,
 bounded collection types, their contiguous storage strategies, linear scan
 lookup algorithms, swap-and-remove policies, and primitive free functions.
 Module 4 establishes the base producers and explicit producer materialization.
@@ -1180,11 +1179,19 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Deprecated Synonyms:** None
 - **Related:** Take, Drop, DropLastProducer, TakeLast, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, CljonicSource, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
-- **Examples:** `drop_last(2, vector(1, 2, 3, 4))` returns `Vector<int, 4>` containing `1, 2`; `drop_last(0, source)` retains the complete observable window; `drop_last(100, source)` is empty when it removes at least the whole window.
+- **Examples:** `drop_last(2, vector(1, 2, 3, 4))` lazily yields `1, 2`; `drop_last(0, source)` retains the complete observable window; `drop_last(100, source)` is empty when it removes at least the whole window.
+
+
+### ButLast
+- **Definition:** The suffix-removal free function `butlast(source)` accepts exactly one cljonic source and returns a finite owning `DropLastProducer` configured to remove exactly one final element. This replaces the former eager `Vector` result. Construction copies the source without traversal or callback invocation. Exact count and iteration independently observe the original bounded window; repeated traversals may repeat pure callback work. No cache or ring buffer is used. Source admission, callback-state behavior, traversal ordering, and diagnostics follow the producer/source conventions defined by `REQ-FN-044`.
+- **Deprecated Synonyms:** None
+- **Related:** DropLast, DropLastProducer, Producer, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `butlast(vector(1, 2, 3, 4))` lazily yields `1, 2, 3`.
 
 
 ### DropLastProducer
-- **Definition:** The finite owning lazy producer returned by `drop_last(count, source)` and `drop_last(source)`. It owns copies of the source and normalized count, performs no construction-time traversal, independently observes the original bounded window, and yields the retained prefix with no result cache or ring buffer.
+- **Definition:** The finite owning lazy producer returned by `drop_last(count, source)`, `drop_last(source)`, and `butlast(source)`. It owns copies of the source and normalized count, performs no construction-time traversal, independently observes the original bounded window, and yields the retained prefix with no result cache or ring buffer.
 - **Deprecated Synonyms:** None
 - **Related:** DropLast, Drop, Producer, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
