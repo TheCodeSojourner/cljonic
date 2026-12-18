@@ -51,6 +51,7 @@ TEST_CASE("Default-constructed producers are valid and deterministic", "[storage
     TRACE_ID("invariant.ProducerStorageAdmission.DefaultConstructedProducerIsValidAndDeterministic");
     TRACE_ID("invariant.ProducerStorageAdmission.DefaultConstructionDoesNotEvaluateCallbacks");
     TRACE_ID("invariant.ProducerStorageAdmission.DefaultConstructionDoesNotAllocateOrThrow");
+    TRACE_ID("invariant.ProducerStorageAdmission.DefaultConstructedProducerIsValidAndDeterministic");
     TRACE_ID("invariant.Range.DefaultFormIsValid");
     TRACE_ID("invariant.Repeat.DefaultFormIsValid");
     TRACE_ID("invariant.Repeatedly.DefaultFormIsValid");

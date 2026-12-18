@@ -294,8 +294,9 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     TRACE_ID("invariant.ButLast.FinalElementIsRemoved");
     TRACE_ID("invariant.ButLast.ReturnsBoundedResult");
     TRACE_ID("invariant.ButLast.SourceOrderIsPreserved");
-    TRACE_ID("invariant.ButLast.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.ButLast.ResultCapacityIsSourceCapacityBound");
+    TRACE_ID("invariant.ButLast.ResultIsFiniteOwningDropLastProducer");
+    TRACE_ID("invariant.ButLast.ExactCountIsIndependentBoundedObservation");
+    TRACE_ID("invariant.ButLast.ConstructionIsLazy");
     TRACE_ID("invariant.ButLast.FailurePolicyIsTyped");
     TRACE_ID("invariant.ButLast.InputIsPreserved");
     TRACE_ID("entity-fields.MapIndexed");

@@ -142,6 +142,25 @@ PRIMITIVES = {
             "zero-capacity": "(void)cljonic::core::drop_last(1, cljonic::Vector<int, 0>{});",
         },
     },
+    "butlast": {
+        "diagnostic_anchor": "cljonic::butlast:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::butlast(42);", "exactly one cljonic source"),
+            "map-entry-source": ("(void)cljonic::core::butlast(cljonic::core::map_entry(1, 2));", "exactly one cljonic source"),
+            "external-range": ("int values[]{1, 2}; (void)cljonic::core::butlast(values);", "exactly one cljonic source"),
+            "missing-source": ("(void)cljonic::core::butlast();", "expected exactly one cljonic source"),
+            "extra-source": ("(void)cljonic::core::butlast(cljonic::core::vector(1), cljonic::core::vector(2));", "expected exactly one cljonic source"),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::butlast(cljonic::core::vector(1, 2));",
+            "map": "(void)cljonic::core::butlast(cljonic::core::hash_map(1, 2));",
+            "set": "(void)cljonic::core::butlast(cljonic::core::hash_set(1, 2));",
+            "queue": "(void)cljonic::core::butlast(cljonic::core::queue(1, 2));",
+            "string": '(void)cljonic::core::butlast(cljonic::core::string<4>("ab"));',
+            "range": "(void)cljonic::core::butlast(cljonic::core::range(0, 3));",
+            "repeat": "(void)cljonic::core::butlast(cljonic::core::repeat(3, 7));",
+        },
+    },
     "take": {
         "diagnostic_anchor": "cljonic::take:",
         "diagnostic_cases": {
