@@ -1,5 +1,35 @@
 ## Current Session State
 
+- last_session_id: cljonic-plan-update-and-next-step
+- current_timestamp: 2026-12-18T16:41:59-07:00
+- session_complete: true
+- task: Update the lazy take/drop plan and identify the next plan step.
+- completed:
+  - Updated `z-lazy-take-drop-plan.md` to state that Step 9 implementation and verification are complete.
+  - Updated the Step 12 status to record that the previously reported Allium, strict traceability, and upsert-gate-fast blockers were cleared by follow-up verification.
+  - Confirmed `git diff --check` passes for the plan edit.
+  - Identified Step 13 (`split_at`) as the next plan step.
+- unresolved:
+  - None for the plan update. Step 13 contract and type-shape approval remain human-gated.
+- next:
+  1. In the next session, draft a separate binding contract for `split_at(n, source)`.
+  2. Decide result shape, source ownership, callback replay/state, exact counts, negative-count behavior, short-source behavior, and finite/unbounded source windows.
+  3. Stop at the contract/type-shape approval gate; do not implement until explicit approval.
+
+- last_session_id: cljonic-api-converge-butlast-and-make-git-cache-discussion
+- current_timestamp: 2026-12-18T08:36:00-07:00
+- session_complete: false
+- task: Clear recorded strict-convergence blockers and execute approved Step 9 implementation.
+- completed:
+  - `allium check specs` and `allium analyse specs` returned zero diagnostics/findings; strict traceability and `make upsert-gate-fast` passed.
+  - User approved Step 9 implementation; existing nthnext/nthrest implementations, focused tests, no-heap probes, and docs examples were already present and verified.
+  - Modular and single-header focused tests passed (2/2); `make no-heap`, diagnostic coverage, `make docs-examples` (147), `make traceability-spec-to-code`, `make upsert-gate-fast`, structural checks, and `git diff --check` passed.
+  - Updated architecture, requirements, and plan status to mark Step 9 complete. No product implementation changes were needed.
+- unresolved:
+  - None for Step 9. Other deferred plan steps remain gated by user direction.
+- next:
+  1. Continue only on explicit user direction; do not infer authorization to address other blockers.
+
 - last_session_id: cljonic-api-converge-butlast-and-make-git-cache-discussion
 - current_timestamp: 2026-12-17T21:24:32-07:00
 - session_complete: true
