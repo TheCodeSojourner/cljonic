@@ -2,7 +2,7 @@
 
 ## Current Scope
 
-λ current_scope(x). implemented_value_domain(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile
+λ current_scope(x). implemented_value_domain(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer
   ∧ direct_construction(x) ∧ member_observation(x)
   ∧ vector_factory(x) ∧ hash_map_factory(x) ∧ map_entry_factory(x) ∧ set_factory(x)
   ∧ queue_factory(x) ∧ string_factory(x) ∧ variant_factory(x)
@@ -18,7 +18,7 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while
+  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
   | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
@@ -205,23 +205,9 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | component_boundary(x) → keep_operation_specific_failure_and_diagnostic_policy_in_requirements_and_specs)
   | traces_to(S5_domain_and_conversion_safety)
 
-λ S3_string_character_validity(character). valid(character) ≡ character ≠ NUL
-  ∧ unsigned_byte_value(character) ≤ 0x7F
-  | String::character_is_valid(character) ↔ valid(character)
-  | traces_to(S5_domain_and_conversion_safety)
-
-λ S2_character_is_valid(value). require(integral(value) ∧ ¬bool(value))
-  | not(in_range<char>(value)) → return(false)
-  | in_range<char>(value) → String::character_is_valid(convert_without_narrowing(value, char))
-  | constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
-  | unsupported_input_type(value) → targeted_dependent_static_assert(x)
-    ∧ not(supported_call_target(x))
-
-λ S2_character_is_valid_c_string(c_string). require(char_array(c_string))
-  | static_extent(c_string) ≠ 2 → targeted_dependent_static_assert(c_string)
-  | static_extent(c_string) = 2 ∧ c_string[1] ≠ NUL → return(false)
-  | static_extent(c_string) = 2 ∧ c_string[1] = NUL → String::character_is_valid(c_string[0])
-  | constexpr ∧ noexcept ∧ non_mutating ∧ non_allocating
+λ S3_string_character_validation_service(x). character_validity(x) → centralize(String_character_validation_for_members_and_free_function_overloads)
+  | component_boundary(x) → leave(byte_domain ∧ argument_admission ∧ result_behavior ∧ diagnostics_in(REQ-COLL-013 ∧ REQ-FN-002V))
+  | traces_to(REQ-COLL-013 ∧ REQ-FN-002V ∧ S5_domain_and_conversion_safety)
 
 λ S3_cpp_interoperability(x). supported_collection(x)
   → require(ConstRangeTraversal(x) ∧ ReadOnlyInteropAccessor(x))
@@ -279,9 +265,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | effective_endpoint(x) → normalized_to(EffectiveBoundedPrefixBoundary)
   | producer_materialization(x) → require(ProducerMaterialization) ∧ enforce_synthesis_cap(x)
 
-λ S3_domain_boundary(x). implemented_value_domain(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile
-  | text_matching_domain(x) ≡ bounded_regex_values_and_match_results
-  | symbolic_key_domain(x) ≡ supported_scoped_enumerations
+λ S3_domain_boundary(x). implemented_value_domain(x) → resolve_from(requirements_backed_public_surface)
   | domain_expansion(x) → require(explicit_approved_requirement)
   | traces_to(S5_domain_and_conversion_safety)
 
@@ -634,26 +618,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → eagerly_append_matching_elements_to_a_source_bounded_Vector)
   | traces_to(REQ-FN-036 ∧ REQ-FN-035 ∧ REQ-DIAG-009)
 
-λ S2_take_function_contract(x). take(count, source) → coordinate_bounded_prefix_materialization
-  | mechanism(x) → construct_a_finite_owning_TakeProducer_from(normalized_count ∧ source_copy)
-  | responsibility(x) → lazily_stop_at(requested_prefix ∨ original_source_window_endpoint)
-  | count(x) → exact(min(normalized_count ∧ actual_traversal_length ∧ observation_cap))
-  | construction(x) → invoke(no_traversal ∧ no_callback)
-  | traversal(x) → use(fresh_independent_passes) ∧ ¬cache(result) ∧ ¬ring_buffer(result)
-  | callback(x) → repeatedly_once_per_returned_element ∧ iterate_between_returned_elements
-  | state(x) → preserve_owned_source_and_callback_state ∧ share_authorized_references_and_static_state
-  | purity(x) → require(pure_callback_recomputation) ∧ permit_independent_retraversal
+λ S2_take_function_contract(x). take(count, source) → coordinate_bounded_prefix_production
+  | mechanism(x) → compose(normalized_count_admission ∧ source_copy ∧ TakeProducer_traversal_services)
+  | responsibility(x) → integrate_lazy_prefix_production_with_existing_observation_window_services)
   | traces_to(REQ-FN-037 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
-λ S2_drop_function_contract(x). drop(count, source) → coordinate_original_window_skip_and_suffix_materialization
-  | mechanism(x) → create(DropProducer) → own(normalized_count ∧ source) → use(fresh_independent_bounded_traversal)
-  | responsibility(x) → lazily_skip_requested_prefix ∧ retain_original_window_suffix_without_fresh_observation
-  | count(x) → exact(max(min(actual_traversal_length ∧ collection_maximum) − normalized_count ∧ 0))
-  | construction(x) → invoke(no_traversal ∧ no_callback)
-  | traversal(x) → use(fresh_independent_passes) ∧ ¬cache(result) ∧ ¬ring_buffer(result)
-  | callback(x) → repeatedly_once_per_visited_value_including_skipped ∧ iterate_between_visited_values
-  | state(x) → preserve_owned_source_and_callback_state ∧ share_authorized_references_and_static_state
-  | purity(x) → require(pure_callback_recomputation) ∧ permit_independent_retraversal
+λ S2_drop_function_contract(x). drop(count, source) → coordinate_original_window_skip_and_suffix_production
+  | mechanism(x) → compose(normalized_count_admission ∧ source_copy ∧ DropProducer_traversal_services)
+  | responsibility(x) → integrate_lazy_suffix_production_with_existing_original_window_services)
   | traces_to(REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_nth_tail_contract(x). nthnext(source, n) → return(drop(n, source))
@@ -676,6 +648,11 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | mechanism(x) → construct_a_finite_owning_DropLastProducer_with_independent_original_window_views)
   | responsibility(x) → preserve_source_count_callback_state_without_materialized_suffix_cache_or_ring_buffer)
   | traces_to(REQ-FN-043 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_butlast_function_contract(x). butlast(source) → coordinate_original_window_prefix_retention_with_single_element_suffix_removal
+  | mechanism(x) → return_a_finite_owning_DropLastProducer_configured_for_one_removed_element
+  | responsibility(x) → preserve_the_lazy_producer_boundary_and_defer_behavioral_details_to_REQ_FN_044
+  | traces_to(REQ-FN-044 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_last_function_contract(x). last(source) → coordinate_one_result_last_access_across_collections_MapEntry_and_producers
   | mechanism(x) → use_one_window_final_tracking_and_source_specific_projection_services)
@@ -786,7 +763,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | view_lifetime(x) → source_lifetime_bounded(x)
 
 λ S1_sequence_guidance(x). sequence_and_materialization_rules(x) → active_for(approved_operations_and_producers)
-  | producer_operation(x) → active(x) when((approved_by(Module4) ∨ approved_predicate_producer_scope(x))
+  | producer_operation(x) → active(x) when(approved_by_any_governing_requirement(x)
     ∧ governed_by_behavioral_contract(x))
 
   | counted_Repeat_or_Repeatedly_factory_or_constructor(x) → normalize_finite_count_by(S3_conversion_admission)
@@ -1166,6 +1143,6 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
+λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
