@@ -1,6 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <concepts>
+#include <tuple>
+#include <utility>
 
 #include "cljonic-test-api.hpp"
 
@@ -59,8 +61,25 @@ TEST_CASE("First free function operations", "[first]") {
     STATIC_REQUIRE((first(set_value) == 7 || first(set_value) == 8));
 
     TRACE_ID("invariant.First.MapEntryReturnsKey");
+    TRACE_ID("invariant.First.PairTupleProjectionIsAdmittedCompileTime");
+    TRACE_ID("invariant.First.PairTupleProjectionIsExactValueType");
+    TRACE_ID("invariant.First.PairTupleMembersAreNothrowNoHeapElements");
     STATIC_REQUIRE(first(MapEntry<int, int>{3, 300}) == 3);
     STATIC_REQUIRE(first(first(Map<int, int, 4>{MapEntry<int, int>{3, 300}})) == 3);
+
+    TRACE_ID("invariant.First.PairTupleProjection");
+    static constexpr std::pair<int, long> pair_value{11, 22};
+    static constexpr std::tuple<long, int, double> tuple_value{33, 44, 55.0};
+    constexpr const std::pair<int, long>& const_pair_value = pair_value;
+    constexpr const std::tuple<long, int, double>& const_tuple_value = tuple_value;
+    STATIC_REQUIRE(std::same_as<decltype(first(pair_value)), int>);
+    STATIC_REQUIRE(std::same_as<decltype(first(tuple_value)), long>);
+    STATIC_REQUIRE(first(pair_value) == 11);
+    STATIC_REQUIRE(first(tuple_value) == 33);
+    STATIC_REQUIRE(first(const_pair_value) == 11);
+    STATIC_REQUIRE(first(const_tuple_value) == 33);
+    STATIC_REQUIRE(noexcept(first(pair_value)));
+    STATIC_REQUIRE(noexcept(first(tuple_value)));
 
     TRACE_ID("invariant.First.EmptyYieldsDefaultElement");
     STATIC_REQUIRE(first(Vector<int, 4>{}) == 0);

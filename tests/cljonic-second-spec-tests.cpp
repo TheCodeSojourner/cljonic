@@ -1,6 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <tuple>
 #include <type_traits>
+#include <utility>
 
 #include "cljonic-test-api.hpp"
 
@@ -25,6 +27,9 @@ TEST_CASE("Second free function operations", "[second]") {
     TRACE_ID("invariant.Second.MapEntryIsAdmittedAtCompileTime");
     TRACE_ID("invariant.Second.MapEntryResultIsStoredValue");
     TRACE_ID("invariant.Second.ReturnedTailAdmissionIsCompileTimeFirstDomain");
+    TRACE_ID("invariant.Second.PairTupleProjectionIsAdmittedCompileTime");
+    TRACE_ID("invariant.Second.PairTupleProjectionIsExactValueType");
+    TRACE_ID("invariant.Second.PairTupleMembersAreNothrowNoHeapElements");
 
     constexpr auto values = vector(10, 20, 30);
     constexpr auto empty = Vector<int, 4>{};
@@ -44,6 +49,20 @@ TEST_CASE("Second free function operations", "[second]") {
     STATIC_REQUIRE(HasAdmittedSecond<decltype(ranged)>);
     STATIC_REQUIRE(HasAdmittedSecond<decltype(cycled)>);
     STATIC_REQUIRE(HasAdmittedSecond<decltype(entry)>);
+
+    TRACE_ID("invariant.Second.PairTupleProjection");
+    static constexpr std::pair<int, long> pair_value{11, 22};
+    static constexpr std::tuple<long, int, double> tuple_value{33, 44, 55.0};
+    constexpr const std::pair<int, long>& const_pair_value = pair_value;
+    constexpr const std::tuple<long, int, double>& const_tuple_value = tuple_value;
+    STATIC_REQUIRE(std::same_as<decltype(second(pair_value)), long>);
+    STATIC_REQUIRE(std::same_as<decltype(second(tuple_value)), int>);
+    STATIC_REQUIRE(second(pair_value) == 22);
+    STATIC_REQUIRE(second(tuple_value) == 44);
+    STATIC_REQUIRE(second(const_pair_value) == 22);
+    STATIC_REQUIRE(second(const_tuple_value) == 44);
+    STATIC_REQUIRE(noexcept(second(pair_value)));
+    STATIC_REQUIRE(noexcept(second(tuple_value)));
 
     TRACE_ID("invariant.Second.CollectionTailPreservesLogicalOrder");
     TRACE_ID("invariant.Second.TypedAbsenceUsesDefaultElement");

@@ -2,6 +2,9 @@
 #include "poison.hpp"
 #include "probes.hpp"
 
+#include <tuple>
+#include <utility>
+
 namespace cljonic::no_heap::probes {
 
 namespace {
@@ -117,9 +120,12 @@ auto producer_first_state_probe(int value) noexcept -> bool {
     const auto q = Queue<int, 4>{5, 6};
     const auto text = String<4>{"AB"};
     const auto e = MapEntry<int, int>{3, 300};
+    const std::pair<int, long> pair_value{10, 20};
+    const std::tuple<long, int, double> tuple_value{30, 40, 50.0};
     return first(v) == 10 && first(m) == MapEntry<int, int>{1, 100} && first(s) == 7 && first(q) == 5 &&
            first(text) == 'A' && first(e) == 3 && producer_first_probe(value) &&
-           producer_first_callbacks_probe(value) && producer_first_state_probe(value);
+           producer_first_callbacks_probe(value) && producer_first_state_probe(value) && first(pair_value) == 10 &&
+           first(tuple_value) == 30;
 }
 
 } // namespace cljonic::no_heap::probes

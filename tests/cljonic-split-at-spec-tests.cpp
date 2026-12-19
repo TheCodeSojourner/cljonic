@@ -52,12 +52,16 @@ TEST_CASE("SplitAt returns a pair of exact take and drop views", "[split-at]") {
     STATIC_REQUIRE(std::same_as<std::ranges::range_value_t<const Suffix>, int>);
 
     constexpr auto pair = cljonic::core::split_at(2, values);
-    constexpr auto prefix = pair.first;
-    constexpr auto suffix = pair.second;
+    constexpr auto prefix = cljonic::core::first(pair);
+    constexpr auto suffix = cljonic::core::second(pair);
     STATIC_REQUIRE(prefix.count() == 2);
     STATIC_REQUIRE(suffix.count() == 2);
     STATIC_REQUIRE(cljonic::core::equal(prefix, cljonic::core::vector(1, 2)));
     STATIC_REQUIRE(cljonic::core::equal(suffix, cljonic::core::vector(3, 4)));
+    STATIC_REQUIRE(
+        std::same_as<std::remove_cvref_t<decltype(prefix)>, cljonic::core::TakeProducer<int, cljonic::Vector<int, 4>>>);
+    STATIC_REQUIRE(
+        std::same_as<std::remove_cvref_t<decltype(suffix)>, cljonic::core::DropProducer<int, cljonic::Vector<int, 4>>>);
     STATIC_REQUIRE(cljonic::core::equal(values, cljonic::core::vector(1, 2, 3, 4)));
 
     volatile int base_raw = 1;

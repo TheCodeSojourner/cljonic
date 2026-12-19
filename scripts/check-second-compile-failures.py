@@ -19,6 +19,22 @@ DIAGNOSTIC_CASES = {
         "int values[] = {1, 2}; (void)cljonic::core::second(values);",
         "cljonic::second",
     ),
+    "empty-tuple": (
+        "(void)cljonic::core::second(std::tuple<>{});",
+        "cljonic::second",
+    ),
+    "one-element-tuple": (
+        "(void)cljonic::core::second(std::tuple<int>{1});",
+        "cljonic::second",
+    ),
+    "unsupported-pair-member": (
+        "(void)cljonic::core::second(std::pair<std::string, int>{\"x\", 1});",
+        "cljonic::second",
+    ),
+    "unsupported-tuple-member": (
+        "(void)cljonic::core::second(std::tuple<std::string, int>{\"x\", 1});",
+        "cljonic::second",
+    ),
 }
 
 
@@ -26,6 +42,7 @@ def build_source(header: str, body: str) -> str:
     return "\n".join(
         (
             f'#include "{header}"',
+            '#include <string>',
             "int main() {",
             f"  {body}",
             "  return 0;",
