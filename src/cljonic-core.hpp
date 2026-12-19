@@ -114,7 +114,8 @@
  *   \ref ReduceFunction "reduce", reduce_kv, reductions, \ref Rem "rem", remove, \ref RepeatFactory "repeat",
  *   \ref Repeatedly "repeatedly",
  *   replace, replicate, \ref Reset "reset", reset_vals, \ref Rest "rest", rseq
- * - second, select_keys, \ref Seq "seq", \ref Some "some", some_fn, sort, sort_by, split_at, split_with, str, \ref StringFactory "string",
+ * - second, select_keys, \ref Seq "seq", \ref Some "some", some_fn, sort, sort_by, \ref SplitAt "split_at", split_with, str,
+ *   \ref StringFactory "string",
  *   \ref Sub "sub", subvec, \ref Swap "swap", swap_vals
  * - \ref Take "take", \ref TakeLast "take_last", \ref TakeNth "take_nth", \ref TakeWhile "take_while", \ref ExplicitConversions "to",
  *   \ref ExplicitConversions "to_byte", \ref ExplicitConversions "to_char", \ref ExplicitConversions "to_count",
@@ -257,6 +258,7 @@
 #include <cljonic-rest.hpp>
 #include <cljonic-seq.hpp>
 #include <cljonic-some.hpp>
+#include <cljonic-split-at.hpp>
 #include <cljonic-take-last.hpp>
 #include <cljonic-take-nth.hpp>
 #include <cljonic-take.hpp>
