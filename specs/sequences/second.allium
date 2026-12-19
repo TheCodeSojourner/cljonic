@@ -24,6 +24,9 @@ entity Second {
     wrong_arity_has_targeted_diagnostic: Boolean
     constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
     preserves_input: Boolean
+    pair_tuple_projection_is_admitted_compile_time: Boolean
+    pair_tuple_projection_is_exact_value_type: Boolean
+    pair_tuple_members_are_nothrow_no_heap_elements: Boolean
 
     invariant PublicApiNameIsSecond { this.public_api_name = "second" }
     invariant MinimumArityIsOne { this.minimum_arity = 1 }
@@ -46,6 +49,10 @@ entity Second {
     invariant WrongArityHasTargetedDiagnostic { this.wrong_arity_has_targeted_diagnostic = true }
     invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
     invariant InputIsPreserved { this.preserves_input = true }
+
+    invariant PairTupleProjectionIsAdmittedCompileTime { this.pair_tuple_projection_is_admitted_compile_time = true }
+    invariant PairTupleProjectionIsExactValueType { this.pair_tuple_projection_is_exact_value_type = true }
+    invariant PairTupleMembersAreNothrowNoHeapElements { this.pair_tuple_members_are_nothrow_no_heap_elements = true }
 }
 
 actor SecondOperator { identified_by: Second }

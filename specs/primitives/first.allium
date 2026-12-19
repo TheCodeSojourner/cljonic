@@ -38,6 +38,9 @@ entity First {
     map_returns_value_semantic_entry: Boolean
     set_returns_stored_element: Boolean
     map_entry_returns_key: Boolean
+    pair_tuple_projection_is_admitted_compile_time: Boolean
+    pair_tuple_projection_is_exact_value_type: Boolean
+    pair_tuple_members_are_nothrow_no_heap_elements: Boolean
     empty_yields_default_element: Boolean
     map_and_set_traversal_order_is_not_semantically_significant: Boolean
     leaves_input_unchanged: Boolean
@@ -195,6 +198,18 @@ entity First {
 
     invariant DiagnosticNamesSupportedDomains {
         this.diagnostic_names_supported_domains = true
+    }
+
+    invariant PairTupleProjectionIsAdmittedCompileTime {
+        this.pair_tuple_projection_is_admitted_compile_time = true
+    }
+
+    invariant PairTupleProjectionIsExactValueType {
+        this.pair_tuple_projection_is_exact_value_type = true
+    }
+
+    invariant PairTupleMembersAreNothrowNoHeapElements {
+        this.pair_tuple_members_are_nothrow_no_heap_elements = true
     }
 }
 
