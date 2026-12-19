@@ -1,0 +1,69 @@
+-- allium: 3
+
+-- REQ-FN-072 / REQ-SEQ-022: split_at(count, source) returns one pair of
+-- independently owned finite producer views. The prefix is exactly take and
+-- the suffix is exactly drop over the same original bounded source window.
+
+entity SplitAt {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    count_is_first_and_source_is_second: Boolean
+    all_cljonic_sources_admitted: Boolean
+    count_uses_take_drop_admission: Boolean
+    result_is_pair_of_two_finite_producers: Boolean
+    prefix_is_exact_take_view: Boolean
+    suffix_is_exact_drop_view: Boolean
+    independent_source_copies: Boolean
+    construction_invokes_no_traversal_or_callbacks: Boolean
+    both_views_use_same_original_window: Boolean
+    prefix_exact_count: Boolean
+    suffix_exact_count: Boolean
+    negative_count_normalizes_to_zero: Boolean
+    count_beyond_window_has_complete_prefix_and_empty_suffix: Boolean
+    short_source_has_complete_prefix_and_empty_suffix: Boolean
+    independent_fresh_traversal: Boolean
+    callback_state_preserved: Boolean
+    no_result_cross_view_cache_or_ring_buffer: Boolean
+    map_set_unordered_queue_string_map_entry_preserved: Boolean
+    nothrow_storage_without_additional_comparison_gate: Boolean
+    invalid_counts_sources_and_arities_have_targeted_diagnostics: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant CountIsFirstAndSourceIsSecond { this.count_is_first_and_source_is_second = true }
+    invariant AllCljonicSourcesAdmitted { this.all_cljonic_sources_admitted = true }
+    invariant CountUsesTakeDropAdmission { this.count_uses_take_drop_admission = true }
+    invariant ResultIsPairOfTwoFiniteProducers { this.result_is_pair_of_two_finite_producers = true }
+    invariant PrefixIsExactTakeView { this.prefix_is_exact_take_view = true }
+    invariant SuffixIsExactDropView { this.suffix_is_exact_drop_view = true }
+    invariant IndependentSourceCopies { this.independent_source_copies = true }
+    invariant ConstructionInvokesNoTraversalOrCallbacks { this.construction_invokes_no_traversal_or_callbacks = true }
+    invariant BothViewsUseSameOriginalWindow { this.both_views_use_same_original_window = true }
+    invariant PrefixExactCount { this.prefix_exact_count = true }
+    invariant SuffixExactCount { this.suffix_exact_count = true }
+    invariant NegativeCountNormalizesToZero { this.negative_count_normalizes_to_zero = true }
+    invariant CountBeyondWindowHasCompletePrefixAndEmptySuffix {
+        this.count_beyond_window_has_complete_prefix_and_empty_suffix = true
+    }
+    invariant ShortSourceHasCompletePrefixAndEmptySuffix {
+        this.short_source_has_complete_prefix_and_empty_suffix = true
+    }
+    invariant IndependentFreshTraversal { this.independent_fresh_traversal = true }
+    invariant CallbackStatePreserved { this.callback_state_preserved = true }
+    invariant NoResultCrossViewCacheOrRingBuffer { this.no_result_cross_view_cache_or_ring_buffer = true }
+    invariant MapSetUnorderedQueueStringMapEntryPreserved {
+        this.map_set_unordered_queue_string_map_entry_preserved = true
+    }
+    invariant NothrowStorageWithoutAdditionalComparisonGate {
+        this.nothrow_storage_without_additional_comparison_gate = true
+    }
+    invariant InvalidCountsSourcesAndAritiesHaveTargetedDiagnostics {
+        this.invalid_counts_sources_and_arities_have_targeted_diagnostics = true
+    }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating {
+        this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true
+    }
+}
+
+actor SplitAtOperator { identified_by: SplitAt }

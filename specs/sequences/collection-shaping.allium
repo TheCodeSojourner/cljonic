@@ -736,30 +736,6 @@ entity Reductions {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity SplitAt {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    count_argument_position: Integer
-    source_argument_position: Integer
-    returns_two_bounded_results: Boolean
-    preserves_source_order: Boolean
-    result_is_two_bounded_owning_collections: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant CountIsFirstArgument { this.count_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant ReturnsTwoResults { this.returns_two_bounded_results = true }
-    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsTwoBoundedOwningCollections { this.result_is_two_bounded_owning_collections = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
 entity SplitWith {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -997,7 +973,6 @@ actor DistinctOperator { identified_by: Distinct }
 actor DedupeOperator { identified_by: Dedupe }
 actor FrequenciesOperator { identified_by: Frequencies }
 actor ReductionsOperator { identified_by: Reductions }
-actor SplitAtOperator { identified_by: SplitAt }
 actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
 actor PartitionOperator { identified_by: Partition }
