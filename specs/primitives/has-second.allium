@@ -1,0 +1,43 @@
+-- allium: 3
+-- REQ-FN-075.
+-- has_second reports whether second has an observable second result.
+
+entity HasSecond {
+    supports_has_second_free_function: Boolean
+    supports_sequenceable_collection_domain: Boolean
+    supports_second_producer_domain: Boolean
+    supports_map_entry_domain: Boolean
+    supports_pair_fixed_arity_domain: Boolean
+    supports_tuple_fixed_arity_domain: Boolean
+    returns_boolean_presence: Boolean
+    pair_tuple_presence_is_compile_time: Boolean
+    pair_tuple_presence_requires_member_admission: Boolean
+    tuple_requires_at_least_two_elements: Boolean
+    collection_presence_requires_two_elements: Boolean
+    preserves_input_value_owned_state: Boolean
+    no_heap_allocation: Boolean
+    no_rtti: Boolean
+    no_exceptions: Boolean
+    constexpr_capable: Boolean
+    rejects_unsupported_domain_with_targeted_diagnostic: Boolean
+
+    invariant HasSecondFreeFunctionSupported { this.supports_has_second_free_function = true }
+    invariant SupportsSequenceableCollectionDomain { this.supports_sequenceable_collection_domain = true }
+    invariant SupportsSecondProducerDomain { this.supports_second_producer_domain = true }
+    invariant SupportsMapEntryDomain { this.supports_map_entry_domain = true }
+    invariant SupportsPairFixedArityDomain { this.supports_pair_fixed_arity_domain = true }
+    invariant SupportsTupleFixedArityDomain { this.supports_tuple_fixed_arity_domain = true }
+    invariant ReturnsBooleanPresence { this.returns_boolean_presence = true }
+    invariant PairTuplePresenceIsCompileTime { this.pair_tuple_presence_is_compile_time = true }
+    invariant PairTuplePresenceRequiresMemberAdmission { this.pair_tuple_presence_requires_member_admission = true }
+    invariant TupleRequiresAtLeastTwoElements { this.tuple_requires_at_least_two_elements = true }
+    invariant CollectionPresenceRequiresTwoElements { this.collection_presence_requires_two_elements = true }
+    invariant PreservesInputValueOwnedState { this.preserves_input_value_owned_state = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant ConstexprCapable { this.constexpr_capable = true }
+    invariant RejectsUnsupportedDomainWithTargetedDiagnostic { this.rejects_unsupported_domain_with_targeted_diagnostic = true }
+}
+
+actor HasSecondOperator { identified_by: HasSecond }

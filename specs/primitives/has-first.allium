@@ -1,5 +1,5 @@
 -- allium: 3
--- REQ-FN-002A8 / REQ-FN-002A1.
+-- REQ-FN-002A8 / REQ-FN-002A1 / REQ-FN-075.
 -- has_first reports whether first can produce a result without materializing
 -- or counting producer observations. MapEntry always has a first result: key.
 
@@ -8,6 +8,7 @@ entity HasFirst {
     supports_sequenceable_collection_domain: Boolean
     supports_first_producer_domain: Boolean
     supports_map_entry_domain: Boolean
+    supports_pair_tuple_fixed_arity_domain: Boolean
     returns_boolean_presence: Boolean
     returns_false_for_empty_collection: Boolean
     returns_true_for_nonempty_collection: Boolean
@@ -40,6 +41,10 @@ entity HasFirst {
 
     invariant SupportsMapEntryDomain {
         this.supports_map_entry_domain = true
+    }
+
+    invariant SupportsPairTupleFixedArityDomain {
+        this.supports_pair_tuple_fixed_arity_domain = true
     }
 
     invariant ReturnsBooleanPresence {
