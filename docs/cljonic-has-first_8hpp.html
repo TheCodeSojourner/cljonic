@@ -108,6 +108,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-first_8hpp_source.html">cljonic-first.hpp</a>&gt;</code><br />
 <code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div>
 <p><a href="cljonic-has-first_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -120,6 +122,13 @@ Namespaces</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a7f48f91e15bcc4de330b82ef155bcf1c" id="r_a7f48f91e15bcc4de330b82ef155bcf1c"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
 <tr class="memitem:a7f48f91e15bcc4de330b82ef155bcf1c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a7f48f91e15bcc4de330b82ef155bcf1c">cljonic::core::has_first</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; bool</td></tr>
+<tr class="memitem:ab2bdded3bbcc000fe62932a138ad0cb2" id="r_ab2bdded3bbcc000fe62932a138ad0cb2"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires concepts::NothrowProjectionMember&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowProjectionMember<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt;</td></tr>
+<tr class="memitem:ab2bdded3bbcc000fe62932a138ad0cb2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#ab2bdded3bbcc000fe62932a138ad0cb2">cljonic::core::has_first</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a4decb1075b20d2d6b734c7d531eba4fd" id="r_a4decb1075b20d2d6b734c7d531eba4fd"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowProjectionMember&lt;std::remove_cvref_t&lt;Types&gt;&gt;)</td></tr>
+<tr class="memitem:a4decb1075b20d2d6b734c7d531eba4fd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a4decb1075b20d2d6b734c7d531eba4fd">cljonic::core::has_first</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; bool</td></tr>
 <tr class="memitem:acd843b5d30818dbf6d4da4104f5d60da" id="r_acd843b5d30818dbf6d4da4104f5d60da"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
 <tr class="memitem:acd843b5d30818dbf6d4da4104f5d60da template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#acd843b5d30818dbf6d4da4104f5d60da">cljonic::core::has_first</a> (const C &amp;collection) noexcept -&gt; bool</td></tr>
 <tr class="memitem:a5c9c283c49a34765267f4072f88cc869" id="r_a5c9c283c49a34765267f4072f88cc869"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; </td></tr>
