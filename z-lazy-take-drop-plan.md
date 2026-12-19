@@ -124,7 +124,7 @@ Step 10: contract and implementation complete
 Step 11: complete for the selected DropLastProducer contract
 Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; follow-up Allium, strict traceability, and upsert-gate-fast verification clears the previously recorded blockers
 Step 13: complete; contract, specifications, implementation, focused/full tests, no-heap, docs, traceability, and upsert-gate-fast verification pass
-Step 13A: next contract step; standard std::pair/std::tuple first and second overloads
+Step 13A: complete; standard std::pair/std::tuple first and second overloads
 Step 14: deferred contract
 Step 15: blocked by Step 14
 Step 16: deferred contract
@@ -708,6 +708,64 @@ The step is contract-only until:
 - Modular/single-header implementation and documentation propagation are
   complete.
 - Traceability and validation gates pass.
+
+Step 13A status (2026-12-19): complete. The binding pair/tuple projection
+contract is implemented across requirements, vocabulary, architecture, Allium,
+modular/single-header headers, focused tests, compile-failure coverage,
+no-heap probes, and the generated header. `has_first` and `has_second` remain
+unchanged pending separate approval.
+
+## Step 13B: Contract and upsert `has_first` and `has_second`
+
+Extend pair/tuple presence behavior only after a separate binding contract
+approval. The contract must define:
+
+- `has_first(std::pair<T1, T2>)` returns true when the pair first member is
+  admitted and observable by `first`.
+- `has_first(std::tuple<Ts...>)` returns true only for tuples with at least
+  one admitted element and false or a compile-time rejection for an empty tuple.
+- `has_second(std::pair<T1, T2>)` returns true when the pair second member is
+  admitted and observable by `second`.
+- `has_second(std::tuple<Ts...>)` returns true only for tuples with at least
+  two admitted elements and false or a compile-time rejection for insufficient
+  tuple arity.
+- Pair/tuple shape presence is compile-time fixed-arity presence, not runtime
+  sequence traversal or callback observation.
+- Pair/tuple member admission uses the same nothrow, no-heap, exact-type,
+  unsupported-member, and targeted-diagnostic policies as Step 13A.
+- Mutable and `const` pair/tuple inputs return the same presence result.
+- `std::array`, `std::span`, heap-backed standard containers, and runtime-sized
+  capture structures remain outside the contract unless separately approved.
+- Existing `has_first` behavior for collections, producers, and `MapEntry`
+  values remains unchanged.
+- `has_second` is a new public presence API unless the binding contract rejects
+  that API name or chooses an exact forwarding/derivation policy.
+
+The implementation policy is:
+
+- Add pair/tuple overloads only through existing concept and diagnostic
+  services.
+- Use compile-time arity checks and exact member admission rather than default
+  sentinel values or runtime tuple traversal.
+- Preserve `constexpr`, `noexcept`, non-allocating, non-mutating, and no-RTTI
+  behavior where pair/tuple member operations support it.
+- Do not implement repository-specific pair/tuple containers.
+
+This step is contract-only until:
+
+- Requirements, vocabulary, architecture, and Allium specifications define
+  pair/tuple presence, arity behavior, member admission, and diagnostics.
+- Focused tests cover pair presence, tuple presence, heterogeneous and `const`
+  pair/tuple inputs, empty tuple behavior, insufficient tuple arity, and
+  unsupported member types.
+- Compile-failure coverage proves every rejection case.
+- No-heap and exception-free probes cover pair/tuple presence.
+- Modular/single-header implementation and documentation propagation are
+  complete.
+- Traceability and validation gates pass.
+
+Step 13B status (2026-12-19): planning step added; contract and implementation
+remain separately gated.
 
 ## Step 14: Evaluate `partition`
 
