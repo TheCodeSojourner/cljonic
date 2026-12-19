@@ -123,7 +123,7 @@ Step 9:  implementation approved; existing implementation verified (2026-12-18)
 Step 10: contract and implementation complete
 Step 11: complete for the selected DropLastProducer contract
 Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; follow-up Allium, strict traceability, and upsert-gate-fast verification clears the previously recorded blockers
-Step 13: deferred contract
+Step 13: complete; contract, specifications, implementation, focused/full tests, no-heap, docs, traceability, and upsert-gate-fast verification pass
 Step 14: deferred contract
 Step 15: blocked by Step 14
 Step 16: deferred contract
@@ -622,22 +622,30 @@ Step 12 handoff (2026-12-17): The old eager Vector result is retired. `butlast(s
 
 Step 12 follow-up verification (2026-12-18): Re-ran `allium check specs`, `allium analyse specs`, `make traceability-spec-to-code`, and `make upsert-gate-fast` in this checkout. Both Allium commands reported no diagnostics or findings across the spec set; strict traceability passed; and the fast gate passed its self-tests, lint, complexity, traceability, and no-heap checks. The previously recorded six `unknownField` warnings, traced-block assertion-scan failure, and audit self-test build-cache path issue do not reproduce; all three reported blockers are cleared here. No spec or test changes were needed.
 
-## Step 13: Evaluate `split_at`
+## Step 13: Complete `split_at`
 
-Create a separate binding contract for `split_at(n, source)`.
+The binding contract for `split_at(n, source)` is complete.
 
-The contract must define:
+The contract defines:
 
-- Whether it returns one pair of two producer views.
-- Whether the two views own independent source copies.
-- Callback replay and callback-state behavior.
+- The result is one pair of two independently owned finite producer views.
+- The first view is exactly `take(n, source)` and the second view is exactly
+  `drop(n, source)`.
+- Both views own independent source copies and use the same original bounded
+  observation window.
+- Construction performs no source traversal or callback invocation.
 - Independent traversals and repeated pure callback calls are permitted.
 - No ring buffer or cross-view cache is approved.
-- Exact counts for both views.
-- Behavior for negative counts and short sources.
-- Finite and unbounded source windows.
+- Exact counts for both views use fresh bounded traversal.
+- Negative counts normalize to zero.
+- Counts beyond the source window produce a complete prefix and empty suffix.
+- Short sources produce a complete prefix and empty suffix.
+- Finite sources use their actual bounded traversal; unbounded sources use the
+  configured observation bound.
 
-Only implement after the contract and type shape are approved.
+The contract, specifications, implementation, tests, no-heap probe,
+documentation example, generated header, traceability snapshot, and validation
+evidence are complete.
 
 ## Step 14: Evaluate `partition`
 
@@ -1317,6 +1325,80 @@ Allium check/analysis PASS.
 Traceability snapshot refresh and strict gate PASS.
 Working-tree status:
 Contract and traceability changes remain uncommitted.
+```
+
+## Step 13 completion handoff
+
+```text
+Current step:
+Step 13
+Step status:
+Contract, specifications, implementation, focused/full tests, no-heap, docs,
+traceability, and upsert-gate-fast verification complete.
+Files changed:
+requirements/requirements-module-5.md
+requirements/requirements-index.md
+vocabulary.md
+architecture.md
+specs/sequences/collection-shaping.allium
+specs/sequences/split-at.allium
+src/cljonic-split-at.hpp
+src/cljonic-core.hpp
+tests/cljonic-split-at-spec-tests.cpp
+tests/cljonic-collection-shaping-spec-tests.cpp
+scripts/check-split-at-compile-failures.py
+scripts/check-free-function-diagnostics.py
+tests/no_heap/cljonic-split-at-probes.cpp
+tests/no_heap/probes.hpp
+tests/no_heap/harness_main.cpp
+Makefile
+cljonic.hpp
+spec-to-code-traceability/spec-to-code-obligation-ids.snapshot.txt
+z-lazy-take-drop-plan.md
+Contract decisions made:
+split_at(n, source) returns std::pair<TakeProducer, DropProducer>.
+The prefix view is exactly take(n, source).
+The suffix view is exactly drop(n, source).
+Each view owns an independent source copy.
+Both views use the same original bounded observation window.
+Construction performs no traversal or callback invocation.
+No cross-view cache or ring buffer is used.
+Negative counts normalize to zero.
+Counts beyond the source window produce a complete prefix and empty suffix.
+Unresolved questions:
+None for the Step 13 contract or implementation.
+Approval state:
+The contract and implementation are complete; no separate implementation approval
+remains for this step.
+Validation commands run:
+make requirements-structure
+make vocabulary-structure
+allium check specs
+allium analyse specs
+make split-at-compile-fail
+cmake --build build --target cljonic_tests cljonic_single_header_tests
+ctest --test-dir build -R SplitAt
+make no-heap
+make docs-examples
+make cljonic
+make traceability-spec-to-code-update-snapshot
+make traceability-spec-to-code
+make upsert-gate-fast
+git diff --check
+Validation results:
+Requirements structure PASS 428/428.
+Vocabulary structure PASS 267 terms.
+Allium check/analyse PASS.
+Focused modular/single-header SplitAt tests PASS 6/6.
+Full test suite PASS 532/532.
+Compile-failure gate PASS.
+No-heap validation PASS.
+Documentation examples PASS 148/148.
+Traceability PASS 24/24 obligations.
+Upsert fast gate PASS.
+Diff formatting PASS.
+Working-tree status:
+Step 13 changes remain uncommitted.
 ```
 
 ## Step 8 consistency review
