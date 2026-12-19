@@ -1,5 +1,42 @@
 ## Current Session State
 
+- last_session_id: cljonic-second-map-entry-complete
+- current_timestamp: 2026-12-19T12:48:45-07:00
+- session_complete: true
+- task: Complete and verify the second(MapEntry) requirement update and full API convergence.
+- recover: Updated REQ-FN-073 so second(MapEntry) returns the stored value directly while non-MapEntry collection and producer inputs retain first(next(argument)). Propagated the contract through vocabulary, architecture, the dedicated Allium specification, implementation, modular and single-header tests, compile-failure diagnostics, no-heap probe, Doxygen example, traceability snapshot, and generated cljonic.hpp. Reconciled governance structure through /gybis-check, /gybis-refine, and /gybis-weed; removed a stale duplicate SecondOperator actor from the collection-shaping inventory.
+- questions:
+  - None unresolved for second(MapEntry).
+- decisions:
+  - first(MapEntry) returns the key and second(MapEntry) returns the value.
+  - MapEntry receives a direct overload rather than admission through next.
+  - Existing collection and producer second behavior remains exactly first(next(argument)).
+  - The direct MapEntry path remains constexpr, noexcept, non-allocating, non-mutating, and RTTI-free.
+- completed:
+  - Added two Allium obligations for MapEntry admission and stored-value projection; all 22 Second obligations have trace evidence.
+  - Focused modular and single-header Second suites passed 35 assertions each.
+  - make second-compile-fail, make no-heap, make docs-examples (149 examples), make traceability-spec-to-code, and make upsert-gate-fast passed.
+  - Allium check/analyse passed with no findings; requirements structure passed 429/429 and vocabulary structure passed 271 terms.
+  - API-scoped git diff --check passed. Repository-wide diff checking still detects pre-existing trailing whitespace in generated docs outside this API scope.
+- unresolved:
+  - Product, documentation, and Mementum changes remain uncommitted except for this /gybis-fini memory commit.
+  - Step 14 (partition) remains separately gated and was not started.
+- next:
+  1. Human reviews and commits the accumulated product changes separately.
+  2. Run human-owned make git before the final product commit.
+  3. Do not start partition until its contract and type shape receive explicit approval.
+- validation:
+  - requirements-structure: PASS 429/429.
+  - vocabulary-structure: PASS 271 terms.
+  - Allium check/analyse: PASS.
+  - focused modular/single-header tests: PASS 35 assertions each.
+  - second-compile-fail: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 149/149.
+  - traceability-spec-to-code: PASS.
+  - upsert-gate-fast: PASS.
+  - API-scoped git diff --check: PASS.
+
 - last_session_id: cljonic-split-at-complete
 - current_timestamp: 2026-12-18T18:27:39-07:00
 - session_complete: true
