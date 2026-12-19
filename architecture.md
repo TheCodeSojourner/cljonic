@@ -18,7 +18,7 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast
+  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
   | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
@@ -627,6 +627,11 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → integrate_lazy_suffix_production_with_existing_original_window_services)
   | traces_to(REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_split_at_function_contract(x). split_at(count, source) → coordinate_pair_of_independent_take_and_drop_views
+  | mechanism(x) → compose(two_independent_source_copies ∧ TakeProducer_prefix_view ∧ DropProducer_suffix_view)
+  | responsibility(x) → preserve_the_shared_original_window_without_cross_view_cache_or_result_materialization)
+  | traces_to(REQ-FN-072 ∧ REQ-FN-037 ∧ REQ-FN-038 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_nth_tail_contract(x). nthnext(source, n) → return(drop(n, source))
   | mechanism(x) → coordinate(nthnext_forwarding ∧ nthrest_alias_forwarding)
   | responsibility(x) → preserve(requirements_owned_tail_contract ∧ implementation_forwards_to_drop)
@@ -1142,6 +1147,6 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
+λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
