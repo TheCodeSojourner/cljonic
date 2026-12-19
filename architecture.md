@@ -552,6 +552,15 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | pair_tuple_result(x) → return_exact_unqualified_member_type_by_value_without_heap_adaptation)
   | traces_to(REQ-FN-074 ∧ REQ-FN-002A1 ∧ REQ-DIAG-009)
 
+λ S2_has_first_has_second_presence_contract(x). pair_tuple_presence(argument) → report_fixed_arity_or_sequence_presence
+  | pair_tuple_shape(x) → has_first_accepts_pairs_and_tuples_with_at_least_one_admitted_member ∧ has_second_accepts_pairs_and_tuples_with_at_least_two_admitted_members)
+  | member_admission(x) → require_NothrowProjectionMember_for_every_relevant_pair_or_tuple_member)
+  | result_boundary(x) → return_compile_time_boolean_without_traversal_materialization_or_heap_adaptation)
+  | existing_domains(x) → preserve_HasFirst_collections_producers_and_MapEntry ∧ HasSecond_reuses_collection_count_next_tail_and_MapEntry_value_presence)
+  | operation_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → emit_targeted_RejectionDiagnostic_naming_has_first_or_has_second_and_supported_presence_domains)
+  | traces_to(REQ-FN-074 ∧ REQ-FN-075 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_ffirst_function_contract(x). ffirst(argument) → coordinate_two_admitted_first_operations
   | mechanism(x) → compose_one_fresh_outer_first_observation_with_one_inner_first_observation_of_the_outer_result)
   | outer_admission(x) → reuse_the_complete_first_API_admission_including_MapEntry)
