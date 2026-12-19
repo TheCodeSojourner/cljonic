@@ -399,11 +399,15 @@ PRIMITIVES = {
         "diagnostic_cases": {
             "unsupported-scalar": (
                 "(void)cljonic::core::has_first(42);",
-                "expected a cljonic collection or producer",
+                "expected a cljonic collection, producer, MapEntry",
             ),
             "unsupported-external-range": (
                 "int values[]{1, 2}; (void)cljonic::core::has_first(values);",
-                "expected a cljonic collection or producer",
+                "expected a cljonic collection, producer, MapEntry",
+            ),
+            "empty-tuple": (
+                "(void)cljonic::core::has_first(std::tuple<>{});",
+                "expected a cljonic collection, producer, MapEntry",
             ),
         },
         "pass_cases": {
@@ -421,6 +425,34 @@ PRIMITIVES = {
             "repeatedly": "(void)cljonic::core::has_first(cljonic::core::repeatedly(3, []() noexcept { return 7; }));",
             "take-while": "(void)cljonic::core::has_first(cljonic::core::take_while([](int value) noexcept { return value < 3; }, cljonic::Vector<int, 3>{1, 2, 3}));",
             "drop-while": "(void)cljonic::core::has_first(cljonic::core::drop_while([](int value) noexcept { return value < 3; }, cljonic::Vector<int, 3>{1, 2, 3}));",
+            "pair": "(void)cljonic::core::has_first(std::pair<int, long>{1, 2});",
+            "tuple": "(void)cljonic::core::has_first(std::tuple<int, long>{1, 2});",
+        },
+    },
+    "has_second": {
+        "diagnostic_anchor": "cljonic::has_second:",
+        "diagnostic_cases": {
+            "unsupported-scalar": (
+                "(void)cljonic::core::has_second(42);",
+                "expected a cljonic collection, producer, MapEntry",
+            ),
+            "empty-tuple": (
+                "(void)cljonic::core::has_second(std::tuple<>{});",
+                "std::tuple with at least two admitted elements",
+            ),
+            "one-tuple": (
+                "(void)cljonic::core::has_second(std::tuple<int>{1});",
+                "std::tuple with at least two admitted elements",
+            ),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::has_second(cljonic::Vector<int, 4>{1, 2});",
+            "singleton": "(void)cljonic::core::has_second(cljonic::Vector<int, 4>{1});",
+            "map-entry": "(void)cljonic::core::has_second(cljonic::MapEntry<int, int>{1, 2});",
+            "pair": "(void)cljonic::core::has_second(std::pair<int, long>{1, 2});",
+            "tuple": "(void)cljonic::core::has_second(std::tuple<int, long>{1, 2});",
+            "range": "(void)cljonic::core::has_second(cljonic::Range<int>{0, 5});",
+            "repeat": "(void)cljonic::core::has_second(cljonic::core::repeat(3, 7));",
         },
     },
     "has_rest": {

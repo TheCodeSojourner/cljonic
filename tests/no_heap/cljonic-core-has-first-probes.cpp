@@ -24,6 +24,8 @@ namespace cljonic::no_heap::probes {
     const auto empty_suffix = drop_while([](int) noexcept { return true; }, vector);
     const auto map_entry = MapEntry<int, int>{value, value + 1};
     const auto default_map_entry = MapEntry<int, int>{};
+    const std::pair<int, long> pair_value{value, value + 1};
+    const std::tuple<int, long, double> tuple_value{value, value + 1, 3.0};
 
     const bool collections = has_first(vector) && has_first(map) && has_first(set) && has_first(queue) &&
                              has_first(text) && !has_first(Vector<int, 0>{}) && !has_first(Map<int, int, 0>{}) &&
@@ -59,8 +61,11 @@ namespace cljonic::no_heap::probes {
                                       ? !has_first(callback_prefix) && predicate_calls == 0
                                       : has_first(callback_prefix) && predicate_calls == 1;
 
-    return collections && producers && entries && callback_timing && predicate_timing && count(vector) == 2U &&
-           vector(0) == value;
+    const bool fixed_arity =
+        has_first(pair_value) && has_first(tuple_value) && first(pair_value) == value && first(tuple_value) == value;
+
+    return collections && producers && entries && fixed_arity && callback_timing && predicate_timing &&
+           count(vector) == 2U && vector(0) == value;
 }
 
 } // namespace cljonic::no_heap::probes

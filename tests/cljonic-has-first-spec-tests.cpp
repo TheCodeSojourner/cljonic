@@ -1,7 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <concepts>
+#include <tuple>
 #include <type_traits>
+#include <utility>
 
 #include "cljonic-test-api.hpp"
 
@@ -110,6 +112,15 @@ TEST_CASE("has_first reports whether first has an observable result", "[has_firs
     TRACE_ID("invariant.HasFirst.MapEntryResultIsTrue");
     STATIC_REQUIRE(has_first(MapEntry<int, int>{1, 100}));
     STATIC_REQUIRE(has_first(MapEntry<int, int>{}));
+
+    TRACE_ID("invariant.HasFirst.SupportsPairTupleFixedArityDomain");
+    constexpr std::pair<int, long> pair_value{11, 22};
+    constexpr std::tuple<int, long, double> tuple_value{11, 22, 33.0};
+    constexpr std::tuple<> empty_tuple{};
+    STATIC_REQUIRE(has_first(pair_value));
+    STATIC_REQUIRE(has_first(tuple_value));
+    STATIC_REQUIRE(std::same_as<decltype(has_first(pair_value)), bool>);
+    STATIC_REQUIRE(std::same_as<decltype(has_first(tuple_value)), bool>);
 
     TRACE_ID("invariant.HasFirst.NoHeapAllocation");
     TRACE_ID("invariant.HasFirst.NoRtti");
