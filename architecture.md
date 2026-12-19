@@ -18,10 +18,10 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast
+  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
-  | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ take_while ∧ drop_while) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
+  | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
       ∨ relational_models ∨ regexes ∨ formatting ∨ KeywordEnumNameMapping)
     → describe(approved_future_expansion) ∧ remain_inactive_until(module_propagated(x))
 
@@ -403,7 +403,6 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | mechanism(x) → coordinate_type_deduction_capacity_validation_and_alternating_key_value_insertion)
   | responsibility(x) → preserve_one_factory_surface_and_copy_on_associate_result_boundary)
   | trace_to(REQ-FN-029D) ∧ realize(S5_map_creation_policy)
-  | trace_to(REQ-FN-029D) ∧ realize(S5_map_creation_policy)
 
 λ S2_variant_factory_contract(x). variant<Alternatives...>() → construct(default_Variant_with_first_alternative_active(x))
   | mechanism(x) → coordinate_explicit_alternative_deduction_with_variant_storage_admission)
@@ -571,6 +570,17 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | operation_boundary(x) → constexpr_when_next_and_first_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_fnext_and_supported_next_first_domains)
   | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_second_function_contract(x). second(argument) → coordinate_MapEntry_value_projection_or_one_next_tail_with_one_first_observation
+  | map_entry_projection(x) → return_the_stored_MapEntry_value_directly)
+  | mechanism(x) → for_non_MapEntry_inputs_reuse_the_existing_next_and_first_admission_services_and_return_first(next(argument)))
+  | collection_tail(x) → preserve_the_existing_collection_kind_logical_tail_order_and_capacity_reduction)
+  | producer_tail(x) → reuse_the_existing_capability_admitted_next_producer_tail_and_first_observation_policy)
+  | absence(x) → return_the_tail_element_type_DefaultElement_with_no_result_wrapper)
+  | unordered_traversal(x) → retain_Map_and_Set_LogicalTraversalOrder_semantics)
+  | operation_boundary(x) → constexpr_when_MapEntry_value_access_or_next_and_first_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_second_and_supported_MapEntry_next_first_domains)
+  | traces_to(REQ-FN-073 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_has_fnext_function_contract(x). has_fnext(argument) → report_observable_result_of_fnext(argument)
   | mechanism(x) → dispatch_through_existing_Next_admission_and_has_next_tail_presence_services)
@@ -804,6 +814,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | result_boundary(x) → return_the_first_result_of_the_next_result ∧ add_no_materialized_result_or_wrapper)
   | resource_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S1_second_operation(x). MapEntry_value_or_next_then_first_pipeline(argument) → project_MapEntry_value_or_perform_one_tail_and_first_observation
+  | map_entry_pipeline(x) → directly_copy_the_stored_MapEntry_value)
+  | tail_pipeline(x) → for_non_MapEntry_inputs_dispatch_through_existing_next_collection_or_capability_admitted_producer_services)
+  | first_pipeline(x) → for_non_MapEntry_inputs_dispatch_through_existing_first_services_on_the_returned_tail)
+  | result_boundary(x) → return_the_direct_value_or_first_result_of_the_next_result ∧ add_no_materialized_result_or_wrapper)
+  | resource_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | traces_to(REQ-FN-073 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S1_has_fnext_operation(x). fnext_presence_pipeline(argument) → implement_through_existing_next_tail_presence
   | collection_pipeline(x) → use_existing_collection_next_tail_presence)
@@ -1147,6 +1165,6 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
-  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
+λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+  | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
