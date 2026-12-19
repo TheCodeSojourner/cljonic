@@ -1,5 +1,63 @@
 ## Current Session State
 
+- last_session_id: cljonic-doxygen-pair-tuple-closeout
+- current_timestamp: 2026-12-19T14:33:46-07:00
+- session_complete: true
+- task: Document std::pair and std::tuple behavior across the First, Second, HasFirst, and SplitAt Doxygen APIs.
+- recover: Added pair/tuple projection prose to the First and Second Doxygen descriptions. Clarified in the HasFirst Doxygen description that std::pair/std::tuple remain unsupported and that Pair/tuple presence requires separate approval. Added std::pair projection and C++ structured-binding guidance to the SplitAt Doxygen description. Regenerated cljonic.hpp and verified all 149 documentation examples.
+- questions:
+  - None unresolved for this Doxygen closeout.
+- decisions:
+  - First(pair) projects pair.first and First(tuple) projects tuple index zero.
+  - Second(pair) projects pair.second and Second(tuple) projects tuple index one.
+  - HasFirst supports only collections, producers, and MapEntry values; it does not admit std::pair or std::tuple.
+  - SplitAt documents first(pair), second(pair), direct .first/.second access, and structured bindings.
+- completed:
+  - Updated src/cljonic-first.hpp Doxygen.
+  - Updated src/cljonic-second.hpp Doxygen.
+  - Updated src/cljonic-has-first.hpp Doxygen.
+  - Updated src/cljonic-split-at.hpp Doxygen.
+  - Regenerated cljonic.hpp.
+  - make docs-examples passed 149/149.
+  - git diff --check passed.
+- unresolved:
+  - Step 13B has_first/has_second presence contracts remain separately gated.
+  - Product and documentation changes remain uncommitted.
+- next:
+  1. Human reviews and commits accumulated product changes separately.
+  2. Do not implement has_first or has_second pair/tuple presence until a separate contract is approved.
+
+- last_session_id: cljonic-step-13a-pair-tuple-projections
+- current_timestamp: 2026-12-19T13:35:00-07:00
+- session_complete: true
+- task: Complete the approved Step 13A pair and tuple projection contract for first and second.
+- recover: Added std::pair and std::tuple overloads for first/second, with exact-type value returns, constexpr/noexcept admission, tuple arity constraints, nothrow storage member gates, modular/single-header propagation, focused tests, no-heap probes, compile-failure coverage, requirements, vocabulary, architecture, Allium, and traceability. The current plan now marks Step 13A complete and Step 14 partition as the next separate contract step.
+- recover_detail: Updated the SplitAt Doxygen compile-time example to project its result with first(pair) and second(pair). Added matching focused SplitAt static assertions. Regenerated cljonic.hpp and verified all 149 documentation examples.
+- questions:
+  - None for the approved Step 13A contract.
+- decisions:
+  - first(pair) returns pair.first and first(tuple) returns tuple index zero.
+  - second(pair) returns pair.second and second(tuple) returns tuple index one.
+  - Empty tuples and short-second tuples reject at compile time.
+  - Pair/tuple member types use the existing NothrowCollectionElement gate.
+  - has_first and has_second remain unchanged.
+- completed:
+  - Focused modular/single-header First and Second test tags pass 191 assertions each.
+  - make no-heap passes.
+  - make second-compile-fail passes.
+  - requirements and vocabulary structure pass.
+  - Allium check and analyse pass with no diagnostics/findings.
+  - make upsert-gate-fast passes.
+  - traceability snapshot refreshed and passes.
+  - git diff --check passes.
+- unresolved:
+  - Step 14 partition remains separately gated and was not started.
+  - Product and documentation changes remain uncommitted.
+- next:
+  1. Human reviews and commits accumulated product changes separately.
+  2. Step 14 partition contract requires separate approval.
+  3. Step 13B has_first/has_second contract and implementation require separate approval.
+
 - last_session_id: cljonic-second-map-entry-complete
 - current_timestamp: 2026-12-19T12:48:45-07:00
 - session_complete: true
