@@ -93,8 +93,9 @@ var searchData=
   ['cljonic_2drest_2ehpp_90',['cljonic-rest.hpp',['../cljonic-rest_8hpp.html',1,'']]],
   ['cljonic_2dseq_2ehpp_91',['cljonic-seq.hpp',['../cljonic-seq_8hpp.html',1,'']]],
   ['cljonic_2dsome_2ehpp_92',['cljonic-some.hpp',['../cljonic-some_8hpp.html',1,'']]],
-  ['cljonic_2dtake_2dlast_2ehpp_93',['cljonic-take-last.hpp',['../cljonic-take-last_8hpp.html',1,'']]],
-  ['cljonic_2dtake_2dnth_2ehpp_94',['cljonic-take-nth.hpp',['../cljonic-take-nth_8hpp.html',1,'']]],
-  ['cljonic_2dtake_2ehpp_95',['cljonic-take.hpp',['../cljonic-take_8hpp.html',1,'']]],
-  ['cljonic_2dtry_2dresult_2ehpp_96',['cljonic-try-result.hpp',['../cljonic-try-result_8hpp.html',1,'']]]
+  ['cljonic_2dsplit_2dat_2ehpp_93',['cljonic-split-at.hpp',['../cljonic-split-at_8hpp.html',1,'']]],
+  ['cljonic_2dtake_2dlast_2ehpp_94',['cljonic-take-last.hpp',['../cljonic-take-last_8hpp.html',1,'']]],
+  ['cljonic_2dtake_2dnth_2ehpp_95',['cljonic-take-nth.hpp',['../cljonic-take-nth_8hpp.html',1,'']]],
+  ['cljonic_2dtake_2ehpp_96',['cljonic-take.hpp',['../cljonic-take_8hpp.html',1,'']]],
+  ['cljonic_2dtry_2dresult_2ehpp_97',['cljonic-try-result.hpp',['../cljonic-try-result_8hpp.html',1,'']]]
 ];

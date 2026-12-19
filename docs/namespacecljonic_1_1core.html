@@ -1594,6 +1594,15 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</td></tr>
 <tr class="memitem:ac32ac45090b449820bde7c995ed8bf45" id="r_ac32ac45090b449820bde7c995ed8bf45"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2U)</td></tr>
 <tr class="memitem:ac32ac45090b449820bde7c995ed8bf45 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac32ac45090b449820bde7c995ed8bf45">has_some</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ae9b7b4ed0b4e3052d252c38f9a3d01dd" id="r_ae9b7b4ed0b4e3052d252c38f9a3d01dd"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
+<tr class="memitem:ae9b7b4ed0b4e3052d252c38f9a3d01dd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a> (Count count, const Source &amp;source) noexcept -&gt; std::pair&lt; <a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;, <a class="el" href="classcljonic_1_1core_1_1_drop_producer.html">DropProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt; &gt;</td></tr>
+<tr class="memitem:aff4b03ee86e0dcc50bf0b5ef56fe1894" id="r_aff4b03ee86e0dcc50bf0b5ef56fe1894"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></tr>
+<tr class="memitem:aff4b03ee86e0dcc50bf0b5ef56fe1894 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aff4b03ee86e0dcc50bf0b5ef56fe1894">split_at</a> (Count count, const Source &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a0f11c4512a2af9a9cf91caa6c477053e" id="r_a0f11c4512a2af9a9cf91caa6c477053e"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</td></tr>
+<tr class="memitem:a0f11c4512a2af9a9cf91caa6c477053e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0f11c4512a2af9a9cf91caa6c477053e">split_at</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:ab4fa10735d51cc93d06c56ddc49ed4bb" id="r_ab4fa10735d51cc93d06c56ddc49ed4bb"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
 <tr class="memitem:ab4fa10735d51cc93d06c56ddc49ed4bb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab4fa10735d51cc93d06c56ddc49ed4bb">take_last</a> (Count count, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; std::ranges::range_value_t&lt; const Source &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#a5ac05bfee040e39ad5518f71860d60bc">concepts_detail::SourceResultCapacity</a>&lt; Source &gt; &gt;</td></tr>
@@ -18632,6 +18641,131 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0f11c4512a2af9a9cf91caa6c477053e" name="a0f11c4512a2af9a9cf91caa6c477053e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f11c4512a2af9a9cf91caa6c477053e">&#9670;&#160;</a></span>split_at() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::split_at </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-split-at_8hpp_source.html#l00075">75</a> of file <a class="el" href="cljonic-split-at_8hpp_source.html">cljonic-split-at.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae9b7b4ed0b4e3052d252c38f9a3d01dd" name="ae9b7b4ed0b4e3052d252c38f9a3d01dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">&#9670;&#160;</a></span>split_at() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Count, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::split_at </td>
+          <td>(</td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; std::pair&lt; <a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;, <a class="el" href="classcljonic_1_1core_1_1_drop_producer.html">DropProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="SplitAt"></a> The <b>split_at</b> free function returns a pair of finite owning producer views for one cljonic source. Use <code>split_at(count, source)</code> with a count followed by a cljonic source.</p>
+<p>The first view is exactly the result of <code>take(count, source)</code>, and the second view is exactly the result of <code>drop(count, source)</code>. The two views own independent source copies and use the same original bounded observation window. Construction performs no source traversal or callback invocation.</p>
+<p>Count normalization, source admission, exact counting, callback timing, and callback-state behavior follow <a class="el" href="classcljonic_1_1core_1_1_take_producer.html#Take" title="Take">take</a> and <a class="el" href="classcljonic_1_1core_1_1_drop_producer.html#Drop" title="Drop">drop</a>. Negative counts produce an empty prefix and a complete suffix. A count beyond the source window produces a complete prefix and an empty suffix. Independent traversals may repeat pure callback work. The result uses no cross-view cache or ring buffer.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> pair = <a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(2, values);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> prefix = pair.first;</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> suffix = pair.second;</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(suffix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(3, 4)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(-1, values).<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(-1, values).second, values));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> requested = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> source = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> [runtime_prefix, runtime_suffix] = <a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(requested, source);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20)) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_suffix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(30, 40)) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(source, <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40))</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ae9b7b4ed0b4e3052d252c38f9a3d01dd"><div class="ttname"><a href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">cljonic::core::split_at</a></div><div class="ttdeci">constexpr auto split_at(Count count, const Source &amp;source) noexcept -&gt; std::pair&lt; TakeProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;, DropProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-split-at_8hpp_source.html#l00053">cljonic-split-at.hpp:53</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-split-at_8hpp_source.html#l00053">53</a> of file <a class="el" href="cljonic-split-at_8hpp_source.html">cljonic-split-at.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aff4b03ee86e0dcc50bf0b5ef56fe1894" name="aff4b03ee86e0dcc50bf0b5ef56fe1894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff4b03ee86e0dcc50bf0b5ef56fe1894">&#9670;&#160;</a></span>split_at() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Count, typename Source&gt; <br />
+requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::split_at </td>
+          <td>(</td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-split-at_8hpp_source.html#l00066">66</a> of file <a class="el" href="cljonic-split-at_8hpp_source.html">cljonic-split-at.hpp</a>.</p>
 
 </div>
 </div>
