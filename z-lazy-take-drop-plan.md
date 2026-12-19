@@ -124,6 +124,7 @@ Step 10: contract and implementation complete
 Step 11: complete for the selected DropLastProducer contract
 Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; follow-up Allium, strict traceability, and upsert-gate-fast verification clears the previously recorded blockers
 Step 13: complete; contract, specifications, implementation, focused/full tests, no-heap, docs, traceability, and upsert-gate-fast verification pass
+Step 13A: next contract step; standard std::pair/std::tuple first and second overloads
 Step 14: deferred contract
 Step 15: blocked by Step 14
 Step 16: deferred contract
@@ -646,6 +647,67 @@ The contract defines:
 The contract, specifications, implementation, tests, no-heap probe,
 documentation example, generated header, traceability snapshot, and validation
 evidence are complete.
+
+## Step 13A: Contract `first` and `second` support for `std::pair` and `std::tuple`
+
+The next step is to extend the free-function `first` and `second` APIs to
+selected standard tuple result types without introducing repository-specific
+pair or tuple implementations.
+
+The binding contract must define:
+
+- `std::pair<T1, T2>` overloads for `first` and `second`.
+- `std::tuple<Ts...>` overloads for `first`, selecting index zero, and
+  `second`, selecting index one.
+- Compile-time rejection of `first` on an empty tuple and `second` on tuples
+  with fewer than two elements.
+- Exact-type projection: return the stored element type without boxing,
+  conversion, or heap-backed adaptation.
+- Return by value as a C++ value-semantic result; do not return a value
+  qualified as `const` and do not expose a tuple-storage reference as part of
+  the public function contract.
+- `constexpr` and `noexcept` overload declarations where the selected element
+  construction, copy, or move operations support them.
+- Explicit admission requirements for tuple/pair member types:
+  non-throwing construction, copy, move, and destruction, and no heap
+  allocation or deallocation by the member value itself or by repository
+  traversal.
+- Rejection of unsupported tuple/pair member types through targeted
+  compile-time diagnostics, rather than silent default values or exceptions.
+- Mutable and `const` caller behavior at the use site: callers may bind the
+  pair or tuple itself as `const` or mutable, but the overload return contract
+  remains independent of that caller choice.
+- No widening of the existing unsupported-standard-container policy beyond
+  explicit pair/tuple protocol admission.
+- Corresponding `has_first` and `has_second` behavior only if separately
+  approved: tuple shape should permit compile-time presence, rather than
+  runtime sequence traversal.
+- `std::get<N>` remains available for selecting any tuple position other than
+  the defined first/second projections.
+
+The implementation policy is:
+
+- Use the standard `std::pair` and `std::tuple` facilities directly.
+- Do not implement repository-specific pair or tuple containers.
+- Enforce no-throw/no-heap guarantees through existing or added concepts and
+  compile-fail coverage, not through custom tuple storage.
+- Keep pair/tuple support stack-contained and fixed-arity.
+- Runtime-sized capture lists, `std::array`/`std::span` values, and heap-backed
+  standard containers remain outside this contract unless separately
+  specified.
+
+The step is contract-only until:
+
+- Requirements, vocabulary, architecture, and Allium specifications define the
+  admitted pair/tuple domains and diagnostics.
+- Focused tests cover pair projection, tuple projection, heterogeneous and
+  `const` tuple/pair inputs, empty tuple rejection, and insufficient tuple
+  arity rejection.
+- No-heap and exception-free probes cover pair/tuple construction and
+  projection.
+- Modular/single-header implementation and documentation propagation are
+  complete.
+- Traceability and validation gates pass.
 
 ## Step 14: Evaluate `partition`
 
