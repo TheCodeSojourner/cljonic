@@ -104,7 +104,7 @@
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
- *   \ref HasRest "has_rest", \ref HasSome "has_some",
+ *   \ref HasRest "has_rest", \ref HasSecond "has_second", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", \ref Interleave "interleave",
  *   \ref Interpose "interpose", \ref Into "into",
@@ -12297,8 +12297,8 @@ constexpr auto every_pred([[maybe_unused]] Predicates&&... predicates) noexcept 
 namespace cljonic::core {
 
 /** \anchor First
- * The \b first free function returns the first logical element of any cljonic collection or producer, or the key of a
- * \ref MapEntryFactory "map_entry" value.
+ * The \b first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an admitted
+ * pair, tuple, MapEntry, collection, or producer.
  *
  * `Vector` and `String` yield the element at index zero, `Queue` yields its front element, `Map` yields one
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`
@@ -12474,21 +12474,24 @@ constexpr auto try_first([[maybe_unused]] const C& value) noexcept -> void {
 
 
 #include <ranges>
+#include <tuple>
+#include <utility>
 
 namespace cljonic::core {
 
 /** \anchor HasFirst
- * The \b has_first free function reports whether \ref First "first" has a result for a supported collection, producer,
- * or \ref MapEntry "MapEntry" value.
+ * The \b has_first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an admitted
+ * pair, tuple, MapEntry, collection, or producer.
  *
  * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
  * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
  * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
  * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
  *
- * `has_first` does not currently add `std::pair` or `std::tuple` interoperability. Pair/tuple projection is provided
- * separately by \ref First "first"; pair/tuple shape and member admission are compile-time fixed-arity behavior. Pair
- * and tuple values are outside the current `has_first` domain until a separate presence contract is approved.
+ * \ref HasFirst "has_first" also reports compile-time fixed-arity presence for admitted `std::pair` and `std::tuple`
+ * values. Pair presence requires both pair members to satisfy `NothrowProjectionMember`. Tuple presence requires at
+ * least one tuple element and all tuple members to satisfy `NothrowProjectionMember`. Empty tuples are rejected at
+ * compile time.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -12532,6 +12535,22 @@ template <typename KeyType, typename ValueType>
     return true;
 }
 
+/** Reports fixed-arity presence for an admitted std::pair. */
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto has_first([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept
+    -> bool {
+    return true;
+}
+
+/** Reports fixed-arity presence for an admitted std::tuple with at least one element. */
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto has_first([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> bool {
+    return true;
+}
+
 /** Reports whether a cljonic collection or producer contains a logical element. */
 template <concepts::SequenceableCollection C>
 [[nodiscard]] constexpr auto has_first(const C& collection) noexcept -> bool {
@@ -12554,7 +12573,8 @@ template <typename C>
              !concepts_detail::is_cljonic_map_entry_v<C>)
 constexpr auto has_first([[maybe_unused]] const C& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::has_first: expected a cljonic collection or producer.");
+                  "cljonic::has_first: expected a cljonic collection, producer, MapEntry, admitted std::pair, or "
+                  "std::tuple with at least one admitted element.");
 }
 
 } // namespace cljonic::core
@@ -18017,6 +18037,205 @@ constexpr auto has_rest([[maybe_unused]] const C& value) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-has-rest.hpp
+// Begin cljonic-has-second.hpp
+#pragma once
+
+// Begin cljonic-second.hpp
+#pragma once
+
+
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
+namespace cljonic::core {
+
+/** \anchor Second
+ * The \b second free function reports whether \ref Second "second" has a fixed-arity or cljonic result for an admitted
+ * pair, tuple, MapEntry, collection, or producer.
+ *
+ * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
+ * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal
+ * remains semantically unordered.
+ *
+ * For standard C++ fixed-arity values, `second` projects the second member of an admitted `std::pair<T1, T2>`, or
+ * tuple index one of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by value,
+ * without boxing or conversion. Empty tuples and tuples with fewer than two elements are rejected at compile time, and
+ * unsupported pair/tuple member types are also rejected. Mutable and `const` pair/tuple inputs project identically,
+ * and `std::get<N>` remains available for selecting tuple positions other than zero or one.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20, 30);
+   constexpr auto empty = Vector<int, 4>{};
+   constexpr auto singleton = vector(10);
+   constexpr auto repeated = repeat(3, 7);
+   constexpr auto ranged = range(10, 16, 2);
+   constexpr auto queue_values = queue(10, 20, 30);
+   constexpr auto text = string("ABC");
+   constexpr auto set_values = hash_set(10, 20, 30);
+   constexpr auto map_values = hash_map(1, 100, 2, 200);
+   constexpr auto cycled = cycle(vector(10, 20, 30));
+   constexpr auto entry = map_entry(1, 100);
+
+   static_assert(second(values) == 20);
+   static_assert(second(empty) == 0);
+   static_assert(second(singleton) == 0);
+   static_assert(second(repeated) == 7);
+   static_assert(second(ranged) == 12);
+   static_assert(second(queue_values) == 20);
+   static_assert(second(text) == 'B');
+   static_assert(contains(set_values, second(set_values)));
+   static_assert(contains(map_values, first(second(map_values))));
+   static_assert(second(cycled) == 20);
+   static_assert(first(entry) == 1);
+   static_assert(second(entry) == 100);
+   static_assert(count(values) == 3);
+
+   const int runtime_value = 70;
+   const auto runtime_values = vector(runtime_value, 80, 90);
+   return second(runtime_values) == 80 && count(runtime_values) == 3 &&
+                  runtime_values(0) == runtime_value
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto second(const MapEntry<KeyType, ValueType>& entry) noexcept -> ValueType {
+    return entry.value;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto second(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<SecondType>>) -> std::remove_cvref_t<SecondType> {
+    return value.second;
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 2) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto second(const std::tuple<Types...>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>>>)
+    -> std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>> {
+    return std::get<1>(value);
+}
+
+template <concepts_detail::NextSequenceableCollection C>
+[[nodiscard]] constexpr auto second(const C& source) noexcept -> decltype(first(next(source))) {
+    return first(next(source));
+}
+
+template <concepts_detail::NextSequenceableProducer P>
+[[nodiscard]] constexpr auto second(const P& source) noexcept -> decltype(first(next(source))) {
+    return first(next(source));
+}
+
+template <typename C>
+    requires(!concepts_detail::is_cljonic_map_entry_v<C> && !concepts_detail::NextSequenceableCollection<C> &&
+             !concepts_detail::NextSequenceableProducer<C>)
+constexpr auto second([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::second: expected a cljonic collection, producer, or MapEntry.");
+}
+
+} // namespace cljonic::core
+// End cljonic-second.hpp
+
+#include <tuple>
+#include <utility>
+
+namespace cljonic::core {
+
+/** \anchor HasSecond
+ * The \b has_second free function reports whether \ref Second "second" has a fixed-arity or cljonic result for an
+ * admitted pair, tuple, MapEntry, collection, or producer.
+ *
+ * Collections need at least two logical elements. Producers derive the existing next tail and report whether that tail
+ * has a first observable result. MapEntry values always have a second result. Pair and tuple presence is compile-time
+ * fixed arity and requires admitted nothrow projection members.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto singleton = vector(10);
+   constexpr std::pair<int, long> pair_value{10, 20};
+   constexpr std::tuple<int, long> tuple_value{10, 20};
+   static_assert(has_second(values));
+   static_assert(!has_second(singleton));
+   static_assert(has_second(pair_value));
+   static_assert(has_second(tuple_value));
+   static_assert(has_second(map_entry(1, 100)));
+
+   const int runtime_value = 40;
+   const auto runtime_values = vector(runtime_value, runtime_value + 1);
+   const auto runtime_singleton = vector(runtime_value);
+   const auto runtime_pair = std::pair<int, long>{runtime_value, runtime_value + 1};
+   return has_second(runtime_values) && !has_second(runtime_singleton) &&
+                  has_second(runtime_pair) && has_second(map_entry(runtime_value, runtime_value + 1)) &&
+                  runtime_values(0) == runtime_value && runtime_values(1) == runtime_value + 1
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename KeyType, typename ValueType>
+[[nodiscard]] constexpr auto has_second([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
+    return true;
+}
+
+template <concepts::SequenceableCollection C>
+[[nodiscard]] constexpr auto has_second(const C& collection) noexcept -> bool {
+    return collection.count() >= 2U;
+}
+
+template <concepts::CljonicProducer P>
+[[nodiscard]] constexpr auto has_second(const P& producer) noexcept -> bool {
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return false;
+    } else {
+        return has_next(next(producer));
+    }
+}
+
+/** Reports fixed-arity presence for an admitted std::pair. */
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto has_second([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept
+    -> bool {
+    return true;
+}
+
+/** Reports fixed-arity presence for an admitted std::tuple with at least two elements. */
+template <typename... Types>
+    requires(sizeof...(Types) >= 2) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto has_second([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> bool {
+    return true;
+}
+
+template <typename C>
+    requires(!concepts::SequenceableCollection<C> && !concepts::CljonicProducer<C> &&
+             !concepts_detail::is_cljonic_map_entry_v<C>)
+constexpr auto has_second([[maybe_unused]] const C& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_second: expected a cljonic collection, producer, MapEntry, admitted std::pair, or "
+                  "std::tuple with at least two admitted elements.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-second.hpp
 // Begin cljonic-identity.hpp
 #pragma once
 
@@ -20854,113 +21073,6 @@ constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-rest.hpp
-// Begin cljonic-second.hpp
-#pragma once
-
-
-#include <tuple>
-#include <type_traits>
-#include <utility>
-
-namespace cljonic::core {
-
-/** \anchor Second
- * The \b second free function returns a \ref MapEntryFactory "map_entry" value directly, complementing `first`, which
- * returns its key. For every other admitted input, `second` is equivalent to `first(next(argument))`.
- *
- * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
- * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal
- * remains semantically unordered.
- *
- * For standard C++ fixed-arity values, `second` projects the second member of an admitted `std::pair<T1, T2>`, or
- * tuple index one of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by value,
- * without boxing or conversion. Empty tuples and tuples with fewer than two elements are rejected at compile time, and
- * unsupported pair/tuple member types are also rejected. Mutable and `const` pair/tuple inputs project identically,
- * and `std::get<N>` remains available for selecting tuple positions other than zero or one.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto values = vector(10, 20, 30);
-   constexpr auto empty = Vector<int, 4>{};
-   constexpr auto singleton = vector(10);
-   constexpr auto repeated = repeat(3, 7);
-   constexpr auto ranged = range(10, 16, 2);
-   constexpr auto queue_values = queue(10, 20, 30);
-   constexpr auto text = string("ABC");
-   constexpr auto set_values = hash_set(10, 20, 30);
-   constexpr auto map_values = hash_map(1, 100, 2, 200);
-   constexpr auto cycled = cycle(vector(10, 20, 30));
-   constexpr auto entry = map_entry(1, 100);
-
-   static_assert(second(values) == 20);
-   static_assert(second(empty) == 0);
-   static_assert(second(singleton) == 0);
-   static_assert(second(repeated) == 7);
-   static_assert(second(ranged) == 12);
-   static_assert(second(queue_values) == 20);
-   static_assert(second(text) == 'B');
-   static_assert(contains(set_values, second(set_values)));
-   static_assert(contains(map_values, first(second(map_values))));
-   static_assert(second(cycled) == 20);
-   static_assert(first(entry) == 1);
-   static_assert(second(entry) == 100);
-   static_assert(count(values) == 3);
-
-   const int runtime_value = 70;
-   const auto runtime_values = vector(runtime_value, 80, 90);
-   return second(runtime_values) == 80 && count(runtime_values) == 3 &&
-                  runtime_values(0) == runtime_value
-              ? 0
-              : 1;
- }
- ~~~~~
- */
-template <typename KeyType, typename ValueType>
-[[nodiscard]] constexpr auto second(const MapEntry<KeyType, ValueType>& entry) noexcept -> ValueType {
-    return entry.value;
-}
-
-template <typename FirstType, typename SecondType>
-    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
-             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
-[[nodiscard]] constexpr auto second(const std::pair<FirstType, SecondType>& value) noexcept(
-    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<SecondType>>) -> std::remove_cvref_t<SecondType> {
-    return value.second;
-}
-
-template <typename... Types>
-    requires(sizeof...(Types) >= 2) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
-[[nodiscard]] constexpr auto second(const std::tuple<Types...>& value) noexcept(
-    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>>>)
-    -> std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>> {
-    return std::get<1>(value);
-}
-
-template <concepts_detail::NextSequenceableCollection C>
-[[nodiscard]] constexpr auto second(const C& source) noexcept -> decltype(first(next(source))) {
-    return first(next(source));
-}
-
-template <concepts_detail::NextSequenceableProducer P>
-[[nodiscard]] constexpr auto second(const P& source) noexcept -> decltype(first(next(source))) {
-    return first(next(source));
-}
-
-template <typename C>
-    requires(!concepts_detail::is_cljonic_map_entry_v<C> && !concepts_detail::NextSequenceableCollection<C> &&
-             !concepts_detail::NextSequenceableProducer<C>)
-constexpr auto second([[maybe_unused]] const C& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>,
-                  "cljonic::second: expected a cljonic collection, producer, or MapEntry.");
-}
-
-} // namespace cljonic::core
-// End cljonic-second.hpp
 // Begin cljonic-seq.hpp
 #pragma once
 

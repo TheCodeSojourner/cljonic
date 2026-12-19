@@ -10,8 +10,8 @@
 namespace cljonic::core {
 
 /** \anchor Second
- * The \b second free function returns a \ref MapEntryFactory "map_entry" value directly, complementing `first`, which
- * returns its key. For every other admitted input, `second` is equivalent to `first(next(argument))`.
+ * The \b second free function reports whether \ref Second "second" has a fixed-arity or cljonic result for an admitted
+ * pair, tuple, MapEntry, collection, or producer.
  *
  * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
  * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal

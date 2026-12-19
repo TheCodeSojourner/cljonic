@@ -11,8 +11,8 @@
 namespace cljonic::core {
 
 /** \anchor First
- * The \b first free function returns the first logical element of any cljonic collection or producer, or the key of a
- * \ref MapEntryFactory "map_entry" value.
+ * The \b first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an admitted
+ * pair, tuple, MapEntry, collection, or producer.
  *
  * `Vector` and `String` yield the element at index zero, `Queue` yields its front element, `Map` yields one
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`

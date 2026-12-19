@@ -93,7 +93,7 @@
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
  * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
  *   has_re_find, has_re_matches,
- *   \ref HasRest "has_rest", \ref HasSome "has_some",
+ *   \ref HasRest "has_rest", \ref HasSecond "has_second", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", \ref Interleave "interleave",
  *   \ref Interpose "interpose", \ref Into "into",
@@ -223,6 +223,7 @@
 #include <cljonic-has-fnext.hpp>
 #include <cljonic-has-next.hpp>
 #include <cljonic-has-rest.hpp>
+#include <cljonic-has-second.hpp>
 #include <cljonic-identity.hpp>
 #include <cljonic-interleave.hpp>
 #include <cljonic-interpose.hpp>
