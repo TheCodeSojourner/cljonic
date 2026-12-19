@@ -1,5 +1,45 @@
 ## Current Session State
 
+- last_session_id: cljonic-split-at-complete
+- current_timestamp: 2026-12-18T18:27:39-07:00
+- session_complete: true
+- task: Complete and record the Step 13 split_at API and plan handoff.
+- recover: Completed the split_at free-function API end-to-end across requirements, vocabulary, architecture, a dedicated active Allium specification, implementation, modular/single-header tests, compile-failure diagnostics, no-heap probe, public umbrella, amalgamation, Doxygen example, traceability snapshot, and convergence validation. split_at(n, source) returns one std::pair containing independently owned TakeProducer and DropProducer views; the prefix is exactly take(n, source), and the suffix is exactly drop(n, source). Both views use the same original bounded observation window, construction performs no traversal or callback invocation, and no cross-view cache or ring buffer is used. Ran /gybis-weed through every stage and recorded no corrective writes. Updated z-lazy-take-drop-plan.md to mark Step 13 complete and add its completion handoff.
+- questions:
+  - None unresolved for the Step 13 contract or implementation.
+- decisions:
+  - split_at(n, source) returns std::pair<TakeProducer, DropProducer>.
+  - The prefix view is exactly take(n, source); the suffix view is exactly drop(n, source).
+  - Each view owns an independent source copy.
+  - Negative counts normalize to zero; counts beyond the source window return a complete prefix and empty suffix.
+  - No cross-view cache or ring buffer is permitted.
+- completed:
+  - Added REQ-FN-072 lifecycle and scope updates, canonical SplitAt vocabulary, architecture mechanism, dedicated Allium spec, implementation, focused tests, compile-failure gate, no-heap probe, diagnostics registration, umbrella include, amalgamation, Doxygen example, and traceability snapshot.
+  - Focused modular/single-header SplitAt tests passed 6/6.
+  - Full test suite passed 532/532.
+  - make split-at-compile-fail, make no-heap, make docs-examples (148/148), make traceability-spec-to-code, and make upsert-gate-fast passed.
+  - Allium check/analyse passed with no diagnostics/findings.
+  - /gybis-weed completed with all stages PASS and no corrective writes.
+  - z-lazy-take-drop-plan.md now marks Step 13 complete and contains its completion handoff.
+- unresolved:
+  - None for Step 13.
+- next:
+  1. Step 14 (partition) remains a separate deferred contract.
+  2. No implementation work should start until that contract and type shape receive explicit approval.
+  3. Preserve the current uncommitted product changes; no commit or staging was performed for them.
+- validation:
+  - requirements-structure: PASS 428/428.
+  - vocabulary-structure: PASS 267 terms.
+  - Allium check/analyse: PASS.
+  - focused SplitAt tests: PASS 6/6 modular and single-header.
+  - full test suite: PASS 532/532.
+  - split-at-compile-fail: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 148/148.
+  - traceability-spec-to-code: PASS 24/24 obligations.
+  - upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: cljonic-plan-update-and-next-step
 - current_timestamp: 2026-12-18T16:41:59-07:00
 - session_complete: true
