@@ -1551,6 +1551,16 @@ requires (!concepts_detail::ReduceCallableWithInitial&lt;F, Initial, Source&gt;)
 <tr class="memitem:aecfc6465d2a5fac63401d7157991e078" id="r_aecfc6465d2a5fac63401d7157991e078"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts_detail::NextSequenceable&lt;C&gt;)</td></tr>
 <tr class="memitem:aecfc6465d2a5fac63401d7157991e078 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aecfc6465d2a5fac63401d7157991e078">rest</a> (const C &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:af51451145ab024d220607497980679c6" id="r_af51451145ab024d220607497980679c6"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
+<tr class="memitem:af51451145ab024d220607497980679c6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af51451145ab024d220607497980679c6">second</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; ValueType</td></tr>
+<tr class="memitem:a7b12f57b464453b6540f3782f5bcdc22" id="r_a7b12f57b464453b6540f3782f5bcdc22"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableCollection C&gt; </td></tr>
+<tr class="memitem:a7b12f57b464453b6540f3782f5bcdc22 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7b12f57b464453b6540f3782f5bcdc22">second</a> (const C &amp;source) noexcept -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(source)))</td></tr>
+<tr class="memitem:af76b3198c780575775181c3e45e0963b" id="r_af76b3198c780575775181c3e45e0963b"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceableProducer P&gt; </td></tr>
+<tr class="memitem:af76b3198c780575775181c3e45e0963b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af76b3198c780575775181c3e45e0963b">second</a> (const P &amp;source) noexcept -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(source)))</td></tr>
+<tr class="memitem:a431a45c1034e2ddee683c5bff6c01ab7" id="r_a431a45c1034e2ddee683c5bff6c01ab7"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;C&gt; &amp;&amp; !concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp;<br class="typebreak" />
+ !concepts_detail::NextSequenceableProducer&lt;C&gt;)</td></tr>
+<tr class="memitem:a431a45c1034e2ddee683c5bff6c01ab7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a431a45c1034e2ddee683c5bff6c01ab7">second</a> (const C &amp;source) noexcept -&gt; void</td></tr>
 <tr class="memitem:ac0530d9b4c0d04f6ce083a6ab4fb62d9" id="r_ac0530d9b4c0d04f6ce083a6ab4fb62d9"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicVector C&gt; </td></tr>
 <tr class="memitem:ac0530d9b4c0d04f6ce083a6ab4fb62d9 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac0530d9b4c0d04f6ce083a6ab4fb62d9">seq</a> (const C &amp;value) noexcept -&gt; C</td></tr>
 <tr class="memitem:a8dd83cf634f9eb6a9efb9b836b5e597c" id="r_a8dd83cf634f9eb6a9efb9b836b5e597c"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicCollection C&gt; <br />
@@ -11819,8 +11829,8 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Runtime demonstration.</span></div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a> = 40;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> second = <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a> + 1;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>, second);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a> = <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a> + 1;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>, <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_singleton = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_repeated_values = <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_cycle = <a class="code hl_function" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>));</div>
@@ -11832,6 +11842,7 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a8fe14c0b770362db9a2d97cdf9ffc823"><div class="ttname"><a href="#a8fe14c0b770362db9a2d97cdf9ffc823">cljonic::core::has_next</a></div><div class="ttdeci">constexpr auto has_next(const C &amp;collection) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-has-next_8hpp_source.html#l00056">cljonic-has-next.hpp:56</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_af51451145ab024d220607497980679c6"><div class="ttname"><a href="#af51451145ab024d220607497980679c6">cljonic::core::second</a></div><div class="ttdeci">constexpr auto second(const MapEntry&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; ValueType</div><div class="ttdef"><b>Definition</b> <a href="cljonic-second_8hpp_source.html#l00059">cljonic-second.hpp:59</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-has-next_8hpp_source.html#l00056">56</a> of file <a class="el" href="cljonic-has-next_8hpp_source.html">cljonic-has-next.hpp</a>.</p>
 
@@ -18296,6 +18307,164 @@ requires (!concepts_detail::NextSequenceable&lt;C&gt;)</div>
 
 </div>
 </div>
+<a id="a7b12f57b464453b6540f3782f5bcdc22" name="a7b12f57b464453b6540f3782f5bcdc22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b12f57b464453b6540f3782f5bcdc22">&#9670;&#160;</a></span>second() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::second </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-second_8hpp_source.html#l00064">64</a> of file <a class="el" href="cljonic-second_8hpp_source.html">cljonic-second.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a431a45c1034e2ddee683c5bff6c01ab7" name="a431a45c1034e2ddee683c5bff6c01ab7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a431a45c1034e2ddee683c5bff6c01ab7">&#9670;&#160;</a></span>second() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C&gt; <br />
+requires (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;C&gt; &amp;&amp; !concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp;<br class="typebreak" />
+ !concepts_detail::NextSequenceableProducer&lt;C&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::second </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-second_8hpp_source.html#l00076">76</a> of file <a class="el" href="cljonic-second_8hpp_source.html">cljonic-second.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af51451145ab024d220607497980679c6" name="af51451145ab024d220607497980679c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af51451145ab024d220607497980679c6">&#9670;&#160;</a></span>second() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::second </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; ValueType</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Second"></a> The <b>second</b> free function returns a <a class="el" href="#MapEntryFactory" title="MapEntryFactory">map_entry</a> value directly, complementing <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span>, which returns its key. For every other admitted input, <span class="tt"><a class="el" href="#af51451145ab024d220607497980679c6">second</a></span> is equivalent to <span class="tt">first(next(argument))</span>.</p>
+<p>Collection tails preserve their existing logical order, and producer tails follow the existing <span class="tt"><a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a></span> and <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> observation policies. An empty tail follows <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span>'s typed default-element behavior. <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> tail traversal remains semantically unordered.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a> = <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;int, 4&gt;</a>{};</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> singleton = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated = <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, 7);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> ranged = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 16, 2);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> queue_values = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;ABC&quot;</span>);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> set_values = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> map_values = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 100, 2, 200);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> cycled = <a class="code hl_function" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> entry = <a class="code hl_function" href="#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(1, 100);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(values) == 20);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(<a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>) == 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(singleton) == 0);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(repeated) == 7);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(ranged) == 12);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(queue_values) == 20);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(text) == <span class="charliteral">&#39;B&#39;</span>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#afbe0149a87d079c21fa08548f2ad735a">contains</a>(set_values, <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(set_values)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#afbe0149a87d079c21fa08548f2ad735a">contains</a>(map_values, <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(map_values))));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(cycled) == 20);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>(entry) == 1);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(entry) == 100);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(values) == 3);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 70;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, 80, 90);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>(runtime_values) == 80 &amp;&amp; <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_values) == 3 &amp;&amp;</div>
+<div class="line">                 runtime_values(0) == runtime_value</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-second_8hpp_source.html#l00059">59</a> of file <a class="el" href="cljonic-second_8hpp_source.html">cljonic-second.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af76b3198c780575775181c3e45e0963b" name="af76b3198c780575775181c3e45e0963b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af76b3198c780575775181c3e45e0963b">&#9670;&#160;</a></span>second() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::second </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-second_8hpp_source.html#l00069">69</a> of file <a class="el" href="cljonic-second_8hpp_source.html">cljonic-second.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a5ef43afa7b1b77e10c774a02e6f4aaaf" name="a5ef43afa7b1b77e10c774a02e6f4aaaf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ef43afa7b1b77e10c774a02e6f4aaaf">&#9670;&#160;</a></span>seq() <span class="overload">[1/4]</span></h2>
 
@@ -18718,7 +18887,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(prefix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(suffix, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(3, 4)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(-1, values).<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(-1, values).second, values));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae9b7b4ed0b4e3052d252c38f9a3d01dd">split_at</a>(-1, values).<a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>, values));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> requested = 2;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> source = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(10, 20, 30, 40);</div>
