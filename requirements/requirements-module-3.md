@@ -14,7 +14,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∀ (vector elements ∧ set elements ∧ queue elements ∧ map keys ∧ map values ∧ map-entry fields): satisfy the `NothrowCollectionElement` storage contract defined by `REQ-VAL-007A`
   ∧ ∀ String storage: uses its separately defined bounded ASCII-byte representation ∧ preserves the same non-throwing storage and destruction guarantees
   ∧ ∀ `MapEntry<K, V>` key field: additionally satisfies the `StableEquality` capability required for map key admission, whether the `MapEntry` is embedded in a `Map` or instantiated standalone
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-002(x).
   ∀ context: the library provides a `Vector` with indexed lookup, indexed replacement, append, count, and stack-style pop/peek behavior where applicable
@@ -26,7 +26,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ operation: returns the element at a valid index or the fallback value when the index is invalid ∧ ¬∃ (mutation of the vector ∨ allocation ∨ throw ∨ change of vector order ∨ traversal state)
   ∧ ∀ context: `contains(vector, index)` remains the authoritative way to distinguish an invalid index from a valid index whose element equals `T{}` ∧ `get(vector, index)` and `get(vector, index, fallback)` remain behaviorally equivalent free-function forms
   ∧ ∀ negative_index (representable by the accepted index type): invalid
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-004(x).
   ∀ context: the library provides a `Map` with key/value association, lookup, association, removal, membership, and count
@@ -42,7 +42,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∀ `Map<K, V, N>` where `K` ∧ `V` satisfy the same capabilities required by map lookup: callable with `operator()(K, fallback)`; `fallback` defaults to `V{}` when omitted
   ∧ ∀ operation: returns the associated value for a present key or the fallback value when the key is absent ∧ ¬∃ (mutation of the map ∨ key_insertion ∨ allocation ∨ throw ∨ change of traversal state)
   ∧ ∀ context: `contains(map, key)` remains the authoritative way to distinguish a missing key from a present key whose value equals `V{}` ∧ `get(map, key)` and `get(map, key, fallback)` remain behaviorally equivalent free-function forms
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-004C(x).
   ∀ `Map<K, V, N>`: admits both `K` and `V` only when each satisfies `NothrowCollectionElement`
@@ -63,7 +63,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∀ `Set<T, N>` where `T` satisfies the `StableEquality` capability required by set membership: callable with `operator()(T, fallback)`; `fallback` defaults to `T{}` when omitted
   ∧ ∀ operation: returns the matching stored element for a present value or the fallback value when the value is absent ∧ ¬∃ (mutation of the set ∨ value_insertion ∨ allocation ∨ throw ∨ reordering ∨ change of traversal state)
   ∧ ∀ context: `contains(set, value)` remains the authoritative boolean membership predicate ∧ distinguishes an absent value from a present value equal to `T{}` ∧ `get(set, value)` and `get(set, value, fallback)` remain behaviorally equivalent free-function forms
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-006(x).
   ∀ context: the library provides a `Queue` with insertion at the rear, removal at the front, peek, and count
@@ -123,7 +123,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ operation: ¬∃ (exposure of the null terminator as a content element ∨ mutation ∨ allocation ∨ throw)
   ∧ ∀ context: `contains(string, index)` remains the authoritative way to distinguish an invalid index from a valid index whose byte equals `char{}`
   rationale: modulo conversion would silently map negative indexes onto valid tail positions, hiding caller errors
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-COLL-013(x).
   ∀ string: accepts only ASCII bytes in the range `0x01` through `0x7F`
@@ -257,7 +257,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∀ `String<N>` ∧ `assoc` index of any non-boolean, non-character integral type: valid only when it is representable by the normalized `std::size_t` key domain, non-negative, no greater than the source string's logical content count, and either less than the logical content count or equal to the logical content count when content capacity remains
   ∧ ∀ invalid_index (including a negative ∨ unrepresentable index ∨ an index beyond the append position ∨ an append index at full content capacity): produces an unchanged string without throwing, allocating, or mutating the source
   ∧ ∀ null_terminator: ¬∃ valid association ∨ lookup index
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-020P(x).
   ∀ `String<N>` ∧ `can_assoc(string, index, value)`: accepts any non-boolean, non-character integral index type and a `char` value ∧ normalizes only indexes representable by the `std::size_t` key domain
@@ -298,14 +298,14 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ present key: returns a new map with that entry removed via swap-and-remove ∧ keys are applied left to right ∧ the source map remains unchanged
   ∧ ∀ absent or repeated key: removal is a no-op ∧ zero keys returns an unchanged map copy
   ∧ ∀ result: `constexpr` ∧ `noexcept` ∧ non-allocating ∧ unsupported collection and key domains are rejected at the public API boundary
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-020V(x).
   ∀ `contains(const C&, const K&) -> bool`: require(Lookup(C) ∨ Indexed(C))
   ∧ ∀ C ∈ {`Map`, `Set`}: require(SafeImplicitConversion(C::lookup_type, K)) | governed_by(`REQ-CONV-001`–`003`)
   ∧ ∀ C ∈ {`Vector`, `String`}: require(integral(K) ∧ ¬Boolean(K) ∧ ¬character(K))
   ∧ ∀ `Range`: ¬free_function_contains ∧ member_contains_governed_by(`REQ-FN-013A`)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 λ REQ-COLL-020W(x).
   ∀ Conjable(C): signatures = {`can_conj(const C&) -> bool`, `can_conj(const C&, const V&) -> bool`, `can_conj(const C&, const V₁&, const V₂&, …) -> bool`}
@@ -330,7 +330,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ result: return_by_value ∧ preserve(input)
   ∧ ∀ operation: constexpr ∧ noexcept ∧ non_allocating
   ∧ ∀ unsupported collection: reject_at_compile_time_with(targeted_diagnostic ∧ `REQ-DIAG-009`)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-21}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-21, compound_by_design: true}
 
 λ REQ-COLL-020AA(x).
   ∀ `pop(const C&) -> C`: admit(`Vector<T, N>` ∨ `Queue<T, N>`) only
@@ -340,7 +340,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ result: return_by_value ∧ preserve(collection_type ∧ capacity ∧ logical_order_of_retained_elements ∧ input)
   ∧ ∀ operation: constexpr ∧ noexcept ∧ non_allocating
   ∧ ∀ unsupported collection: reject_at_compile_time_with(targeted_diagnostic ∧ `REQ-DIAG-009`)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-21}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-21, compound_by_design: true}
 
 ## Collection Equality
 
@@ -351,7 +351,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ collection_equality: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ traversal beyond the collection's bounded logical count ∧ recursively defined so that nested owning collection values, bounded producer values, and composite variant values compare according to the same component-wise stable-equality rule
   ∧ ∀ collection whose element, key, or value type does not admit stable equality: ¬∃ provision of `==` ∧ fails at compile time when used in an equality position
   ∧ ∀ collection_equality: ¬∃ implication of Clojure cross-type numeric unification ∨ hash-based equality
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-COLL-022(x).
   ∀ `Vector<T, N>`: provides `constexpr noexcept peek() const -> T` returning the last logical element, or `T{}` when empty
@@ -385,7 +385,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ maps: retained elements are value-semantic `MapEntry` values ∧ ∀ (`Set` ∧ `Map`): implementation `LogicalTraversalOrder` MAY be repeatable but remains semantically unordered ∧ ∀ `Queue`: retained elements remain in FIFO order
   ∧ ∀ supported producer: return the lazy `DropProducer` tail specified for `next` under `REQ-FN-002A4`–`002A7` and `REQ-FN-002A9`
   ∧ `constexpr` ∧ `noexcept` ∧ non-allocating ∧ non-mutating ∧ ¬∃ RTTI
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 λ REQ-SEQ-003(x).
   ∀ input admitted by `next`: exposes `rest` directly as a generic free function
@@ -435,7 +435,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ result: uses bounded automatic or static storage ∧ ¬∃ (dynamic_allocation ∨ retained dependency on the source collection)
   ∧ ∀ map_entry_value ∧ external C++ range/view/array/container input: rejected at compile time with one targeted diagnostic naming `seq`
   ∧ ∀ `seq`: preserves the input ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, compound_by_design: true}
 
 λ REQ-SEQ-011(x).
   ∀ `Vector` returned by `seq`: independently valid ∧ uses bounded automatic or static storage ∧ ¬∃ (dynamic_allocation ∨ retained dependency on the source `Collection`)
@@ -500,7 +500,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ result: ¬∃ result cache, ring buffer, or implicit materialization
   ∧ ∀ `next`: preserve the input ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 ### Sequence Tail Preflight (Binding)
 
@@ -516,7 +516,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ (`Map` ∧ `Set`): result does not depend on which element appears first in the unspecified `LogicalTraversalOrder`
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `has_next` and its supported collection and producer domains
   ∧ ∀ `has_rest(value)`: return exactly `has_next(value)` for the same supported collection and producer domains, with identical preflight behavior, callback timing/effects, input preservation, and `CompileTimeFailure` behavior; implement as a forwarding alias without an independent traversal
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-05, aligned_with: REQ-FN-002A4, REQ-FN-002A5, REQ-FN-002A6, REQ-FN-002A7}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-05, aligned_with: REQ-FN-002A4, REQ-FN-002A5, REQ-FN-002A6, REQ-FN-002A7, compound_by_design: true}
 
 ### Sequence First-Element Preflight (Binding)
 
@@ -530,7 +530,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ `has_first`: preserve input value-owned state ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ (`Map` ∧ `Set`): result does not depend on which element appears first in the unspecified `LogicalTraversalOrder`
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `has_first` and its supported collection, producer, and MapEntry domains
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-05, aligned_with: REQ-FN-002A1}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-05, aligned_with: REQ-FN-002A1, compound_by_design: true}
 
 ### Producer Sequence Tail Access (Binding)
 
@@ -553,7 +553,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ result: an owning finite `DropProducer` over the Range's original bounded observation ∧ preserve input value and Range traversal semantics
   ∧ ∀ result: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
   ∧ ∀ unsupported_input: fails compilation with one targeted diagnostic naming `next`
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 λ REQ-FN-002A6(x).
   ∀ `next(Cycle)`: use the generic `drop(1, Cycle)` producer-tail contract in `REQ-FN-002A4`
@@ -654,7 +654,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ context: `not_equal` is a named free-function operation distinct from the native `!=` operators defined by `REQ-COLL-021` and `REQ-FN-014B`
   ∧ ∀ floating_point_value at any depth analyzable under `equal` (`REQ-FN-002G`): rejected at compile time per `REQ-NUM-006` ∧ inspection stops at the same user-defined-type boundary under `REQ-NUM-018`, without inspecting its members ∧ ¬∃ cross-type numeric unification under `REQ-NUM-002`, `REQ-NUM-006`, or the pinned `NumericEquality` vocabulary rule beyond the value-preserving conversion rule inherited from `equal` (`REQ-FN-002G`)
   ∧ ∀ `not_equal`: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ its supported domain, equality-family classification, recursion over nested values, and termination behavior are identical to `equal` (`REQ-FN-002G`) because it delegates to `equal` and negates the result
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, compound_by_design: true}
 
 λ REQ-FN-002Z(x).
   ∀ `is_distinct(x)`: accepts at least one argument ∧ returns true
@@ -681,7 +681,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ (`Vector` ∧ `Queue`): returns true only when capacity remains; the value argument does not affect the outcome
   ∧ ∀ `String`: returns true only when capacity remains and the character is valid (non-NUL ASCII) ∧ returns false for an invalid character even when capacity remains ∧ `conj` still applies the String-owned runtime replacement policy (`REQ-COLL-020Q`)
   rationale: a `Set` element or `Map` key already present makes `conj` a successful insertion without requiring capacity; zero-value preflight mirrors `conj(collection)`, and cumulative variadic preflight answers whether every requested value can be accepted in sequence, accounting for capacity and earlier insertions or replacements
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-10, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-10, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002P(x).
   ∀ callable `Map<K, V, N>` lookup form specified by `REQ-COLL-004B`: equivalent to the corresponding `get` overloads for the same map, key, value, and fallback arguments
@@ -717,7 +717,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ `conj`: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ returns a new `Collection` value ∧ preserves the source
   ∧ ∀ one-value_form: remains the existing single-value form ∧ the zero-value and variadic arities are defined by `REQ-FN-002Y`
   rationale: `String` is a bounded indexed character collection whose `assoc` operation already appends at the logical count; `conj` exposes the same natural append behavior while preserving String's character policy
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002U(x).
   ∀ context: `assoc` also provides a variadic form `assoc(collection, key₁, value₁, key₂, value₂, …)` over every `Associative` collection (`Map`, `Vector`, `String`), matching Clojure's `(assoc coll k v & kvs)`
@@ -728,7 +728,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ odd trailing argument count (a key with no following value): rejected at compile time
   ∧ ∀ variadic form: requires at least two key-value pairs ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ constrained at the public API boundary by `AssociativeCollection` ∧ the one-pair arity remains the existing single-pair form
   rationale: Clojure's `assoc` folds an arbitrary number of key-value pairs into a map or vector; cljonic mirrors that surface while preserving its bounded, total, non-throwing association semantics — an over-capacity or otherwise invalid pair is a per-pair no-op rather than a Clojure-style throw
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002V(x).
   ∀ `String<N>`: provides public static `String<N>::character_is_valid(char)` returning true exactly when the character is non-NUL and its unsigned byte value is at most `0x7F`
@@ -738,7 +738,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ unsupported input type (including `bool`, floating-point, enumeration, user-defined conversion types, and a non-array C-string source such as `const char*`): rejected with one targeted compile-time diagnostic
   ∧ ∀ `RejectionDiagnostic`: constrained to unsupported input types, contains a targeted dependent `static_assert`, and is never a supported call target (`REQ-DIAG-003`, `REQ-DIAG-009`)
   rationale: expose String's character-validity rule for direct checks while ensuring integer inputs are representable before conversion and rejecting implicit conversions that may lose information; the C-string form admits a one-character string literal directly and rejects any other length at compile time rather than guessing which byte was intended
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002W(x).
   ∀ `can_assoc(collection, key, value)` defined for every built-in `Associative` collection: accepts the complete argument set of `assoc` and returns whether the collection-specific key/index, capacity, and value preflight permits association
@@ -750,7 +750,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ `String`: can_assoc(string, index, value) ≡ valid_non_NUL_ASCII(value) ∧ (existing_content_index(index) ∨ (logical_count_append_index(index) ∧ available_content_capacity(string))) | governed_by(`REQ-COLL-020P`)
   ∧ ∀ invalid key/index, inadmissible value type, or invalid String character: rejected according to the collection's compile-time or runtime value domain; invalid runtime String characters return false
   rationale: a complete preflight receives every operand of `assoc`; String's character-validity policy makes the value relevant to whether the requested association is admissible, and cumulative variadic preflight answers whether every requested pair can be associated in sequence, accounting for capacity, replacements, and indexes produced by prior pairs
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002X(x).
   ∀ `disj(set, values...)`: require(Set(set)) ∧ arity(values) ≥ 0 ∧ (∀ value: require(SafeImplicitConversion(Set::value_type, type(value)))) ∧ (unsupported_domain → reject_at(public_boundary))
@@ -759,7 +759,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ arity: `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ returns a `Collection` value ∧ preserves the source
   ∧ ∀ unsupported first-argument or value type: fails compilation with one targeted diagnostic naming `disj` and the violated Set/value-type domain (`REQ-DIAG-003`, `REQ-DIAG-009`)
   rationale: Clojure `disj` is the zero-arity identity followed by sequential removal through the existing Set removal operation; the design admits safe widening of supplied values but never narrowed membership
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-002Y(x).
   ∀ context: `conj` also provides a zero-value arity `conj(collection)` and a variadic arity `conj(collection, value₁, value₂, …)` over every `Conjable` collection (`Vector`, `Set`, `Map`, `Queue`, `String`), matching Clojure's `(conj coll)` and `(conj coll x & xs)`
@@ -770,7 +770,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ value whose documented result cannot be produced because the accumulator is at full capacity for an append index (a `Vector`, `Queue`, or `String`), an absent `Set` element, or a new `Map` key: a per-value no-op that leaves the accumulator unchanged ∧ does not prevent the remaining values from being applied ∧ neither a compile-time error nor a runtime exception, consistent with the total, non-throwing one-value contract
   ∧ ∀ variadic arity: requires at least two values ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ constrained at the public API boundary by `Conjable` ∧ the one-value arity remains the existing single-value form (`REQ-FN-002T`)
   rationale: Clojure's `conj` accepts `(conj coll)` and `(conj coll x & xs)`; cljonic mirrors those surfaces while preserving its bounded, total, non-throwing addition semantics — an over-capacity value is a per-value no-op rather than a Clojure-style failure, and the zero-value arity mirrors the existing `disj` zero-value contract
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-10, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-10, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-003(x).
   ∀ generic_free_function: constrained by explicit concepts or equivalent compile-time requirements
@@ -797,7 +797,7 @@ The clauses in this section define the active `seq` contract. The human approved
   ∧ ∀ supported_callback: non-throwing ∧ non-allocating ∧ non-mutating with respect to operation inputs ∧ deterministic for equal arguments
   ∧ ∀ (the library ∧ its supported callbacks): ¬∃ (I/O ∨ mutation of input collections or their elements ∨ dependence on hidden mutable state or mutable global state ∨ introduction of side effects independently of an explicitly approved effectful API contract)
   ∧ ∀ standard-library facility ∧ callback form whose use would violate the bounded, deterministic, no-heap, no-exception, input-preservation, or owning-result contracts: rejected by the library
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-008A(x).
   ∀ higher_order_operation_constraint: enforces at the public API boundary every callable property that can be expressed portably in the C++ type system, including invocability with the documented arguments, compatible result types, required `noexcept` behavior, and required `constexpr` capability
@@ -816,5 +816,5 @@ The clauses in this section define the active `seq` contract. The human approved
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: `Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String` class templates and core collection free functions (`character_is_valid`, `count`, `get`, `conj`, `assoc`, `can_assoc`, `dissoc`, `disj`, `peek`, `pop`, `empty`, `is_empty`, `not_empty`, `first`, `has_first`, `next`, `has_next`, `has_rest`, `rest`, `seq`).
-- **Governed REQs**: `REQ-COLL-001`, `REQ-COLL-001A`, `REQ-COLL-002`, `REQ-COLL-002A`, `REQ-COLL-004`, `REQ-COLL-004A`–`004C`, `REQ-COLL-005`, `REQ-COLL-005A`–`005B`, `REQ-COLL-006`–`007`, `REQ-COLL-007A`, `REQ-COLL-008`–`010`, `REQ-COLL-010A`–`010B`, `REQ-COLL-011`–`012`, `REQ-COLL-012A`, `REQ-COLL-013`, `REQ-COLL-013A`–`013B`, `REQ-COLL-014`–`018`, `REQ-COLL-018A`, `REQ-COLL-019`, `REQ-COLL-019A`–`019B`, `REQ-COLL-020`, `REQ-COLL-020A`–`020AA`, `REQ-COLL-021`–`022`, `REQ-SEQ-001`–`002`, `REQ-SEQ-002A`–`002B`, `REQ-SEQ-003`–`014`, `REQ-FN-001`–`002`, `REQ-FN-002A`, `REQ-FN-002A1`, `REQ-FN-002A2`, `REQ-FN-002A3`, `REQ-FN-002A4`–`002A8`, `REQ-FN-002B`–`002H`, `REQ-FN-002M`, `REQ-FN-002P`–`002Z`, `REQ-FN-003`–`008`, `REQ-FN-008A`, `REQ-FN-026`.
+- **Governed REQs**: `REQ-COLL-001`, `REQ-COLL-001A`, `REQ-COLL-002`, `REQ-COLL-002A`, `REQ-COLL-004`, `REQ-COLL-004A`–`004C`, `REQ-COLL-005`, `REQ-COLL-005A`–`005B`, `REQ-COLL-006`–`007`, `REQ-COLL-007A`, `REQ-COLL-008`–`010`, `REQ-COLL-010A`–`010B`, `REQ-COLL-011`–`012`, `REQ-COLL-012A`, `REQ-COLL-013`, `REQ-COLL-013A`–`013B`, `REQ-COLL-014`–`018`, `REQ-COLL-018A`, `REQ-COLL-019`, `REQ-COLL-019A`–`019B`, `REQ-COLL-020`, `REQ-COLL-020A`–`020AA`, `REQ-COLL-021`–`022`, `REQ-SEQ-001`–`002`, `REQ-SEQ-002A`–`002B`, `REQ-SEQ-003`–`014`, `REQ-FN-001`–`002`, `REQ-FN-002A`, `REQ-FN-002A1`, `REQ-FN-002A2`, `REQ-FN-002A3`, `REQ-FN-002A4`–`002A8`, `REQ-FN-002A9`, `REQ-FN-002B`–`002H`, `REQ-FN-002M`, `REQ-FN-002P`–`002Z`, `REQ-FN-003`–`008`, `REQ-FN-008A`, `REQ-FN-026`.
 - **Deferred REQs**: `REQ-FN-002A`–`002B`.

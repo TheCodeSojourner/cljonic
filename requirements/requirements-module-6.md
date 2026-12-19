@@ -77,7 +77,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ ∀ failed preflight in a constant expression: returns false ∧ ¬∃ `CompileTimeFailure` solely because the checked conversion would fail
   ∧ a conversion call not required to be constant-evaluated follows selected runtime mode even when its input is a literal ∧ ¬∃ guarantee of `CompileTimeFailure` merely because a value is statically knowable
   ∧ explicit conversion checks the supplied value ∧ ¬∃ requirement that every value of the source type fit the destination ∧ ordinary argument admission follows the revised type-based rule in REQ-CONV-001
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010(x).
   ∀ runtime conversion: provides an idiomatic preflight that checks whether the supplied value can be converted under the selected policy ∧ conversion returns its destination value directly rather than requiring a checked-result wrapper
@@ -88,7 +88,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ a false preflight followed by conversion of the same value and policy produces the configured normal fallback or diagnostic stop ∧ diagnostic code reflects the same failed conditions under the approved precedence
   ∧ this equivalence applies to numeric, character, byte, and count/index/size conversions ∧ ¬∃ requirement for caching or a particular implementation
   | refinements: REQ-NUM-010A–010E
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010A(x).
   ∀ application: may select normal mode instead of diagnostic mode ∧ normal-mode runtime conversion failure returns a documented destination value
@@ -97,14 +97,14 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ normal-mode `std::byte` destination failure: returns a byte with all bits set ∧ normal-mode `char` destination failure: returns NUL (`'\0'`), outside cljonic's valid String-character domain
   ∧ fallback is not a universally distinguishable error code ∧ success may produce the same value ∧ callers requiring certainty use the preflight
   ∧ normal-mode fallback passed to another API is an ordinary destination value ∧ receiving API applies its own documented checks ∧ ¬∃ inference of prior conversion failure ∧ ¬∃ hidden failure flag
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010B(x).
   ∀ supported implementation: provides a selectable diagnostic mode in which a runtime conversion failure records a compact error code in a static variable ∧ stops execution without returning a conversion value
   ∧ application selects conversion mode at compile time using `CLJONIC_CONVERSION_DIAGNOSTICS` ∧ undefined macro defaults to normal mode (`0`) ∧ `1` selects diagnostic mode ∧ every other value rejected at compile time
   ∧ configuration set before including cljonic ∧ consistent across all application translation units ∧ no external configuration file required
   ∧ normal mode: ¬∃ diagnostic-state storage, handler reference, registration, or initialization ∧ `conversion_error()` returns `ConversionError::none` ∧ ¬∃ claim of zero conversion checking or executable-code overhead
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010C(x).
   ∀ diagnostic code: non-allocating ∧ suitable for inspection with a debugger or crash dump ∧ documented meaning ∧ ¬∃ runtime error-message construction requirement
@@ -117,7 +117,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ failed preflight: ¬∃ diagnostic-state change ∧ unsupported source types and policy combinations: result in `CompileTimeFailure`, not runtime diagnostic categories
   ∧ if a failed conversion matches multiple categories: choose first applicable in order non-finite input → invalid character → unsupported signed zero → out of range → nonzero underflow to zero → precision loss
   ∧ determine failure and applicable categories under the selected policy before applying precedence ∧ precedence changes the diagnostic only, not conversion success
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010D(x).
   ∀ diagnostic-mode failure: record the error code before invoking an application-provided non-returning failure handler ∧ the handler may inspect the recorded code ∧ ¬∃ returning to the failed conversion
@@ -126,7 +126,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ returning from the declared `[[noreturn]]` handler violates its C++ contract ∧ ¬∃ recovery as an ordinary conversion failure
   ∧ diagnostic-mode application defines `[[noreturn]] void cljonic::core::conversion_failure_handler() noexcept` matching cljonic's declaration ∧ ¬∃ library-provided default handler ∧ ¬∃ runtime registration ∧ ¬∃ external configuration file required
   ∧ normal-mode application: ¬∃ requirement to define the diagnostic failure handler ∧ diagnostic build with reachable failure path and missing handler definition fails to link
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-010E(x).
   ∀ conversion mode: non-throwing ∧ non-allocating ∧ avoids performing an invalid underlying C++ conversion
@@ -521,7 +521,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ ∀ parameterized standard-library wrapper (`std::pair`, `std::optional`, `std::tuple`, `std::variant`) ∧ ∀ other wrapper whose inner types the library cannot analyze: rejected however instantiated, because a floating-point or otherwise unsupported component could otherwise be smuggled in behind the wrapper; the standard library declares none of these comparisons non-throwing, so admission by the non-throwing-comparison rule already excludes them and no separate exclusion list is needed
   ∧ ∀ context: this boundary is an admitted limitation of the type system, not a defect — C++23 provides no standard reflection, so member-level analysis of an arbitrary user-defined class is unavailable; C++26 static reflection would be required to close it
   rationale: a type that states its own equality contract is a trustworthy boundary; refusing to admit it would remove ordinary C++ value types from the collection domain without making the equality any more verifiable
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 λ REQ-NUM-019(x).
   ∀ floating-point equality comparison that is statically detectable at compile time: rejected at compile time ∧ never deferred to a runtime check
@@ -532,7 +532,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ ∀ undetectable case (a floating-point member inside an opaque user-defined class, aggregate or non-aggregate): cljonic does not inspect or validate that member ∧ equality admission and semantics at that boundary are governed by `REQ-NUM-018` ∧ ¬∃ claim that the library detected the member
   ∧ ∀ storage independent of equality: storing a floating-point value where the operation never compares it (for example `Vector<double, N>` element storage or `Map<int, double, N>` value storage) remains permitted ∧ every equality operation over such a collection remains rejected at compile time
   rationale: floating-point identity is not stable across supported environments; the defensible policy is to reject every detectable instance and to state honestly where detection stops
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 λ REQ-FN-002N(x).
   ∀ context: the supported free-function vocabulary includes `can_add` for every admitted `add` arity, `can_sub` for every admitted `sub` arity, `can_mult` for every admitted `mult` arity, and `can_div` for every admitted `div` arity for checked fixed-width arithmetic preflight
@@ -551,7 +551,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   ∧ ∀ higher-order function or function adapter: expresses compatible parameter and return types through concepts or equivalent compile-time constraints ∧ returns a function when the function's contract specifies one ∧ preserves the invocation and non-allocation requirements of its captured functions and values
   ∧ ∀ (`juxt` ∧ `every_pred` ∧ `some_fn`): define their short-circuit, result-shape, and invocation-order behavior ∧ ∀ (`partial` ∧ `fnil`): define their captured-argument and default-argument behavior ∧ ∀ `apply`: defines its supported final sequence argument and capacity behavior
   ∧ ∀ such_function: remains an ordinary function operation ∧ ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-025A(x).
   ∀ `identity(x)`: public free function accepts exactly one argument ∧ returns `x` unchanged while preserving its exact C++ type and value

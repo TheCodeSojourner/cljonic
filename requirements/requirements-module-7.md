@@ -14,7 +14,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ (`set_intersection` ∧ `set_difference`): produce complete results within the derived capacity
   ∧ ∀ `set_union` with more distinct values than the derived capacity: returns a deterministic bounded prefix containing the first `max(N, M)` distinct values encountered by its defined operand traversal ∧ `fits_set_algebra` returns `false` ∧ the returned set remains semantically unordered ∧ ¬∃ storage of completeness state in it
   ∧ ∀ defined operand traversal for this purpose: left operand traversal followed by right operand traversal, with duplicate values skipped on first encounter ∧ the deterministic prefix rule does not create a semantic ordering guarantee for sets
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-024(x).
   ∀ relational map/set operation ∈ {`index`, `project`, `rename`, `join`}: provided in `cljonic::lib_set` ∧ conforms to the approved relation model in `REQ-FN-030`
@@ -28,7 +28,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ `rename_keys(map, key_map)`: returns an owning map with the source map's capacity ∧ replaces each source key found in the bounded `key_map` with its mapped key ∧ preserves source keys not found in `key_map` through the documented key conversion capability
   ∧ ∀ three_operations: preserve their inputs ∧ require no dynamic allocation or exceptions
   ∧ ∀ `rename_keys`: remains distinct from the relational operation `rename`
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-030(x).
   ∀ approved relational operation: provided in `cljonic::lib_set` ∧ uses cljonic data structures directly — a relation is represented as an owning bounded `Set<Row, N>` value ∧ a row is represented as an owning bounded `Map<Key, Value, M>` value ∧ ¬∃ requirement of a C++ struct row representation
@@ -40,7 +40,7 @@ This module specifies specialized domain conveniences built on top of lower modu
     - ∀ `rename(relation, field_map)`: returns an owning `Set` of rows with keys replaced according to the bounded field map
     - ∀ `index(relation, key)`: returns an owning `Map` from each present key value to an owning `Set` of matching source rows
     - ∀ `join(left, right, left_key, right_key, destination)`: compares values obtained from static key selectors ∧ merges matching map rows into the caller-supplied owning bounded relation destination ∧ `fits_join` is the non-throwing, non-allocating preflight for complete join materialization
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 ## Text, Regex, and Parsing Domain
 
@@ -87,7 +87,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∀ supported ∨ subsequently approved `clojure.string` operation: provided in `cljonic::lib_string` ∧ the bounded text model governs it
   ∧ ∀ text_value: owning `String<N>` containing only bytes in the range `0x01` through `0x7F`
   ∧ ∀ text_operation: ASCII-deterministic ∧ ¬∃ (allocation ∨ throw) ∧ ¬∃ dependence on (locale ∨ Unicode normalization ∨ external string lifetime ∨ hidden caches ∨ runtime reflection)
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 ## Bounded Debug Formatting & `KeywordEnumNameMapping`
 
@@ -203,7 +203,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ root type, nested value types, and path position: determine a statically known result type ∧ unsupported shape, path, key, index, fallback, `Queue`, producer, `MapEntry`, scalar, or external range: rejected at compile time with a targeted `get_in` diagnostic
   ∧ operation: constexpr ∧ noexcept ∧ non-allocating ∧ non-mutating ∧ source-preserving ∧ independent of heap state, RTTI, exceptions, and hidden mutable state
   ∧ `Set` lookup preserves its unordered value semantics ∧ Map and Set lookup do not mutate or insert values ∧ `String` index lookup preserves its valid-character and not-found policies
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, compound_by_design: true}
 
 ## String Factory
 
@@ -216,7 +216,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ `string<Capacity>(string_view_or_char_range)`: explicit-capacity text import from `std::string_view` and non-cljonic char range/view sources, following the String source-construction contracts — a dynamic-extent source copies the bounded prefix that fits the capacity, a static-extent source larger than the capacity is rejected at compile time, and invalid bytes keep the existing runtime replacement and constant-evaluation rejection behavior
   ∧ ¬∃ variadic individual-character form: String preserves its own text-import construction semantics rather than mirroring the element-wise factory overloads of other collections
   ∧ ∀ `string`: `constexpr` ∧ `noexcept` ∧ non-allocating ∧ byte-validity follows the existing String contracts (`REQ-DIAG-010`, character validity)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23, compound_by_design: true}
 
 ## Map Factory
 
@@ -229,7 +229,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ `K` and `V`: satisfy the Map key and value element requirements ∧ ∀ key and value argument: satisfies `NothrowElementConstruction` for its declared type under `REQ-CONV-001`
   ∧ ∀ pairs: associated in argument order ∧ a later duplicate key replaces the earlier value
   ∧ ∀ `hash_map`: `constexpr` ∧ `noexcept` ∧ non-allocating
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22, compound_by_design: true}
 
 ## MapEntry Factory
 
@@ -242,7 +242,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ rejected call: one targeted `static_assert` names `map_entry` and the violated rule (REQ-DIAG-002)
   ∧ ∀ `map_entry`: constructs a fixed key/value pair ∧ ¬∃ spare-capacity option ∧ ¬∃ capacity parameter
   ∧ ∀ `map_entry`: `constexpr` ∧ `noexcept` ∧ non-allocating ∧ value-semantic ∧ behaves identically to the equivalent `MapEntry` constructor
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22, compound_by_design: true}
 
 ## Set Factory
 
@@ -257,7 +257,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ duplicate elements: deduplicate at runtime following Set construction semantics ∧ deduced capacity equals `argument_count` even when deduplication reduces the logical size, mirroring the `hash_map` pair-count rule
   ∧ ∀ constant-evaluated duplicate construction: rejected by the Set compile-time duplicate rule that the factory inherits by forwarding to Set construction
   ∧ ∀ `hash_set`: `constexpr` ∧ `noexcept` ∧ non-allocating
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23, compound_by_design: true}
 
 ## Queue Factory
 
@@ -273,7 +273,7 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ ∀ arguments: associated in argument order so the first argument becomes the queue front, preserving FIFO construction semantics folded over `conj`
   ∧ ∀ sole `Collection` or `Producer` argument: accepted as one element under `EnclosureConstruction` rather than materialized
   ∧ ∀ `queue`: `constexpr` ∧ `noexcept` ∧ non-allocating
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-23, compound_by_design: true}
 
 ## User Struct & Scoped Keyword Enum Invariants
 
@@ -341,4 +341,4 @@ This module specifies specialized domain conveniences built on top of lower modu
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, nested `get_in` lookup, and the test suite (`REQ-TEST-*`).
-- **Governed REQs**: `REQ-FN-002I`–`002I1`, `REQ-FN-002J`–`002K`, `REQ-FN-002O`, `REQ-FN-015`–`024`, `REQ-FN-028`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029D`–`029I`, `REQ-FN-030`–`031`, `REQ-PLAT-024`–`035`, `REQ-PLAT-038`–`042`, `REQ-VAL-022`, `REQ-TEST-001`–`005`.
+- **Governed REQs**: `REQ-FN-023`, `REQ-FN-024`, `REQ-FN-028`, `REQ-FN-030`, `REQ-FN-002J`, `REQ-FN-015`, `REQ-FN-016`, `REQ-FN-017`, `REQ-FN-018`, `REQ-FN-019`, `REQ-FN-020`, `REQ-FN-022`, `REQ-FN-031`, `REQ-PLAT-033`, `REQ-PLAT-034`, `REQ-PLAT-035`, `REQ-PLAT-038`, `REQ-PLAT-039`, `REQ-PLAT-040`, `REQ-PLAT-041`, `REQ-PLAT-042`, `REQ-FN-002K`, `REQ-FN-002O`, `REQ-VAL-022`, `REQ-FN-002I`, `REQ-FN-002I1`, `REQ-FN-021`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029B`, `REQ-FN-029I`, `REQ-FN-029H`, `REQ-FN-029D`, `REQ-FN-029E`, `REQ-FN-029F`, `REQ-FN-029G`, `REQ-PLAT-024`, `REQ-PLAT-025`, `REQ-PLAT-026`, `REQ-PLAT-027`, `REQ-PLAT-028`, `REQ-PLAT-029`, `REQ-PLAT-030`, `REQ-PLAT-031`, `REQ-PLAT-032`, `REQ-TEST-001`, `REQ-TEST-002`, `REQ-TEST-003`, `REQ-TEST-004`, `REQ-TEST-005`.

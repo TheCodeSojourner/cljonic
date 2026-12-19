@@ -51,7 +51,7 @@ This module establishes the C++20 concept capability framework, result status ou
   ∧ ∀ admitted count > 0: preserve_exact_count ∧ ¬truncate
   ∧ ∀ P ∈ {`Repeat`, `Repeatedly`}, count ∈ finite_count_arguments(P): type(count) ∈ {Boolean, character, floating, user_defined} ∨ ¬nonnegative_range_fits_size_t(type(count)) → reject
   ∧ ∀ counted `Repeatedly` with admitted count ≤ 0: ¬invoke(callback_during_construction_or_traversal)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22, compound_by_design: true}
 
 λ REQ-CONV-003(x).
   ∀ default_rule_exception: explicit(documentation ∧ tests)
@@ -60,7 +60,7 @@ This module establishes the C++20 concept capability framework, result status ou
   ∧ String_text_import: admit(character_array ∨ exact(`std::string_view`) ∨ external_nothrow_character_range) ∧ preserve(byte_replacement ∧ bounded_prefix) ∧ ¬arbitrary_implicit_conversion_to(`std::string_view`)
   ∧ ∀ domain ∈ {Variant_alternative, Map_entry, producer_source, producer_callback, equality}: preserve(nominal ∨ exact_type) ∧ ¬introduce(cross_type_equality ∨ automatic_wrapping ∨ slicing ∨ callback_substitution)
   ∧ callback_internals: caller_behavioral_obligation ∧ ¬safety_proof_by(SafeImplicitConversion)
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 ## Collection Capability Definitions
 
@@ -126,7 +126,6 @@ This module establishes the C++20 concept capability framework, result status ou
   ∧ ∀ parameterized standard-library wrapper (`std::pair`, `std::optional`, `std::tuple`, `std::variant`) ∧ ∀ other wrapper whose stored types the library cannot analyze: rejected as a map key ∨ set element whatever it is instantiated with, because a floating-point or otherwise unsupported component could otherwise enter a key or element position behind the wrapper; the non-throwing-comparison requirement already excludes the standard-library wrappers, which declare no non-throwing comparison, so no separate exclusion list is required
   rationale: callable components cannot participate in the stable value-equality comparison the composite domain requires; requiring a non-throwing comparison keeps parameterized wrappers from hiding unsupported components such as floating-point values in key and element positions, which the library cannot detect without reflection
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-31, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
 
 λ REQ-CAP-011(x).
   ∀ context: `cljonic::Variant<Alternatives...>` is the nominal cljonic composite value type holding exactly one alternative at a time; it replaces `std::variant` as the supported composite in the cljonic value domain
@@ -165,7 +164,7 @@ This module establishes the C++20 concept capability framework, result status ou
   ∧ ∀ `variant<Alternatives...>(value)`: returns a `Variant<Alternatives...>` constructed from `value` under the exact-alternative admission rule: the decayed argument type matches exactly one declared alternative
   ∧ ∀ variant factory: `Alternatives...` remain explicit ∧ no alternative-type deduction ∧ existing `Variant` construction semantics are preserved ∧ `constexpr` ∧ `noexcept` ∧ non-allocating
   ∧ ∀ factory alternative pack: satisfies `Variant`'s existing non-empty and storage-admission constraints
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-27}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-27, compound_by_design: true}
 
 λ REQ-CAP-013(x).
   ∀ context: `Conjable` means a capability for non-mutating insertion of one value into a `Collection`, producing a new `Collection` value
@@ -307,7 +306,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∧ ∀ caller needing to distinguish complete success from that default, bounded, partial, or failed result: the operation provides a corresponding non-throwing, non-allocating preflight predicate that measures the same result quantity and applies the same capacity, representability, cardinality, matching, filtering, transformation, and failure semantics as the operation
   ∧ ∀ context: `fits_into` remains the canonical preflight for complete producer materialization into an explicit destination ∧ operation-specific predicates MAY be used for other operations
   rationale: callers must be able to distinguish complete success from default, bounded, partial, or failed results without exceptions
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-BOUNDS-018(x).
   ∀ materialization_completeness_preflight: canonical_name = `fits_into` ∧ ¬alternative_alias_for_same_completion_check
@@ -331,7 +330,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∀ (empty_collection ∨ missing_key ∨ invalid_index ∨ full_collection ∨ duplicate_set_insertion ∨ duplicate_map_key): failure behavior deterministic ∧ documented
   ∧ ∀ duplicate_set_insertion: successful no-op ∧ ∀ duplicate_map_key_association: replaces the existing value
   ∧ ∀ pre_access_predicate ∨ capacity_query provided for these conditions: semantics consistent with the corresponding access or update operation
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-ERR-005(x).
   ∀ invalid_collection_access within the documented API: ¬∃ undefined_behavior invoked by the library
@@ -341,21 +340,21 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∀ supported operation whose success depends on (runtime values ∨ collection state ∨ capacity ∨ representability ∨ cardinality ∨ producer behavior): complies with `REQ-BOUNDS-017`
   ∧ ∀ caller needing to distinguish complete success from a default, bounded, partial, or failed result: the operation provides a corresponding non-throwing, non-allocating preflight predicate unless a non-throwing, non-allocating checked result directly communicates that distinction
   ∧ ∀ preflight_predicate ∨ checked_result: agrees with the operation for immutable inputs ∧ a false or failed outcome produces the operation's documented default, bounded, partial, or failure result
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-ERR-007(x).
   ∀ supported_cljonic_operation: defined for all its documented inputs
   ∧ ∀ operation: ¬∃ (throw ∨ undefined_behavior ∨ out-of-bounds_storage_access ∨ unexpected_allocation ∨ silent_state_corruption ∨ process_termination ∨ dependence on hidden mutable error state), except the explicitly selected conversion diagnostic mode governed by REQ-NUM-010B–010E
   ∧ conversion diagnostic mode exception: records an accessible library-managed static error code and invokes the specified non-returning handler ∧ ¬∃ relaxation of no-throw, no-allocation, or other safety protections
   ∧ ∀ runtime_detectable_unsuccessful_condition: uses the operation-specific documented mechanism — a preflight predicate with a default or bounded result, a checked result, or a `CompileTimeFailure` when the condition is knowable from the types or constant expressions; conversion diagnostic mode follows REQ-NUM-010B–010E
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-ERR-008(x).
   ∀ overflow_policy: operation-specific but follows one general contract — compile-time-known capacity or representability overflow rejected at compile time ∧ runtime-detectable overflow provides a non-throwing, non-allocating preflight predicate ∧ the corresponding operation leaves its input unchanged when the predicate is false ∧ returns its documented default or bounded result
   ∧ ∀ explicit numeric conversion: narrow exception governed by REQ-NUM-009 and REQ-NUM-010A–010B — a failed conversion required to be a constant expression fails compilation; a call not required to be constant-evaluated follows its selected runtime mode even when its value is statically knowable
   ∧ ∀ other operations: retain the general overflow contract ∧ ∀ context: `into` is the explicit partial-prefix exception and uses `fits_into` as specified elsewhere
   ∧ ∀ direct_source_constructor whose documented operation is bounded-prefix construction: not a complete materialization operation ∧ does not require a separate preflight predicate; complete source materialization remains governed by `into`, preflighted by `fits_into`
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-ERR-009(x).
   ∀ public_operation: declare(outcome_classification ∈ {complete, bounded_prefix, default_returning, checked_failure, ProducerOnlyResult}) ∧ classification_independent_of(value_kind)
@@ -413,7 +412,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∀ callable_requirement: distinguishes compile-time-checkable constraints from behavioral policy constraints
   ∧ ∀ named_concept ∨ equivalent_constraint: ∧ preferred — enforces invocability, argument compatibility, result compatibility, required `noexcept` behavior, and any required `constexpr` capability at the public API boundary
   ∧ ∀ (allocation behavior ∨ I/O ∨ input mutation ∨ hidden mutable-state dependence ∨ semantic determinism): explicit contract obligations verified through implementation review, focused tests, resource checks, or other applicable quality gates ∧ ¬∃ representation of a C++ concept as proving those properties unless it actually can
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-DIAG-008(x).
   ∀ requirement_designator: globally unique ∧ stable after publication so that traceability survives requirement refinement
@@ -422,7 +421,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∧ ∃ permitted_path: thematic module sections group related requirements from different families ∧ requirements distributed across responsibility-grouped modules whose general progression does not mandate a strict one-module-at-a-time implementation order
   ∧ ∀ existing_designator: ¬∃ renumbering to fill gaps or renaming approved suffix forms for stylistic consistency
   rationale: traceability must survive requirement refinement across downstream annotations
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-DIAG-009(x).
   ∀ public_free_function, present ∨ added_in_future, whose supported domain is closed and expressible through named `CapabilityConcept`s (illustrative, non-narrowing examples: `equal`, `not_equal`, the producer factories `repeat`, `cycle`, `iterate`, and `repeatedly`, and the collection primitives `count`, `get`, `contains`, `conj`, `can_conj`, `assoc`, `can_assoc`, `dissoc`, `disj`, `peek`, `pop`, `is_empty`, `into`, and `fits_into`):
@@ -448,7 +447,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∧ ∀ constructor-level `requires` used as an availability guard rather than a source-domain rejection (`Iterate` and `Repeatedly` default constructors): excluded — it is not a closed source-domain rejection
   ∧ ∀ `MapEntry` field_argument: require(SafeImplicitConversion) ∧ ∃ rejection_diagnostic: deleted_overload(named_constraint)
   rationale: without the fallback the rejected argument falls through to the pack constructor's generic conversion diagnostic (for example "could not convert a producer to the element type"), which misleads the caller because no element conversion was intended; one targeted, educational diagnostic is more accurate and keeps the rejection reason discoverable
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-22, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-DIAG-011(x).
   ∀ targeted_compile_time_diagnostic_message, present ∨ added_in_future, emitted as a `static_assert` message in `src/`:
@@ -462,7 +461,7 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
   ∧ excluded: `static_assert` calls inside documentation example blocks, which assert example values rather than carrying a diagnostic message
   ∧ forward_binding: the obligation binds every diagnostic message added in the future, not only those present now
   rationale: a library diagnostic is read out of context, in a CI log or an IDE tooltip, where a bare class name such as `Vector` is ambiguous with a standard-library or application type; one label grammar covering both free functions and collection classes is self-describing and mechanically checkable, which the split convention it replaces is not. The label axis and the message-language axis are decided separately: the label pass is complete, while the language pass over the same class-internal messages — which still name internal template parameters such as `ElementType` and `T` — remains an open decision
-  {source: stakeholder_decided, decided_by: human, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-DIAG-012(x).
   ∀ public_class_template, present ∨ added_in_future, whose type-argument domain is closed and expressible through named `CapabilityConcept`s (`Range`'s element type, `Repeat`'s element type, `Cycle`'s source, and their successors):
@@ -562,4 +561,4 @@ Explanatory definitions; binding obligations reside in the numbered clauses refe
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: C++20 concepts, preflight predicates, compile-time assertions, and result status type definitions.
-- **Governed REQs**: `REQ-CONV-001`–`002`, `REQ-CONV-002A`–`002E`, `REQ-CONV-003`, `REQ-CAP-001`–`013`, `REQ-CAP-012A`, `REQ-CAP-014`, `REQ-BOUNDS-001`–`010`, `REQ-BOUNDS-010A`–`010D`, `REQ-BOUNDS-011`–`018`, `REQ-ERR-001`–`011`, `REQ-DIAG-001`–`012`, `REQ-CONST-001`–`004`, `REQ-VOCAB-001`–`013`.
+- **Governed REQs**: `REQ-CONV-001`, `REQ-CONV-002`, `REQ-CONV-002A`, `REQ-CONV-002B`, `REQ-CONV-002C`, `REQ-CONV-002D`, `REQ-CONV-002E`, `REQ-CONV-003`, `REQ-CAP-001`, `REQ-CAP-002`, `REQ-CAP-003`, `REQ-CAP-004`, `REQ-CAP-005`, `REQ-CAP-006`, `REQ-CAP-007`, `REQ-CAP-008`, `REQ-CAP-009`, `REQ-CAP-010`, `REQ-CAP-011`, `REQ-CAP-012`, `REQ-CAP-012A`, `REQ-CAP-013`, `REQ-CAP-014`, `REQ-BOUNDS-001`, `REQ-BOUNDS-002`, `REQ-BOUNDS-003`, `REQ-BOUNDS-004`, `REQ-BOUNDS-005`, `REQ-BOUNDS-006`, `REQ-BOUNDS-007`, `REQ-BOUNDS-008`, `REQ-BOUNDS-009`, `REQ-BOUNDS-010`, `REQ-BOUNDS-010A`, `REQ-BOUNDS-010B`, `REQ-BOUNDS-010C`, `REQ-BOUNDS-010D`, `REQ-BOUNDS-011`, `REQ-BOUNDS-012`, `REQ-BOUNDS-013`, `REQ-BOUNDS-014`, `REQ-BOUNDS-015`, `REQ-BOUNDS-016`, `REQ-BOUNDS-017`, `REQ-BOUNDS-018`, `REQ-ERR-001`, `REQ-ERR-002`, `REQ-ERR-003`, `REQ-ERR-004`, `REQ-ERR-005`, `REQ-ERR-006`, `REQ-ERR-007`, `REQ-ERR-008`, `REQ-ERR-009`, `REQ-ERR-010`, `REQ-ERR-011`, `REQ-DIAG-001`, `REQ-DIAG-002`, `REQ-DIAG-003`, `REQ-DIAG-004`, `REQ-DIAG-005`, `REQ-DIAG-006`, `REQ-DIAG-007`, `REQ-DIAG-008`, `REQ-DIAG-009`, `REQ-DIAG-010`, `REQ-DIAG-011`, `REQ-DIAG-012`, `REQ-CONST-001`, `REQ-CONST-002`, `REQ-CONST-003`, `REQ-CONST-004`, `REQ-VOCAB-001`, `REQ-VOCAB-002`, `REQ-VOCAB-003`, `REQ-VOCAB-004`, `REQ-VOCAB-005`, `REQ-VOCAB-006`, `REQ-VOCAB-007`, `REQ-VOCAB-008`, `REQ-VOCAB-009`, `REQ-VOCAB-010`, `REQ-VOCAB-011`, `REQ-VOCAB-012`, `REQ-VOCAB-013`.

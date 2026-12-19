@@ -18,8 +18,7 @@ This module defines the foundational resource, memory, platform, value semantics
   ¬∃ (heap ∨ RTTI ∨ exceptions ∨ hidden_global_initialization) ∈ library_dependencies
   ∧ ∀ cljonic_code: ¬∃ (heap_allocation ∨ heap_deallocation ∨ throwing_exceptions)
   ∧ ∀ user_code: assumed_to_neither_allocate_or_deallocate_on_the_heap_nor_throw; this is a hard application obligation, not a guarantee that cljonic can verify arbitrary user code
-  {source: stakeholder_decided, decided_by: original_spec_author}
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, compound_by_design: true}
 
 λ REQ-PLAT-004(x).
   ∀ collection_storage: requirements statically inspectable from the type or configuration
@@ -80,7 +79,7 @@ This module defines the foundational resource, memory, platform, value semantics
 
 λ REQ-VAL-005(x).
   ∀ (construction ∨ update ∨ lookup ∨ traversal ∨ transformation ∨ failure_handling ∨ destruction): ¬∃ (dynamic_storage_allocation ∨ deallocation) performed, requested, or transitively invoked
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-VAL-006(x).
   ∀ operation exceeding_collection_capacity: documented ∧ testable behavior ∧ ¬∃ silent_write outside the collection's storage
@@ -102,14 +101,14 @@ This module defines the foundational resource, memory, platform, value semantics
   ∧ ∀ public_semantic_operation: ¬∃ return of (`std::ranges` views ∨ `std::span` values ∨ `std::string_view` values ∨ other borrowed lazy views)
   ∧ ∀ collection_owned C++ interoperability accessor (sole view exception): const-qualified observer ∧ exposes only read-only elements or characters ∧ ¬∃ (mutable references ∨ mutable iterators) ∧ satisfies the bounded, non-mutating lifetime and invalidation requirements defined for interoperability
   ∧ ∀ explicit_producer_value (separate permitted result category, governed by producer requirements): owns its parameters ∧ ¬∃ owned materialized result storage ∧ ¬∃ (borrowed source storage ∨ hidden mutable state)
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-VAL-009(x).
   ∀ public_cljonic_operation: purity_by_default ∧ exception_only_if(explicitly_authorized_by_governing_requirement)
   ∧ ∀ operation_without_authorized_effects: equal(inputs ∧ arguments ∧ fixed_configuration) → equivalent_results ∧ ¬∃ (input_mutation ∨ hidden_mutable_state ∨ I/O ∨ dependence_on_hidden_mutable_state)
   ∧ ∀ authorized_effect_exception: effects ⊆ explicitly_specified_scope ∧ retain(no_allocation ∧ no_throw ∧ unrelated_input_preservation) ∧ ¬introduce(hidden_library_state)
   ∧ ∀ atom_mutation: explicit through the Atom API ∧ ¬∃ treatment as ordinary collection mutation ∨ hidden library state
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 λ REQ-VAL-010(x).
   ∀ operation: purity guarantees conditional on the required operations of its user-defined element, key, and value types being pure and non-allocating

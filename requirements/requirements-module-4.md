@@ -38,7 +38,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ Module 4 producer: exposes a non-throwing, non-allocating count observation for its bounded traversal — finite forms return their exact runtime result count except that finite `Range` returns `min(complete cardinality, CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT)` ∧ unbounded forms return `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT`
   ∧ ∀ finite `Range`: count saturation does not change its finite complete-result status ∧ a Cycle over that source uses the saturated observed count for tail-position wraparound
   ∧ ∀ unbounded_count: a configured observable traversal cap ∧ ¬∃ claim that the producer has a finite complete result
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 λ REQ-VAL-017(x).
   ∀ compile_time cardinality composition: uses saturating arithmetic ∧ every composed producer cardinality is at most `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT`
@@ -55,7 +55,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ fully observable finite_source ∧ `String` destination: `fits_into` compares complete source cardinality to remaining character capacity without evaluating or rejecting character validity, because runtime materialization normalizes invalid characters
   ∧ ∀ preflight: preserves both input values ∧ shares no realization cache with `into` ∧ callback effects through references or static storage MAY remain observable across the independent preflight and materialization traversals
   ∧ ∀ value-sensitive preflight followed by `into`: a completeness prediction applies when the subsequent traversal yields the same values; ¬∃ guarantee for callbacks whose external state changes those values between traversals
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, compound_by_design: true}
 
 λ REQ-VAL-017B(x).
   ∀ context: `ConstInputRange` requires a usable input-range traversal from a const source expression ∧ is the structural traversal capability ∧ ¬∃ by-itself admission of a type to the cljonic source domain
@@ -75,7 +75,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ producer failing that storage contract: rejected at compile time in a storage position ∧ MAY remain admissible for direct construction and use with explicitly supplied components under its operation contracts
   ∧ ∀ available default_construction: ¬∃ (evaluation of producer callbacks ∨ allocation ∨ throw)
   rationale: direct producer use need not invent default callback state; stronger conditional storage capabilities preserve strict collection storage without excluding otherwise admissible stateful callbacks
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, compound_by_design: true}
 
 ## Sequence Equality & Deep Traversal Rules
 
@@ -116,7 +116,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ runtime-varying result count alone: ¬∃ requirement of producer semantics when a safe compile-time capacity bound exists
   ∧ ∀ producer_value: self-contained ∧ owns its parameters ∧ ¬∃ (owned materialized result storage ∨ borrowed source storage ∨ hidden mutable state ∨ hidden arbitrary result-capacity limit)
   ∧ ∀ producer satisfying `CljonicSource`: consumable directly by source-taking free functions ∧ complete conversion into an owning destination uses `into`, with `fits_into` providing the completeness preflight where required
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 ## Producer Specifications
 
@@ -126,7 +126,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ complete conversion into an explicit bounded destination: uses `into`
   ∧ ∀ unbounded_form: traverses at most `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT` elements ∧ adds at most the destination's remaining capacity in new elements or keys ∧ duplicate insertion and matching-key replacement MAY consume further source values within that traversal cap ∧ MAY return a deterministic prefix under `REQ-VAL-015`
   ∧ ∀ finite_form where the result fits the destination: produces its complete result
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-009A(x).
   ∀ context: the only approved public Cycle spelling is `cycle(source)`, where `source` is a supported `Collection` ∨ `Producer` satisfying `CljonicSource`, whether finite ∨ unbounded
@@ -134,7 +134,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ Cycle: ¬∃ (borrowed source storage ∨ owned materialized result storage)
   ∧ ∀ finite_source: Cycle repeats the source from its beginning after each complete pass
   ∧ ∀ unbounded_source: Cycle preserves the source's observable traversal without requiring the source to reach an end ∧ `FiniteObservation` of `cycle(source)` produces the same prefix as `FiniteObservation` of `source`
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 λ REQ-FN-009B(x).
   ∀ finite `source` supplied to `cycle` that is empty: valid ∧ `FiniteObservation` of the `Cycle` is empty
@@ -144,7 +144,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
 λ REQ-FN-010(x).
   ∀ (`cycle` ∧ `iterate` ∧ `range` without a finite end ∧ `repeat` without a count ∧ `repeatedly` without a count): `is_finite()` returns `false` ∧ complete-result preflight reports that the result does not fit
   ∧ ∀ (counted `repeat` ∧ counted `repeatedly` ∧ finite `range`): return `true` from `is_finite()` ∧ use their runtime result count for preflight and bounded `into` materialization
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-011(x).
   ∀ producer value ∈ {`Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`}: owns its parameters ∧ remains valid independently of other values ∧ ¬∃ (allocation of result storage ∨ retained borrowed dependency on source collections, callbacks, or input values)
@@ -168,7 +168,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ `range`: behaves identically to the equivalent `Range` constructor, including default parameters, exclusive endpoint, zero-step precedence, empty ranges, finite cardinality saturation, and `FiniteObservation` under `REQ-FN-012`, `REQ-FN-013`, `REQ-VAL-016`, `REQ-VAL-017A`, and `REQ-VAL-017D`
   ∧ ∀ `range`: `constexpr` ∧ `noexcept` ∧ non-allocating ∧ owns its parameters ∧ preserves input arguments ∧ ¬∃ materialization of result storage during construction
   ∧ ∀ rejected factory call: `CompileTimeFailure` ∧ targeted operation diagnostic under `REQ-DIAG-009` ∧ ¬∃ fallback result ∨ silent narrowing ∨ implicit common-type promotion
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-29}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-29, compound_by_design: true}
 
 λ REQ-FN-013A(x).
   ∀ `Range`: provides a non-throwing, non-allocating, constant-time `Range::contains` member predicate over available bounded-observation positions; this predicate does not make `Range` `Indexed`
@@ -185,7 +185,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ counted factory ∨ constructor: first argument is always the count ∧ second argument is always the repeated value ∧ ¬∃ alternate value-first overload ∨ argument-order inference
   ∧ ∀ `Repeat<T>`: exposes `count()` and `is_finite()` as specified by `REQ-VAL-016` and `REQ-VAL-017A` ∧ ¬∃ (exposure of `contains` ∨ positional retrieval ∨ key-based lookup ∨ `get` ∨ callable lookup)
   ∧ ∀ counted_form: uses the normalized count as its exact source count for `into` and `fits_into`, not as destination count growth for deduplicating or key-replacing insertion ∧ ∀ uncounted_form: materializes under `REQ-VAL-015` within the existing traversal cap ∧ reports `false` from `fits_into`
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-FN-013C(x).
   ∀ `iterate(step, initial)` where `T` satisfies `NothrowCollectionElement` ∧ `Step` is copy constructible ∧ a const `Step` object can be invoked without throwing with one argument of type `T` and an exact result of type `T`: constructs an unbounded `Iterate<T, Step>` producer
@@ -196,7 +196,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ `Iterate`: exposes `count()` and `is_finite()` as specified by `REQ-VAL-016` and `REQ-VAL-017A` ∧ ¬∃ evaluation of `step` during construction ∧ ¬∃ (exposure of `contains` ∨ positional retrieval ∨ key-based lookup ∨ `get` ∨ callable lookup)
   ∧ ∀ `Iterate` where `T`, `Step`, and the supplied arguments support constant evaluation: usable in constant evaluation ∧ remains callable at runtime ∧ materializes under `REQ-VAL-015` within the existing traversal cap ∧ reports `false` from `fits_into`
   rationale: move-only steps are not required because the resulting producer must remain a copyable value
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-013D(x).
   ∀ `repeatedly(step)`: constructs an unbounded `Repeatedly<T, Step>` producer that owns a decayed copy of the zero-argument step callback ∧ produces a fresh element by invoking the step for each produced element
@@ -211,7 +211,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ callback: ¬∃ evaluation during construction ∧ ∀ zero_count: ¬∃ callback evaluation during traversal
   ∧ ∀ `Repeatedly`: exposes `count()` and `is_finite()` as specified by `REQ-VAL-016` and `REQ-VAL-017A` ∧ ¬∃ (exposure of `contains` ∨ positional retrieval ∨ key-based lookup ∨ `get` ∨ callable lookup) ∧ usable in constant evaluation when `Step` and the supplied arguments support constant evaluation ∧ remains usable at runtime ∧ materializes under `REQ-VAL-015` within the existing traversal cap in uncounted form ∧ reports `false` from `fits_into` in uncounted form
   rationale: mirrors Clojure's `(repeatedly n f)` argument order for the counted form
-  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: original_spec_author, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-013E(x).
   ∀ `next` of a finite counted `Repeat`: return a finite `Repeat` with the same repeated value and count `max(count - 1, 0)` — `next(repeat(3, 7))` yields a finite `Repeat` of two sevens ∧ `next(repeat(1, 7))` and `next(repeat(0, 7))` each yield an empty finite `Repeat` of sevens
@@ -225,7 +225,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ nonzero-step `Range` with exactly one logical element: return an empty `Range` with start and end both equal to the original exclusive end and with the original step, without computing `start + step`
   ∧ ∀ nonzero-step `Range` with more than one logical element: return a `Range` whose start is the original start plus the original step and whose end and step are unchanged
   ∧ ∀ result: preserve the source element type and logical generation order ∧ preserve the input ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ ¬∃ RTTI
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 λ REQ-FN-013G(x).
   ∀ `next` of a `Cycle` with a finite, nonempty source: return the same `Cycle` type with its starting position advanced by one modulo the source's observed count, so the resulting cyclic sequence begins with the original second element
@@ -235,7 +235,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ operation: `constexpr` ∧ `noexcept` ∧ non-allocating ∧ ¬∃ RTTI ∧ ¬∃ implicit materialization
   ∧ ∀ callback invocation when the Cycle source is unbounded: follows `next(source)` semantics
   ∧ ∀ finite predicate-adapter source and nested adapter-dependent Cycle: follows active `REQ-FN-002A6`, including eager bounded length determination, permitted callback replay, and compact overflow-safe offset normalization
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-04}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-04, compound_by_design: true}
 
 λ REQ-FN-013H(x).
   ∀ `next` of an `Iterate` with a nonzero observation cap: invoke its step exactly once and use the step result as the returned `Iterate`'s initial value ∧ preserve the observation cap
@@ -247,7 +247,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ step state held by value: advancement is stored only in the returned `Repeatedly` ∧ the source remains unchanged
   ∧ ∀ step effects through references or static storage: effects occur when `next` is called and remain shared
   ∧ ∀ result: same producer type ∧ independently owning ∧ preserves input producer value ∧ `constexpr` when arguments support it ∧ `noexcept` ∧ non-allocating ∧ ¬∃ RTTI ∧ ¬∃ materialization of the remaining sequence
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-28, compound_by_design: true}
 
 λ REQ-FN-014(x).
   ∀ callback supplied to `iterate`: pure ∧ non-allocating
@@ -267,7 +267,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ native producer `==`: compare only the producer's bounded stored parameters ∧ `constexpr` ∧ `noexcept` ∧ non-mutating ∧ non-allocating ∧ O(1) in the producer's stored parameters ∧ ¬∃ (traversal ∨ observation ∨ materialization of any produced sequence) ∧ ¬∃ implication that two producers with equal parameters produce equal materialized sequences ∧ treat producers with different stored parameters as unequal even when their produced or observed sequences coincide
   ∧ ∀ producer whose stored parameters include a callable component: ¬∃ provision of `==` ∧ ¬∃ satisfaction of `StableEqualityComparable` ∧ rejected at compile time when used in a key or set-element position
   rationale: callable components cannot participate in a stable value-equality comparison, so admitting them would make map/set membership ill-defined
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-16, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-16, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-014C(x).
   ∀ producer_construction: ¬∃ evaluation of producer callbacks
@@ -291,7 +291,7 @@ This module specifies `Producer` types (`Range`, `Repeat`, `Cycle`, `Iterate`, `
   ∧ ∀ admitted `fits_into`: returns whether the complete source can be inserted under `REQ-VAL-015` and `REQ-VAL-017A` ∧ returns `false` for every unbounded producer
   ∧ ∀ rejected `fits_into` call: fails at compile time with the targeted `RejectionDiagnostic` governed by `REQ-DIAG-009`
   ∧ ∀ rejected `into` call: fails at compile time with the targeted `RejectionDiagnostic` governed by `REQ-DIAG-009`
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-29, rationale_source: origin_artifact}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-29, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-027A(x).
   ∃ permitted_path: a supported collection provides direct construction from a compatible bounded C++ source when its destination type and capacity are encoded by the constructed collection type
@@ -314,7 +314,7 @@ The following range and interoperability requirements are binding contracts: eve
   ∀ supported `Collection` type ∈ {`Vector`, `Map`, `Set`, `Queue`, `String`}: provides `ConstRangeTraversal` sufficient for cljonic free-function implementations to visit each active element without depending on collection-specific storage details
   ∧ ∀ traversal_mechanism: non-mutating ∧ non-allocating ∧ non-throwing ∧ `constexpr`-capable where supported ∧ exposes only active elements ∧ preserves each `Collection`'s documented `LogicalTraversalOrder`
   ∧ ∀ mechanism: provides the equivalent of const `begin`/`end` traversal ∧ the exact iterator and sentinel types remain an implementation detail unless required by a public interoperability contract
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-PLAT-017A(x).
   ∀ supported collection type `C`: const traversal usable from a const collection expression ∧ exposes a read-only dereference result ∧ advances without throwing or allocating ∧ terminates at an end sentinel after exactly `C.count()` active elements
@@ -327,7 +327,7 @@ The following range and interoperability requirements are binding contracts: eve
   ∀ supported collection: provides an explicitly identified, const-qualified, read-only C++ interoperability accessor or equivalent const logical-range interoperability mechanism
   ∧ ∃ permitted_path: a collection provides `std::span<const T>`-like access only when its active logical elements are represented as one contiguous range ∧ a `String` provides `std::string_view`-like access for its stored content excluding its null terminator
   ∧ ∀ accessor ∨ equivalent mechanism: non-allocating ∧ non-throwing ∧ `constexpr`-capable where supported ∧ exposes only active logical content ∧ ¬∃ (mutable references ∨ mutable iterators ∨ mutable views into collection storage)
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-PLAT-019(x).
   ∃ permitted_path: cljonic free-function implementations use `std::ranges` algorithms and `std::views` for bounded internal traversal, selection, transformation, or reduction
@@ -357,7 +357,7 @@ The following range and interoperability requirements are binding contracts: eve
   ∀ `Queue`: provides its `ConstRangeTraversal` as the interoperability mechanism for FIFO access ∧ ¬∃ requirement to provide a single contiguous `StandardViewType` when its active logical range is physically wrapped
   ∧ ∀ queue interoperability accessor: MAY return a single `std::span<const T>` only when the complete active logical range is already contiguous ∧ ¬∃ (allocation ∨ copy into a temporary buffer ∨ mutation ∨ normalization of the queue solely to manufacture such a span)
   ∧ ∃ permitted_path: a wrapped queue exposes no contiguous standard-view accessor
-  {source: stakeholder_decided, decided_by: original_spec_author}
+  {source: stakeholder_decided, decided_by: original_spec_author, compound_by_design: true}
 
 λ REQ-PLAT-023(x).
   ∀ cljonic user application's direct use of (`std::ranges` ∨ `std::views` ∨ collection interoperability accessors): an application design decision outside the cljonic requirements
@@ -367,4 +367,4 @@ The following range and interoperability requirements are binding contracts: eve
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly` producer templates, `into`, `fits_into`, and internal collection traversal support.
-- **Governed REQs**: `REQ-VAL-014`–`017`, `REQ-VAL-017A`–`017D`, `REQ-SEQ-015`–`021`, `REQ-FN-009`, `REQ-FN-009A`–`009B`, `REQ-FN-010`–`013`, `REQ-FN-013A`–`013I`, `REQ-FN-014`, `REQ-FN-014A`–`014C`, `REQ-FN-027`, `REQ-FN-027A`, `REQ-PLAT-017`, `REQ-PLAT-017A`, `REQ-PLAT-018`–`022`, `REQ-PLAT-022A`, `REQ-PLAT-023`.
+- **Governed REQs**: `REQ-VAL-014`, `REQ-VAL-015`, `REQ-VAL-016`, `REQ-VAL-017`, `REQ-VAL-017A`, `REQ-VAL-017B`, `REQ-VAL-017C`, `REQ-VAL-017D`, `REQ-SEQ-015`, `REQ-SEQ-016`, `REQ-SEQ-017`, `REQ-SEQ-018`, `REQ-SEQ-019`, `REQ-SEQ-020`, `REQ-SEQ-021`, `REQ-FN-009`, `REQ-FN-009A`, `REQ-FN-009B`, `REQ-FN-010`, `REQ-FN-011`, `REQ-FN-012`, `REQ-FN-013`, `REQ-FN-013I`, `REQ-FN-013A`, `REQ-FN-013B`, `REQ-FN-013C`, `REQ-FN-013D`, `REQ-FN-013E`, `REQ-FN-013F`, `REQ-FN-013G`, `REQ-FN-013H`, `REQ-FN-014`, `REQ-FN-014A`, `REQ-FN-014B`, `REQ-FN-014C`, `REQ-FN-027`, `REQ-FN-027A`, `REQ-PLAT-017`, `REQ-PLAT-017A`, `REQ-PLAT-018`, `REQ-PLAT-019`, `REQ-PLAT-020`, `REQ-PLAT-021`, `REQ-PLAT-022`, `REQ-PLAT-022A`, `REQ-PLAT-023`.
