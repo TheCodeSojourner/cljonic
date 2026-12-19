@@ -125,6 +125,7 @@ Step 11: complete for the selected DropLastProducer contract
 Step 12: implementation complete; focused/full tests, no-heap, docs, lint, coverage, compile-fail, and ButLast trace checks pass; follow-up Allium, strict traceability, and upsert-gate-fast verification clears the previously recorded blockers
 Step 13: complete; contract, specifications, implementation, focused/full tests, no-heap, docs, traceability, and upsert-gate-fast verification pass
 Step 13A: complete; standard std::pair/std::tuple first and second overloads
+Step 13B: complete; HasFirst pair/tuple presence and public HasSecond API
 Step 14: deferred contract
 Step 15: blocked by Step 14
 Step 16: deferred contract
@@ -712,8 +713,8 @@ The step is contract-only until:
 Step 13A status (2026-12-19): complete. The binding pair/tuple projection
 contract is implemented across requirements, vocabulary, architecture, Allium,
 modular/single-header headers, focused tests, compile-failure coverage,
-no-heap probes, and the generated header. `has_first` and `has_second` remain
-unchanged pending separate approval.
+no-heap probes, and the generated header. Pair/tuple presence for `has_first`
+and `has_second` was handled separately and completed in Step 13B.
 
 ## Step 13B: Contract and upsert `has_first` and `has_second`
 
@@ -764,8 +765,15 @@ This step is contract-only until:
   complete.
 - Traceability and validation gates pass.
 
-Step 13B status (2026-12-19): planning step added; contract and implementation
-remain separately gated.
+Step 13B status (2026-12-19): complete. The contract and implementation are
+converged across requirements, vocabulary, architecture, Allium, tests,
+compile-failure diagnostics, no-heap probes, public header, documentation,
+and strict traceability. `has_first` admits fixed-arity `std::pair` and
+`std::tuple` presence; `has_second` is a new public API with collection,
+producer, MapEntry, pair, and tuple domains. The `has_second` Doxygen example
+now includes runtime collection, singleton, pair, and MapEntry demonstrations
+with input-preservation checks. The public header is regenerated and all 150
+documentation examples compile and execute successfully.
 
 ## Step 14: Evaluate `partition`
 
