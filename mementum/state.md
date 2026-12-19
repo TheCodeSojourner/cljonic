@@ -1,5 +1,59 @@
 ## Current Session State
 
+- last_session_id: cljonic-full-converge-and-has-second-docs
+- current_timestamp: 2026-12-19T15:30:29-07:00
+- session_complete: true
+- task: Converge the current Step 13B repository state and close the HasSecond Doxygen example gap.
+- recover: Reconciled HasFirst and HasSecond pair/tuple presence across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap probes, public header, traceability, and Doxygen examples. Replaced stale HasFirst documentation text, standardized the fixed-arity/cljonic opening style for First, Second, HasFirst, and HasSecond, added a runtime HasSecond example with collection, singleton, pair, MapEntry, and input-preservation checks, and recorded Step 13B's complete/latest state in z-lazy-take-drop-plan.md. Final full-convergence evidence passes.
+- questions:
+  - None unresolved for the completed Step 13B and documentation closeout.
+- decisions:
+  - Keep Step 14 partition deferred until a separate binding contract exists.
+  - Preserve public prose using the fixed-arity-or-cljonic result opening style.
+  - Defer rendered docs/HTML regeneration unless explicitly requested.
+- next:
+  1. Human reviews and commits accumulated product and mementum changes.
+  2. The next plan step is Step 14: evaluate partition.
+- validation:
+  - Requirements structure: PASS at 431 clauses.
+  - Vocabulary structure: PASS at 273 terms.
+  - Allium check and analyse: PASS.
+  - Modular/single-header HasFirst and HasSecond tests: PASS, 4/4.
+  - HasFirst and HasSecond compile-failure gates: PASS.
+  - No-heap gate: PASS.
+  - Documentation examples: PASS at 150 examples.
+  - Strict spec-to-code traceability: PASS.
+  - Public header regeneration: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - Scoped diff formatting: PASS.
+
+- last_session_id: cljonic-step-13b-has-first-has-second
+- current_timestamp: 2026-12-19T14:40:09-07:00
+- session_complete: true
+- task: Complete and verify Step 13B pair/tuple presence for HasFirst and HasSecond.
+- recover: Added pair/tuple overloads to HasFirst, implemented new HasSecond across collections, producers, MapEntry, pair, and tuple domains, and propagated requirements, vocabulary, architecture, Allium, tests, diagnostics, no-heap probes, public header, documentation, and traceability. Focused modular/single-header tests and no-heap, compile-failure, docs-example, and fast upsert gates pass.
+- questions:
+  - None unresolved for Step 13B.
+- decisions:
+  - HasFirst(pair) and HasSecond(pair) require fixed shape with NothrowProjectionMember-admitted members.
+  - HasFirst(tuple) requires at least one admitted member; HasSecond(tuple) requires at least two admitted members.
+  - Empty tuples and insufficient tuple arity are compile-time rejections.
+  - HasSecond(producer) derives presence from has_next(next(producer)).
+- next:
+  1. Human reviews and commits the Step 13B changes.
+  2. Step 14 partition remains a separate deferred contract step.
+- validation:
+  - Requirements structure: PASS at 431 clauses.
+  - Vocabulary structure: PASS at 273 terms.
+  - Allium check and analyse: PASS.
+  - Modular/single-header presence tests: PASS.
+  - Primitive compile-failure gates for HasFirst and HasSecond: PASS.
+  - No-heap gate: PASS.
+  - Documentation examples: PASS at 149 examples.
+  - Strict spec-to-code traceability: PASS.
+  - Upsert fast gate: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: cljonic-doxygen-pair-tuple-closeout
 - current_timestamp: 2026-12-19T14:33:46-07:00
 - session_complete: true
