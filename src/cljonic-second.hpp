@@ -3,6 +3,10 @@
 #include <cljonic-first.hpp>
 #include <cljonic-next.hpp>
 
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
 namespace cljonic::core {
 
 /** \anchor Second
@@ -12,6 +16,12 @@ namespace cljonic::core {
  * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
  * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal
  * remains semantically unordered.
+ *
+ * For standard C++ fixed-arity values, `second` projects the second member of an admitted `std::pair<T1, T2>`, or
+ * tuple index one of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by value,
+ * without boxing or conversion. Empty tuples and tuples with fewer than two elements are rejected at compile time, and
+ * unsupported pair/tuple member types are also rejected. Mutable and `const` pair/tuple inputs project identically,
+ * and `std::get<N>` remains available for selecting tuple positions other than zero or one.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -58,6 +68,22 @@ namespace cljonic::core {
 template <typename KeyType, typename ValueType>
 [[nodiscard]] constexpr auto second(const MapEntry<KeyType, ValueType>& entry) noexcept -> ValueType {
     return entry.value;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto second(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<SecondType>>) -> std::remove_cvref_t<SecondType> {
+    return value.second;
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 2) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto second(const std::tuple<Types...>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>>>)
+    -> std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>> {
+    return std::get<1>(value);
 }
 
 template <concepts_detail::NextSequenceableCollection C>

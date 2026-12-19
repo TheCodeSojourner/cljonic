@@ -2543,6 +2543,15 @@ concept NothrowCollectionElement = CopyableElement<T> && std::destructible<T> &&
     { value = other } noexcept;
 };
 
+/** Requires nothrow copy, move, assignment, and destruction for fixed-arity pair/tuple projections.
+ *  This is intentionally not collection-storage admission: projection members may be
+ *  explicitly constructible producer values that have no default value. */
+template <typename T>
+concept NothrowProjectionMember =
+    std::copy_constructible<T> && std::move_constructible<T> && std::destructible<T> &&
+    std::is_nothrow_copy_constructible_v<T> && std::is_nothrow_move_constructible_v<T> &&
+    std::is_nothrow_copy_assignable_v<T> && std::is_nothrow_move_assignable_v<T> && std::is_nothrow_destructible_v<T>;
+
 /** Admits identical types or value-preserving arithmetic conversions within
  *  the same integer or floating-point domain. Integer/floating crossings and
  *  Boolean, character, enumeration, pointer, or user-defined domains are excluded. */
@@ -12281,6 +12290,10 @@ constexpr auto every_pred([[maybe_unused]] Predicates&&... predicates) noexcept 
 #pragma once
 
 
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
 namespace cljonic::core {
 
 /** \anchor First
@@ -12291,6 +12304,12 @@ namespace cljonic::core {
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`
  * traversal order is not semantically significant. An empty collection or producer observation yields its element
  * type's \ref DefaultElement "default value". A producer yielding map entries returns a whole entry, not its key.
+ *
+ * For standard C++ fixed-arity values, `first` also projects the first member of an admitted `std::pair<T1, T2>`, or
+ * tuple index zero of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by
+ * value, without boxing or conversion. Empty tuples and unsupported pair/tuple member types are rejected at compile
+ * time. Mutable and `const` pair/tuple inputs project identically, and `std::get<N>` remains available for selecting
+ * tuple positions other than zero or one.
  *
  * Producer access evaluates only what is needed to find the first value, without counting or materializing the
  * sequence first. A `drop_while` producer may examine its entire bounded matching prefix. Each call starts a fresh
@@ -12337,6 +12356,22 @@ namespace cljonic::core {
 template <typename KeyType, typename ValueType>
 [[nodiscard]] constexpr auto first(const MapEntry<KeyType, ValueType>& entry) noexcept -> KeyType {
     return entry.key;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto first(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<FirstType>>) -> std::remove_cvref_t<FirstType> {
+    return value.first;
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto first(const std::tuple<Types...>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<0, std::tuple<Types...>>>>)
+    -> std::remove_cvref_t<std::tuple_element_t<0, std::tuple<Types...>>> {
+    return std::get<0>(value);
 }
 
 /** Returns the first logical element of a cljonic collection or producer. */
@@ -12450,6 +12485,10 @@ namespace cljonic::core {
  * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
  * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
  * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
+ *
+ * `has_first` does not currently add `std::pair` or `std::tuple` interoperability. Pair/tuple projection is provided
+ * separately by \ref First "first"; pair/tuple shape and member admission are compile-time fixed-arity behavior. Pair
+ * and tuple values are outside the current `has_first` domain until a separate presence contract is approved.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -20819,6 +20858,10 @@ constexpr auto rest([[maybe_unused]] const C& value) noexcept -> void {
 #pragma once
 
 
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
 namespace cljonic::core {
 
 /** \anchor Second
@@ -20828,6 +20871,12 @@ namespace cljonic::core {
  * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
  * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal
  * remains semantically unordered.
+ *
+ * For standard C++ fixed-arity values, `second` projects the second member of an admitted `std::pair<T1, T2>`, or
+ * tuple index one of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by value,
+ * without boxing or conversion. Empty tuples and tuples with fewer than two elements are rejected at compile time, and
+ * unsupported pair/tuple member types are also rejected. Mutable and `const` pair/tuple inputs project identically,
+ * and `std::get<N>` remains available for selecting tuple positions other than zero or one.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -20874,6 +20923,22 @@ namespace cljonic::core {
 template <typename KeyType, typename ValueType>
 [[nodiscard]] constexpr auto second(const MapEntry<KeyType, ValueType>& entry) noexcept -> ValueType {
     return entry.value;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto second(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<SecondType>>) -> std::remove_cvref_t<SecondType> {
+    return value.second;
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 2) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto second(const std::tuple<Types...>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>>>)
+    -> std::remove_cvref_t<std::tuple_element_t<1, std::tuple<Types...>>> {
+    return std::get<1>(value);
 }
 
 template <concepts_detail::NextSequenceableCollection C>
@@ -21587,6 +21652,12 @@ namespace cljonic::core {
  * drop(count, source). The two views own independent source copies and use the same original bounded observation
  * window. Construction performs no source traversal or callback invocation.
  *
+ * The returned \c std::pair supports cljonic \ref First "first" and \ref Second "second" projections: \c first(pair)
+ * returns the prefix view and \c second(pair) returns the suffix view. C++ structured bindings also provide direct
+ * destructuring of the returned pair, for example \c{const auto [prefix, suffix] = split_at(count, source);}. Direct
+ * \c .first and \c .second access remains available for C++ interoperability. All of these forms preserve the same
+ * pair and producer values; none performs an eager source traversal or constructs a nested result.
+ *
  * Count normalization, source admission, exact counting, callback timing, and callback-state behavior follow \ref Take
  * "take" and \ref Drop "drop". Negative counts produce an empty prefix and a complete suffix. A count beyond the
  * source window produces a complete prefix and an empty suffix. Independent traversals may repeat pure callback work.
@@ -21601,12 +21672,12 @@ using namespace cljonic::core;
 int main() {
   constexpr auto values = vector(1, 2, 3, 4);
   constexpr auto pair = split_at(2, values);
-  constexpr auto prefix = pair.first;
-  constexpr auto suffix = pair.second;
+  constexpr auto prefix = first(pair);
+  constexpr auto suffix = second(pair);
   static_assert(equal(prefix, vector(1, 2)));
   static_assert(equal(suffix, vector(3, 4)));
-  static_assert(is_empty(split_at(-1, values).first));
-  static_assert(equal(split_at(-1, values).second, values));
+  static_assert(is_empty(first(split_at(-1, values))));
+  static_assert(equal(second(split_at(-1, values)), values));
 
   const auto requested = 2;
   const auto source = queue(10, 20, 30, 40);

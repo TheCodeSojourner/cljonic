@@ -15,6 +15,10 @@ namespace cljonic::core {
  * producer's callbacks may run as they do during \ref First "first" observation. At a zero observation limit, no
  * source or predicate callback runs. A \ref MapEntry "MapEntry" always has a first result: its key.
  *
+ * `has_first` does not currently add `std::pair` or `std::tuple` interoperability. Pair/tuple projection is provided
+ * separately by \ref First "first"; pair/tuple shape and member admission are compile-time fixed-arity behavior. Pair
+ * and tuple values are outside the current `has_first` domain until a separate presence contract is approved.
+ *
  * \b Examples
  ~~~~~{.cpp}
  #include "cljonic.hpp"

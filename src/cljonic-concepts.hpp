@@ -432,6 +432,15 @@ concept NothrowCollectionElement = CopyableElement<T> && std::destructible<T> &&
     { value = other } noexcept;
 };
 
+/** Requires nothrow copy, move, assignment, and destruction for fixed-arity pair/tuple projections.
+ *  This is intentionally not collection-storage admission: projection members may be
+ *  explicitly constructible producer values that have no default value. */
+template <typename T>
+concept NothrowProjectionMember =
+    std::copy_constructible<T> && std::move_constructible<T> && std::destructible<T> &&
+    std::is_nothrow_copy_constructible_v<T> && std::is_nothrow_move_constructible_v<T> &&
+    std::is_nothrow_copy_assignable_v<T> && std::is_nothrow_move_assignable_v<T> && std::is_nothrow_destructible_v<T>;
+
 /** Admits identical types or value-preserving arithmetic conversions within
  *  the same integer or floating-point domain. Integer/floating crossings and
  *  Boolean, character, enumeration, pointer, or user-defined domains are excluded. */

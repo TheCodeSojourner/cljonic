@@ -16,6 +16,12 @@ namespace cljonic::core {
  * drop(count, source). The two views own independent source copies and use the same original bounded observation
  * window. Construction performs no source traversal or callback invocation.
  *
+ * The returned \c std::pair supports cljonic \ref First "first" and \ref Second "second" projections: \c first(pair)
+ * returns the prefix view and \c second(pair) returns the suffix view. C++ structured bindings also provide direct
+ * destructuring of the returned pair, for example \c{const auto [prefix, suffix] = split_at(count, source);}. Direct
+ * \c .first and \c .second access remains available for C++ interoperability. All of these forms preserve the same
+ * pair and producer values; none performs an eager source traversal or constructs a nested result.
+ *
  * Count normalization, source admission, exact counting, callback timing, and callback-state behavior follow \ref Take
  * "take" and \ref Drop "drop". Negative counts produce an empty prefix and a complete suffix. A count beyond the
  * source window produces a complete prefix and an empty suffix. Independent traversals may repeat pure callback work.
@@ -30,12 +36,12 @@ using namespace cljonic::core;
 int main() {
   constexpr auto values = vector(1, 2, 3, 4);
   constexpr auto pair = split_at(2, values);
-  constexpr auto prefix = pair.first;
-  constexpr auto suffix = pair.second;
+  constexpr auto prefix = first(pair);
+  constexpr auto suffix = second(pair);
   static_assert(equal(prefix, vector(1, 2)));
   static_assert(equal(suffix, vector(3, 4)));
-  static_assert(is_empty(split_at(-1, values).first));
-  static_assert(equal(split_at(-1, values).second, values));
+  static_assert(is_empty(first(split_at(-1, values))));
+  static_assert(equal(second(split_at(-1, values)), values));
 
   const auto requested = 2;
   const auto source = queue(10, 20, 30, 40);

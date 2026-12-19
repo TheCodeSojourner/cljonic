@@ -4,6 +4,10 @@
 #include <cljonic-concepts.hpp>
 #include <cljonic-try-result.hpp>
 
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
 namespace cljonic::core {
 
 /** \anchor First
@@ -14,6 +18,12 @@ namespace cljonic::core {
  * value-semantic \ref MapEntryFactory "map_entry" value, and `Set` yields one stored element. `Map` and `Set`
  * traversal order is not semantically significant. An empty collection or producer observation yields its element
  * type's \ref DefaultElement "default value". A producer yielding map entries returns a whole entry, not its key.
+ *
+ * For standard C++ fixed-arity values, `first` also projects the first member of an admitted `std::pair<T1, T2>`, or
+ * tuple index zero of an admitted `std::tuple<Ts...>`. The result is the exact unqualified stored member type by
+ * value, without boxing or conversion. Empty tuples and unsupported pair/tuple member types are rejected at compile
+ * time. Mutable and `const` pair/tuple inputs project identically, and `std::get<N>` remains available for selecting
+ * tuple positions other than zero or one.
  *
  * Producer access evaluates only what is needed to find the first value, without counting or materializing the
  * sequence first. A `drop_while` producer may examine its entire bounded matching prefix. Each call starts a fresh
@@ -60,6 +70,22 @@ namespace cljonic::core {
 template <typename KeyType, typename ValueType>
 [[nodiscard]] constexpr auto first(const MapEntry<KeyType, ValueType>& entry) noexcept -> KeyType {
     return entry.key;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+[[nodiscard]] constexpr auto first(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<FirstType>>) -> std::remove_cvref_t<FirstType> {
+    return value.first;
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (... && concepts::NothrowProjectionMember<std::remove_cvref_t<Types>>)
+[[nodiscard]] constexpr auto first(const std::tuple<Types...>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<std::tuple_element_t<0, std::tuple<Types...>>>>)
+    -> std::remove_cvref_t<std::tuple_element_t<0, std::tuple<Types...>>> {
+    return std::get<0>(value);
 }
 
 /** Returns the first logical element of a cljonic collection or producer. */
