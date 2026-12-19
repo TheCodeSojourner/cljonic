@@ -9,8 +9,8 @@
 namespace cljonic::core {
 
 /** \anchor HasFirst
- * The \b has_first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an admitted
- * pair, tuple, MapEntry, collection, or producer.
+ * The \b has_first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an
+ * admitted pair, tuple, MapEntry, collection, or producer.
  *
  * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
  * what is needed to determine whether a first element exists. It does not count or materialize the producer. The

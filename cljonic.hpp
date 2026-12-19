@@ -12480,8 +12480,8 @@ constexpr auto try_first([[maybe_unused]] const C& value) noexcept -> void {
 namespace cljonic::core {
 
 /** \anchor HasFirst
- * The \b has_first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an admitted
- * pair, tuple, MapEntry, collection, or producer.
+ * The \b has_first free function reports whether \ref First "first" has a fixed-arity or cljonic result for an
+ * admitted pair, tuple, MapEntry, collection, or producer.
  *
  * A collection is nonempty when it contains at least one logical element. For a producer, this function observes only
  * what is needed to determine whether a first element exists. It does not count or materialize the producer. The
@@ -18181,10 +18181,13 @@ namespace cljonic::core {
    const int runtime_value = 40;
    const auto runtime_values = vector(runtime_value, runtime_value + 1);
    const auto runtime_singleton = vector(runtime_value);
-   const auto runtime_pair = std::pair<int, long>{runtime_value, runtime_value + 1};
+   const auto runtime_pair =
+       std::pair<int, long>{runtime_value, runtime_value + 1};
    return has_second(runtime_values) && !has_second(runtime_singleton) &&
-                  has_second(runtime_pair) && has_second(map_entry(runtime_value, runtime_value + 1)) &&
-                  runtime_values(0) == runtime_value && runtime_values(1) == runtime_value + 1
+                  has_second(runtime_pair) &&
+                  has_second(map_entry(runtime_value, runtime_value + 1)) &&
+                  runtime_values(0) == runtime_value &&
+                  runtime_values(1) == runtime_value + 1
               ? 0
               : 1;
  }
