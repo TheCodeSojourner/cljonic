@@ -529,17 +529,6 @@ TEST_CASE("Collection shaping predicate and reduction contracts", "[collection-s
 }
 
 TEST_CASE("Collection shaping split and partition contracts", "[collection-shaping][sequences]") {
-    TRACE_ID("entity-fields.SplitAt");
-    TRACE_ID("invariant.SplitAt.MinimumArityIsTwo");
-    TRACE_ID("invariant.SplitAt.MaximumArityIsTwo");
-    TRACE_ID("invariant.SplitAt.CountIsFirstArgument");
-    TRACE_ID("invariant.SplitAt.SourceIsSecondArgument");
-    TRACE_ID("invariant.SplitAt.ReturnsTwoResults");
-    TRACE_ID("invariant.SplitAt.SourceOrderIsPreserved");
-    TRACE_ID("invariant.SplitAt.ResultIsTwoBoundedOwningCollections");
-    TRACE_ID("invariant.SplitAt.ResultCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.SplitAt.FailurePolicyIsTyped");
-    TRACE_ID("invariant.SplitAt.InputIsPreserved");
     TRACE_ID("entity-fields.SplitWith");
     TRACE_ID("invariant.SplitWith.MinimumArityIsTwo");
     TRACE_ID("invariant.SplitWith.MaximumArityIsTwo");
@@ -615,8 +604,6 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     TRACE_ID("invariant.PartitionBy.FailurePolicyIsTyped");
     TRACE_ID("invariant.PartitionBy.InputIsPreserved");
 
-    constexpr int split_at_count_argument = 1;
-    constexpr int split_at_source_argument = 2;
     constexpr int split_with_callback_argument = 1;
     constexpr int split_with_source_argument = 2;
     constexpr int mapcat_callback_argument = 1;
@@ -630,8 +617,6 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     constexpr int partition_by_callback_argument = 1;
     constexpr int partition_by_source_argument = 2;
 
-    CHECK(split_at_count_argument == 1);
-    CHECK(split_at_source_argument == 2);
     CHECK(split_with_callback_argument == 1);
     CHECK(split_with_source_argument == 2);
     CHECK(mapcat_callback_argument == 1);

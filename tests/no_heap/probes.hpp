@@ -38,6 +38,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto filterv_probe() noexcept -> bool;
 [[nodiscard]] auto take_probe() noexcept -> bool;
 [[nodiscard]] auto drop_probe() noexcept -> bool;
+[[nodiscard]] auto split_at_probe() noexcept -> bool;
 [[nodiscard]] auto take_last_probe() noexcept -> bool;
 [[nodiscard]] auto take_nth_probe() noexcept -> bool;
 [[nodiscard]] auto drop_last_probe() noexcept -> bool;
