@@ -109,6 +109,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-collection-map_8hpp_source.html">cljonic-collection-map.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
+<code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div>
 <p><a href="cljonic-first_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -121,6 +124,13 @@ Namespaces</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:adb02dad56164c31954cc8115063110cd" id="r_adb02dad56164c31954cc8115063110cd"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
 <tr class="memitem:adb02dad56164c31954cc8115063110cd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#adb02dad56164c31954cc8115063110cd">cljonic::core::first</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; KeyType</td></tr>
+<tr class="memitem:a56dcf9887c5ece5087f64bef18777452" id="r_a56dcf9887c5ece5087f64bef18777452"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires concepts::NothrowProjectionMember&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowProjectionMember<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt;</td></tr>
+<tr class="memitem:a56dcf9887c5ece5087f64bef18777452 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a56dcf9887c5ece5087f64bef18777452">cljonic::core::first</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept(std::is_nothrow_copy_constructible_v&lt; std::remove_cvref_t&lt; FirstType &gt; &gt;) -&gt; std::remove_cvref_t&lt; FirstType &gt;</td></tr>
+<tr class="memitem:a5d79e36a851d8247167ebb608f86f958" id="r_a5d79e36a851d8247167ebb608f86f958"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowProjectionMember&lt;std::remove_cvref_t&lt;Types&gt;&gt;)</td></tr>
+<tr class="memitem:a5d79e36a851d8247167ebb608f86f958 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a5d79e36a851d8247167ebb608f86f958">cljonic::core::first</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept(std::is_nothrow_copy_constructible_v&lt; std::remove_cvref_t&lt; std::tuple_element_t&lt; 0, std::tuple&lt; Types... &gt; &gt; &gt; &gt;) -&gt; std::remove_cvref_t&lt; std::tuple_element_t&lt; 0, std::tuple&lt; Types... &gt; &gt; &gt;</td></tr>
 <tr class="memitem:adb0cce6cbf6c221911ce8cad955b4878" id="r_adb0cce6cbf6c221911ce8cad955b4878"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
 <tr class="memitem:adb0cce6cbf6c221911ce8cad955b4878 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#adb0cce6cbf6c221911ce8cad955b4878">cljonic::core::first</a> (const C &amp;collection) noexcept -&gt; C::value_type</td></tr>
 <tr class="memitem:ac17f4faefc88e1a253864e049bab7208" id="r_ac17f4faefc88e1a253864e049bab7208"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; </td></tr>
