@@ -1,5 +1,25 @@
 ## Current Session State
 
+- last_session_id: cljonic-partition-requirements
+- current_timestamp: 2026-12-21T13:13:38-07:00
+- session_complete: true
+- task: Upsert the Step 14 partition binding requirements.
+- recover: Read the Step 14 plan and Clojure partition behavior, then added REQ-FN-076 for partition(n, source), partition(n, step, source), and partition(n, step, pad, source). The contract defines lazy finite PartitionProducer results whose observed elements are bounded owning Vector chunks, no-pad short-chunk omission, padded final-chunk filling, overlapping or gapped stepping, exact independent count, source/pad admission, safe conversion, and targeted rejection. Updated the requirements index and the Step 14 plan status. The explanations confirmed that lazy bounded chunk vectors are producer elements materialized when observed, and that actual PartitionProducer consumer integration requires separate producer-concept and free-function admission work.
+- questions:
+  - None unresolved for this requirements-only upsert.
+- decisions:
+  - Keep partition implementation, specifications, tests, documentation, traceability, public-header, and generated-header work separately gated.
+  - Keep PartitionProducer out of existing free-function and producer domains until a downstream implementation contract explicitly admits it.
+  - Record the result shape as PartitionProducer with bounded owning Vector chunk elements, not nested producer values or eager outer materialization.
+- next:
+  1. Human reviews and commits the partition requirements and current plan changes.
+  2. Define downstream partition specifications and implementation admission only after explicit approval.
+  3. Add PartitionProducer to count, first, second, tail, nth, and indexed consumer contracts only if their downstream requirements approve those surfaces.
+- validation:
+  - `make requirements-structure`: PASS at 432 unique clauses.
+  - `git diff --check`: PASS.
+  - Requirements-only scope: PASS; no implementation or generated artifacts changed.
+
 - last_session_id: cljonic-full-converge-and-has-second-docs
 - current_timestamp: 2026-12-19T15:30:29-07:00
 - session_complete: true
