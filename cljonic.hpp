@@ -16590,27 +16590,8 @@ namespace cljonic::core {
 namespace frequencies_detail {
 
 template <typename Source>
-concept FrequenciesSource =
-    concepts::CljonicSource<Source> &&
-    concepts::NothrowStableEqualityComparable<std::ranges::range_value_t<const Source>> &&
-    (concepts::CljonicVector<Source> || concepts::CljonicMap<Source> || concepts::CljonicSet<Source> ||
-     concepts::CljonicQueue<Source> || concepts::CljonicString<Source> ||
-     (concepts::CljonicProducer<Source> &&
-      (concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::range ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeat ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::cycle ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::iterate ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeatedly ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_while ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
+concept FrequenciesSource = concepts::CljonicSource<Source> &&
+                            concepts::NothrowStableEqualityComparable<std::ranges::range_value_t<const Source>>;
 
 template <typename Source>
 constexpr auto diagnose_frequencies_source() noexcept -> void {
@@ -16639,6 +16620,7 @@ constexpr auto diagnose_frequencies_arity() noexcept -> void {
  *
  * Source elements require stable, non-throwing equality and storage suitable for Map keys. MapEntry inputs,
  * floating-point elements, external ranges and containers, arrays, scalars, and unsupported sources are rejected.
+ * Producer registration does not require an edit to \b frequencies.
  *
 ~~~~~{.cpp}
 #include "cljonic.hpp"
@@ -16660,6 +16642,12 @@ int main() {
 
   constexpr auto empty_frequencies = frequencies(vector<int, 10>());
   static_assert(count(empty_frequencies) == 0);
+
+  constexpr auto interleaved = interleave(vector(1, 2), vector(1, 3));
+  constexpr auto interleaved_counts = frequencies(interleaved);
+  static_assert(interleaved_counts(1) == 2);
+  static_assert(interleaved_counts(2) == 1);
+  static_assert(interleaved_counts(3) == 1);
 
   const int runtime_one = 1;
   const int runtime_two = 2;
