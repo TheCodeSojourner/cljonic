@@ -673,6 +673,22 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_original_window_endpoint_callback_source_state_and_nested_producer_rules)
   | traces_to(REQ-FN-045 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_partition_function_contract(x). partition(n, source) ∨ partition(n, step, source) ∨ partition(n, step, pad, source)
+  → coordinate_lazy_bounded_chunk_production_from_one_source_window
+  | mechanism(x) → compose(normalized_count_admission ∧ positive_step_admission ∧ optional_owned_pad_copy ∧ source_copy
+    ∧ PartitionProducer_chunk_services)
+  | responsibility(x) → materialize_each_observed_partition_element_as_one_independent_bounded_owning_Vector
+    with_capacity(normalized_n_saturated_at(CollectionMaximumElementCount))
+  | chunk_boundary(x) → use(no_pad_short_chunk omission ∧ padded_final_chunk_fill ∧ repeating_pad_observation
+    ∧ source_offset_step_not_source_chunk_step)
+  | traversal_boundary(x) → no_construction_traversal ∧ no_complete_partition_matrix ∧ no_result_cache ∧ no_ring_buffer
+    ∧ independent_fresh_source_and_pad_observations_for_chunk_and_count_observation)
+  | callback_boundary(x) → preserve_supported_source_callback_timing_and_callback_state_rules_assuming_pure_callback_replay)
+  | domain_boundary(x) → admit_only(cljonic_collections_and_supported_cljonic_producers)
+    ∧ reject(external_ranges ∧ containers ∧ MapEntry ∧ arrays ∧ scalars ∧ unsafe_pad_conversion)
+  | lifecycle_boundary(x) → binding_requirement_only_until_separate_architecture_propagation_specification_test_and_implementation_approvals
+  | traces_to(REQ-FN-076 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_drop_last_function_contract(x). drop_last(count, source) → coordinate_original_window_prefix_retention
   | mechanism(x) → construct_a_finite_owning_DropLastProducer_with_independent_original_window_views)
   | responsibility(x) → preserve_source_count_callback_state_without_materialized_suffix_cache_or_ring_buffer)
@@ -1184,4 +1200,5 @@ concept SequenceableProducer =
 
 λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
   | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
+  | partition(x) → remain_outside(active_surface(x)) until(requirement_vocabulary_architecture_specification_test_and_implementation_approvals_propagated)
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
