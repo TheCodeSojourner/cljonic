@@ -1,5 +1,130 @@
 ## Current Session State
 
+- last_session_id: cljonic-producer-plan
+- current_timestamp: 2026-12-22T13:14:28-07:00
+- session_complete: true
+- task: Clarify and record the repository-wide producer utilization plan.
+- recover: Wrote producer-plan.md as a planning document only, separate from z-lazy-take-drop-plan.md. Clarified scope, lifecycle statuses, execution handoff, repository order, approval boundaries, inventory priorities, test/implementation/documentation gates, and completion criteria. No producer contract, implementation, or repository behavior was changed. Step 14 partition closeout remains complete, and the next work in z-lazy-take-drop-plan.md is Step 15 partition-all only as a separate future contract decision.
+- questions:
+  - No unresolved producer-policy question was decided in this session.
+- decisions:
+  - Keep producer-plan.md as a future staged roadmap.
+  - Do not treat producer-plan.md as requirements, architecture, Allium, test, implementation, or documentation approval.
+  - Execute only a named phase or operation when the human later asks for implementation.
+- next:
+  1. Await explicit human direction to read producer-plan.md and execute a named phase or operation.
+  2. Keep partition-all as the next lazy plan step unless human direction supersedes it.
+- validation:
+  - producer-plan.md diff formatting: PASS.
+  - z-lazy-take-drop-plan.md remains focused on lazy take/drop roadmap state.
+  - Partition closeout evidence remains PASS.
+
+- last_session_id: cljonic-partition-closeout
+- current_timestamp: 2026-12-22T13:09:14-07:00
+- session_complete: true
+- task: Close out the approved Step 14 partition contract.
+- recover: Rebuilt cljonic.hpp, ran no-heap source/build/symbol/runtime gates, compiled and ran 151 Doxygen examples including Partition, refreshed the strict traceability snapshot, passed strict spec-to-code traceability, passed 10 focused modular/single-header partition CTest cases, passed the partition compile-failure gate, and passed git diff --check.
+- questions:
+  - None unresolved for Step 14 partition closeout.
+- decisions:
+  - Keep chunk capacity represented by a bounded maximum-element-count Vector while runtime count emits only the normalized size.
+  - Preserve independent source/pad traversals with no complete partition matrix, result cache, or ring buffer.
+- next:
+  1. Step 15 partition-all remains a separate deferred contract decision.
+  2. Preserve the completed partition state; do not expand the API without approval.
+- validation:
+  - Generated cljonic.hpp: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 151/151.
+  - strict traceability: PASS.
+  - Focused partition CTest: PASS 10/10 modular/single-header cases.
+  - Modular partition tests: PASS 18 assertions.
+  - Single-header partition tests: PASS 18 assertions.
+  - partition-compile-fail: PASS.
+  - trace-id-check: PASS 38/38.
+  - Allium check/analyse: PASS.
+  - requirements/vocabulary structure: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-partition-tests
+- current_timestamp: 2026-12-21T16:18:54-07:00
+- session_complete: true
+- task: Advance Step 14 partition work to the test stage.
+- recover: Added ordinary Catch2 partition trace-ID coverage and a partition compile-failure script, and registered partition-compile-fail in the Make compile-failure registry and help output. Ordinary tests cover lazy producer identity, bounded chunk vector value type, no-pad, step overlap/gaps, pad repetition, exact count, source/pad preservation, Queue/String traversal, and nonpositive normalization. Compile-failure cases cover unsupported sources, MapEntry, wrong arity, invalid count/step types, and unsafe pad conversion.
+- questions:
+  - Partition test execution is not yet a passing gate because the implementation is intentionally absent.
+- decisions:
+  - Stop after test staging; implementation and generated-header propagation remain later approved work.
+  - Preserve test-first trace coverage under REQ-FN-076 and the dedicated Allium Partition obligations.
+- next:
+  1. Human approves implementation of the partition producer and free-function contract.
+  2. Implement the modular source, tests, diagnostics, and generated public header through the repository order.
+  3. Re-run partition ordinary and compile-failure gates after implementation.
+- validation:
+  - `git diff --check`: PASS.
+  - Python partition compile-failure script syntax: PASS.
+  - `make compile-fail-registry`: PASS at 62 targets.
+  - Test execution: DEFERRED until PartitionProducer and partition implementation exist.
+
+- last_session_id: cljonic-partition-specification
+- current_timestamp: 2026-12-21T16:07:39-07:00
+- session_complete: true
+- task: Advance Step 14 partition work from architecture to the specification stage.
+- recover: Added dedicated specs/sequences/partition.allium behavior for all three overload families, positive normalized size and step, cljonic source/pad domains, bounded owning Vector chunks, no-pad omission, padded final-chunk fill, overlap/gaps, lazy chunk materialization, exact independent count, traversal order, rejection, and no-heap/no-Rtti lifecycle. Removed the stale eager Partition nested-result placeholder and actor from collection-shaping.allium so the dedicated producer contract is not contradicted by the deferred inventory.
+- questions:
+  - None unresolved for the specification stage.
+- decisions:
+  - Stop after Allium specification; tests and implementation remain later approved stages.
+  - Partition remains outside active implementation and public-producer domains until downstream approval.
+- next:
+  1. Human reviews and approves the partition test stage.
+  2. Add ordinary and compile-failure tests only after that approval.
+  3. Do not start implementation, documentation, or generated-header work from this stage alone.
+- validation:
+  - `allium check specs`: PASS with no diagnostics or findings.
+  - `allium analyse specs`: PASS with no diagnostics or findings.
+  - `git diff --check -- specs/sequences/partition.allium specs/sequences/collection-shaping.allium`: PASS.
+  - Specification-only scope: PASS; no tests or implementation changed.
+
+- last_session_id: cljonic-partition-architecture
+- current_timestamp: 2026-12-21T16:05:29-07:00
+- session_complete: true
+- task: Advance Step 14 partition work from vocabulary to the architecture stage.
+- recover: Added S2 partition architecture mechanisms for normalized chunk and step admission, optional pad ownership, lazy chunk materialization, independent source/pad observations, no-cache/no-ring-buffer boundaries, callback replay, cljonic-domain admission, targeted rejection, and implementation lifecycle. Updated the implementation boundary to keep partition outside the active surface until specifications, tests, and implementation approvals propagate.
+- questions:
+  - None unresolved for the partition architecture stage.
+- decisions:
+  - Stop after architecture; Allium specification work remains a later stage.
+  - Keep PartitionProducer outside the active implementation and public-producer domains until downstream approval.
+- next:
+  1. Human reviews and approves the partition Allium specification stage.
+  2. Add the dedicated partition behavioral specification only after that approval.
+  3. Do not start tests or implementation from this stage alone.
+- validation:
+  - `git diff --check -- architecture.md`: PASS.
+  - `make requirements-structure`: PASS at 432 unique clauses.
+  - `make vocabulary-structure`: PASS at 275 terms.
+  - Architecture-only scope: PASS; no implementation or generated artifacts changed.
+
+- last_session_id: cljonic-partition-vocabulary
+- current_timestamp: 2026-12-21T16:00:40-07:00
+- session_complete: true
+- task: Advance Step 14 partition work from binding requirements to the vocabulary stage.
+- recover: Added canonical Partition and PartitionProducer vocabulary entries. Partition describes the three overload families, chunk and step behavior, padding, padding-source conversion, source admission, construction timing, and lazy bounded-vector chunk results. PartitionProducer describes outer producer ownership, lazy chunk materialization, fresh independent observations, exact count, absence of caches/ring buffers, and callback replay rules. Updated the vocabulary timestamp. The structure gate initially found one unknown Chunk relation; removed that non-canonical link and reran validation.
+- questions:
+  - None unresolved for the vocabulary stage.
+- decisions:
+  - Stop after vocabulary; architecture, Allium specifications, tests, and implementation remain later approved stages.
+  - Keep PartitionProducer outside existing consumer domains until downstream contracts explicitly admit it.
+- next:
+  1. Human reviews and approves the partition architecture contract stage.
+  2. Add the downstream partition architecture mechanism only after that approval.
+  3. Do not start Allium, tests, implementation, documentation, or generated-header work from this stage alone.
+- validation:
+  - `make vocabulary-structure`: PASS at 275 terms.
+  - `git diff --check -- vocabulary.md`: PASS.
+  - Vocabulary-only scope: PASS; no implementation or generated artifacts changed.
+
 - last_session_id: cljonic-partition-requirements
 - current_timestamp: 2026-12-21T13:13:38-07:00
 - session_complete: true
