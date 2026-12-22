@@ -96,9 +96,30 @@ template <concepts_detail::NextSequenceableProducer P>
     return first(next(source));
 }
 
+template <typename P>
+    requires concepts::CljonicProducer<P> &&
+             (concepts_detail::producer_kind_of_v<P> == concepts_detail::producer_kind::partition)
+[[nodiscard]] constexpr auto second(const P& source) noexcept -> P::value_type {
+    auto iterator = std::ranges::begin(source);
+    if (iterator == std::ranges::end(source)) {
+        using ValueType = P::value_type;
+        ValueType result{};
+        return result;
+    }
+    ++iterator;
+    if (iterator == std::ranges::end(source)) {
+        using ValueType = P::value_type;
+        ValueType result{};
+        return result;
+    }
+    return *iterator;
+}
+
 template <typename C>
     requires(!concepts_detail::is_cljonic_map_entry_v<C> && !concepts_detail::NextSequenceableCollection<C> &&
-             !concepts_detail::NextSequenceableProducer<C>)
+             !concepts_detail::NextSequenceableProducer<C> &&
+             !(concepts::CljonicProducer<C> &&
+               (concepts_detail::producer_kind_of_v<C> == concepts_detail::producer_kind::partition)))
 constexpr auto second([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::second: expected a cljonic collection, producer, or MapEntry.");

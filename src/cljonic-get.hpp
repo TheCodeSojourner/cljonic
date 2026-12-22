@@ -110,8 +110,28 @@ template <typename C, typename K, typename V = std::remove_cvref_t<concepts_deta
     return collection(key, fallback);
 }
 
+template <typename P, concepts_detail::IntegerIndexType K, typename V = P::value_type>
+    requires concepts::CljonicProducer<P> &&
+             (concepts_detail::producer_kind_of_v<P> == concepts_detail::producer_kind::partition)
+[[nodiscard]] constexpr auto get(const P& producer, const K& key, const V& fallback = V{}) noexcept -> P::value_type {
+    const auto index = concepts_detail::try_normalize_index(key);
+    if (!index.has_value()) {
+        return fallback;
+    }
+    std::size_t current = 0U;
+    for (const auto& chunk : producer) {
+        if (current == index.value()) {
+            return chunk;
+        }
+        ++current;
+    }
+    return fallback;
+}
+
 template <typename C, typename K>
-    requires(!concepts_detail::GetKeyAdmissible<C, K>)
+    requires(!concepts_detail::GetKeyAdmissible<C, K> &&
+             !(concepts::CljonicProducer<C> &&
+               (concepts_detail::producer_kind_of_v<C> == concepts_detail::producer_kind::partition)))
 constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
     concepts_detail::diagnose_get_key<C, K>();
 }
