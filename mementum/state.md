@@ -1,5 +1,163 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-producer-inventory
+- current_timestamp: 2026-12-22T16:31:39-07:00
+- session_complete: true
+- task: Close the frequencies producer convergence and update the producer coordination files.
+- recover: Ran `/cljonic-api-converge frequencies`, which reconciled requirements, vocabulary, architecture, Allium, implementation, ordinary tests, compile-failure coverage, no-heap runtime evidence, Doxygen, generated header, and strict traceability. Replaced the frequencies producer-kind whitelist with CljonicSource admission and added Interleave runtime evidence. Updated producer-inventory.md to mark frequencies complete and removed frequencies from active priority targets; producer-plan.md now starts with group_by.
+- questions:
+  - None unresolved for frequencies.
+- decisions:
+  - Frequencies is complete across all convergence surfaces.
+  - The next producer-plan reconciliation candidate is group_by.
+  - Rendered HTML remains deferred until the human final gate.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product changes.
+  2. Begin group_by reconciliation only under explicit later direction.
+- validation:
+  - frequencies modular/single-header CTest: PASS 2/2.
+  - frequencies compile-failure gate: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 151/151.
+  - strict spec-to-code traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - producer-plan and producer-inventory scoped diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-documentation
+- current_timestamp: 2026-12-22T16:07:24-07:00
+- session_complete: true
+- task: Update frequencies documentation for capability-based CljonicSource admission.
+- recover: Added producer-registration guidance and an Interleave producer example to the Frequencies Doxygen block, rebuilt cljonic.hpp, and compiled and ran all 151 documentation examples.
+- questions:
+  - None unresolved for this documentation reconciliation.
+- decisions:
+  - HTML/ rendered documentation remains deferred unless separately requested.
+- next:
+  1. Human reviews and commits the completed frequencies source convergence.
+  2. The next producer-plan candidate is group_by unless human direction supersedes it.
+- validation:
+  - generated cljonic.hpp: PASS.
+  - docs-examples: PASS 151/151.
+  - scoped git diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-documentation
+- current_timestamp: 2026-12-22T16:07:24-07:00
+- session_complete: false
+- task: Update frequencies documentation for capability-based CljonicSource admission.
+- recover: Added producer-registration and Interleave producer example text to the Frequencies Doxygen API documentation.
+- questions:
+  - None unresolved for this documentation-only reconciliation.
+- decisions:
+  - Stop after source documentation and generated-header propagation; rendered HTML remains deferred unless separately requested.
+- next:
+  1. Human reviews and approves the frequencies documentation.
+  2. Run documentation examples and regenerate cljonic.hpp.
+- validation:
+  - documentation diff: PENDING
+  - generated header: PENDING
+
+- last_session_id: cljonic-frequencies-implementation
+- current_timestamp: 2026-12-22T16:03:15-07:00
+- session_complete: true
+- task: Implement capability-based frequencies source admission.
+- recover: Replaced the frequencies producer_kind_of_v whitelist with CljonicSource plus operation-specific NothrowStableEqualityComparable element admission. Rebuilt cljonic.hpp and verified modular/single-header focused ordinary tests, Interleave compile-failure coverage, no-heap, strict traceability, and diff formatting.
+- questions:
+  - No unresolved implementation decision remains for frequencies source admission.
+- decisions:
+  - Keep the implementation as a capability-based source gate.
+  - Stop after implementation; documentation and rendered-header propagation remain separately gated.
+- next:
+  1. Human reviews and commits or approves the implementation.
+  2. Advance frequencies documentation or group_by reconciliation only under separate explicit direction.
+- validation:
+  - modular/single-header frequencies CTest: PASS 2/2.
+  - frequencies-compile-fail: PASS.
+  - no-heap: PASS.
+  - traceability-spec-to-code: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-tests
+- current_timestamp: 2026-12-22T15:48:46-07:00
+- session_complete: false
+- task: Add the frequencies test-stage coverage for CljonicSource admission.
+- recover: Added ordinary Interleave coverage and Allium trace IDs for source-is-CljonicSource and producer-registration-no-consumer-edit. Added an Interleave pass case to the frequencies compile-failure harness.
+- questions:
+  - Test execution remains intentionally gated until implementation approval replaces the current producer-kind whitelist.
+- decisions:
+  - Stop after test staging; implementation remains separate.
+- next:
+  1. Human approves implementation of capability-based frequencies source admission.
+  2. Replace the implementation whitelist, rebuild, and run focused tests and compile-failure gates.
+- validation:
+  - test staging diff: PASS.
+  - Python compile-failure harness syntax: PASS.
+  - strict traceability: PASS.
+  - focused test execution: DEFERRED implementation approval.
+
+- last_session_id: cljonic-frequencies-specification
+- current_timestamp: 2026-12-22T15:37:45-07:00
+- session_complete: false
+- task: Reconcile the frequencies Allium specification with capability-based CljonicSource admission.
+- recover: Advanced frequencies to the specification stage and added explicit source_is_cljonic_source and producer_registration_requires_no_source_consumer_edit fields and invariants to the dedicated Frequencies entity.
+- questions:
+  - None unresolved for this specification-only reconciliation.
+- decisions:
+  - Stop after Allium specification; tests and implementation remain separate approval stages.
+- next:
+  1. Human reviews and approves the frequencies Allium specification reconciliation.
+  2. Advance frequencies tests or another explicitly named stage only after approval.
+- validation:
+  - Allium check frequencies: PASS.
+  - Allium analyse specs: PASS with no findings.
+  - scoped git diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-architecture
+- current_timestamp: 2026-12-22T15:25:41-07:00
+- session_complete: false
+- task: Reconcile frequencies architecture with capability-based CljonicSource admission.
+- recover: Advanced frequencies from requirements and vocabulary to the architecture stage. Updated the S2 frequencies mechanism to admit source values through CljonicSource plus operation-specific key capabilities, without producer-kind whitelists or producer-registration consumer edits.
+- questions:
+  - None unresolved for this architecture-only reconciliation.
+- decisions:
+  - Stop after architecture; Allium specifications, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the frequencies architecture reconciliation.
+  2. Advance frequencies Allium specifications or another explicitly named stage only after approval.
+- validation:
+  - scoped architecture diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-vocabulary
+- current_timestamp: 2026-12-22T15:17:59-07:00
+- session_complete: false
+- task: Reconcile frequencies vocabulary with capability-based CljonicSource admission.
+- recover: Advanced frequencies from the requirements reconciliation to the vocabulary stage. Updated the canonical Frequencies definition to admit every capability-compatible CljonicSource and remove producer-kind enumeration.
+- questions:
+  - None unresolved for this vocabulary-only reconciliation.
+- decisions:
+  - Stop after vocabulary; architecture, Allium, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the frequencies vocabulary reconciliation.
+  2. Advance frequencies architecture or another explicitly named stage only after approval.
+- validation:
+  - vocabulary-structure: PASS 275/275 terms.
+  - scoped git diff --check: PASS.
+
+- last_session_id: cljonic-frequencies-requirements
+- current_timestamp: 2026-12-22T15:09:02-07:00
+- session_complete: false
+- task: Reconcile the frequencies source-domain contract at the requirements stage.
+- recover: Read the producer plan and inventory, confirmed frequencies is the next thin producer consumer, and replaced the REQ-FN-055 producer-kind whitelist with capability-based CljonicSource admission plus operation-specific stable equality and Map-key storage requirements.
+- questions:
+  - None unresolved for this requirements-only reconciliation.
+- decisions:
+  - Stop after requirements; vocabulary, architecture, Allium, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the REQ-FN-055 requirements reconciliation.
+  2. Advance frequencies vocabulary or another explicitly named stage only after approval.
+- validation:
+  - requirements-structure: PASS 432/432 clauses.
+  - scoped git diff --check: PASS.
+
 - last_session_id: cljonic-some-producer-convergence
 - current_timestamp: 2026-12-22T14:59:20-07:00
 - session_complete: true
