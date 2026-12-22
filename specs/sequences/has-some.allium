@@ -10,6 +10,8 @@ entity HasSome {
     callback_argument_position: Integer
     source_argument_position: Integer
     admits_collections_and_producers: Boolean
+    source_is_cljonic_source: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
     callback_is_pure_and_non_allocating: Boolean
     callback_is_non_throwing: Boolean
     result_is_storable: Boolean
@@ -29,6 +31,8 @@ entity HasSome {
     invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
     invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
+    invariant SourceIsCljonicSource { this.source_is_cljonic_source = true }
+    invariant ProducerRegistrationNeedsNoSourceConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
     invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
     invariant CallbackIsNonThrowing { this.callback_is_non_throwing = true }
     invariant ResultIsStorable { this.result_is_storable = true }

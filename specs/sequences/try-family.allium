@@ -11,6 +11,8 @@ entity TryLookupSequenceFamily {
     supports_try_ffirst: Boolean
     supports_try_fnext: Boolean
     supports_try_some: Boolean
+    try_some_source_is_cljonic_source: Boolean
+    try_some_registration_requires_no_source_consumer_edit: Boolean
     present_default_valued_candidate_remains_present: Boolean
     absent_candidate_returns_explicit_false: Boolean
     convenience_result_correspondence: Boolean
@@ -26,6 +28,8 @@ entity TryLookupSequenceFamily {
     invariant TryFfirstSupported { this.supports_try_ffirst = true }
     invariant TryFnextSupported { this.supports_try_fnext = true }
     invariant TrySomeSupported { this.supports_try_some = true }
+    invariant TrySomeSourceIsCljonicSource { this.try_some_source_is_cljonic_source = true }
+    invariant TrySomeRegistrationNeedsNoSourceConsumerEdit { this.try_some_registration_requires_no_source_consumer_edit = true }
     invariant PresentDefaultValueRemainsPresent { this.present_default_valued_candidate_remains_present = true }
     invariant AbsenceIsExplicit { this.absent_candidate_returns_explicit_false = true }
     invariant ConvenienceCorrespondence { this.convenience_result_correspondence = true }

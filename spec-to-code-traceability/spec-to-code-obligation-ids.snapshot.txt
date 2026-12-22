@@ -1321,11 +1321,13 @@ invariant.HasSome.MinimumArityIsTwo
 invariant.HasSome.NoExceptions
 invariant.HasSome.NoHeapAllocation
 invariant.HasSome.NoRtti
+invariant.HasSome.ProducerRegistrationNeedsNoSourceConsumerEdit
 invariant.HasSome.RejectionPolicyIsTyped
 invariant.HasSome.ResultHasLogicalTruth
 invariant.HasSome.ResultIsBooleanPresence
 invariant.HasSome.ResultIsStorable
 invariant.HasSome.ShortCircuitsOnMatchingValue
+invariant.HasSome.SourceIsCljonicSource
 invariant.HasSome.SourceIsSecondArgument
 invariant.Identity.IdentityAcceptsExactlyOneArgument
 invariant.Identity.IdentityHasNoExceptions
@@ -2297,10 +2299,12 @@ invariant.Some.MissingMatchReturnsTypedDefault
 invariant.Some.NoExceptions
 invariant.Some.NoHeapAllocation
 invariant.Some.NoRtti
+invariant.Some.ProducerRegistrationNeedsNoSourceConsumerEdit
 invariant.Some.RejectionPolicyIsTyped
 invariant.Some.ResultHasLogicalTruth
 invariant.Some.ResultIsStorable
 invariant.Some.ShortCircuitsOnMatchingValue
+invariant.Some.SourceIsCljonicSource
 invariant.Some.SourceIsSecondArgument
 invariant.Some.StringYieldsCharacters
 invariant.SplitAt.AllCljonicSourcesAdmitted
@@ -2622,6 +2626,8 @@ invariant.TryLookupSequenceFamily.TryFnextSupported
 invariant.TryLookupSequenceFamily.TryGetInSupported
 invariant.TryLookupSequenceFamily.TryGetSupported
 invariant.TryLookupSequenceFamily.TryLastSupported
+invariant.TryLookupSequenceFamily.TrySomeRegistrationNeedsNoSourceConsumerEdit
+invariant.TryLookupSequenceFamily.TrySomeSourceIsCljonicSource
 invariant.TryLookupSequenceFamily.TrySomeSupported
 invariant.VariantEqualityAdmission.AlternativeStrictEquality
 invariant.VariantEqualityAdmission.EqualityPositionUsageRejectedAtCompileTime
