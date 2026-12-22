@@ -9919,7 +9919,7 @@ requires (sizeof...(Args) != 1)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -9950,7 +9950,7 @@ requires frequencies_detail::FrequenciesSource&lt;Source&gt;</div>
 </div><div class="memdoc">
 <p><a class="anchor" id="Frequencies"></a> The <b>frequencies</b> free function returns a bounded owning <a class="el" href="classcljonic_1_1_map.html">Map</a> from each distinct observed source element to its occurrence count. It accepts any cljonic source.</p>
 <p>The result key type is the source element type and the count type is <code>std::size_t</code>. Capacity equals the source's observable-count bound, saturated at <code>CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</code>. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order remains semantically unordered. The source is preserved and the operation performs no heap allocation, throws, or RTTI.</p>
-<p>Source elements require stable, non-throwing equality and storage suitable for <a class="el" href="classcljonic_1_1_map.html">Map</a> keys. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs, floating-point elements, external ranges and containers, arrays, scalars, and unsupported sources are rejected.</p>
+<p>Source elements require stable, non-throwing equality and storage suitable for <a class="el" href="classcljonic_1_1_map.html">Map</a> keys. <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a> inputs, floating-point elements, external ranges and containers, arrays, scalars, and unsupported sources are rejected. Producer registration does not require an edit to <b>frequencies</b>.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
@@ -9971,6 +9971,12 @@ requires frequencies_detail::FrequenciesSource&lt;Source&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_frequencies = <a class="code hl_function" href="#ad719a97430faf0c76ccf1ff681e7d533">frequencies</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 10&gt;</a>());</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(empty_frequencies) == 0);</div>
 <div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> interleaved = <a class="code hl_function" href="#a6a2ab707bc0ca31ce5dd013314bc9368">interleave</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 3));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> interleaved_counts = <a class="code hl_function" href="#ad719a97430faf0c76ccf1ff681e7d533">frequencies</a>(interleaved);</div>
+<div class="line">  <span class="keyword">static_assert</span>(interleaved_counts(1) == 2);</div>
+<div class="line">  <span class="keyword">static_assert</span>(interleaved_counts(2) == 1);</div>
+<div class="line">  <span class="keyword">static_assert</span>(interleaved_counts(3) == 1);</div>
+<div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_one = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_two = 2;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime =</div>
@@ -9980,9 +9986,10 @@ requires frequencies_detail::FrequenciesSource&lt;Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad719a97430faf0c76ccf1ff681e7d533"><div class="ttname"><a href="#ad719a97430faf0c76ccf1ff681e7d533">cljonic::core::frequencies</a></div><div class="ttdeci">constexpr auto frequencies(const Source &amp;source) noexcept -&gt; Map&lt; std::ranges::range_value_t&lt; const Source &gt;, std::size_t, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-frequencies_8hpp_source.html#l00099">cljonic-frequencies.hpp:99</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a6a2ab707bc0ca31ce5dd013314bc9368"><div class="ttname"><a href="#a6a2ab707bc0ca31ce5dd013314bc9368">cljonic::core::interleave</a></div><div class="ttdeci">constexpr auto interleave() noexcept -&gt; core::Interleave&lt;&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-interleave_8hpp_source.html#l00239">cljonic-interleave.hpp:239</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ad719a97430faf0c76ccf1ff681e7d533"><div class="ttname"><a href="#ad719a97430faf0c76ccf1ff681e7d533">cljonic::core::frequencies</a></div><div class="ttdeci">constexpr auto frequencies(const Source &amp;source) noexcept -&gt; Map&lt; std::ranges::range_value_t&lt; const Source &gt;, std::size_t, concepts_detail::SourceResultCapacity&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-frequencies_8hpp_source.html#l00087">cljonic-frequencies.hpp:87</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00099">99</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00087">87</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -10012,7 +10019,7 @@ requires (!concepts::CljonicSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00122">122</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00110">110</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -10042,7 +10049,7 @@ requires concepts::CljonicSource&lt;Source&gt; &amp;&amp; (!frequencies_detail::
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-frequencies_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-frequencies_8hpp_source.html">cljonic-frequencies.hpp</a>.</p>
 
 </div>
 </div>
@@ -19422,7 +19429,6 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a6a2ab707bc0ca31ce5dd013314bc9368"><div class="ttname"><a href="#a6a2ab707bc0ca31ce5dd013314bc9368">cljonic::core::interleave</a></div><div class="ttdeci">constexpr auto interleave() noexcept -&gt; core::Interleave&lt;&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-interleave_8hpp_source.html#l00239">cljonic-interleave.hpp:239</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00171">cljonic-some.hpp:171</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00171">171</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
