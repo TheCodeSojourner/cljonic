@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: draft
 ---
 
@@ -1119,6 +1119,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** TakeNth, Producer, CljonicSource, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `take_nth(2, vector(1, 2, 3, 4, 5))` yields a `TakeNthProducer` whose elements are `1, 3, 5`.
+
+### Partition
+- **Definition:** The lazy bounded partitioning free function with overloads `partition(n, source)`, `partition(n, step, source)`, and `partition(n, step, pad, source)`. It accepts a positive normalized chunk size `n`, an optional positive normalized step, one optional pad source, and exactly one cljonic source. It returns an owning finite `PartitionProducer` whose logical elements are independently owning bounded `Vector<SourceElement, ChunkCapacity>` chunks. `ChunkCapacity` is the normalized positive `n`, saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. The two-argument form uses `step == n`; positive step values greater than `n` leave gaps and values less than `n` permit overlap. No-pad forms omit final short chunks. The padded form fills the final unfinished chunk from the pad source, repeating it as needed, and stops after the final available source/pad result even when it is shorter than `n`. Construction copies `n`, `step`, pad, and source without traversal or callback invocation.
+- **Deprecated Synonyms:** fixed-size partition, lazy partition sequence
+- **Related:** PartitionProducer, BoundedResult, OwningValue, Vector, CljonicSource, SafeImplicitConversion, NothrowCollectionElement, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `partition(2, vector(1, 2, 3, 4, 5))` yields chunks `Vector{1, 2}`, `Vector{3, 4}` and omits the final short chunk. `partition(3, 2, vector(1, 2, 3, 4))` permits overlapping chunks at source offsets zero and two.
+
+### PartitionProducer
+- **Definition:** The finite owning lazy producer returned by `partition`. It owns copies of normalized `n`, normalized `step`, the optional pad, and the source. It performs no source or pad traversal during construction and materializes one bounded owning `Vector<SourceElement, ChunkCapacity>` chunk only when that logical partition element is observed. Each observation and exact count use independent bounded fresh traversals of the source and pad, assume pure callbacks and source/pad values, use no complete partition matrix, result cache, or ring buffer, and preserve the existing callback timing and callback-state rules of supported cljonic producers. The emitted count excludes omitted short no-pad chunks and includes the padded final chunk when applicable.
+- **Deprecated Synonyms:** partition sequence, partition chunk producer
+- **Related:** Partition, Producer, Vector, OwningValue, BoundedResult, Traversal, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** Observing the first logical element of `partition(3, vector(1, 2, 3, 4))` yields an independently owned `Vector<int, 3>{1, 2, 3}`; observing it again produces a fresh chunk through an independent traversal.
 
 ### TakeLast
 - **Definition:** The trailing-window free function `take_last(count, source)` accepts count first and exactly one cljonic source. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns an independently owning bounded `Vector` of the source element type, with collection declared capacity or producer observation-capacity, saturated at the collection maximum. The runtime count does not change the result type or capacity. It returns up to the normalized count of elements from the end of the original bounded observation window, as presented by iteration, or the complete window when the count exceeds or equals its length. Zero, negative, zero-capacity, and actual-empty cases return a typed empty Vector without traversal or callbacks. Producers are observed once within the original window, with existing callback timing and callback-state preservation. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
