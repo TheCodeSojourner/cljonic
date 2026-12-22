@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: cljonic-some-producer-convergence
+- current_timestamp: 2026-12-22T14:59:20-07:00
+- session_complete: true
+- task: Converge the some, has_some, and try_some free-function APIs across requirements, vocabulary, architecture, specifications, tests, implementation, no-heap evidence, generated header, and documentation.
+- recover: Replaced the explicit some-family producer-kind whitelist with CljonicSource admission. Updated requirements, vocabulary, architecture, Allium specifications, ordinary tests, compile-failure coverage, no-heap probe coverage, Doxygen example content, and traceability obligations. Rebuilt cljonic.hpp. Verified requirements 432/432, vocabulary 275/275, Allium check/analyse, strict traceability, some/has_some compile-failure gates, focused ordinary 32/32 plus 26/26 assertions, no-heap, 151 documentation examples, and make upsert-gate-fast.
+- questions:
+  - No unresolved contract decision remains for the some family.
+- decisions:
+  - some, has_some, and try_some admit capability-compatible CljonicSource values.
+  - Producer registration no longer requires source-consumer edits for this family.
+  - The next producer-plan contract-reconciliation candidate is frequencies.
+- next:
+  1. Begin the frequencies requirements stage only after future explicit human direction.
+  2. Preserve the producer inventory and producer plan as evidence and staged roadmap respectively.
+  3. Reconcile frequencies stable equality, Map-key storage, result capacity, and source admission before implementation.
+- validation:
+  - make upsert-gate-fast: PASS.
+  - make traceability-spec-to-code: PASS.
+  - make no-heap: PASS.
+  - make docs-examples: PASS 151/151.
+  - some/has_some compile-failure gates: PASS.
+  - Ordinary Some/HasSome tests: 32 assertions PASS.
+  - Ordinary Try-family tests: 26 assertions PASS.
+  - git diff --check: PASS.
+  - HTML regeneration: DEFERRED.
+
 - last_session_id: cljonic-producer-plan
 - current_timestamp: 2026-12-22T13:14:28-07:00
 - session_complete: true
