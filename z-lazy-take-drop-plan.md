@@ -10,14 +10,15 @@ specification, and approval gates have passed.
 
 ## Current baseline
 
-- `take(count, source)` currently returns a bounded owning `Vector`.
-- `drop(count, source)` currently returns a bounded owning `Vector`.
+- `take(count, source)` returns a finite owning `TakeProducer`.
+- `drop(count, source)` returns a finite owning `DropProducer`.
+- `drop_last(count, source)` and `butlast(source)` return
+  lazy `DropLastProducer` views.
 - `take_nth`, `filter`, `map`, `take_while`, `drop_while`, and several other APIs
   already return or define lazy producers.
-- `take_last` remains eager.
-- `drop_last` remains eager.
-- Existing requirements `REQ-FN-037` and `REQ-FN-038` must be upserted before
-  implementation changes their result types.
+- `take_last` remains eager until a separately approved contract changes it.
+- Requirements `REQ-FN-037` and `REQ-FN-038` define the active lazy
+  `TakeProducer` and `DropProducer` contracts.
 
 ## Working rules
 
@@ -126,7 +127,7 @@ Step 12: implementation complete; focused/full tests, no-heap, docs, lint, cover
 Step 13: complete; contract, specifications, implementation, focused/full tests, no-heap, docs, traceability, and upsert-gate-fast verification pass
 Step 13A: complete; standard std::pair/std::tuple first and second overloads
 Step 13B: complete; HasFirst pair/tuple presence and public HasSecond API
-Step 14: deferred contract
+Step 14: complete; binding contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, documentation, strict traceability, and generated-header convergence pass under REQ-FN-076
 Step 15: blocked by Step 14
 Step 16: deferred contract
 Step 17: deferred contract
@@ -777,20 +778,24 @@ documentation examples compile and execute successfully.
 
 ## Step 14: Evaluate `partition`
 
-Create a separate binding contract for `partition(n, source)`.
+Create a separate binding contract for `partition(n, source)`,
+`partition(n, step, source)`, and `partition(n, step, pad, source)`.
 
-Specify:
+The binding requirements contract is recorded under `REQ-FN-076`.
 
-- Whether output elements are bounded chunks or nested producer values.
-- Chunk capacity and element type.
-- No-partial-final-chunk behavior.
-- Lazy chunk construction.
-- Use of repeated `take(n, remaining)` and
-  `drop(n, remaining)` operations.
-- Exact producer count.
-- Callback and nesting behavior.
+The implementation and closeout work are complete.
 
-Do not infer the result shape from Clojure alone.
+Step 14 status (2026-12-21): requirements, vocabulary, architecture, specification, focused tests, and implementation are complete. The contract
+defines `PartitionProducer` logical elements as bounded owning
+`Vector<SourceElement, ChunkCapacity>` chunks, no-pad short-chunk omission,
+padded final-chunk filling, optional overlap or gaps through `step`, lazy
+chunk construction, exact independent count, and targeted rejection
+behavior. The dedicated Allium contract is in `specs/sequences/partition.allium`;
+the stale eager nested-result placeholder was removed from
+`specs/sequences/collection-shaping.allium`. Added the focused ordinary and
+compile-failure tests and the modular/single-header implementation. Remaining
+closeout work passed: no-heap, documentation, strict traceability snapshot,
+and generated-header convergence.
 
 ## Step 15: Evaluate `partition_all`
 
@@ -1549,3 +1554,18 @@ The plan is internally consistent with the following boundaries:
   separate demonstrated memory or contract benefit before retention.
 - Step 22 is the deferred API-surface audit. It is discovery-only until each
   approved member migration receives its own contract and implementation gates.
+
+## Latest repository upsert
+
+The plan was reconciled against the repository state on 2026-12-22.
+
+- Take, Drop, DropLast, and ButLast implementation and verification are complete.
+- Lazy `next`, `rest`, `has_next`, `has_rest`, `nthnext`, and `nthrest`
+  behavior is complete in the recorded repository state.
+- SplitAt implementation and convergence are complete.
+- Pair/tuple projections and HasFirst/HasSecond pair/tuple presence are complete.
+- Step 14 Partition implementation is complete under `REQ-FN-076`.
+- Step 14 closeout is complete: no-heap, documentation, strict traceability,
+  focused modular/single-header tests, and generated-header convergence pass.
+- Partition-all, Partition-by, and Split-with remain deferred contracts.
+- Take-last remains eager until a separate binding migration is approved.
