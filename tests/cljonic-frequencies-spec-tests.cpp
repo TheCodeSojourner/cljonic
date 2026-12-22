@@ -16,6 +16,8 @@ TEST_CASE("Frequencies counts distinct source elements in an owning Map", "[freq
     TRACE_ID("invariant.Frequencies.MaximumArityIsOne");
     TRACE_ID("invariant.Frequencies.SourceIsFirstArgument");
     TRACE_ID("invariant.Frequencies.CollectionsAndProducersAreAdmitted");
+    TRACE_ID("invariant.Frequencies.SourceIsCljonicSource");
+    TRACE_ID("invariant.Frequencies.ProducerRegistrationNeedsNoSourceConsumerEdit");
     TRACE_ID("invariant.Frequencies.ResultIsOwningMap");
     TRACE_ID("invariant.Frequencies.ResultCapacityUsesSourceBound");
     TRACE_ID("invariant.Frequencies.ResultKeyIsSourceElement");
@@ -58,6 +60,12 @@ TEST_CASE("Frequencies counts distinct source elements in an owning Map", "[freq
     constexpr auto producer_counts = frequencies(cljonic::core::repeat(3, 7));
     STATIC_REQUIRE(producer_counts(7) == 3U);
     STATIC_REQUIRE(producer_counts.count() == 1U);
+
+    constexpr auto interleaved = cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(1, 3));
+    constexpr auto interleaved_counts = frequencies(interleaved);
+    STATIC_REQUIRE(interleaved_counts(1) == 2U);
+    STATIC_REQUIRE(interleaved_counts(2) == 1U);
+    STATIC_REQUIRE(interleaved_counts(3) == 1U);
 
     volatile int first_raw = 1;
     const int first = first_raw;

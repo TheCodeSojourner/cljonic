@@ -762,6 +762,7 @@ PRIMITIVES = {
             "empty-vector": "static_assert(cljonic::core::frequencies(cljonic::Vector<int, 0>{}).count() == 0U);",
             "string": "static_assert(cljonic::core::frequencies(cljonic::core::string<4>(\"aba\"))('a') == 2U);",
             "repeat": "static_assert(cljonic::core::frequencies(cljonic::core::repeat(3, 7))(7) == 3U);",
+            "interleave": "static_assert(cljonic::core::frequencies(cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(1, 3)))(1) == 2U);",
         },
     },
     "group_by": {
