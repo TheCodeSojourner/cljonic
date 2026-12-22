@@ -7,7 +7,8 @@ var searchData=
   ['variant_5falternative_5ftype_5fmatch_3c_20t_2c_20variant_3c_20alternatives_2e_2e_2e_20_3e_2c_20void_20_3e_4',['variant_alternative_type_match&lt; T, Variant&lt; Alternatives... &gt;, void &gt;',['../structcljonic_1_1concepts__detail_1_1variant__alternative__type__match_3_01_t_00_01_variant_3_016760888d87d034f0638794428d7ba791.html',1,'cljonic::concepts_detail']]],
   ['variantdomainviolation_5',['VariantDomainViolation',['../structcljonic_1_1concepts__detail_1_1_variant_domain_violation.html',1,'cljonic::concepts_detail']]],
   ['vector_6',['Vector',['../classcljonic_1_1_vector.html',1,'cljonic']]],
-  ['vector_3c_20t_2c_20next_5ftail_5fcapacity_28n_29_3e_7',['Vector&lt; T, next_tail_capacity(N)&gt;',['../classcljonic_1_1_vector.html',1,'cljonic']]],
-  ['vector_5ffactory_5felement_5ftype_8',['vector_factory_element_type',['../structcljonic_1_1concepts__detail_1_1vector__factory__element__type.html',1,'cljonic::concepts_detail']]],
-  ['vector_5ffactory_5felement_5ftype_3c_20deducedvectorelementtype_2c_20first_2c_20rest_2e_2e_2e_20_3e_9',['vector_factory_element_type&lt; DeducedVectorElementType, First, Rest... &gt;',['../structcljonic_1_1concepts__detail_1_1vector__factory__element__type_3_01_deduced_vector_element_4e71bd744964b4b04ea1529d6a554878.html',1,'cljonic::concepts_detail']]]
+  ['vector_3c_20sourceelement_2c_20cljonic_5fcollection_5fmaximum_5felement_5fcount_5fvalue_20_3e_7',['Vector&lt; SourceElement, CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE &gt;',['../classcljonic_1_1_vector.html',1,'cljonic']]],
+  ['vector_3c_20t_2c_20next_5ftail_5fcapacity_28n_29_3e_8',['Vector&lt; T, next_tail_capacity(N)&gt;',['../classcljonic_1_1_vector.html',1,'cljonic']]],
+  ['vector_5ffactory_5felement_5ftype_9',['vector_factory_element_type',['../structcljonic_1_1concepts__detail_1_1vector__factory__element__type.html',1,'cljonic::concepts_detail']]],
+  ['vector_5ffactory_5felement_5ftype_3c_20deducedvectorelementtype_2c_20first_2c_20rest_2e_2e_2e_20_3e_10',['vector_factory_element_type&lt; DeducedVectorElementType, First, Rest... &gt;',['../structcljonic_1_1concepts__detail_1_1vector__factory__element__type_3_01_deduced_vector_element_4e71bd744964b4b04ea1529d6a554878.html',1,'cljonic::concepts_detail']]]
 ];
