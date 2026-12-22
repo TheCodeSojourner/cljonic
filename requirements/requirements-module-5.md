@@ -451,7 +451,8 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
 λ REQ-FN-057(x).
   ∀ `some(predicate, source)`: accepts exactly two arguments ∧ the predicate is the first argument ∧ the source is the second argument
   ∧ ∀ predicate: is invoked once per observed source element until the first logical-true result ∧ is pure ∧ non-allocating ∧ non-throwing
-  ∧ ∀ source: admitted exactly when it is a cljonic `Vector`, `Map`, `Set`, `Queue`, or `String` collection, or a `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, `DropWhile`, `Dedupe`, `Distinct`, or `Flatten` producer
+  ∧ ∀ source: is admitted under the repository `CljonicSource` capability/domain ∧ operation-specific predicate and result capabilities remain separate from source registration
+  ∧ ∀ registered producer: remains admitted unless the resulting source element, callback, predicate result, logical-truth result, or no-throwing/storage capability is separately unsupported
   ∧ ∀ predicate result: is storable in cljonic bounded storage ∧ has a documented cljonic logical-truth rule ∧ a callback result is logical true exactly when it is neither `false` nor cljonic `nil`/typed absence under the admitted result domain
   ∧ ∀ match: returns the first predicate result whose logical-truth rule is true, preserving a default-valued result as a present match without converting or reinterpreting it
   ∧ ∀ no match ∨ empty source ∨ wrong logical-truth result: returns the admitted predicate-result type's typed default
@@ -467,6 +468,8 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
 λ REQ-FN-058(x).
   ∀ `has_some(predicate, source)`: accepts exactly two arguments ∧ the predicate is the first argument ∧ the source is the second argument
   ∧ ∀ predicate ∨ source: uses the same admission, callback, traversal, boundedness, and result-domain rules as `some`
+  ∧ ∀ source: is admitted under the repository `CljonicSource` capability/domain ∧ registering a producer does not require a `has_some` source-kind edit
+  ∧ ∀ registered producer: remains admitted unless the resulting source element, callback, predicate result, logical-truth result, or no-throwing/storage capability is separately unsupported
   ∧ ∀ predicate: is invoked once per observed source element until the first logical-true result ∧ is pure ∧ non-allocating ∧ non-throwing
   ∧ ∀ result: returns true iff `some(predicate, source)` observes a logical-true predicate result ∧ otherwise returns false
   ∧ ∀ source traversal: stops immediately after the first logical-true predicate result ∧ performs no exact-count prepass ∧ does not materialize the complete source
@@ -576,6 +579,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
 
 λ REQ-FN-068(x).
   ∀ `try_some(predicate, source)`: accepts exactly the same predicate and source domain as `some`
+  ∧ ∀ source: is admitted under the repository `CljonicSource` capability/domain ∧ registering a producer does not require a `try_some` source-kind edit
   ∧ ∀ first logically true predicate result: returns that result with presence true
   ∧ ∀ no logically true result or empty source: returns `T{}` with presence false
   ∧ ∀ result: corresponds to `some(predicate, source)` and shares `has_some` first-match presence
