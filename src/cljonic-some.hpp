@@ -13,25 +13,7 @@ namespace cljonic::core {
 namespace some_detail {
 
 template <typename Source>
-concept SomeSource = concepts::CljonicSource<Source> &&
-                     (concepts::CljonicVector<Source> || concepts::CljonicMap<Source> || concepts::CljonicSet<Source> ||
-                      concepts::CljonicQueue<Source> || concepts::CljonicString<Source> ||
-                      (concepts::CljonicProducer<Source> &&
-                       (concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::range ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeat ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::cycle ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::iterate ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeatedly ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_while ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
-                        concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
+concept SomeSource = concepts::CljonicSource<Source>;
 
 template <typename F, typename Source>
 struct SomePredicateParametersSafe : std::false_type {};
@@ -167,6 +149,12 @@ int main() {
 
   constexpr auto lookup_string = string("abc");
   static_assert(equal(some(lookup_string, vector(5, 1, 2)), 'b'));
+
+  constexpr auto interleaved = interleave(vector(1, 2), vector(3, 4));
+  static_assert(
+      equal(some([](int value) noexcept { return value == 3 ? value : 0; },
+                 interleaved),
+            3));
 
   const auto runtime_values = vector(5, 6, 7);
   const int runtime_result = some(even, runtime_values);
