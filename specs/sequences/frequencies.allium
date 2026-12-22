@@ -6,6 +6,8 @@ entity Frequencies {
     maximum_arity: Integer
     source_argument_position: Integer
     admits_collections_and_producers: Boolean
+    source_is_cljonic_source: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
     result_is_owning_map: Boolean
     result_capacity_uses_source_bound: Boolean
     result_key_is_source_element: Boolean
@@ -27,6 +29,8 @@ entity Frequencies {
     invariant MaximumArityIsOne { this.maximum_arity = 1 }
     invariant SourceIsFirstArgument { this.source_argument_position = 1 }
     invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
+    invariant SourceIsCljonicSource { this.source_is_cljonic_source = true }
+    invariant ProducerRegistrationNeedsNoSourceConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
     invariant ResultIsOwningMap { this.result_is_owning_map = true }
     invariant ResultCapacityUsesSourceBound { this.result_capacity_uses_source_bound = true }
     invariant ResultKeyIsSourceElement { this.result_key_is_source_element = true }
