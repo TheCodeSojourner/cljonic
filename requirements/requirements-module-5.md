@@ -411,7 +411,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
 
 λ REQ-FN-055(x).
   ∀ `frequencies(source)`: accepts exactly one cljonic source and returns an owning `Map<Element, std::size_t, Capacity>` containing one entry per distinct observed source element
-  ∧ ∀ source: admitted exactly when it is a cljonic `Vector`, `Map`, `Set`, `Queue`, or `String` collection, or a `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, `DropWhile`, `Dedupe`, `Distinct`, or `Flatten` producer
+  ∧ ∀ source: admitted exactly when it satisfies `CljonicSource`, and no producer kind whitelist narrows that domain
   ∧ ∀ result entry: the key is the source element value and the mapped value is the exact count of occurrences observed for that element
   ∧ ∀ result capacity: is the source's observable-count bound — a collection contributes its `Capacity`, a producer contributes its configured observation bound, and any result bound is saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`
   ∧ ∀ source element: satisfies `StableEqualityComparable`, `NothrowStableEqualityComparable`, and the no-throwing element-storage contract, so it may be used as a Map key
