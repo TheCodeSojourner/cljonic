@@ -607,9 +607,11 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_has_fnext_and_supported_Next_domains)
   | traces_to(REQ-FN-054 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
-λ S2_frequencies_function_contract(x). frequencies(source) → coordinate_distinct_element_count_map_construction
-  | mechanism(x) → reuse_source_admission_traversal_stable_key_equality_and_bounded_Map_services)
-  | responsibility(x) → preserve_source_order_and_unordered_Map_Set_integration_without_hidden_result_state)
+λ S2_frequencies_source_admission(x). frequencies_source_admission → coordinate_source_traversal_key_equality_and_bounded_Map_mechanisms
+  | mechanism(x) → admit_source_through(CljonicSource ∧ operation_specific_key_capability)
+  | mechanism(x) → reuse_shared_source_traversal_stable_key_equality_and_bounded_Map_services)
+  | mechanism(x) → ¬use(producer_kind_whitelist) ∧ ¬require_consumer_edit_when_nominal_producer_kind_is_registered)
+  | responsibility(x) → keep_source_admission_and_Map_construction_boundaries_independent_without_hidden_result_state)
   | traces_to(REQ-FN-055 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_group_by_function_contract(x). group_by(callback, source) → coordinate_callback_keyed_bounded_group_construction
