@@ -1115,8 +1115,11 @@ concept SequenceableProducer =
 
 λ S2_some_predicate_search(x). some(predicate, source) ∧ has_some(predicate, source)
   → coordinate_short_circuit_predicate_search_across_one_cljonic_source_boundary
-  | mechanism(x) → reuse_source_admission_constexpr_range_traversal_and_typed_default_services
-  | traces_to(REQ-FN-057 ∧ REQ-FN-058 ∧ REQ-SEQ-022)
+  | mechanism(x) → reuse_constexpr_range_traversal_typed_default_and_presence_services
+  | family_role(x) → try_some(predicate, source) derives_presence_and_result_from(some)
+  | boundary(x) → producer_kind_identifies_nominal_identity_only ∧
+    ¬serve_as_normal_sequence_consumer_admission_list
+  | traces_to(REQ-FN-057 ∧ REQ-FN-058 ∧ REQ-FN-068 ∧ REQ-SEQ-022)
 
 λ S2_callable_collection_callback_admission(x). higher_order_api(callback, inputs...)
   → coordinate_collection_lookup_as_an_ordinary_callback_when_contracts_match
