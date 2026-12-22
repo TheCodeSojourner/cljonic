@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 status: draft
 ---
 
@@ -917,14 +917,14 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `has_fnext(vector<int, 4>{10, 20, 30})` is true; `has_fnext(vector<int, 4>{10})` is false; `has_fnext(repeat(3, 7))` is true.
 
 ### Some
-- **Definition:** The free function `some(predicate, source)` that invokes a pure, non-allocating, non-throwing predicate once per logically observed cljonic source element and returns the first predicate result that is logically true. It returns the predicate-result type's default value when no match is found or the source is empty. It admits cljonic `Vector`, `Map`, `Set`, `Queue`, and `String` collections and the admitted Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, Distinct, and Flatten producers. Predicate results require no-throwing bounded storage and a nothrow Boolean conversion. Map and Set traversal is semantically unordered. Unsupported sources or callbacks and wrong arities are rejected with targeted diagnostics. The operation preserves input, short-circuits, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
+- **Definition:** The free function `some(predicate, source)` that invokes a pure, non-allocating, non-throwing predicate once per logically observed `CljonicSource` element and returns the first predicate result that is logically true. It returns the predicate-result type's default value when no match is found or the source is empty. Source admission follows the repository `CljonicSource` capability/domain; registering a producer does not require a producer-kind edit to `some`, `has_some`, or `try_some`. Predicate results require no-throwing bounded storage and a nothrow Boolean conversion. Operation-specific callback, element, result, and logical-truth restrictions remain separate from source admission. Map and Set traversal is semantically unordered. Unsupported sources or callbacks and wrong arities are rejected with targeted diagnostics. The operation preserves input, short-circuits, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** first truthy predicate result
 - **Related:** FreeFunction, DefaultElement, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, vector(1, 2, 3)) == 2`; `some([](int n) noexcept { return n > 10 ? n : 0; }, vector(1, 2, 3)) == 0`.
 
 ### HasSome
-- **Definition:** The presence-predicate preflight `has_some(predicate, source)` that reports whether `some(predicate, source)` would observe a logically true predicate result. It has the same callback and source admission rules as `Some`, short-circuits at the first match, preserves input, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
+- **Definition:** The presence-predicate preflight `has_some(predicate, source)` that reports whether `some(predicate, source)` would observe a logically true predicate result. It has the same callback and `CljonicSource` admission rules as `Some`; registering a producer does not require a `has_some` source-kind edit. It short-circuits at the first match, preserves input, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** has some match
 - **Related:** Some, FreeFunction, DefaultElement, SequenceableCollection, Producer, RejectionDiagnostic
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
