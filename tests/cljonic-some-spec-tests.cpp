@@ -17,6 +17,8 @@ TEST_CASE("Some and HasSome search cljonic sources and short-circuit", "[some][h
     TRACE_ID("invariant.Some.CallbackIsFirstArgument");
     TRACE_ID("invariant.Some.SourceIsSecondArgument");
     TRACE_ID("invariant.Some.CollectionsAndProducersAreAdmitted");
+    TRACE_ID("invariant.Some.SourceIsCljonicSource");
+    TRACE_ID("invariant.Some.ProducerRegistrationNeedsNoSourceConsumerEdit");
     TRACE_ID("invariant.Some.CallbackIsPureAndNonAllocating");
     TRACE_ID("invariant.Some.CallbackIsNonThrowing");
     TRACE_ID("invariant.Some.ResultIsStorable");
@@ -38,6 +40,8 @@ TEST_CASE("Some and HasSome search cljonic sources and short-circuit", "[some][h
     TRACE_ID("invariant.HasSome.CallbackIsFirstArgument");
     TRACE_ID("invariant.HasSome.SourceIsSecondArgument");
     TRACE_ID("invariant.HasSome.CollectionsAndProducersAreAdmitted");
+    TRACE_ID("invariant.HasSome.SourceIsCljonicSource");
+    TRACE_ID("invariant.HasSome.ProducerRegistrationNeedsNoSourceConsumerEdit");
     TRACE_ID("invariant.HasSome.CallbackIsPureAndNonAllocating");
     TRACE_ID("invariant.HasSome.CallbackIsNonThrowing");
     TRACE_ID("invariant.HasSome.ResultIsStorable");
@@ -82,6 +86,14 @@ TEST_CASE("Some and HasSome search cljonic sources and short-circuit", "[some][h
 
     STATIC_REQUIRE(has_some([](int value) noexcept { return value > 0; }, cljonic::core::repeat(3, 7)));
     STATIC_REQUIRE(some([](int value) noexcept { return value == 7 ? value : 0; }, cljonic::core::repeat(3, 7)) == 7);
+
+    constexpr auto interleaved = cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(3, 4));
+    STATIC_REQUIRE(some([](const auto value) noexcept { return value == 3 ? value : 0; }, interleaved) == 3);
+    STATIC_REQUIRE(has_some([](const auto value) noexcept { return value == 3; }, interleaved));
+
+    constexpr auto chunked = cljonic::core::partition(2, cljonic::core::vector(1, 2, 3));
+    STATIC_REQUIRE(some([](const auto& chunk) noexcept { return chunk.count() == 2; }, chunked));
+    STATIC_REQUIRE(has_some([](const auto& chunk) noexcept { return chunk.count() == 2; }, chunked));
 
     STATIC_REQUIRE(!has_some([](int) noexcept { return true; }, cljonic::Vector<int, 0>{}));
     STATIC_REQUIRE(some([](int) noexcept { return true; }, cljonic::Vector<int, 0>{}) == 0);

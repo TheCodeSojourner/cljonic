@@ -28,6 +28,8 @@ TEST_CASE("Try lookup and nested lookup family", "[try-family]") {
     TRACE_ID("invariant.TryLookupSequenceFamily.TryFfirstSupported");
     TRACE_ID("invariant.TryLookupSequenceFamily.TryFnextSupported");
     TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeSupported");
+    TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeSourceIsCljonicSource");
+    TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeRegistrationNeedsNoSourceConsumerEdit");
     TRACE_ID("invariant.TryLookupSequenceFamily.PresentDefaultValueRemainsPresent");
     TRACE_ID("invariant.TryLookupSequenceFamily.AbsenceIsExplicit");
     TRACE_ID("invariant.TryLookupSequenceFamily.ConvenienceCorrespondence");
