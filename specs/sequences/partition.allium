@@ -1,0 +1,85 @@
+-- allium: 3
+
+-- REQ-FN-076 / REQ-SEQ-022: partition(n, source),
+-- partition(n, step, source), and partition(n, step, pad, source) return
+-- an owning finite PartitionProducer of lazy bounded owning Vector chunks.
+
+entity Partition {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    size_is_first_argument: Boolean
+    optional_step_is_second_argument: Boolean
+    source_is_final_argument: Boolean
+    padded_form_puts_pad_before_source: Boolean
+    cljonic_collections_and_supported_producers_admitted: Boolean
+    external_ranges_containers_arrays_map_entry_and_scalars_rejected: Boolean
+    positive_integer_admission_for_size_and_step: Boolean
+    nonpositive_size_or_step_produces_no_chunks: Boolean
+    result_is_owning_finite_partition_producer: Boolean
+    chunk_elements_are_bounded_owning_vectors: Boolean
+    chunk_capacity_is_normalized_size_saturated_at_collection_maximum: Boolean
+    source_element_storage_is_nothrow_admitted: Boolean
+    no_pad_emits_exact_full_chunks_only: Boolean
+    padded_form_fills_only_unfinished_final_chunk: Boolean
+    padded_form_repeats_pad_in_observation_order: Boolean
+    insufficient_pad_stops_after_available_final_chunk: Boolean
+    padding_source_admits_only_safe_convertible_elements: Boolean
+    two_argument_form_step_equals_size: Boolean
+    step_greater_than_size_leaves_gaps: Boolean
+    step_less_than_size_permits_overlap: Boolean
+    construction_copies_values_without_traversal_or_callbacks: Boolean
+    chunks_are_materialized_only_when_observed: Boolean
+    no_complete_partition_matrix_is_cached: Boolean
+    no_result_cache_or_ring_buffer_is_used: Boolean
+    exact_count_uses_independent_bounded_traversals: Boolean
+    count_excludes_omitted_short_no_pad_chunks: Boolean
+    count_includes_padded_final_chunk_when_applicable: Boolean
+    independent_traversals_may_repeat_pure_callback_work: Boolean
+    source_and_pad_values_are_preserved: Boolean
+    map_set_order_is_semantically_unordered: Boolean
+    queue_fifo_preserved_string_characters_yielded: Boolean
+    wrong_arity_invalid_counts_unsupported_sources_or_pad_rejected: Boolean
+    unsafe_pad_conversion_or_element_storage_rejected: Boolean
+    targeted_diagnostic_names_partition_and_supported_domains: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsFour { this.maximum_arity = 4 }
+    invariant SizeIsFirstArgument { this.size_is_first_argument = true }
+    invariant OptionalStepIsSecondArgument { this.optional_step_is_second_argument = true }
+    invariant SourceIsFinalArgument { this.source_is_final_argument = true }
+    invariant PaddedFormPadPrecedesSource { this.padded_form_puts_pad_before_source = true }
+    invariant SupportedDomainsAdmitted { this.cljonic_collections_and_supported_producers_admitted = true }
+    invariant UnsupportedDomainsRejected { this.external_ranges_containers_arrays_map_entry_and_scalars_rejected = true }
+    invariant PositiveIntegerArgumentsAdmitted { this.positive_integer_admission_for_size_and_step = true }
+    invariant NonpositiveArgumentsProduceNoChunks { this.nonpositive_size_or_step_produces_no_chunks = true }
+    invariant ResultIsOwningFinitePartitionProducer { this.result_is_owning_finite_partition_producer = true }
+    invariant ChunksAreBoundedOwningVectors { this.chunk_elements_are_bounded_owning_vectors = true }
+    invariant ChunkCapacityIsNormalizedSize { this.chunk_capacity_is_normalized_size_saturated_at_collection_maximum = true }
+    invariant SourceElementStorageIsNothrowAdmitted { this.source_element_storage_is_nothrow_admitted = true }
+    invariant NoPadOmitsShortChunks { this.no_pad_emits_exact_full_chunks_only = true }
+    invariant PaddedFormFillsFinalChunkOnly { this.padded_form_fills_only_unfinished_final_chunk = true }
+    invariant PadRepeatsInObservationOrder { this.padded_form_repeats_pad_in_observation_order = true }
+    invariant InsufficientPadStopsAfterAvailableChunk { this.insufficient_pad_stops_after_available_final_chunk = true }
+    invariant PadConversionIsSafe { this.padding_source_admits_only_safe_convertible_elements = true }
+    invariant TwoArgumentStepEqualsSize { this.two_argument_form_step_equals_size = true }
+    invariant LargeStepLeavesGaps { this.step_greater_than_size_leaves_gaps = true }
+    invariant SmallStepPermitsOverlap { this.step_less_than_size_permits_overlap = true }
+    invariant ConstructionIsLazyAndOwning { this.construction_copies_values_without_traversal_or_callbacks = true }
+    invariant ChunkMaterializationIsLazy { this.chunks_are_materialized_only_when_observed = true }
+    invariant NoCompleteMatrixCache { this.no_complete_partition_matrix_is_cached = true }
+    invariant NoChunkCacheOrRingBuffer { this.no_result_cache_or_ring_buffer_is_used = true }
+    invariant ExactCountUsesIndependentTraversals { this.exact_count_uses_independent_bounded_traversals = true }
+    invariant CountOmitsShortNoPadChunks { this.count_excludes_omitted_short_no_pad_chunks = true }
+    invariant CountIncludesPaddedFinalChunk { this.count_includes_padded_final_chunk_when_applicable = true }
+    invariant PureCallbackReplayIsAllowed { this.independent_traversals_may_repeat_pure_callback_work = true }
+    invariant SourceAndPadValuesArePreserved { this.source_and_pad_values_are_preserved = true }
+    invariant MapSetOrderIsUnordered { this.map_set_order_is_semantically_unordered = true }
+    invariant QueueAndStringOrderPreserved { this.queue_fifo_preserved_string_characters_yielded = true }
+    invariant InvalidCallsRejected { this.wrong_arity_invalid_counts_unsupported_sources_or_pad_rejected = true }
+    invariant UnsafePadRejected { this.unsafe_pad_conversion_or_element_storage_rejected = true }
+    invariant RejectionDiagnosticIsTargeted { this.targeted_diagnostic_names_partition_and_supported_domains = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
+}
+
+actor PartitionOperator { identified_by: Partition }

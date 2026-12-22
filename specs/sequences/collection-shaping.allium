@@ -771,34 +771,6 @@ entity Mapcat {
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
-entity Partition {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    partition_size_argument_position: Integer
-    source_argument_position: Integer
-    emits_full_partitions_only: Boolean
-    returns_bounded_nested_result: Boolean
-    preserves_source_order: Boolean
-    result_is_bounded_nested_owning_collection: Boolean
-    outer_capacity_is_source_capacity_bound: Boolean
-    inner_capacity_is_partition_size_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant PartitionSizeIsFirstArgument { this.partition_size_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant FullPartitionPolicyIsDeclared { this.emits_full_partitions_only = true }
-    invariant ReturnsBoundedNestedResult { this.returns_bounded_nested_result = true }
-    invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsBoundedNestedOwningCollection { this.result_is_bounded_nested_owning_collection = true }
-    invariant OuterCapacityIsSourceCapacityBound { this.outer_capacity_is_source_capacity_bound = true }
-    invariant InnerCapacityIsPartitionSizeBound { this.inner_capacity_is_partition_size_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
 entity PartitionAll {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -955,7 +927,6 @@ actor FrequenciesOperator { identified_by: Frequencies }
 actor ReductionsOperator { identified_by: Reductions }
 actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
-actor PartitionOperator { identified_by: Partition }
 actor PartitionAllOperator { identified_by: PartitionAll }
 actor PartitionByOperator { identified_by: PartitionBy }
 actor PartitionvOperator { identified_by: Partitionv }
