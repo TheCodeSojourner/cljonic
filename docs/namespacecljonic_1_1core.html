@@ -12451,7 +12451,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00345">345</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00333">333</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12519,9 +12519,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             : 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasscljonic_1_1_string_html"><div class="ttname"><a href="classcljonic_1_1_string.html">cljonic::String</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-string_8hpp_source.html#l00113">cljonic-collection-string.hpp:113</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00321">cljonic-some.hpp:321</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a63fabeebfa099f67adb6ccda3e346812"><div class="ttname"><a href="#a63fabeebfa099f67adb6ccda3e346812">cljonic::core::has_some</a></div><div class="ttdeci">constexpr auto has_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00309">cljonic-some.hpp:309</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00321">321</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00309">309</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12555,7 +12555,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00339">339</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00327">327</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -12589,7 +12589,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00333">333</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00321">321</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -19341,7 +19341,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00210">210</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -19408,6 +19408,12 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> lookup_string = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;abc&quot;</span>);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a7043f8edcfe3ca51e6516b8838ab5adf">some</a>(lookup_string, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 1, 2)), <span class="charliteral">&#39;b&#39;</span>));</div>
 <div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> interleaved = <a class="code hl_function" href="#a6a2ab707bc0ca31ce5dd013314bc9368">interleave</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(3, 4));</div>
+<div class="line">  <span class="keyword">static_assert</span>(</div>
+<div class="line">      <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a7043f8edcfe3ca51e6516b8838ab5adf">some</a>([](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value == 3 ? value : 0; },</div>
+<div class="line">                 interleaved),</div>
+<div class="line">            3));</div>
+<div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 6, 7);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_result = <a class="code hl_function" href="#a7043f8edcfe3ca51e6516b8838ab5adf">some</a>(even, runtime_values);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, 6) &amp;&amp;</div>
@@ -19416,9 +19422,10 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00183">cljonic-some.hpp:183</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a6a2ab707bc0ca31ce5dd013314bc9368"><div class="ttname"><a href="#a6a2ab707bc0ca31ce5dd013314bc9368">cljonic::core::interleave</a></div><div class="ttdeci">constexpr auto interleave() noexcept -&gt; core::Interleave&lt;&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-interleave_8hpp_source.html#l00239">cljonic-interleave.hpp:239</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a7043f8edcfe3ca51e6516b8838ab5adf"><div class="ttname"><a href="#a7043f8edcfe3ca51e6516b8838ab5adf">cljonic::core::some</a></div><div class="ttdeci">constexpr auto some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00171">cljonic-some.hpp:171</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00183">183</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00171">171</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -19452,7 +19459,7 @@ requires (!some_detail::SomeSource&lt;Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00204">204</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00192">192</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -19486,7 +19493,7 @@ requires some_detail::SomeSource&lt;Source&gt; &amp;&amp; (!some_detail::SomeCal
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00186">186</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -21571,7 +21578,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00272">272</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00260">260</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -21630,9 +21637,9 @@ requires some_detail::SomeCallable&lt;F, Source&gt;</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(runtime_result) &amp;&amp; <a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(runtime_result) == runtime_value ? 0</div>
 <div class="line">                                                                           : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a027e040b9e850a6a57f335d996b22c1a"><div class="ttname"><a href="#a027e040b9e850a6a57f335d996b22c1a">cljonic::core::try_some</a></div><div class="ttdeci">constexpr auto try_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00249">cljonic-some.hpp:249</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a027e040b9e850a6a57f335d996b22c1a"><div class="ttname"><a href="#a027e040b9e850a6a57f335d996b22c1a">cljonic::core::try_some</a></div><div class="ttdeci">constexpr auto try_some(const F &amp;predicate, const Source &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-some_8hpp_source.html#l00237">cljonic-some.hpp:237</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00249">249</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00237">237</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
@@ -21666,7 +21673,7 @@ requires (!some_detail::SomeCallable&lt;F, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00264">264</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-some_8hpp_source.html#l00252">252</a> of file <a class="el" href="cljonic-some_8hpp_source.html">cljonic-some.hpp</a>.</p>
 
 </div>
 </div>
