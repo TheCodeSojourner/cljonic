@@ -15,7 +15,7 @@ API promotion, implementation, or repository behavior changes.
 | `frequencies` | `REQ-FN-055`, `specs/sequences/frequencies.allium` | All `CljonicSource` collections and producers | Capability-based admission under `CljonicSource`; no producer-kind whitelist | Requirements, vocabulary, architecture, specifications, tests, implementation, no-heap evidence, Doxygen, and generated header now converge on `CljonicSource` | **complete** | `frequencies` admits every capability-compatible `CljonicSource`; focused ordinary and compile-failure gates pass. |
 | `group_by` | `REQ-FN-056`, `specs/sequences/group-by.allium` | All `CljonicSource` collections and producers | Capability-based admission under `CljonicSource`; no producer-kind whitelist | Requirements, vocabulary, architecture, specifications, tests, implementation, no-heap evidence, Doxygen, and generated header now converge on `CljonicSource` | **complete** | `group_by` admits every capability-compatible `CljonicSource`; focused ordinary and compile-failure gates pass. |
 | `distinct` | `REQ-FN-048`, `specs/sequences/distinct.allium` | All capability-compatible `CljonicSource` collections and producers except Map, Set, and MapEntry | Capability-based admission under `CljonicSource`; no producer-kind whitelist | Requirements, vocabulary, architecture, specifications, tests, implementation, no-heap evidence, Doxygen, and generated header now converge on `CljonicSource` | **complete** | `distinct` admits every capability-compatible `CljonicSource` except its binding Map, Set, and MapEntry exclusions; focused ordinary and compile-failure gates pass. |
-| `flatten` | `REQ-FN-052`, `specs/sequences/flatten.allium` | Vector, Queue, String | Explicit bounded producer range/enum gate plus Map, Filter, TakeNth, Take, and Drop; nested leaf types must be admitted | `FlattenSupportedProducer` plus nested-leaf concepts | **thin** | Binding contract admits a supported producer domain and rejects non-sequence/nested types, but implementation uses producer-kind gates and nested implementation checks. |
+| `flatten` | `REQ-FN-052`, `specs/sequences/flatten.allium` | Capability-compatible `CljonicSource` collections and producers except Map, Set, and MapEntry | Capability-based admission under `CljonicSource`; no producer-kind whitelist | `FlattenSource` plus nested-leaf concepts | **complete** | Requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, Doxygen, generated-header evidence, and strict traceability now converge on capability-compatible `CljonicSource` admission. |
 
 ## Cross-Cutting Evidence
 
@@ -42,9 +42,9 @@ API promotion, implementation, or repository behavior changes.
    strict traceability now converge on `CljonicSource`.
 4. `distinct` is **complete** across requirements, vocabulary, architecture,
    Allium, tests, implementation, no-heap evidence, Doxygen, and the generated header.
-   `flatten` remains `thin`
-   because downstream prose and/or requirements are broad while implementation
-   admission remains kind-based.
+   `flatten` is complete across requirements, vocabulary, architecture, Allium,
+   tests, implementation, no-heap evidence, Doxygen, the generated header, and
+   strict traceability.
    `group_by` is complete across requirements, vocabulary, architecture, Allium,
    tests, implementation, no-heap evidence, Doxygen, and the generated header.
 5. Planned future producers may require additional reconciliation only after
@@ -60,7 +60,7 @@ API promotion, implementation, or repository behavior changes.
 | `map`, `filter`, `filterv`, `reduce` | `CljonicSource` for source parameters; callbacks add copy, nonthrow, and invocation requirements | Owning producer or eager collection/accumulator | **complete** | Admission is capability-based and operation-specific element/callback checks remain separate. |
 | `count`, `is_empty`, `not_empty`, `seq`, `not_equal`, `equal`, `fits_into`, `into` | `CljonicSource` or collection/producer capabilities | Count, emptiness, materialization, equality, or fit result | **complete** | These are cross-source consumers; they provide reusable source-domain patterns. |
 | `contains`, `get`, `assoc`, `dissoc`, `disj`, `pop`, lookup/presence helpers | Collection or collection-like nominal domains, not sequence-consumer `CljonicSource` in every case | Collection lookup/modification result | **excluded** or operation-specific | Producer semantics are not binding unless the operation has a documented sequence-preserving result. |
-| `flatten` nested support | Vector, Queue, String, or admitted nested/leaf producer values | Finite flattened producer | **thin** | Producer kinds are used to define nested producer support; leaf and nesting capabilities need reconciliation. |
+| `flatten` nested support | Capability-compatible `CljonicSource` nested values except Map, Set, and MapEntry | Finite flattened producer | **complete** | Capability-compatible source admission replaces nested producer-kind whitelists; nested leaf and nesting capabilities are reconciled. |
 
 ## Deferred and Candidate Names
 
@@ -88,10 +88,10 @@ The priority and remaining binding inventories identify the implemented source
 domains, explicit gates, binding exclusions, active capability patterns, and
 deferred names. It does not infer implementation or contract changes.
 
-The primary unresolved work is reconciliation of the remaining thin producer
-consumer: `flatten`.
-Collection-only exclusions remain `peek` and `conj` unless future contracts
-explicitly authorize producer semantics.
+The remaining active producer-audit targets are the operation-specific
+`get(Partition)` and `second(Partition)` nominal gates. Collection-only
+exclusions remain `peek` and `conj` unless future contracts explicitly
+authorize producer semantics.
 
 ## Clojure Candidate Crosswalk
 
@@ -110,7 +110,7 @@ surface presence is not an implementation approval.
 | `peek`, `count`, `bounded-count` | `peek`, `count`; no `bounded_count` equivalent | `peek` and `count` have broad surface coverage; bounded count is absent | `peek` is collection-only; producer count is covered by `count` and separate contracts |
 | `map`, `pmap`, `mapv`, `mapcat`, `map-indexed`, `keep`, `keep-indexed` | `map`, `filterv`, `mapv`, `mapcat`, `map-indexed`, `keep`, `keep-indexed` as planned or partial names | Mixed; `map`, `filterv`, and `mapv` have varying surface coverage | Binding or implementation status is name-specific; none are promoted by analogy |
 | `filter`, `filterv`, `remove`, `replace` | `filter`, `filterv`; `remove` and `replace` planned | Req/spec/test/src/docs are not uniform | `filter` is an active producer consumer; others require separate contracts |
-| `distinct`, `dedupe`, `flatten` | `distinct`, `dedupe`, `flatten` | Req/vocab/arch/spec/test/src/docs | `distinct` and `dedupe` are capability-based; `flatten` remains a thin whitelist target |
+| `distinct`, `dedupe`, `flatten` | `distinct`, `dedupe`, `flatten` | Req/vocab/arch/spec/test/src/docs | `distinct`, `dedupe`, and `flatten` are capability-based and complete across their binding surfaces |
 | `concat`, `interleave`, `interpose` | `interleave`, `interpose`; no active `concat` equivalent | Mixed; `concat` is only a planned-name mention | Separate producer result-source contracts are required |
 | `reverse`, `sort`, `sort-by`, `shuffle` | Mostly planned names; no complete six-surface contracts | Weak or absent coverage beyond requirements/archive mentions | **Deferred**; callback and result ownership remain unresolved |
 | `take`, `take-while`, `drop`, `drop-while`, `drop-last`, `cycle` | Active Cljonic producers/free functions | Req/vocab/arch/spec/test/src/docs | Complete or binding producer families |
@@ -165,13 +165,12 @@ planned APIs last.
 
 | Priority | API | Gate | Priority result |
 |---|---|---|---|
-| 1 | `flatten` | Producer enum range/list plus nested leaf concepts | Preserve nested sequence and leaf restrictions; reconcile only admitted sequence capabilities |
-| 2 | `get` | Partition producer special case | Operation-specific partition indexing contract, not a general source gate |
-| 3 | `second` | Partition producer special case | Operation-specific partition value shape; no general source gate |
+| 1 | `get` | Partition producer special case | Operation-specific partition indexing contract, not a general source gate |
+| 2 | `second` | Partition producer special case | Operation-specific partition value shape; no general source gate |
 
-`some`, `has_some`, `try_some`, `frequencies`, and `group_by` are removed from
-the active priority table because their `CljonicSource`
-producer-convergence work is complete and verified.
+`some`, `has_some`, `try_some`, `frequencies`, `group_by`, `distinct`, and
+`flatten` are removed from the active priority table because their
+`CljonicSource` producer-convergence work is complete and verified.
 
 The nominal producer gates in `get` and `second` should not be conflated with
 the five broad consumer whitelists. They protect operation-specific
@@ -215,7 +214,9 @@ binding contracts exist, including `nfirst`, `nnext`, `nth`, `bounded_count`,
 No contract, requirement, vocabulary, architecture, Allium, test,
 implementation, or documentation change is authorized yet.
 
-The completed `some`/`has_some`/`try_some`, `frequencies`, `group_by`, and
-`distinct` convergence is evidence for the repository-wide capability pattern.
-The next contract-reconciliation candidate is `flatten`.
+The completed `some`/`has_some`/`try_some`, `frequencies`, `group_by`,
+`distinct`, and `flatten` convergence is evidence for the repository-wide
+capability pattern.
+The next contract-reconciliation candidate is the next approved producer audit
+target, not a previously completed producer.
 `peek` and `conj` remain second-tier collection-only exclusions.

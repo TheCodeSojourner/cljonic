@@ -154,7 +154,6 @@ Initial whitelist targets include:
 
 - `peek`
 - `conj`
-- `flatten`
 
 This list is an audit priority, not evidence that each API must admit all
 producers. A separate binding contract may intentionally narrow an operation.
