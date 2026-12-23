@@ -615,6 +615,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-055 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_group_by_function_contract(x). group_by(callback, source) → coordinate_callback_keyed_bounded_group_construction
+  | source_admission(x) → admit_every_capability_compatible_CljonicSource ∧ ¬use(producer_kind_whitelist))
   | mechanism(x) → reuse_source_traversal_callback_admission_stable_key_equality_Map_and_Vector_services)
   | responsibility(x) → preserve_observation_order_grouping_and_no_hidden_result_state)
   | traces_to(REQ-FN-056 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
