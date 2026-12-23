@@ -7,6 +7,9 @@ entity Distinct {
     minimum_arity: Integer
     maximum_arity: Integer
     source_argument_position: Integer
+    source_domain_is_capability_compatible_cljonic_source: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
+    admits_collections_and_producers: Boolean
     requires_stable_equality: Boolean
     removes_all_repeated_values: Boolean
     preserves_source_order: Boolean
@@ -30,6 +33,9 @@ entity Distinct {
     invariant MinimumArityIsOne { this.minimum_arity = 1 }
     invariant MaximumArityIsOne { this.maximum_arity = 1 }
     invariant SourceIsFirstArgument { this.source_argument_position = 1 }
+    invariant SourceDomainIsCapabilityCompatibleCljonicSource { this.source_domain_is_capability_compatible_cljonic_source = true }
+    invariant ProducerRegistrationRequiresNoSourceConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
+    invariant AdmitsCollectionsAndProducers { this.admits_collections_and_producers = true }
     invariant EqualityGateIsRequired { this.requires_stable_equality = true }
     invariant AllRepeatedValuesAreRemoved { this.removes_all_repeated_values = true }
     invariant SourceOrderIsPreserved { this.preserves_source_order = true }
