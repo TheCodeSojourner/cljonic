@@ -14,7 +14,9 @@ namespace cljonic {
  * removing later repetitions according to stable equality. It accepts any supported cljonic source.
  *
  * Creating the producer copies the source and does not traverse or materialize it. Every traversal starts from the
- * source copy. \ref Count "count" and \ref IsEmpty "is_empty" perform fresh bounded traversals.
+ * source copy. \ref Count "count" and \ref IsEmpty "is_empty" perform fresh bounded traversals. Map, Set, and MapEntry
+ * sources are not admitted. Producer registration does not require an edit to \b distinct when the producer satisfies
+ * \ref CljonicSource.
  *
 ~~~~~{.cpp}
 #include "cljonic.hpp"
@@ -25,8 +27,6 @@ int main() {
   constexpr auto values = distinct(vector(1, 2, 1, 3, 2));
   static_assert(count(values) == 3);
   static_assert(equal(values, vector(1, 2, 3)));
-  static_assert(equal(into(vector<int, 3>(), values), vector(1, 2, 3)));
-  static_assert(equal(rest(values), vector(2, 3)));
 
   const auto runtime_value = 2;
   const auto runtime_values =
@@ -42,17 +42,7 @@ template <typename Source>
 concept DistinctSourceArguments =
     concepts::CljonicSource<Source> && std::is_nothrow_copy_constructible_v<Source> &&
     concepts::NothrowStableEqualityComparable<std::ranges::range_value_t<const Source>> &&
-    (concepts::CljonicVector<Source> || concepts::CljonicQueue<Source> || concepts::CljonicString<Source> ||
-     (concepts::CljonicProducer<Source> &&
-      (producer_kind_of_v<Source> == producer_kind::range || producer_kind_of_v<Source> == producer_kind::repeat ||
-       producer_kind_of_v<Source> == producer_kind::cycle || producer_kind_of_v<Source> == producer_kind::iterate ||
-       producer_kind_of_v<Source> == producer_kind::repeatedly ||
-       producer_kind_of_v<Source> == producer_kind::take_while ||
-       producer_kind_of_v<Source> == producer_kind::drop_while || producer_kind_of_v<Source> == producer_kind::dedupe ||
-       producer_kind_of_v<Source> == producer_kind::distinct || producer_kind_of_v<Source> == producer_kind::map ||
-       producer_kind_of_v<Source> == producer_kind::filter || producer_kind_of_v<Source> == producer_kind::take_nth ||
-       producer_kind_of_v<Source> == producer_kind::take || producer_kind_of_v<Source> == producer_kind::drop ||
-       producer_kind_of_v<Source> == producer_kind::drop_last)));
+    !concepts::CljonicMap<Source> && !concepts::CljonicSet<Source> && !concepts_detail::is_cljonic_map_entry_v<Source>;
 
 template <typename Source>
     requires DistinctSourceArguments<Source>
