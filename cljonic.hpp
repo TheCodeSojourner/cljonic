@@ -13889,24 +13889,18 @@ concept FlattenScalarLeaf =
     concepts::NothrowCollectionElement<std::remove_cvref_t<T>> && !std::ranges::range<std::remove_cvref_t<T>>;
 
 template <typename T>
-concept FlattenSupportedProducer =
-    concepts::CljonicProducer<std::remove_cvref_t<T>> &&
-    ((producer_kind_of_v<T> >= producer_kind::range && producer_kind_of_v<T> <= producer_kind::distinct) ||
-     producer_kind_of_v<T> == producer_kind::flatten || producer_kind_of_v<T> == producer_kind::map ||
-     producer_kind_of_v<T> == producer_kind::filter || producer_kind_of_v<T> == producer_kind::take_nth ||
-     producer_kind_of_v<T> == producer_kind::take || producer_kind_of_v<T> == producer_kind::drop);
+concept FlattenSource =
+    concepts::CljonicSource<std::remove_cvref_t<T>> && !concepts::CljonicMap<std::remove_cvref_t<T>> &&
+    !concepts::CljonicSet<std::remove_cvref_t<T>> && !concepts_detail::is_cljonic_map_entry_v<std::remove_cvref_t<T>>;
 
 template <typename T>
 concept FlattenNestedArguments = FlattenScalarLeaf<T> || concepts::CljonicVector<std::remove_cvref_t<T>> ||
                                  concepts::CljonicQueue<std::remove_cvref_t<T>> ||
-                                 concepts::CljonicString<std::remove_cvref_t<T>> || FlattenSupportedProducer<T>;
+                                 concepts::CljonicString<std::remove_cvref_t<T>> || FlattenSource<T>;
 
 template <typename T>
 concept FlattenSourceArguments =
-    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<T>> &&
-    (concepts::CljonicVector<std::remove_cvref_t<T>> || concepts::CljonicQueue<std::remove_cvref_t<T>> ||
-     concepts::CljonicString<std::remove_cvref_t<T>> || FlattenSupportedProducer<T>) &&
-    []<typename U> {
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<T>> && FlattenSource<T> && []<typename U> {
         if constexpr (concepts::CljonicVector<std::remove_cvref_t<U>>) {
             return FlattenNestedArguments<std::ranges::range_value_t<const std::remove_cvref_t<U>>>;
         } else if constexpr (concepts::CljonicQueue<std::remove_cvref_t<U>>) {
@@ -14094,7 +14088,8 @@ namespace cljonic::core {
 
 /** \anchor Flatten
  * \c flatten(source) recursively traverses admitted cljonic sequences in depth-first left-to-right order and returns
- * an owning finite producer that emits each leaf value incrementally. It accepts any supported cljonic source.
+ * an owning finite producer that emits each leaf value incrementally. It accepts any capability-compatible \ref
+ * CljonicSource "CljonicSource"; producer registration does not require an edit to \c flatten.
  *
  * Nested strings contribute characters. Scalars are leaf values. Map, Set, MapEntry, external ranges and containers,
  * arrays, unsupported nested types, and wrong arity are rejected at compile time.
@@ -14113,10 +14108,15 @@ int main() {
   constexpr auto nested_strings = vector(string("ab"), string("cd"));
   constexpr auto text_result = flatten(nested_strings);
   static_assert(count(text_result) == 4);
-  static_assert(equal(text_result, vector<char, 4>('a', 'b', 'c', 'd')));
+  static_assert(equal(text_result, vector('a', 'b', 'c', 'd')));
 
   const auto runtime_nested = vector(queue(5, 6), queue(7, 8));
   const auto runtime_result = flatten(runtime_nested);
+  constexpr auto interleaved_nested = interleave(
+      Vector<Vector<int, 1>, 2>{Vector<int, 1>{1}, Vector<int, 1>{2}},
+      Vector<Vector<int, 1>, 2>{Vector<int, 1>{3}, Vector<int, 1>{4}});
+  constexpr auto interleaved_result = flatten(interleaved_nested);
+  static_assert(equal(interleaved_result, vector(1, 3, 2, 4)));
   return equal(runtime_result, vector(5, 6, 7, 8)) ? 0 : 1;
 }
 ~~~~~
