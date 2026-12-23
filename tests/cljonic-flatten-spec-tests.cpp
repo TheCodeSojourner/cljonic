@@ -14,7 +14,10 @@ TEST_CASE("Flatten recursively emits nested cljonic sequence leaves", "[flatten]
     TRACE_ID("invariant.Flatten.MinimumArityIsOne");
     TRACE_ID("invariant.Flatten.MaximumArityIsOne");
     TRACE_ID("invariant.Flatten.SourceIsFirstArgument");
-    TRACE_ID("invariant.Flatten.SupportedSourcesAdmitted");
+    TRACE_ID("invariant.Flatten.SourceDomainIsCapabilityCompatibleCljonicSource");
+    TRACE_ID("invariant.Flatten.NestedSourceAdmissionUsesCljonicSourceCapabilities");
+    TRACE_ID("invariant.Flatten.ProducerRegistrationRequiresNoSourceConsumerEdit");
+    TRACE_ID("invariant.Flatten.CollectionsAndProducersAreAdmitted");
     TRACE_ID("invariant.Flatten.UnsupportedSourcesRejected");
     TRACE_ID("invariant.Flatten.DepthFirstTraversal");
     TRACE_ID("invariant.Flatten.StringsAreCharacterSequences");
@@ -63,6 +66,12 @@ TEST_CASE("Flatten recursively emits nested cljonic sequence leaves", "[flatten]
     CHECK(runtime_result.count() == 3);
     CHECK(equal(runtime_result, vector(4, 5, 6)));
     CHECK(mixed_nested.count() == 2);
+
+    constexpr auto interleaved_nested = interleave(Vector<Vector<int, 1>, 2>{Vector<int, 1>{1}, Vector<int, 1>{2}},
+                                                   Vector<Vector<int, 1>, 2>{Vector<int, 1>{3}, Vector<int, 1>{4}});
+    constexpr auto interleaved_result = flatten(interleaved_nested);
+    STATIC_REQUIRE(cljonic::concepts::CljonicProducer<decltype(interleaved_result)>);
+    STATIC_REQUIRE(equal(interleaved_result, vector(1, 3, 2, 4)));
 
     const auto scalar_nested = vector(7, 8, 9);
     const auto scalar_result = flatten(scalar_nested);

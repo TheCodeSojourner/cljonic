@@ -37,6 +37,13 @@ PASS_CASES = {
         "cljonic::core::vector(cljonic::core::string<4>(\"ab\")));"
     ),
     "range-source": "(void)cljonic::core::flatten(cljonic::core::range(1, 4));",
+    "interleave-nested-source": (
+        "(void)cljonic::core::flatten(cljonic::core::interleave("
+        "cljonic::Vector<cljonic::Vector<int, 1>, 2>{"
+        "cljonic::Vector<int, 1>{1}, cljonic::Vector<int, 1>{2}}, "
+        "cljonic::Vector<cljonic::Vector<int, 1>, 2>{"
+        "cljonic::Vector<int, 1>{3}, cljonic::Vector<int, 1>{4}}));"
+    ),
 }
 
 
