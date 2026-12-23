@@ -14,26 +14,7 @@ namespace cljonic::core {
 namespace group_by_detail {
 
 template <typename Source>
-concept GroupBySource =
-    concepts::CljonicSource<Source> &&
-    (concepts::CljonicVector<Source> || concepts::CljonicMap<Source> || concepts::CljonicSet<Source> ||
-     concepts::CljonicQueue<Source> || concepts::CljonicString<Source> ||
-     (concepts::CljonicProducer<Source> &&
-      (concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::range ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeat ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::cycle ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::iterate ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::repeatedly ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_while ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop_while ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::dedupe ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::distinct ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::flatten ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::map ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::filter ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take_nth ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::take ||
-       concepts_detail::producer_kind_of_v<Source> == concepts_detail::producer_kind::drop)));
+concept GroupBySource = concepts::CljonicSource<Source>;
 
 template <typename F, typename Source>
 inline constexpr bool group_by_parameters_safe_v = [] constexpr {
@@ -81,6 +62,9 @@ using GroupByElement = std::ranges::range_value_t<const Source>;
  * equality and no-throwing storage. Source elements require no-throwing storage. External ranges and containers,
  * arrays, scalars, MapEntry sources, unsupported callbacks or elements, and unsuitable callback keys are rejected.
  *
+ * Every capability-compatible \c CljonicSource is admitted. Producer registration does not require an edit to this
+ * source consumer. Producer examples include \c Interleave.
+ *
 ~~~~~{.cpp}
 #include "cljonic.hpp"
 using namespace cljonic;
@@ -106,6 +90,11 @@ int main() {
 
   constexpr auto empty_groups = group_by(even, Vector<int, 0>{});
   static_assert(equal(count(empty_groups), std::size_t{0}));
+
+  constexpr auto interleave_groups =
+      group_by(even, interleave(vector(1, 2), vector(3, 4)));
+  static_assert(equal(count(interleave_groups(true)), std::size_t{2}));
+  static_assert(equal(count(interleave_groups(false)), std::size_t{2}));
 
   constexpr auto queue_groups = group_by(even, queue(1, 2, 3));
   static_assert(equal(count(queue_groups(true)), std::size_t{1}));
