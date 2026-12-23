@@ -293,8 +293,9 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-30, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-048(x).
-  ∀ `distinct(source)`: accepts exactly one cljonic source (a Vector, Queue, or String collection, or a Range, Repeat, Cycle, Iterate, Repeatedly, TakeWhile, DropWhile, Dedupe, or Distinct producer), including valid nested combinations
-  ∧ ∀ source: Map, Set, MapEntry, external C++ range, container, array, and other non-cljonic sources are rejected at compile time
+  ∀ `distinct(source)`: accepts exactly one cljonic source and returns an explicit owning `Distinct` producer
+  ∧ ∀ source: admitted exactly when it is a capability-compatible `CljonicSource` with stable-equality source elements ∧ `Map`, `Set`, and `MapEntry` are operation-specific exclusions ∧ producer registration requires no `distinct` source-consumer edit
+  ∧ ∀ source: external C++ range, container, array, scalar, and other non-cljonic sources are rejected at compile time
   ∧ ∀ result: an explicit named `Distinct` owning producer with no bounded owning collection result and no result-capacity template parameter
   ∧ ∀ `Distinct`: owns a copy of the source and yields source elements once according to stable equality with every earlier yielded element
   ∧ ∀ source element: satisfies `StableEqualityComparable` ∧ `NothrowStableEqualityComparable` ∧ the no-throwing element-storage contract
@@ -314,8 +315,8 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   ∧ ∀ invalid call ∨ wrong arity: fails compilation with one targeted diagnostic naming `distinct` and its supported source domain
   ∧ ∀ operation: constexpr ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ non-Rtti ∧ no transducer-only arity or hidden lazy-sequence machinery
   ∧ ∀ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
-  rationale: the stakeholder approved `distinct(source)` as a named explicit producer that removes every repeated value across the source traversal, with no bounded owning collection return contract
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, compound_by_design: true}
+  rationale: the stakeholder approved `distinct(source)` as a named explicit producer that removes every repeated value across capability-compatible cljonic sources, with no bounded owning collection return contract and no producer-kind source-consumer edit
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-23, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-049(x).
   ∀ `ffirst(argument)`: accepts exactly one argument admitted by the `first` free-function API ∧ returns `first(first(argument))`
@@ -735,7 +736,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
     5. ∀ (transducer-only arities ∧ hidden lazy-sequence machinery): unsupported
     6. ∀ `dedupe`: the producer-only policy in `REQ-FN-047` supersedes the generic materialization preference ∧ ¬∃ a bounded owning collection return contract
     7. ∀ `distinct`: the producer-only policy in `REQ-FN-048` supersedes the generic materialization preference ∧ ¬∃ a bounded owning collection return contract
-    8. ∀ `distinct(Map)` ∨ `distinct(Set)`: rejected at compile time as redundant because `Map` and `Set` are distinct by construction ∧ the invalid call diagnostic names `distinct` and identifies the supported source domain
+    8. ∀ `distinct(Map)` ∨ `distinct(Set)` ∨ `distinct(MapEntry)`: rejected at compile time by their operation-specific exclusion ∧ `Map` and `Set` are distinct by construction, and `MapEntry` is not an admitted sequence source ∧ the invalid call diagnostic names `distinct` and identifies the supported source domain
     9. ∀ `flatten`: the finite owning Producer contract in `REQ-FN-052` supersedes the generic materialization preference ∧ ¬∃ a bounded owning collection return contract ∧ Map, Set, MapEntry, external ranges and containers, arrays, unsupported nested types, and wrong arity are rejected at compile time
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-01, rationale_source: origin_artifact, compound_by_design: true}
 
