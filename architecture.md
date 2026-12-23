@@ -1150,8 +1150,12 @@ concept SequenceableProducer =
   | responsibility(x) → preserve_explicit_producer_lifecycle_materialization_and_diagnostic_integration)
 
 λ S2_distinct_free_producer(x). distinct(source) → coordinate_observed_value_deduplication_with_bounded_producer_services
-  | mechanism(x) → reuse_source_admission_stable_equality_owned_source_state_and_fresh_traversal)
+  | source_admission(x) → admit_every_capability_compatible_CljonicSource ∧ require_stable_equality_source_elements)
+  | mechanism(x) → reuse_source_traversal_stable_equality_owned_source_state_and_fresh_traversal)
   | responsibility(x) → preserve_explicit_producer_lifecycle_materialization_and_diagnostic_integration)
+  | excluded_domain(x) → reject(Map ∨ Set ∨ MapEntry ∨ external_ranges ∨ containers ∨ arrays ∨ scalar_sources)
+  | registration_boundary(x) → ¬use(producer_kind_whitelist) ∧ ¬require_consumer_edit_when_nominal_producer_kind_is_registered)
+  | traces_to(REQ-FN-048 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ concept_naming(x). CollectionConcept_names(x) → identify_nominal_identity(x)
   | CapabilityConcept_names(x) → identify_semantic_capability(x)
