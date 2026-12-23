@@ -154,7 +154,6 @@ Initial whitelist targets include:
 
 - `peek`
 - `conj`
-- `distinct`
 - `flatten`
 
 This list is an audit priority, not evidence that each API must admit all
