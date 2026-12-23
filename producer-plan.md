@@ -154,7 +154,6 @@ Initial whitelist targets include:
 
 - `peek`
 - `conj`
-- `group_by`
 - `distinct`
 - `flatten`
 
