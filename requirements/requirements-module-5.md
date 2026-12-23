@@ -364,8 +364,8 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   ∧ ∀ Flatten Producer tail: is admitted by `next`, `rest`, `has_next`, and `has_rest` under the existing producer-tail forwarding contract
   ∧ ∀ `next(flattened)` ∨ `rest(flattened)`: removes the first observable flattened leaf and preserves the Flatten Producer type and source ownership
   ∧ ∀ `has_next(flattened)` ∨ `has_rest(flattened)`: reports whether the corresponding Flatten tail has an observable leaf
-  ∧ ∀ top-level source: admitted only when it is a cljonic `Vector`, `Queue`, `String`, or supported Producer under the existing source and producer conventions
-  ∧ ∀ nested source: admitted only when it is one of those nested sequence types ∧ scalar values other than a nested `String` are atomic leaf values
+  ∧ ∀ top-level source: admitted exactly when it is a capability-compatible `CljonicSource` ∧ `Map`, `Set`, and `MapEntry` are operation-specific exclusions ∧ producer registration requires no `flatten` source-consumer edit
+  ∧ ∀ nested source: admitted only when it is a capability-compatible nested `CljonicSource` or scalar leaf under the same `Map`, `Set`, and `MapEntry` exclusions ∧ `String` contributes `char` leaves ∧ scalar values other than a nested `String` are atomic leaf values
   ∧ ∀ traversal: recursively follows admitted nested sequences in depth-first left-to-right order ∧ emits each leaf once ∧ preserves `Vector` order, `Queue` FIFO order, `String` character order, and each admitted Producer's defined observation semantics
   ∧ ∀ `String`: is a sequence of `char` values at top level and in any nesting position ∧ no nested traversal of an individual `char` occurs
   ∧ ∀ `Map` ∨ `Set` ∨ `MapEntry` ∨ external range ∨ external container ∨ array ∨ unsupported nested type: rejected at compile time
@@ -380,8 +380,8 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   ∧ ∀ independent traversal: follows existing Producer reuse and consumption semantics ∧ may be composed with existing producer operations and consumed by existing materialization operations such as `into`
   ∧ ∀ `flatten`: is constexpr when its admitted sources and Producer implementation support constant evaluation ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ ¬∃ RTTI ∧ introduces no separate producer protocol or hidden lazy-sequence machinery
   ∧ ∀ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
-  rationale: `flatten(source)` adapts Clojure's recursive flattening behavior to cljonic's bounded, statically typed, owning Producer model: admitted sequences are traversed deeply and in source order, without dynamic storage or an owning materialized result, while existing Producer composition and materialization remain available
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-08, rationale_source: origin_artifact, compound_by_design: true}
+  rationale: `flatten(source)` adapts Clojure's recursive flattening behavior to cljonic's bounded, statically typed, owning Producer model: admitted sequences are traversed deeply and in source order, without dynamic storage or an owning materialized result, while existing Producer composition and materialization remain available; capability-compatible source admission replaces the operation's former supported-producer kind list
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-23, rationale_source: origin_artifact, compound_by_design: true}
 
 λ REQ-FN-053(x).
   ∀ `fnext(argument)`: accepts exactly one argument ∧ returns `first(next(argument))`
