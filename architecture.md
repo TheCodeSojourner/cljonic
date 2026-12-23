@@ -1133,8 +1133,9 @@ concept SequenceableProducer =
   | traces_to(REQ-FN-059 ∧ REQ-FN-032 ∧ REQ-FN-034 ∧ REQ-FN-035 ∧ REQ-FN-039 ∧ REQ-FN-040 ∧ REQ-FN-056 ∧ REQ-FN-057 ∧ REQ-FN-058)
 
 λ S2_flatten_free_producer(x). flatten(source) → coordinate_flattening_traversal_with_bounded_producer_services
-  | mechanism(x) → reuse_sequence_source_admission_recursive_leaf_traversal_and_owning_producer_storage)
-  | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics)
+  | mechanism(x) → coordinate_recursive_leaf_traversal_common_leaf_type_maximum_output_count_and_owning_producer_storage
+  | responsibility(x) → preserve_incremental_emission_tail_integration_and_public_boundary_diagnostics
+  | traces_to(REQ-FN-052 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022)
 
 λ S2_next_tail_capability(x).
   tail_composition(x) → drop(1, source) ∧ source(admitted_by_CljonicSource)
