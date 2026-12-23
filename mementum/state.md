@@ -1,5 +1,164 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-group-by-convergence
+- current_timestamp: 2026-12-22T17:13:16-07:00
+- session_complete: true
+- task: Close group_by producer convergence and synchronize the producer plan and inventory.
+- recover: Reconciled group_by across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, Doxygen, and generated-header evidence. Replaced the producer-kind whitelist with CljonicSource admission, added Interleave coverage, rebuilt cljonic.hpp, and passed modular/single-header tests 2/2, compile-failure coverage, no-heap, docs examples 151/151, and strict traceability. Upserted producer-inventory.md to mark group_by complete and removed it from active priority targets; producer-plan.md now advances the next candidate to distinct.
+- questions:
+  - None unresolved for group_by or the coordination upsert.
+- decisions:
+  - group_by is complete across all convergence surfaces.
+  - distinct is the next producer-plan reconciliation candidate.
+  - Rendered HTML remains deferred unless separately requested.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product and coordination changes.
+  2. Begin distinct requirements reconciliation only under explicit later direction.
+- validation:
+  - modular/single-header group_by CTest: PASS 2/2.
+  - group-by compile-failure gate: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 151/151.
+  - strict spec-to-code traceability: PASS.
+  - requirements 432/432, vocabulary 275/275.
+  - Allium check/analyse: PASS.
+  - scoped diff --check: PASS.
+
+- last_session_id: cljonic-fini-producer-inventory
+- current_timestamp: 2026-12-22T16:50:09-07:00
+- session_complete: true
+- task: Upsert producer coordination documents for completed group_by convergence.
+- recover: Marked group_by complete in producer-inventory.md across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap, Doxygen, and generated-header evidence. Removed group_by from producer-plan.md initial whitelist targets and from the active producer-inventory priority table. Advanced the next candidate to distinct.
+- questions:
+  - None unresolved for the group_by inventory upsert.
+- decisions:
+  - group_by is complete.
+  - distinct is the next producer-plan reconciliation candidate.
+- next:
+  1. Human reviews and commits or otherwise finalizes the completed producer coordination upsert.
+  2. Begin distinct requirements reconciliation only under explicit later direction.
+- validation:
+  - scoped producer-plan and producer-inventory diff --check: PASS
+
+- last_session_id: cljonic-group-by-documentation
+- current_timestamp: 2026-12-22T16:47:41-07:00
+- session_complete: true
+- task: Update group_by documentation for capability-based CljonicSource admission.
+- recover: Added capability-based source admission and an Interleave producer example to the GroupBy Doxygen block, rebuilt cljonic.hpp, and compiled and ran all documentation examples.
+- questions:
+  - None unresolved for this documentation reconciliation.
+- decisions:
+  - HTML/rendered documentation remains deferred unless separately requested.
+- next:
+  1. Human reviews and commits or approves the completed group_by source convergence.
+  2. The next producer-plan candidate is distinct unless human direction supersedes it.
+- validation:
+  - generated cljonic.hpp: PASS.
+  - docs-examples: PASS 151/151.
+  - scoped git diff --check: PASS.
+
+- last_session_id: cljonic-group-by-implementation
+- current_timestamp: 2026-12-22T16:46:14-07:00
+- session_complete: true
+- task: Implement capability-based group_by source admission.
+- recover: Replaced the group_by producer_kind_of_v whitelist with CljonicSource admission. Rebuilt cljonic.hpp and verified modular/single-header GroupBy ordinary tests, the group_by compile-failure gate, no-heap runtime evidence, and strict traceability.
+- questions:
+  - No unresolved implementation decision remains for group_by source admission.
+- decisions:
+  - Keep the implementation as a capability-based source gate.
+  - Stop after implementation; documentation and rendered-header propagation remain separately gated.
+- next:
+  1. Human reviews and commits or approves the implementation.
+  2. Advance group_by documentation or another explicitly named stage only under separate direction.
+- validation:
+  - modular/single-header group_by CTest: PASS 2/2.
+  - group-by compile-failure gate: PASS.
+  - no-heap: PASS.
+  - traceability-spec-to-code: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-group-by-tests
+- current_timestamp: 2026-12-22T16:45:33-07:00
+- session_complete: false
+- task: Add the group_by test-stage coverage for CljonicSource admission.
+- recover: Added ordinary Interleave coverage and Allium trace IDs for capability-compatible source admission and producer-registration-no-consumer-edit. Added an Interleave pass case to the group_by compile-failure harness and no-heap probe coverage.
+- questions:
+  - Test execution remains gated until implementation approval replaces the current producer-kind whitelist.
+- decisions:
+  - Stop after test staging; implementation remains separate.
+- next:
+  1. Human approves implementation of capability-based group_by source admission.
+  2. Replace the implementation whitelist, rebuild, and run focused tests and compile-failure gates.
+- validation:
+  - test staging diff: PASS
+  - compile-failure harness syntax: PASS
+  - strict traceability: PASS
+  - focused test execution: DEFERRED implementation approval
+
+- last_session_id: cljonic-group-by-specification
+- current_timestamp: 2026-12-22T16:44:22-07:00
+- session_complete: false
+- task: Reconcile the group_by Allium specification with capability-based CljonicSource admission.
+- recover: Read the approved requirements, vocabulary, and architecture stages and added explicit source-domain and producer-registration invariants to the dedicated GroupBy entity.
+- questions:
+  - None unresolved for this specification-only reconciliation.
+- decisions:
+  - Stop after Allium specification; tests and implementation remain separate approval stages.
+- next:
+  1. Human reviews and approves the group_by Allium specification reconciliation.
+  2. Advance group_by tests or another explicitly named stage only after approval.
+- validation:
+  - Allium check group-by: PASS
+  - Allium analyse specs: PASS with no findings
+  - scoped git diff --check: PASS
+
+- last_session_id: cljonic-group-by-architecture
+- current_timestamp: 2026-12-22T16:42:12-07:00
+- session_complete: false
+- task: Reconcile the group_by architecture with capability-based CljonicSource admission.
+- recover: Read the requirements and vocabulary stages, and updated the S2 group_by mechanism to admit every capability-compatible CljonicSource without a producer-kind whitelist or producer-registration consumer edit.
+- questions:
+  - None unresolved for this architecture-only reconciliation.
+- decisions:
+  - Stop after architecture; Allium specifications, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the group_by architecture reconciliation.
+  2. Advance group_by Allium specifications or another explicitly named stage only after approval.
+- validation:
+  - architecture scoped diff --check: PASS
+
+- last_session_id: cljonic-group-by-vocabulary
+- current_timestamp: 2026-12-22T16:37:19-07:00
+- session_complete: false
+- task: Reconcile the group_by canonical vocabulary with capability-based CljonicSource admission.
+- recover: Read the approved requirements stage and replaced the GroupBy producer-kind enumeration with every capability-compatible CljonicSource. Added CljonicSource to the GroupBy Related associations.
+- questions:
+  - None unresolved for this vocabulary-only reconciliation.
+- decisions:
+  - Stop after vocabulary; architecture, Allium specifications, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the GroupBy vocabulary reconciliation.
+  2. Advance group_by architecture or another explicitly named stage only after approval.
+- validation:
+  - vocabulary-structure: PASS 275/275
+  - scoped git diff --check: PASS
+
+- last_session_id: cljonic-group-by-requirements
+- current_timestamp: 2026-12-22T16:35:22-07:00
+- session_complete: false
+- task: Reconcile the group_by source-domain contract at the requirements stage.
+- recover: Read the producer plan and inventory, confirmed group_by is the next thin producer consumer, and replaced the REQ-FN-056 producer-kind whitelist with capability-compatible CljonicSource admission plus callback-key and source-element capability requirements. Producer registration no longer requires a group_by source-consumer edit.
+- questions:
+  - None unresolved for this requirements-only reconciliation.
+- decisions:
+  - Stop after requirements; vocabulary, architecture, Allium, tests, implementation, documentation, and generated-header propagation remain separate approval stages.
+- next:
+  1. Human reviews and approves the REQ-FN-056 requirements reconciliation.
+  2. Advance group_by vocabulary or another explicitly named stage only after approval.
+- validation:
+  - requirements-structure: PASS 432/432
+  - scoped git diff --check: PASS
+
 - last_session_id: cljonic-fini-producer-inventory
 - current_timestamp: 2026-12-22T16:31:39-07:00
 - session_complete: true
