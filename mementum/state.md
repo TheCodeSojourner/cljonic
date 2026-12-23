@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-distinct-convergence
+- current_timestamp: 2026-12-23T14:40:20-07:00
+- session_complete: true
+- task: Converge distinct across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, Doxygen, and producer coordination.
+- recover: Replaced the Distinct producer-kind whitelist with capability-compatible CljonicSource admission, preserving Map, Set, and MapEntry exclusions. Added Interleave ordinary, compile-failure, no-heap, and Doxygen evidence; regenerated cljonic.hpp and synchronized the traceability snapshot. Updated producer-inventory.md and producer-plan.md so distinct is complete and flatten is the next reconciliation candidate. The rendered HTML remains deferred.
+- questions:
+  - None unresolved for Distinct convergence.
+- decisions:
+  - distinct is complete across all convergence surfaces.
+  - flatten is the next producer-plan reconciliation candidate.
+  - Rendered HTML remains deferred unless separately requested.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product changes.
+  2. Begin flatten reconciliation only under explicit later direction.
+- validation:
+  - Distinct modular/single-header matching tests: PASS 6/6.
+  - distinct compile-failure gate: PASS.
+  - no-heap: PASS for source, build, symbols, and runtime probe execution.
+  - docs-examples: PASS 151/151.
+  - strict spec-to-code traceability: PASS.
+  - requirements 432/432, vocabulary 275/275.
+  - Allium check/analyse: PASS.
+  - make upsert-gate-fast: PASS.
+  - scoped git diff --check: PASS.
+
 - last_session_id: cljonic-fini-group-by-convergence
 - current_timestamp: 2026-12-22T17:13:16-07:00
 - session_complete: true
