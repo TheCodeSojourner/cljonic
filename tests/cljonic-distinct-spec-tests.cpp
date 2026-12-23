@@ -13,6 +13,9 @@ TEST_CASE("Distinct removes every repeated value in source order", "[distinct]")
     TRACE_ID("invariant.Distinct.MinimumArityIsOne");
     TRACE_ID("invariant.Distinct.MaximumArityIsOne");
     TRACE_ID("invariant.Distinct.SourceIsFirstArgument");
+    TRACE_ID("invariant.Distinct.SourceDomainIsCapabilityCompatibleCljonicSource");
+    TRACE_ID("invariant.Distinct.ProducerRegistrationRequiresNoSourceConsumerEdit");
+    TRACE_ID("invariant.Distinct.AdmitsCollectionsAndProducers");
     TRACE_ID("invariant.Distinct.EqualityGateIsRequired");
     TRACE_ID("invariant.Distinct.AllRepeatedValuesAreRemoved");
     TRACE_ID("invariant.Distinct.SourceOrderIsPreserved");
@@ -59,6 +62,10 @@ TEST_CASE("Distinct removes every repeated value in source order", "[distinct]")
     constexpr auto repeated = cljonic::core::distinct(cljonic::core::repeat(7));
     STATIC_REQUIRE(repeated.is_finite());
     STATIC_REQUIRE(repeated.count() == 1);
+
+    constexpr auto interleaved = cljonic::core::interleave(cljonic::core::vector(1, 2, 1), cljonic::core::vector(2, 3));
+    constexpr auto interleaved_distinct = cljonic::core::distinct(interleaved);
+    STATIC_REQUIRE(cljonic::core::equal(interleaved_distinct, cljonic::core::vector(1, 2, 3)));
 
     volatile int first_raw = 1;
     const auto first = first_raw;

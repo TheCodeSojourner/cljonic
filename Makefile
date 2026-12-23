@@ -45,6 +45,7 @@ COMPILE_FAIL_TARGETS = \
 	get-in-compile-fail \
 	frequencies-compile-fail \
 	group-by-compile-fail \
+	distinct-compile-fail \
 	some-compile-fail \
 	has-some-compile-fail \
 	flatten-compile-fail \
@@ -96,7 +97,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .DEFAULT_GOAL := help
 
 .PHONY: compile-fail compile-fail-registry
-.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
+.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
 .PHONY: interleave-compile-fail
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail take-nth-compile-fail partition-compile-fail next-compile-fail
 .PHONY: distclean
@@ -360,6 +361,9 @@ frequencies-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 
 group-by-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive group_by
+
+distinct-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive distinct
 
 some-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive some

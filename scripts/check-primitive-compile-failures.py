@@ -1063,6 +1063,7 @@ PRIMITIVES["distinct"] = {
         "string": "(void)cljonic::core::distinct(cljonic::core::string<3>(\"aba\"));",
         "nested-dedupe": "(void)cljonic::core::distinct(cljonic::core::dedupe(cljonic::core::vector(1, 1, 2)));",
         "nested-distinct": "(void)cljonic::core::distinct(cljonic::core::distinct(cljonic::core::vector(1, 2, 1)));",
+        "interleave": "(void)cljonic::core::distinct(cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(2, 3)));",
     },
 }
 
