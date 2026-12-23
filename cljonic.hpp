@@ -17787,37 +17787,36 @@ int main() {
   };
   constexpr auto values = vector(1, 2, 3, 4, 5);
   constexpr auto groups = group_by(even, values);
-  constexpr auto callable_keys =
-      hash_map<int, int, 5>(1, 1, 2, 1, 3, 2, 4, 2, 5, 3);
+  constexpr auto callable_keys = hash_map(1, 1, 2, 1, 3, 2, 4, 2, 5, 3);
   constexpr auto callable_groups = group_by(callable_keys, values);
-  static_assert(equal(count(callable_groups(1)), std::size_t{2}));
-  static_assert(equal(count(callable_groups(2)), std::size_t{2}));
-  static_assert(equal(count(groups(true)), std::size_t{2}));
+  static_assert(equal(count(callable_groups(1)), 2U));
+  static_assert(equal(count(callable_groups(2)), 2U));
+  static_assert(equal(count(groups(true)), 2U));
   static_assert(equal(groups(true)(0), 2));
   static_assert(equal(groups(true)(1), 4));
-  static_assert(equal(count(groups(false)), std::size_t{3}));
+  static_assert(equal(count(groups(false)), 3U));
   static_assert(equal(groups(false)(0), 1));
   static_assert(equal(groups(false)(2), 5));
 
   constexpr auto empty_groups = group_by(even, Vector<int, 0>{});
-  static_assert(equal(count(empty_groups), std::size_t{0}));
+  static_assert(equal(count(empty_groups), 0U));
 
   constexpr auto interleave_groups =
       group_by(even, interleave(vector(1, 2), vector(3, 4)));
-  static_assert(equal(count(interleave_groups(true)), std::size_t{2}));
-  static_assert(equal(count(interleave_groups(false)), std::size_t{2}));
+  static_assert(equal(count(interleave_groups(true)), 2U));
+  static_assert(equal(count(interleave_groups(false)), 2U));
 
   constexpr auto queue_groups = group_by(even, queue(1, 2, 3));
-  static_assert(equal(count(queue_groups(true)), std::size_t{1}));
-  static_assert(equal(count(queue_groups(false)), std::size_t{2}));
+  static_assert(equal(count(queue_groups(true)), 1U));
+  static_assert(equal(count(queue_groups(false)), 2U));
 
   constexpr auto set_groups = group_by(even, hash_set(1, 2, 3));
-  static_assert(equal(count(set_groups), std::size_t{2}));
+  static_assert(equal(count(set_groups), 2U));
 
-  constexpr auto map_groups = group_by(
-      [](const MapEntry<int, int> &entry) noexcept { return entry.key; },
-      hash_map(1, 10, 2, 20));
-  static_assert(equal(count(map_groups), std::size_t{2}));
+  constexpr auto map_groups =
+      group_by([](const auto &entry) noexcept { return first(entry); },
+               hash_map(1, 10, 2, 20));
+  static_assert(equal(count(map_groups), 2U));
 
   const int runtime_value = 6;
   const auto runtime_source = vector(runtime_value, 7, 8);
