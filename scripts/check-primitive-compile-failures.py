@@ -783,6 +783,7 @@ PRIMITIVES = {
             "empty-vector": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::Vector<int, 0>{}).count() == 0);",
             "string": "static_assert(cljonic::core::group_by([](char c) noexcept { return c == 'a' ? 0 : 1; }, cljonic::core::string<4>(\"aba\"))(0)(1) == 'a');",
             "repeat": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::core::repeat(3, 7))(1).count() == 3);",
+            "interleave": "static_assert(cljonic::core::group_by([](int n) noexcept { return n % 2; }, cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(3, 4)))(1).count() == 2);",
         },
     },
     "first": {

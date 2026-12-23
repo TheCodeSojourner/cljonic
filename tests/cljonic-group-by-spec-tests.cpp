@@ -18,6 +18,8 @@ TEST_CASE("GroupBy groups callback keys with source elements in observation orde
     TRACE_ID("invariant.GroupBy.MaximumArityIsTwo");
     TRACE_ID("invariant.GroupBy.CallbackIsFirstArgument");
     TRACE_ID("invariant.GroupBy.SourceIsSecondArgument");
+    TRACE_ID("invariant.GroupBy.SourceDomainIsCapabilityCompatibleCljonicSource");
+    TRACE_ID("invariant.GroupBy.ProducerRegistrationRequiresNoSourceConsumerEdit");
     TRACE_ID("invariant.GroupBy.CollectionsAndProducersAreAdmitted");
     TRACE_ID("invariant.GroupBy.CallbackIsPure");
     TRACE_ID("invariant.GroupBy.CallbackIsNonAllocating");
@@ -66,6 +68,13 @@ TEST_CASE("GroupBy groups callback keys with source elements in observation orde
         group_by([](int value) noexcept { return value > 7 ? 1 : 0; }, cljonic::core::repeat(3, 7));
     STATIC_REQUIRE(producer_groups.count() == 1);
     STATIC_REQUIRE(producer_groups(0).count() == 3);
+
+    constexpr auto interleave_groups =
+        group_by([](int value) noexcept { return value % 2; },
+                 cljonic::core::interleave(cljonic::core::vector(1, 2), cljonic::core::vector(3, 4)));
+    STATIC_REQUIRE(interleave_groups.count() == 2);
+    STATIC_REQUIRE(interleave_groups(0).count() == 2);
+    STATIC_REQUIRE(interleave_groups(1).count() == 2);
 
     constexpr auto queue_groups = group_by([](int value) noexcept { return value % 2; }, cljonic::core::queue(1, 2, 3));
     STATIC_REQUIRE(queue_groups(0).count() == 1);
