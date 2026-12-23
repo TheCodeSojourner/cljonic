@@ -430,7 +430,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
 λ REQ-FN-056(x).
   ∀ `group_by(callback, source)`: accepts exactly two arguments ∧ the callback is the first argument ∧ the source is the second argument
   ∧ ∀ callback: is invoked once for each logically observed source element ∧ returns the key for that element ∧ is pure ∧ non-allocating ∧ non-throwing
-  ∧ ∀ source: admitted exactly when it is a cljonic `Vector`, `Map`, `Set`, `Queue`, or `String` collection, or a `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`, `DropWhile`, `Dedupe`, `Distinct`, or `Flatten` producer
+  ∧ ∀ source: admitted exactly when it is a capability-compatible `CljonicSource` ∧ callback-key and source-element capabilities are satisfied ∧ producer registration requires no `group_by` source-consumer edit
   ∧ ∀ result: is an owning bounded `Map<Key, Vector<Element, GroupCapacity>, MapCapacity>` containing one entry per distinct callback key
   ∧ ∀ result entry: maps each callback key to an owning Vector of the corresponding source elements in logical source observation order
   ∧ ∀ MapCapacity: is the source's observable-count bound ∧ is saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`
