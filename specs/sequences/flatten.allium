@@ -6,7 +6,10 @@ entity Flatten {
     minimum_arity: Integer
     maximum_arity: Integer
     source_argument_position: Integer
-    admits_vector_queue_string_and_supported_producers: Boolean
+    source_domain_is_capability_compatible_cljonic_source: Boolean
+    nested_source_admission_uses_cljonic_source_capabilities: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
+    admits_collections_and_producers: Boolean
     rejects_map_set_map_entry_external_ranges_containers_arrays: Boolean
     recursively_traverses_depth_first_left_to_right: Boolean
     strings_contribute_characters: Boolean
@@ -29,7 +32,10 @@ entity Flatten {
     invariant MinimumArityIsOne { this.minimum_arity = 1 }
     invariant MaximumArityIsOne { this.maximum_arity = 1 }
     invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant SupportedSourcesAdmitted { this.admits_vector_queue_string_and_supported_producers = true }
+    invariant SourceDomainIsCapabilityCompatibleCljonicSource { this.source_domain_is_capability_compatible_cljonic_source = true }
+    invariant NestedSourceAdmissionUsesCljonicSourceCapabilities { this.nested_source_admission_uses_cljonic_source_capabilities = true }
+    invariant ProducerRegistrationRequiresNoSourceConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
+    invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
     invariant UnsupportedSourcesRejected { this.rejects_map_set_map_entry_external_ranges_containers_arrays = true }
     invariant DepthFirstTraversal { this.recursively_traverses_depth_first_left_to_right = true }
     invariant StringsAreCharacterSequences { this.strings_contribute_characters = true }
