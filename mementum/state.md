@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-flatten-convergence
+- current_timestamp: 2026-12-23T16:25:09-07:00
+- session_complete: true
+- task: Converge flatten across requirements, vocabulary, architecture, Allium, tests, implementation, no-heap evidence, Doxygen, generated-header, traceability, and producer coordination.
+- recover: Replaced the Flatten producer-kind whitelist with capability-compatible CljonicSource admission, preserving Map, Set, and MapEntry exclusions. Reconciled requirements, vocabulary, architecture, Allium, ordinary and compile-failure tests, no-heap runtime evidence, Doxygen, generated cljonic.hpp, strict traceability, and producer coordination. Upserted producer-inventory.md and producer-plan.md so flatten is complete and get/second Partition special cases are the remaining active producer audit targets. The rendered HTML remains deferred unless separately requested.
+- questions:
+  - None unresolved for Flatten convergence.
+- decisions:
+  - flatten is complete across all convergence surfaces.
+  - get and second remain operation-specific Partition nominal gates, not general source-convergence candidates.
+  - Rendered HTML remains deferred unless separately requested.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product and mementum changes.
+  2. Begin get or second reconciliation only under explicit later direction.
+- validation:
+  - Flatten modular/single-header tests: PASS 2/2.
+  - Flatten compile-failure gate: PASS.
+  - no-heap source/build/symbol/runtime: PASS.
+  - docs-examples: PASS 151/151.
+  - strict spec-to-code traceability: PASS.
+  - requirements 432/432, vocabulary 275/275.
+  - Allium check/analyse: PASS.
+  - make upsert-gate-fast: PASS.
+  - scoped git diff --check: PASS.
+
 - last_session_id: cljonic-fini-distinct-convergence
 - current_timestamp: 2026-12-23T14:40:20-07:00
 - session_complete: true
