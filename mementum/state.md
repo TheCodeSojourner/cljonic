@@ -1,5 +1,26 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-get-collection-only
+- current_timestamp: 2026-12-23T17:27:37-07:00
+- session_complete: true
+- task: Reconcile the Get free function as a collection-only lookup API.
+- recover: Removed the Partition producer overload from get. Get now admits only Map, Set, Vector, and String through LookupCollection or IndexedCollection; all producers are rejected through the targeted get diagnostic fallback. Updated the Get Allium contract, requirement, architecture, producer inventory and plan, ordinary compile-failure coverage, Partition Doxygen example, modular implementation, and amalgamated header. Replaced Doxygen equality operators with equal, regenerated cljonic.hpp, and updated the traceability obligation snapshot. Confirmed no vocabulary upsert is required because existing Lookup and Indexed terminology already captures the contract.
+- questions:
+  - None unresolved for Get producer rejection.
+- decisions:
+  - get is collection-only and accepts no producer kind.
+  - Map uses Map key lookup, Set uses Set element lookup, String uses integer index lookup, and Vector uses integer index lookup.
+  - Partition remains producer-only and must not expose Get chunk lookup.
+- next:
+  1. Begin another explicitly named API reconciliation only under human direction.
+- validation:
+  - Header regeneration: PASS.
+  - Get primitive compile-failure gate: PASS.
+  - Modular/single-header Get CTest: PASS 2/2.
+  - Documentation examples: PASS 151/151.
+  - Traceability-spec-to-code: PASS.
+  - Scoped git diff --check: PASS.
+
 - last_session_id: cljonic-fini-flatten-convergence
 - current_timestamp: 2026-12-23T16:25:09-07:00
 - session_complete: true
