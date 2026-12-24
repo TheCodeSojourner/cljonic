@@ -50,10 +50,8 @@ namespace cljonic::core {
    static_assert(equal(count(padded), 3U));
    constexpr auto padded_first = first(padded);
    constexpr auto padded_second = second(padded);
-   constexpr auto padded_third = get(padded, 2);
    static_assert(equal(padded_first, vector(1, 2, 3)));
    static_assert(equal(padded_second, vector(3, 4, 5)));
-   static_assert(equal(padded_third, vector(5, 0, 9)));
 
    const auto runtime_source = vector(10, 20, 30, 40);
 

@@ -85,20 +85,20 @@ namespace cljonic::core {
    constexpr auto m_const = hash_map(1, 100);
    constexpr auto s_const = hash_set(5);
    constexpr auto text_const = string("ab");
-   static_assert(get(v_const, 0) == 10);
-   static_assert(get(v_const, 9, -1) == -1);
-   static_assert(get(m_const, 1) == 100);
-   static_assert(get(m_const, 2, -1) == -1);
-   static_assert(get(s_const, 5) == 5);
-   static_assert(get(s_const, 8, -1) == -1);
-   static_assert(get(text_const, 0) == 'a');
-   static_assert(get(text_const, 9, 'x') == 'x');
+   static_assert(equal(get(v_const, 0), 10));
+   static_assert(equal(get(v_const, 9, -1), -1));
+   static_assert(equal(get(m_const, 1), 100));
+   static_assert(equal(get(m_const, 2, -1), -1));
+   static_assert(equal(get(s_const, 5), 5));
+   static_assert(equal(get(s_const, 8, -1), -1));
+   static_assert(equal(get(text_const, 0), 'a'));
+   static_assert(equal(get(text_const, 9, 'x'), 'x'));
 
    // Runtime demonstration.
    auto v_runtime = vector(10, 20);
    const auto val = get(v_runtime, 0);
 
-   return (val == 10) ? 0 : 1;
+   return equal(val, 10) ? 0 : 1;
  }
  ~~~~~
  */
@@ -110,28 +110,8 @@ template <typename C, typename K, typename V = std::remove_cvref_t<concepts_deta
     return collection(key, fallback);
 }
 
-template <typename P, concepts_detail::IntegerIndexType K, typename V = P::value_type>
-    requires concepts::CljonicProducer<P> &&
-             (concepts_detail::producer_kind_of_v<P> == concepts_detail::producer_kind::partition)
-[[nodiscard]] constexpr auto get(const P& producer, const K& key, const V& fallback = V{}) noexcept -> P::value_type {
-    const auto index = concepts_detail::try_normalize_index(key);
-    if (!index.has_value()) {
-        return fallback;
-    }
-    std::size_t current = 0U;
-    for (const auto& chunk : producer) {
-        if (current == index.value()) {
-            return chunk;
-        }
-        ++current;
-    }
-    return fallback;
-}
-
 template <typename C, typename K>
-    requires(!concepts_detail::GetKeyAdmissible<C, K> &&
-             !(concepts::CljonicProducer<C> &&
-               (concepts_detail::producer_kind_of_v<C> == concepts_detail::producer_kind::partition)))
+    requires(!concepts_detail::GetKeyAdmissible<C, K>)
 constexpr auto get([[maybe_unused]] const C& collection, [[maybe_unused]] const K& key) noexcept -> void {
     concepts_detail::diagnose_get_key<C, K>();
 }
