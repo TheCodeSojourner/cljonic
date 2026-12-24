@@ -646,7 +646,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-18, rationale_source: origin_artifact, origin_artifact: z-lazy-take-drop-plan.md, compound_by_design: true}
 
 λ REQ-FN-073(x).
-  ∀ `second(argument)`: accepts exactly one `MapEntry` or one argument admitted by `next` under the existing collection and producer tail contracts
+  ∀ `second(argument)`: accepts exactly one `MapEntry` or every capability-compatible `CljonicSource` argument admitted by `next`; registering a new cljonic collection or producer kind requires no `second` source-consumer edit
   ∧ ∀ map_entry_value: `second(map_entry_value)` returns its value
   ∧ ∀ collection or producer argument: the returned tail is admitted by `first` under the existing first-access contract
   ∧ ∀ collection argument: `next` preserves the collection kind and logical tail order ∧ `first` returns the tail's first observable element or the tail element type's `DefaultElement`
@@ -656,7 +656,7 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   ∧ ∀ repeated traversal: preserves stored source and callback state ∧ callback and traversal effects follow the existing `next` and `first` contracts
   ∧ ∀ `second`: is constexpr when its direct `MapEntry` access or nested `next` and `first` operations support constant evaluation ∧ non-throwing ∧ non-allocating ∧ non-mutating ∧ ¬∃ RTTI
   ∧ ∀ wrong arity ∨ argument unsupported by `next` and not a `MapEntry` ∨ returned tail unsupported by `first`: fails compilation with one targeted diagnostic naming `second` and the supported collection, producer, and `MapEntry` domains
-  ∧ ∀ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
+  ∧ ∀ lifecycle: this contract is binding and complete across requirements, vocabulary, architecture, specifications, tests, implementation, no-heap evidence, and generated-header convergence
   rationale: Clojure's `second(x)` is normally `first(next(x))`, while a `MapEntry` is already a two-part key/value value; cljonic returns the value directly for `MapEntry` so that `first` and `second` provide complementary key and value access, and preserves the existing tail composition for other admitted inputs
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-19, rationale_source: origin_artifact, origin_artifact: user-provided second and MapEntry behavior request, rationale_approved_by: human, compound_by_design: true}
 
