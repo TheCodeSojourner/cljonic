@@ -274,6 +274,8 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
 
 λ REQ-COLL-020R(x).
   ∀ context: `get(const C&, const K&)` and `get(const C&, const K&, const R&)` are supported for `Lookup` or `Indexed` collections and return the same collection-specific result type as the corresponding callable lookup operation
+  ∧ ∀ producer input: no `CljonicProducer` kind is admitted by `get`, including `Partition`, `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, and future producer registrations
+  ∧ ∀ unsupported collection or producer input: reject at compile time with one targeted `get` diagnostic that states the supported domain is Map, Set, Vector, or String
   ∧ ∀ fallback `R`: require(SafeImplicitConversion(lookup_result_type, R)) | governed_by(`REQ-CONV-001`–`003`)
   ∧ ∀ `Map<K, V, N>`: the lookup result and `get` return type are the mapped value `V`, not `MapEntry<K, V>`
   ∧ ∀ `Set<T, N>` ∨ `Vector<T, N>`: the lookup result and `get` return type are the stored element type `T`
