@@ -1101,6 +1101,7 @@ invariant.Get.NoHeapAllocation
 invariant.Get.NoRtti
 invariant.Get.PreservesCollectionLookupResultType
 invariant.Get.ReferentialTransparency
+invariant.Get.RejectsAllProducers
 invariant.Get.RejectsUnsupportedCallsWithTargetedDiagnostic
 invariant.Get.SingleThreadedExecutionModel
 invariant.Get.SupportsDefaultFallback

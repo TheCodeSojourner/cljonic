@@ -3,6 +3,7 @@
 entity Get {
     supports_get_free_function: Boolean
     admits_lookup_or_indexed_collections: Boolean
+    rejects_all_producers: Boolean
     preserves_collection_lookup_result_type: Boolean
     no_heap_allocation: Boolean
     no_rtti: Boolean
@@ -19,6 +20,10 @@ entity Get {
 
     invariant AdmitsLookupOrIndexedCollections {
         this.admits_lookup_or_indexed_collections = true
+    }
+
+    invariant RejectsAllProducers {
+        this.rejects_all_producers = true
     }
 
     invariant PreservesCollectionLookupResultType {
