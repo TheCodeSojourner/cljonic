@@ -167,10 +167,8 @@ class cljonic::core::PartitionProducer&lt; Count, Step, Pad, Source &gt;</div><p
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ada0d4d6ea9734f00bbd54df23d08eae1">count</a>(padded), 3U));</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> padded_first = <a class="code hl_function" href="namespacecljonic_1_1core.html#adb02dad56164c31954cc8115063110cd">first</a>(padded);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> padded_second = <a class="code hl_function" href="namespacecljonic_1_1core.html#af51451145ab024d220607497980679c6">second</a>(padded);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> padded_third = <a class="code hl_function" href="namespacecljonic_1_1core.html#a0f046169cb1980f6492d9bead6416293">get</a>(padded, 2);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(padded_first, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(padded_second, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(3, 4, 5)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(padded_third, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(5, 0, 9)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30, 40);</div>
 <div class="line"> </div>
@@ -188,17 +186,16 @@ class cljonic::core::PartitionProducer&lt; Count, Step, Pad, Source &gt;</div><p
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasscljonic_1_1core_1_1_partition_producer_html_ada0d4d6ea9734f00bbd54df23d08eae1"><div class="ttname"><a href="#ada0d4d6ea9734f00bbd54df23d08eae1">cljonic::core::PartitionProducer::count</a></div><div class="ttdeci">constexpr auto count() const noexcept -&gt; std::size_t</div><div class="ttdef"><b>Definition</b> <a href="cljonic-partition_8hpp_source.html#l00146">cljonic-partition.hpp:146</a></div></div>
+<div class="ttc" id="aclasscljonic_1_1core_1_1_partition_producer_html_ada0d4d6ea9734f00bbd54df23d08eae1"><div class="ttname"><a href="#ada0d4d6ea9734f00bbd54df23d08eae1">cljonic::core::PartitionProducer::count</a></div><div class="ttdeci">constexpr auto count() const noexcept -&gt; std::size_t</div><div class="ttdef"><b>Definition</b> <a href="cljonic-partition_8hpp_source.html#l00144">cljonic-partition.hpp:144</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a0940289d2efeffbb73988bdef2706e14"><div class="ttname"><a href="namespacecljonic_1_1core.html#a0940289d2efeffbb73988bdef2706e14">cljonic::core::partition</a></div><div class="ttdeci">constexpr auto partition(Count size, const Source &amp;source) noexcept -&gt; PartitionProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Count &gt;, void, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-partition_8hpp_source.html#l00282">cljonic-partition.hpp:282</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a0f046169cb1980f6492d9bead6416293"><div class="ttname"><a href="namespacecljonic_1_1core.html#a0f046169cb1980f6492d9bead6416293">cljonic::core::get</a></div><div class="ttdeci">constexpr auto get(const Variant&lt; Alternatives... &gt; &amp;value) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-variant_8hpp_source.html#l00435">cljonic-collection-variant.hpp:435</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a0940289d2efeffbb73988bdef2706e14"><div class="ttname"><a href="namespacecljonic_1_1core.html#a0940289d2efeffbb73988bdef2706e14">cljonic::core::partition</a></div><div class="ttdeci">constexpr auto partition(Count size, const Source &amp;source) noexcept -&gt; PartitionProducer&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Count &gt;, void, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-partition_8hpp_source.html#l00280">cljonic-partition.hpp:280</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a640db1afe4f1644b0ecd12a1b88f2e6a"><div class="ttname"><a href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">cljonic::core::vector</a></div><div class="ttdeci">constexpr auto vector(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Vector&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00405">cljonic-collection-vector.hpp:405</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_adb02dad56164c31954cc8115063110cd"><div class="ttname"><a href="namespacecljonic_1_1core.html#adb02dad56164c31954cc8115063110cd">cljonic::core::first</a></div><div class="ttdeci">constexpr auto first(const MapEntry&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; KeyType</div><div class="ttdef"><b>Definition</b> <a href="cljonic-first_8hpp_source.html#l00071">cljonic-first.hpp:71</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_af51451145ab024d220607497980679c6"><div class="ttname"><a href="namespacecljonic_1_1core.html#af51451145ab024d220607497980679c6">cljonic::core::second</a></div><div class="ttdeci">constexpr auto second(const MapEntry&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; ValueType</div><div class="ttdef"><b>Definition</b> <a href="cljonic-second_8hpp_source.html#l00069">cljonic-second.hpp:69</a></div></div>
 <div class="ttc" id="anamespacecljonic_html"><div class="ttname"><a href="namespacecljonic.html">cljonic</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00095">95</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a1c3f692212724e55242f26523c449687" name="a1c3f692212724e55242f26523c449687"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1c3f692212724e55242f26523c449687">&#9670;&#160;</a></span>SourceElement</h2>
@@ -214,7 +211,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00097">97</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00095">95</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -232,7 +229,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00098">98</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -266,7 +263,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00100">100</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00098">98</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -304,7 +301,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00102">102</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -350,7 +347,7 @@ requires (!std::is_void_v&lt;Pad&gt; &amp;&amp; std::same_as&lt;std::remove_cvre
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00111">111</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -380,7 +377,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00265">265</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00263">263</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -409,7 +406,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00146">146</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00144">144</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -438,7 +435,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00157">157</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00155">155</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +464,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00269">269</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00267">267</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -496,7 +493,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00142">142</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00140">140</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -525,7 +522,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00114">114</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -554,7 +551,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00120">120</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -583,7 +580,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00125">125</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00123">123</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -616,7 +613,7 @@ template&lt;typename Count, typename Step, typename Pad, typename Source&gt; </d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00133">133</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00131">131</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>

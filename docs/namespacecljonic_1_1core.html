@@ -1108,13 +1108,9 @@ requires (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#adb71ab
 <tr class="memitem:af0db9387e8b8f75f7034b35d3823b81e" id="r_af0db9387e8b8f75f7034b35d3823b81e"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename V = std::remove_cvref_t&lt;concepts_detail::get_result_t&lt;C, K&gt;&gt;&gt; <br />
 requires concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; concepts_detail::GetFallbackAdmissible&lt;C, K, V&gt;</td></tr>
 <tr class="memitem:af0db9387e8b8f75f7034b35d3823b81e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af0db9387e8b8f75f7034b35d3823b81e">get</a> (const C &amp;collection, const K &amp;key, const V &amp;fallback=V{}) noexcept(noexcept(collection(key, fallback))) -&gt; decltype(collection(key, fallback))</td></tr>
-<tr class="memitem:a22958ea0362b755eae17ff58bf241a74" id="r_a22958ea0362b755eae17ff58bf241a74"><td class="memTemplParams" colspan="2">template&lt;typename P, concepts_detail::IntegerIndexType K, typename V = P::value_type&gt; <br />
-requires concepts::CljonicProducer&lt;P&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a9b6e0fa83ede71e749bff9da7c691ca7">concepts_detail::producer_kind_of_v</a>&lt;P&gt; == <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca7013ba9ba6d6ac58f8eba9ad2ed791c5">concepts_detail::producer_kind::partition</a>)</td></tr>
-<tr class="memitem:a22958ea0362b755eae17ff58bf241a74 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a22958ea0362b755eae17ff58bf241a74">get</a> (const P &amp;producer, const K &amp;key, const V &amp;fallback=V{}) noexcept -&gt; P::value_type</td></tr>
-<tr class="memitem:a221f6ad9e9b3482d9db46edb473240c6" id="r_a221f6ad9e9b3482d9db46edb473240c6"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; <br />
-requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; !(concepts::CljonicProducer&lt;C&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a9b6e0fa83ede71e749bff9da7c691ca7">concepts_detail::producer_kind_of_v</a>&lt;C&gt;<br class="typebreak" />
- == <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca7013ba9ba6d6ac58f8eba9ad2ed791c5">concepts_detail::producer_kind::partition</a>)))</td></tr>
-<tr class="memitem:a221f6ad9e9b3482d9db46edb473240c6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a221f6ad9e9b3482d9db46edb473240c6">get</a> (const C &amp;collection, const K &amp;key) noexcept -&gt; void</td></tr>
+<tr class="memitem:a3b749a027e36d3394f653ec45c1a061a" id="r_a3b749a027e36d3394f653ec45c1a061a"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K&gt; <br />
+requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</td></tr>
+<tr class="memitem:a3b749a027e36d3394f653ec45c1a061a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3b749a027e36d3394f653ec45c1a061a">get</a> (const C &amp;collection, const K &amp;key) noexcept -&gt; void</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5" id="r_a94b0ec222dcf78f3fb15a492a04c1ac5"><td class="memTemplParams" colspan="2">template&lt;typename C, typename K, typename R&gt; <br />
 requires (!concepts_detail::GetFallbackAdmissible&lt;C, K, R&gt;)</td></tr>
 <tr class="memitem:a94b0ec222dcf78f3fb15a492a04c1ac5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a94b0ec222dcf78f3fb15a492a04c1ac5">get</a> (const C &amp;collection, const K &amp;key, const R &amp;fallback) noexcept -&gt; void</td></tr>
@@ -10059,15 +10055,14 @@ requires concepts::CljonicSource&lt;Source&gt; &amp;&amp; (!frequencies_detail::
 
 </div>
 </div>
-<a id="a221f6ad9e9b3482d9db46edb473240c6" name="a221f6ad9e9b3482d9db46edb473240c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a221f6ad9e9b3482d9db46edb473240c6">&#9670;&#160;</a></span>get() <span class="overload">[1/11]</span></h2>
+<a id="a3b749a027e36d3394f653ec45c1a061a" name="a3b749a027e36d3394f653ec45c1a061a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b749a027e36d3394f653ec45c1a061a">&#9670;&#160;</a></span>get() <span class="overload">[1/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename C, typename K&gt; <br />
-requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; !(concepts::CljonicProducer&lt;C&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a9b6e0fa83ede71e749bff9da7c691ca7">concepts_detail::producer_kind_of_v</a>&lt;C&gt;<br class="typebreak" />
- == <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca7013ba9ba6d6ac58f8eba9ad2ed791c5">concepts_detail::producer_kind::partition</a>)))</div>
+requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -10090,12 +10085,12 @@ requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; !(concepts::
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00135">135</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00115">115</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a94b0ec222dcf78f3fb15a492a04c1ac5" name="a94b0ec222dcf78f3fb15a492a04c1ac5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a94b0ec222dcf78f3fb15a492a04c1ac5">&#9670;&#160;</a></span>get() <span class="overload">[2/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a94b0ec222dcf78f3fb15a492a04c1ac5">&#9670;&#160;</a></span>get() <span class="overload">[2/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10129,12 +10124,12 @@ requires (!concepts_detail::GetFallbackAdmissible&lt;C, K, R&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00141">141</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00121">121</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
 <a id="af0db9387e8b8f75f7034b35d3823b81e" name="af0db9387e8b8f75f7034b35d3823b81e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0db9387e8b8f75f7034b35d3823b81e">&#9670;&#160;</a></span>get() <span class="overload">[3/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af0db9387e8b8f75f7034b35d3823b81e">&#9670;&#160;</a></span>get() <span class="overload">[3/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10180,20 +10175,20 @@ requires concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; concepts_detai
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> m_const = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 100);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> s_const = <a class="code hl_function" href="#a193446da6568cd206c5787c201df0c4f">hash_set</a>(5);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text_const = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;ab&quot;</span>);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(v_const, 0) == 10);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(v_const, 9, -1) == -1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(m_const, 1) == 100);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(m_const, 2, -1) == -1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(s_const, 5) == 5);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(s_const, 8, -1) == -1);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(text_const, 0) == <span class="charliteral">&#39;a&#39;</span>);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(text_const, 9, <span class="charliteral">&#39;x&#39;</span>) == <span class="charliteral">&#39;x&#39;</span>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(v_const, 0), 10));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(v_const, 9, -1), -1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(m_const, 1), 100));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(m_const, 2, -1), -1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(s_const, 5), 5));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(s_const, 8, -1), -1));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(text_const, 0), <span class="charliteral">&#39;a&#39;</span>));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(text_const, 9, <span class="charliteral">&#39;x&#39;</span>), <span class="charliteral">&#39;x&#39;</span>));</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Runtime demonstration.</span></div>
 <div class="line">  <span class="keyword">auto</span> v_runtime = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> val = <a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get</a>(v_runtime, 0);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">return</span> (val == 10) ? 0 : 1;</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(val, 10) ? 0 : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a0f046169cb1980f6492d9bead6416293"><div class="ttname"><a href="#a0f046169cb1980f6492d9bead6416293">cljonic::core::get</a></div><div class="ttdeci">constexpr auto get(const Variant&lt; Alternatives... &gt; &amp;value) noexcept -&gt; T</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-variant_8hpp_source.html#l00435">cljonic-collection-variant.hpp:435</a></div></div>
 </div><!-- fragment --> 
@@ -10201,47 +10196,8 @@ requires concepts_detail::GetKeyAdmissible&lt;C, K&gt; &amp;&amp; concepts_detai
 
 </div>
 </div>
-<a id="a22958ea0362b755eae17ff58bf241a74" name="a22958ea0362b755eae17ff58bf241a74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22958ea0362b755eae17ff58bf241a74">&#9670;&#160;</a></span>get() <span class="overload">[4/11]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename P, concepts_detail::IntegerIndexType K, typename V = P::value_type&gt; <br />
-requires concepts::CljonicProducer&lt;P&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a9b6e0fa83ede71e749bff9da7c691ca7">concepts_detail::producer_kind_of_v</a>&lt;P&gt; == <a class="el" href="namespacecljonic_1_1concepts__detail.html#ae7b205beabb5ee36d468e0b1ca49b74ca7013ba9ba6d6ac58f8eba9ad2ed791c5">concepts_detail::producer_kind::partition</a>)</div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto cljonic::core::get </td>
-          <td>(</td>
-          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>producer</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const K &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const V &amp;</td>          <td class="paramname"><span class="paramname"><em>fallback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">V{}</span>&#160;) -&gt; P::value_type</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
-
-</div>
-</div>
 <a id="ab0f94e3dae22cc22d8fcbed1d6835444" name="ab0f94e3dae22cc22d8fcbed1d6835444"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0f94e3dae22cc22d8fcbed1d6835444">&#9670;&#160;</a></span>get() <span class="overload">[5/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0f94e3dae22cc22d8fcbed1d6835444">&#9670;&#160;</a></span>get() <span class="overload">[4/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10270,7 +10226,7 @@ template&lt;std::size_t Index, typename T&gt; </div>
 </div>
 </div>
 <a id="a269eb8974f6dfeccbd92c5d00ddfbefd" name="a269eb8974f6dfeccbd92c5d00ddfbefd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a269eb8974f6dfeccbd92c5d00ddfbefd">&#9670;&#160;</a></span>get() <span class="overload">[6/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a269eb8974f6dfeccbd92c5d00ddfbefd">&#9670;&#160;</a></span>get() <span class="overload">[5/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10299,7 +10255,7 @@ template&lt;typename T, typename <a class="el" href="classcljonic_1_1_variant.ht
 </div>
 </div>
 <a id="a802a622144cde7b723190c05cc1b1d0f" name="a802a622144cde7b723190c05cc1b1d0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a802a622144cde7b723190c05cc1b1d0f">&#9670;&#160;</a></span>get() <span class="overload">[7/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a802a622144cde7b723190c05cc1b1d0f">&#9670;&#160;</a></span>get() <span class="overload">[6/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10330,7 +10286,7 @@ requires (Index &lt; sizeof...(Alternatives))</div>
 </div>
 </div>
 <a id="a0f046169cb1980f6492d9bead6416293" name="a0f046169cb1980f6492d9bead6416293"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f046169cb1980f6492d9bead6416293">&#9670;&#160;</a></span>get() <span class="overload">[8/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f046169cb1980f6492d9bead6416293">&#9670;&#160;</a></span>get() <span class="overload">[7/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10402,7 +10358,7 @@ requires <a class="el" href="structcljonic_1_1concepts__detail_1_1variant__alter
 </div>
 </div>
 <a id="ab7b43f25d49e52b53be8e04196ec196d" name="ab7b43f25d49e52b53be8e04196ec196d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab7b43f25d49e52b53be8e04196ec196d">&#9670;&#160;</a></span>get() <span class="overload">[9/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7b43f25d49e52b53be8e04196ec196d">&#9670;&#160;</a></span>get() <span class="overload">[8/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10431,7 +10387,7 @@ template&lt;std::size_t Index, typename... Alternatives&gt; </div>
 </div>
 </div>
 <a id="a4f01f1c8af06563171ab0a5e1a2464d4" name="a4f01f1c8af06563171ab0a5e1a2464d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f01f1c8af06563171ab0a5e1a2464d4">&#9670;&#160;</a></span>get() <span class="overload">[10/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f01f1c8af06563171ab0a5e1a2464d4">&#9670;&#160;</a></span>get() <span class="overload">[9/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -10466,7 +10422,7 @@ requires (Index &lt; sizeof...(Alternatives))</div>
 </div>
 </div>
 <a id="ac3de89e2f0cafd72642e5b931cf3df22" name="ac3de89e2f0cafd72642e5b931cf3df22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac3de89e2f0cafd72642e5b931cf3df22">&#9670;&#160;</a></span>get() <span class="overload">[11/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3de89e2f0cafd72642e5b931cf3df22">&#9670;&#160;</a></span>get() <span class="overload">[10/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17411,7 +17367,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00315">315</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00313">313</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -17445,7 +17401,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00282">282</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00280">280</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -17491,7 +17447,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt; &amp;&amp;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00307">307</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00305">305</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -17530,7 +17486,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt; &amp;&amp;
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00293">293</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00291">291</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
 
 </div>
 </div>
@@ -21198,7 +21154,7 @@ requires (sizeof...(Args) != 2U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00196">196</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00176">176</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
@@ -21255,9 +21211,9 @@ requires concepts_detail::GetKeyAdmissible&lt;C, K&gt;</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a95ea64d724114c5faadd08c768761682"><div class="ttname"><a href="#a95ea64d724114c5faadd08c768761682">cljonic::core::try_get</a></div><div class="ttdeci">constexpr auto try_get(const C &amp;collection, const K &amp;key) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(collection(key))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-get_8hpp_source.html#l00179">cljonic-get.hpp:179</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a95ea64d724114c5faadd08c768761682"><div class="ttname"><a href="#a95ea64d724114c5faadd08c768761682">cljonic::core::try_get</a></div><div class="ttdeci">constexpr auto try_get(const C &amp;collection, const K &amp;key) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(collection(key))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-get_8hpp_source.html#l00159">cljonic-get.hpp:159</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00179">179</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00159">159</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
@@ -21291,7 +21247,7 @@ requires (!concepts_detail::GetKeyAdmissible&lt;C, K&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00190">190</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-get_8hpp_source.html#l00170">170</a> of file <a class="el" href="cljonic-get_8hpp_source.html">cljonic-get.hpp</a>.</p>
 
 </div>
 </div>
