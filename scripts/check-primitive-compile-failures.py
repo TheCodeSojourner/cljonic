@@ -216,6 +216,10 @@ PRIMITIVES = {
                 "(void)cljonic::core::get(cljonic::Range<int>{0, 5}, 0U);",
                 "the first argument must be a Map, Set, Vector, or String",
             ),
+            "unsupported-partition-producer": (
+                "(void)cljonic::core::get(cljonic::core::partition(2, cljonic::core::vector(1, 2, 3)), 0U);",
+                "the first argument must be a Map, Set, Vector, or String",
+            ),
             "invalid-lookup-key": (
                 "(void)cljonic::core::get(cljonic::Map<int, int, 4>{}, 1.5);",
                 "the key must safely convert to the Map's key type or the Set's element type",

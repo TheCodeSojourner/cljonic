@@ -18,6 +18,7 @@ TEST_CASE("Get free function operations", "[get]") {
     TRACE_ID("entity-fields.Get");
     TRACE_ID("invariant.Get.GetFreeFunctionSupported");
     TRACE_ID("invariant.Get.AdmitsLookupOrIndexedCollections");
+    TRACE_ID("invariant.Get.RejectsAllProducers");
     TRACE_ID("invariant.Get.PreservesCollectionLookupResultType");
     TRACE_ID("invariant.Get.SupportsDefaultFallback");
     TRACE_ID("invariant.Get.AdmitsOnlySafeFallbackConversion");
@@ -62,6 +63,10 @@ TEST_CASE("Get free function operations", "[get]") {
     // that each overload emits its operation-specific message.
     STATIC_REQUIRE(requires { get(42, 0); });
     STATIC_REQUIRE(requires { get(Queue<int, 4>{}, 0); });
+    constexpr auto range = cljonic::core::range(0, 3);
+    constexpr auto partitioned = cljonic::core::partition(2, v);
+    STATIC_REQUIRE(requires { get(range, 0U); });
+    STATIC_REQUIRE(requires { get(partitioned, 0U); });
     STATIC_REQUIRE(requires { get(v, 1.5); });
     STATIC_REQUIRE(requires { get(v, 0, 1.5); });
 
