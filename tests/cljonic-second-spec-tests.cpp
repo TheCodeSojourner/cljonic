@@ -30,6 +30,8 @@ TEST_CASE("Second free function operations", "[second]") {
     TRACE_ID("invariant.Second.PairTupleProjectionIsAdmittedCompileTime");
     TRACE_ID("invariant.Second.PairTupleProjectionIsExactValueType");
     TRACE_ID("invariant.Second.PairTupleMembersAreNothrowNoHeapElements");
+    TRACE_ID("invariant.Second.EveryCljonicSourceIsAdmitted");
+    TRACE_ID("invariant.Second.ProducerRegistrationRequiresNoSecondConsumerEdit");
 
     constexpr auto values = vector(10, 20, 30);
     constexpr auto empty = Vector<int, 4>{};
@@ -40,6 +42,8 @@ TEST_CASE("Second free function operations", "[second]") {
     constexpr auto ranged = range(10, 16, 2);
     constexpr auto cycled = cycle(vector(10, 20, 30));
     constexpr auto entry = map_entry(1, 100);
+    constexpr auto interleaved = interleave(vector(10, 30), vector(20, 40));
+    constexpr auto chunked = partition(2, vector(10, 20, 30, 40));
 
     STATIC_REQUIRE(HasAdmittedSecond<decltype(values)>);
     STATIC_REQUIRE(HasAdmittedSecond<decltype(empty)>);
@@ -49,6 +53,8 @@ TEST_CASE("Second free function operations", "[second]") {
     STATIC_REQUIRE(HasAdmittedSecond<decltype(ranged)>);
     STATIC_REQUIRE(HasAdmittedSecond<decltype(cycled)>);
     STATIC_REQUIRE(HasAdmittedSecond<decltype(entry)>);
+    STATIC_REQUIRE(HasAdmittedSecond<decltype(interleaved)>);
+    STATIC_REQUIRE(HasAdmittedSecond<decltype(chunked)>);
 
     TRACE_ID("invariant.Second.PairTupleProjection");
     static constexpr std::pair<int, long> pair_value{11, 22};
@@ -76,6 +82,8 @@ TEST_CASE("Second free function operations", "[second]") {
     STATIC_REQUIRE(second(repeated) == 7);
     STATIC_REQUIRE(second(ranged) == 12);
     STATIC_REQUIRE(second(cycled) == 20);
+    STATIC_REQUIRE(second(interleaved) == 20);
+    STATIC_REQUIRE(second(chunked)(0) == 30);
     STATIC_REQUIRE(second(entry) == 100);
     STATIC_REQUIRE(first(entry) == 1);
 

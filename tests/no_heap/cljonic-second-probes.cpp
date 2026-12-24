@@ -20,6 +20,8 @@ namespace cljonic::no_heap::probes {
     const auto map_values = hash_map(1, 100, 2, 200);
     const auto cycled = cycle(vector(value, 80, 90));
     const auto entry = map_entry(value, 900);
+    const auto interleaved = interleave(vector(value, 90), vector(80, 100));
+    const auto chunked = partition(2, vector(value, 80, 90, 100));
     const std::pair<int, long> pair_value{10, 20};
     const std::tuple<long, int, double> tuple_value{30, 40, 50.0};
 
@@ -27,7 +29,8 @@ namespace cljonic::no_heap::probes {
            second(text) == 'B' && second(repeated) == value && second(ranged) == 12 && count(values) == 3 &&
            contains(set_values, second(set_values)) && contains(map_values, first(second(map_values))) &&
            second(cycled) == 80 && second(entry) == 900 && first(entry) == value && values(0) == value &&
-           second(pair_value) == 20 && second(tuple_value) == 40;
+           second(interleaved) == 80 && second(chunked)(0) == 90 && second(pair_value) == 20 &&
+           second(tuple_value) == 40;
 }
 
 } // namespace cljonic::no_heap::probes
