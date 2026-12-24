@@ -591,18 +591,9 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_second_function_contract(x). second(argument) → coordinate_MapEntry_value_projection_or_one_next_tail_with_one_first_observation
-  | map_entry_projection(x) → return_the_stored_MapEntry_value_directly)
-  | pair_tuple_projection(x) → first_projects_pair_first_or_tuple_index_zero_and_second_projects_pair_second_or_tuple_index_one)
-  | tuple_shape_gate(x) → first_admits_tuple_size_at_least_one_and_second_admits_tuple_size_at_least_two)
-  | tuple_member_gate(x) → require_NothrowProjectionMember_and_no_heap_member_or_traversal_adaptation)
-  | exact_value_result(x) → return_the_unqualified_stored_member_type_by_value_without_reference_or_conversion)
+  | source_admission(x) → admit_every_capability_compatible_CljonicSource ∧ no_producer_registration_edit)
   | mechanism(x) → for_non_MapEntry_inputs_reuse_the_existing_next_and_first_admission_services_and_return_first(next(argument)))
-  | collection_tail(x) → preserve_the_existing_collection_kind_logical_tail_order_and_capacity_reduction)
-  | producer_tail(x) → reuse_the_existing_capability_admitted_next_producer_tail_and_first_observation_policy)
-  | absence(x) → return_the_tail_element_type_DefaultElement_with_no_result_wrapper)
-  | unordered_traversal(x) → retain_Map_and_Set_LogicalTraversalOrder_semantics)
   | operation_boundary(x) → constexpr_when_MapEntry_value_access_or_next_and_first_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
-  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_second_and_supported_MapEntry_next_first_domains)
   | traces_to(REQ-FN-073 ∧ REQ-FN-074 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_has_fnext_function_contract(x). has_fnext(argument) → report_observable_result_of_fnext(argument)
@@ -858,12 +849,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S1_second_operation(x). MapEntry_value_or_next_then_first_pipeline(argument) → project_MapEntry_value_or_perform_one_tail_and_first_observation
-  | map_entry_pipeline(x) → directly_copy_the_stored_MapEntry_value)
-  | pair_tuple_pipeline(x) → return_pair_second_or_tuple_index_one_by_exact_member_type)
-  | tuple_shape_gate(x) → reject_empty_and_one_element_tuples_at_compile_time)
-  | tail_pipeline(x) → for_non_MapEntry_inputs_dispatch_through_existing_next_collection_or_capability_admitted_producer_services)
-  | first_pipeline(x) → for_non_MapEntry_inputs_dispatch_through_existing_first_services_on_the_returned_tail)
-  | result_boundary(x) → return_the_direct_value_or_first_result_of_the_next_result ∧ add_no_materialized_result_or_wrapper)
+  | implementation_role(x) → compose_the_existing_MapEntry_projection_next_tail_and_first_observation_services)
   | resource_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | traces_to(REQ-FN-073 ∧ REQ-FN-074 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
