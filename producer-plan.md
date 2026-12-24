@@ -155,6 +155,9 @@ Initial whitelist targets include:
 - `peek`
 - `conj`
 
+`get` is no longer an audit target: it is explicitly collection-only and rejects
+every producer, including `Partition`.
+
 This list is an audit priority, not evidence that each API must admit all
 producers. A separate binding contract may intentionally narrow an operation.
 

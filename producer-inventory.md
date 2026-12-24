@@ -88,10 +88,11 @@ The priority and remaining binding inventories identify the implemented source
 domains, explicit gates, binding exclusions, active capability patterns, and
 deferred names. It does not infer implementation or contract changes.
 
-The remaining active producer-audit targets are the operation-specific
-`get(Partition)` and `second(Partition)` nominal gates. Collection-only
-exclusions remain `peek` and `conj` unless future contracts explicitly
-authorize producer semantics.
+The remaining active producer-audit target is the operation-specific
+`second(Partition)` nominal gate. `get` is a closed collection-only lookup API:
+it admits Map, Set, Vector, and String and rejects every producer, including
+Partition. Collection-only exclusions remain `peek` and `conj` unless future
+contracts explicitly authorize producer semantics.
 
 ## Clojure Candidate Crosswalk
 
@@ -165,7 +166,7 @@ planned APIs last.
 
 | Priority | API | Gate | Priority result |
 |---|---|---|---|
-| 1 | `get` | Partition producer special case | Operation-specific partition indexing contract, not a general source gate |
+| 1 | `get` | Closed collection lookup domain | Complete: Map, Set, Vector, and String only; all producers rejected |
 | 2 | `second` | Partition producer special case | Operation-specific partition value shape; no general source gate |
 
 `some`, `has_some`, `try_some`, `frequencies`, `group_by`, `distinct`, and
