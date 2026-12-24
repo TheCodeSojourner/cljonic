@@ -395,6 +395,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   String: Indexed ∧ Lookup ∧ Associative ∧ Conjable,
   Queue: none_of(Indexed ∧ Lookup ∧ Associative) ∧ Conjable
   }
+
+λ S2_get_lookup_boundary(x). get_lookup_boundary(x) ≡
+  admitted(x) → LookupCollection(x) ∨ IndexedCollection(x)
+  ∧ result(x) → collection_lookup_result(x)
+  ∧ key(x) → map_key(x) ∨ set_element(x) ∨ integer_index(x)
+  ∧ producer(x) → ¬admitted(x)
+  | Partition(x) → ¬admitted(get(x, index))
+  | Queue(x) → ¬admitted(get(x, key))
   | Seqable(x) → closed_capability(x) for each_supported_collection(x) ∧ ¬∃ external_or_new_type_declares(Seqable(x))
     ∧ sequence_requirements_are_implementation_backed_through(seq ∧ REQ-SEQ-010) ∧ trace_to(REQ-CAP-014)
   | capability_matrix(x) → govern(public_concepts ∧ free_function_constraints ∧ documentation_names)
