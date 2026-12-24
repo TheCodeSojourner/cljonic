@@ -1,5 +1,27 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-second-api-convergence
+- current_timestamp: 2026-12-23T18:36:52-07:00
+- session_complete: true
+- task: Converge the Second free function as a capability-compatible all-source API.
+- recover: Reconciled Second across requirements, vocabulary, architecture, Allium, implementation, ordinary and compile-failure tests, no-heap evidence, Doxygen, and generated-header evidence. Second now admits every capability-compatible CljonicSource through the existing Next and First services; MapEntry and pair/tuple projection remain operation-specific. Added Interleave and Partition ordinary/no-heap coverage, synchronized the traceability snapshot, and corrected the Doxygen intro to state that Second returns a value rather than reports presence. Modular/single-header Second tests pass 2/2, Second compile-failure passes, no-heap passes, docs-examples pass 151/151, strict traceability passes, and make upsert-gate-fast passes. The producer inventory reflects Second as complete; the producer plan remains partially stale and explicitly records that peek/conj are the remaining collection-only audit targets. No make git or commit was performed.
+- questions:
+  - None unresolved for the Second API convergence.
+- decisions:
+  - Second is complete across all binding and evidence surfaces.
+  - The producer plan should be upserted separately to name peek/conj as the remaining audit targets and remove stale Partition reconciliation language for Second.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product and mementum changes.
+  2. Upsert producer-plan.md and producer-inventory.md only under explicit producer-coordination direction.
+- validation:
+  - Second modular/single-header CTest: PASS 2/2.
+  - Second compile-failure gate: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS 151/151.
+  - strict traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - scoped git diff --check: PASS.
+
 - last_session_id: cljonic-fini-get-collection-only
 - current_timestamp: 2026-12-23T17:27:37-07:00
 - session_complete: true
