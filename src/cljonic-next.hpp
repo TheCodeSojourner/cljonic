@@ -32,8 +32,7 @@ concept NextSequenceableCollection =
      concepts::CljonicString<C>);
 
 template <typename P>
-concept NextSequenceableProducer = concepts::SequenceableProducer<P> && concepts::NothrowConstInputRange<P> &&
-                                   producer_traits<std::remove_cvref_t<P>>::supports_next_tail;
+concept NextSequenceableProducer = concepts::SequenceableProducer<P> && concepts::NothrowConstInputRange<P>;
 
 template <typename T>
 concept NextSequenceable = NextSequenceableCollection<T> || NextSequenceableProducer<T>;

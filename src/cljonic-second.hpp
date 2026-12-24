@@ -10,8 +10,9 @@
 namespace cljonic::core {
 
 /** \anchor Second
- * The \b second free function reports whether \ref Second "second" has a fixed-arity or cljonic result for an admitted
- * pair, tuple, MapEntry, collection, or producer.
+ * The \b second free function returns the second logical element of an admitted cljonic collection or producer, the
+ * stored value of an admitted \ref MapEntry "MapEntry", or the second member of an admitted fixed-arity std::pair or
+ * std::tuple.
  *
  * Collection tails preserve their existing logical order, and producer tails follow the existing `next` and `first`
  * observation policies. An empty tail follows `first`'s typed default-element behavior. `Map` and `Set` tail traversal
@@ -40,6 +41,8 @@ namespace cljonic::core {
    constexpr auto set_values = hash_set(10, 20, 30);
    constexpr auto map_values = hash_map(1, 100, 2, 200);
    constexpr auto cycled = cycle(vector(10, 20, 30));
+   constexpr auto interleaved = interleave(vector(10, 30), vector(20, 40));
+   constexpr auto chunked = partition(2, vector(10, 20, 30, 40));
    constexpr auto entry = map_entry(1, 100);
 
    static_assert(second(values) == 20);
@@ -52,6 +55,8 @@ namespace cljonic::core {
    static_assert(contains(set_values, second(set_values)));
    static_assert(contains(map_values, first(second(map_values))));
    static_assert(second(cycled) == 20);
+   static_assert(second(interleaved) == 20);
+   static_assert(second(chunked)(0) == 30);
    static_assert(first(entry) == 1);
    static_assert(second(entry) == 100);
    static_assert(count(values) == 3);
@@ -92,34 +97,26 @@ template <concepts_detail::NextSequenceableCollection C>
 }
 
 template <concepts_detail::NextSequenceableProducer P>
-[[nodiscard]] constexpr auto second(const P& source) noexcept -> decltype(first(next(source))) {
-    return first(next(source));
-}
-
-template <typename P>
-    requires concepts::CljonicProducer<P> &&
-             (concepts_detail::producer_kind_of_v<P> == concepts_detail::producer_kind::partition)
 [[nodiscard]] constexpr auto second(const P& source) noexcept -> P::value_type {
-    auto iterator = std::ranges::begin(source);
-    if (iterator == std::ranges::end(source)) {
-        using ValueType = P::value_type;
-        ValueType result{};
-        return result;
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return typename P::value_type{};
+    } else {
+        auto iterator = std::ranges::begin(source);
+        const auto end = std::ranges::end(source);
+        if (iterator == end) {
+            return typename P::value_type{};
+        }
+        ++iterator;
+        if (iterator == end) {
+            return typename P::value_type{};
+        }
+        return *iterator;
     }
-    ++iterator;
-    if (iterator == std::ranges::end(source)) {
-        using ValueType = P::value_type;
-        ValueType result{};
-        return result;
-    }
-    return *iterator;
 }
 
 template <typename C>
     requires(!concepts_detail::is_cljonic_map_entry_v<C> && !concepts_detail::NextSequenceableCollection<C> &&
-             !concepts_detail::NextSequenceableProducer<C> &&
-             !(concepts::CljonicProducer<C> &&
-               (concepts_detail::producer_kind_of_v<C> == concepts_detail::producer_kind::partition)))
+             !concepts_detail::NextSequenceableProducer<C>)
 constexpr auto second([[maybe_unused]] const C& source) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::second: expected a cljonic collection, producer, or MapEntry.");
