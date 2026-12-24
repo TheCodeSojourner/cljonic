@@ -27,6 +27,8 @@ entity Second {
     pair_tuple_projection_is_admitted_compile_time: Boolean
     pair_tuple_projection_is_exact_value_type: Boolean
     pair_tuple_members_are_nothrow_no_heap_elements: Boolean
+    every_cljonic_source_is_admitted: Boolean
+    producer_registration_requires_no_second_consumer_edit: Boolean
 
     invariant PublicApiNameIsSecond { this.public_api_name = "second" }
     invariant MinimumArityIsOne { this.minimum_arity = 1 }
@@ -53,6 +55,8 @@ entity Second {
     invariant PairTupleProjectionIsAdmittedCompileTime { this.pair_tuple_projection_is_admitted_compile_time = true }
     invariant PairTupleProjectionIsExactValueType { this.pair_tuple_projection_is_exact_value_type = true }
     invariant PairTupleMembersAreNothrowNoHeapElements { this.pair_tuple_members_are_nothrow_no_heap_elements = true }
+    invariant EveryCljonicSourceIsAdmitted { this.every_cljonic_source_is_admitted = true }
+    invariant ProducerRegistrationRequiresNoSecondConsumerEdit { this.producer_registration_requires_no_second_consumer_edit = true }
 }
 
 actor SecondOperator { identified_by: Second }
