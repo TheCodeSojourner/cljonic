@@ -1,5 +1,22 @@
 ## Current Session State
 
+- last_session_id: cljonic-mementum-producer-whitelist-policy
+- current_timestamp: 2026-12-24T16:24:06-07:00
+- session_complete: true
+- task: Record the producer-kind-whitelist prohibition as binding requirements and repository memory.
+- recover: Added `REQ-CAP-006A` under capability requirements. It requires capability-based source admission for public sequence-consuming free functions, forbids avoidable fixed producer-kind/producer-family whitelists, permits only evidenced operation-specific exclusions, and requires targeted rejection diagnostics. Synchronized the requirements index, producer plan, and producer inventory. Validated `make requirements-structure` successfully with 433 unique clauses and scoped `git diff --check`.
+- questions:
+  - None unresolved.
+- decisions:
+  - Capability-based `CljonicSource` admission is the normal rule.
+  - Fixed producer-kind lists are avoidable defects unless a binding operation-specific semantic exclusion is documented.
+- next:
+  1. Human reviews and commits or otherwise finalizes the requirements and mementum changes.
+  2. Future source-consumer work must trace against `REQ-CAP-006A`.
+- validation:
+  - `make requirements-structure`: PASS, 433 unique clauses.
+  - Scoped `git diff --check`: PASS.
+
 - last_session_id: cljonic-fini-second-api-convergence
 - current_timestamp: 2026-12-23T18:36:52-07:00
 - session_complete: true
