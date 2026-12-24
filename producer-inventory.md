@@ -88,8 +88,9 @@ The priority and remaining binding inventories identify the implemented source
 domains, explicit gates, binding exclusions, active capability patterns, and
 deferred names. It does not infer implementation or contract changes.
 
-The remaining active producer-audit target is the operation-specific
-`second(Partition)` nominal gate. `get` is a closed collection-only lookup API:
+`second` is capability-compatible across every `CljonicSource`; `next` now
+admits every capability-compatible cljonic producer, and no producer-kind
+consumer edit is required. `get` is a closed collection-only lookup API:
 it admits Map, Set, Vector, and String and rejects every producer, including
 Partition. Collection-only exclusions remain `peek` and `conj` unless future
 contracts explicitly authorize producer semantics.
@@ -167,7 +168,7 @@ planned APIs last.
 | Priority | API | Gate | Priority result |
 |---|---|---|---|
 | 1 | `get` | Closed collection lookup domain | Complete: Map, Set, Vector, and String only; all producers rejected |
-| 2 | `second` | Partition producer special case | Operation-specific partition value shape; no general source gate |
+| 2 | `second` | Every capability-compatible `CljonicSource` | Capability-based admission; no producer-kind consumer edit |
 
 `some`, `has_some`, `try_some`, `frequencies`, `group_by`, `distinct`, and
 `flatten` are removed from the active priority table because their
