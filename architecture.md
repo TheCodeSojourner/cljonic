@@ -31,6 +31,13 @@
   | CapabilityConcept_layer(x) → express(indexed ∨ lookup ∨ associative ∨ conjable semantic_capability)
   | model_active(x) → true_for(current_value_surface(x))
 
+λ capability_based_source_admission(x). public_sequence_consumer(x) → admit(CljonicSource(x) ∨ named_capability_gate(x) ∨ explicit_narrower_capability_gate(x))
+  | constraint(x) → ¬enumerate(producer_kind_of_v(x) ∨ nominal_producer_family_list(x) ∨ fixed_registered_kind_list(x))
+  | registration(x) → new_collection_or_producer_kind(x) requires_no_unrelated_source_consumer_edit(x)
+  | narrowing(x) → require(binding_semantic_distinction(x) ∧ admitted_domain(x) ∧ rationale(x) ∧ targeted_rejection_diagnostic(x))
+  | nominal_kind_identity(x) → permitted_for(producer_registration ∧ genuinely_kind_specific_operation)
+  | traces_to(REQ-CAP-006A ∧ REQ-DIAG-009)
+
 λ approved_predicate_producer_scope(x). contract_approved(TakeWhile ∧ DropWhile)(x)
   | requirements_binding(REQ-FN-039 ∧ REQ-FN-040 ∧ REQ-FN-041)
   | separate_human_implementation_approval_and_verification_per_operation = satisfied
