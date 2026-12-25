@@ -68,6 +68,9 @@ struct DeclaredNominalComposite {
 template <typename C>
 concept HasIsEmptyMember = requires(const C& collection) { collection.is_empty(); };
 
+template <typename Source>
+concept CapabilityBasedSourceConsumer = cljonic::concepts::CljonicSource<Source>;
+
 // ============================================================================
 // Test-local nominal scaffolding types.
 //
@@ -1409,7 +1412,15 @@ TEST_CASE("ConceptMemberNaming surface", "[concepts][collection]") {
 TEST_CASE("CljonicProducer nominal producer admission", "[concepts][producer]") {
     using namespace cljonic::concepts;
 
+    STATIC_REQUIRE(CapabilityBasedSourceConsumer<ProducerLike>);
+
     TRACE_ID("entity-fields.CljonicProducer");
+    TRACE_ID("entity-fields.CapabilityBasedSourceAdmission");
+    TRACE_ID("invariant.CapabilityBasedSourceAdmission.SourceConsumersUseCljonicSourceOrNamedCapabilities");
+    TRACE_ID("invariant.CapabilityBasedSourceAdmission.AvoidsFixedProducerKindLists");
+    TRACE_ID("invariant.CapabilityBasedSourceAdmission.NewRegisteredKindsRequireNoConsumerEdits");
+    TRACE_ID("invariant.CapabilityBasedSourceAdmission.IntentionalNarrowingRequiresBindingReasonAndDiagnostic");
+    TRACE_ID("invariant.CapabilityBasedSourceAdmission.NominalKindIdentityIsNotGeneralSourceWhitelist");
     TRACE_ID("invariant.CljonicProducer.NominalAdmissionRequiresCljonicOwnedTrait");
     TRACE_ID("invariant.CljonicProducer.DistinguishesProducerKind");
     TRACE_ID("invariant.CljonicProducer.DistinctDomainFromClosedNominalCollectionDomain");
