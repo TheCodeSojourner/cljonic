@@ -417,6 +417,37 @@ entity ConceptMemberNaming {
     }
 }
 
+entity CapabilityBasedSourceAdmission {
+    source_consumers_use_cljonic_source_or_named_capabilities: Boolean
+    avoids_fixed_producer_kind_lists: Boolean
+    new_registered_kinds_require_no_consumer_edits: Boolean
+    intentional_narrowing_requires_binding_reason_and_diagnostic: Boolean
+    nominal_kind_identity_is_not_a_general_source_whitelist: Boolean
+
+    invariant SourceConsumersUseCljonicSourceOrNamedCapabilities {
+        this.source_consumers_use_cljonic_source_or_named_capabilities = true
+    }
+
+    invariant AvoidsFixedProducerKindLists {
+        this.avoids_fixed_producer_kind_lists = true
+    }
+
+    invariant NewRegisteredKindsRequireNoConsumerEdits {
+        this.new_registered_kinds_require_no_consumer_edits = true
+    }
+
+    invariant IntentionalNarrowingRequiresBindingReasonAndDiagnostic {
+        this.intentional_narrowing_requires_binding_reason_and_diagnostic = true
+    }
+
+    invariant NominalKindIdentityIsNotGeneralSourceWhitelist {
+        this.nominal_kind_identity_is_not_a_general_source_whitelist = true
+    }
+}
+
+actor CapabilityBasedSourceAdmissionOperator { identified_by: CapabilityBasedSourceAdmission }
+
+-- REQ-CAP-006A: capability-based sequence source admission.
 entity CljonicProducer {
     nominal_admission_requires_cljonic_owned_trait: Boolean
     distinguishes_producer_kind: Boolean
