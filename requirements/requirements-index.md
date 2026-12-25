@@ -28,7 +28,7 @@ MUST ≡ ∀/¬ (required by constraint) | SHOULD ≡ ∧ preferred | MAY ≡ �
 
 2. **[requirements-module-2.md](requirements-module-2.md)** — *Capability Concepts & Preflight Infrastructure*
    - **Purpose**: Defines the C++20 concept capability framework and non-throwing preflight result model.
-   - **Scope**: Safe implicit conversion (`REQ-CONV-001`–`003`), outcome status classification (complete, bounded-prefix, default-returning, checked-failure, producer-only), preflight predicates (`fits_into`, `contains`, `is_empty`), compile-time diagnostic rules, `constexpr` constraints, and vocabulary conventions (`REQ-CAP-*`, `REQ-BOUNDS-*`, `REQ-ERR-*`, `REQ-DIAG-*`, `REQ-CONST-*`, `REQ-VOCAB-*`).
+   - **Scope**: Safe implicit conversion (`REQ-CONV-001`–`003`), outcome status classification (complete, bounded-prefix, default-returning, checked-failure, producer-only), preflight predicates (`fits_into`, `contains`, `is_empty`), capability-based sequence-source admission without avoidable producer-kind whitelists under `REQ-CAP-006A`, compile-time diagnostic rules, `constexpr` constraints, and vocabulary conventions (`REQ-CAP-*`, `REQ-BOUNDS-*`, `REQ-ERR-*`, `REQ-DIAG-*`, `REQ-CONST-*`, `REQ-VOCAB-*`).
 
 3. **[requirements-module-3.md](requirements-module-3.md)** — *Core Collection Types & Primitive Free Functions*
    - **Purpose**: Implements concrete, array-backed, bounded collection types and their primitive member and free-function operations.
