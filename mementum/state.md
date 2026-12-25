@@ -1,5 +1,56 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-partition-all-convergence
+- current_timestamp: 2026-12-24T19:07:02-07:00
+- session_complete: true
+- task: Finish PartitionAll repository convergence and producer-cheatsheet policy.
+- recover: Completed PartitionAll Doxygen, ordinary and no-heap coverage, line coverage, and cheatsheet reconciliation. The Core Producer Types section now lists the five approved Clojure-like producer factories Cycle, Iterate, Range, Repeat, and Repeatedly; result-only producer types remain documented beside their owning APIs. Added nthnext/nthrest Core Cheatsheet links and corrected the lazy plan latest-upsert state. PartitionAll coverage reached 100.0% line coverage, docs examples compiled 152/152, and the bounded upsert gate passed.
+- questions:
+  - None unresolved for PartitionAll or the Producer Types cheatsheet policy.
+- decisions:
+  - Producer Types highlights only Cycle, Iterate, Range, Repeat, and Repeatedly.
+  - Result-only adapters such as PartitionAllProducer are documented in owning API headers rather than listed in Producer Types.
+  - LCOV_EXCL_LINE remains appropriate for the compiler-generated default const_iterator constructor.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated repository changes.
+  2. HTML documentation remains deferred until the human final-gate workflow requests it.
+  3. Commit and git automation remain human-owned outside this mementum commit.
+- validation:
+  - PartitionAll modular/single-header tests: PASS.
+  - make docs-examples: PASS, 152/152.
+  - make no-heap: PASS.
+  - make coverage-cli: PASS, 100.0% lines.
+  - make traceability-spec-to-code: PASS.
+  - make upsert-gate-fast: PASS.
+  - Core cheatsheet formatting: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-step15-partition-all
+- current_timestamp: 2026-12-24T17:38:00-07:00
+- session_complete: true
+- task: Complete Lazy Take/Drop plan Step 15 for partition_all.
+- recover: Added binding REQ-FN-077 and propagated it through vocabulary, architecture, dedicated and aggregate Allium specs, implementation, modular/single-header tests, no-heap probes, compile-failure gate, and generated-header convergence. PartitionAll has n/source and n/step/source overloads, returns a finite owning lazy PartitionAllProducer, includes final short chunks, and supports overlap/gap stepping.
+- questions:
+  - None unresolved for Step 15 implementation.
+- decisions:
+  - PartitionAll has no padding overload.
+  - The two-argument form uses step equal to normalized n.
+  - The final nonempty short chunk is always included.
+- next:
+  1. Run strict traceability and upsert-gate verification.
+  2. Review scoped diffs.
+  3. Human reviews and commits or otherwise finalizes changes.
+- validation:
+  - requirements-structure: PASS, 434 unique clauses.
+  - vocabulary-structure: PASS, 278 terms.
+  - PartitionAll modular/single-header focused tests: PASS, 16 assertions in 4 cases each.
+  - PartitionAll compile-failure gate: PASS.
+  - modular/single-header no-heap probes: PASS.
+  - Allium check/analyse: PASS.
+  - strict traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - Doxygen: `cljonic-partition-all-example-1` extracted and passed; docs-examples compiled 152 examples.
+
 - last_session_id: cljonic-fini-full-producer-convergence
 - current_timestamp: 2026-12-24T17:01:37-07:00
 - session_complete: false
