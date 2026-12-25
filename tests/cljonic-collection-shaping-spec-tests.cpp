@@ -579,16 +579,16 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     TRACE_ID("invariant.Partition.InputIsPreserved");
     TRACE_ID("entity-fields.PartitionAll");
     TRACE_ID("invariant.PartitionAll.MinimumArityIsTwo");
-    TRACE_ID("invariant.PartitionAll.MaximumArityIsTwo");
+    TRACE_ID("invariant.PartitionAll.MaximumArityIsThree");
     TRACE_ID("invariant.PartitionAll.PartitionSizeIsFirstArgument");
-    TRACE_ID("invariant.PartitionAll.SourceIsSecondArgument");
+    TRACE_ID("invariant.PartitionAll.TwoArgumentSourceIsSecondArgument");
+    TRACE_ID("invariant.PartitionAll.ThreeArgumentSourceIsThirdArgument");
     TRACE_ID("invariant.PartitionAll.FinalPartialPolicyIsDeclared");
-    TRACE_ID("invariant.PartitionAll.ReturnsBoundedNestedResult");
+    TRACE_ID("invariant.PartitionAll.ReturnsLazyOwningPartitionAllProducer");
     TRACE_ID("invariant.PartitionAll.SourceOrderIsPreserved");
-    TRACE_ID("invariant.PartitionAll.ResultIsBoundedNestedOwningCollection");
-    TRACE_ID("invariant.PartitionAll.OuterCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.PartitionAll.InnerCapacityIsPartitionSizeBound");
-    TRACE_ID("invariant.PartitionAll.FailurePolicyIsTyped");
+    TRACE_ID("invariant.PartitionAll.ChunksAreBoundedOwningVectors");
+    TRACE_ID("invariant.PartitionAll.ConstructionIsLazy");
+    TRACE_ID("invariant.PartitionAll.ResultCacheIsAbsent");
     TRACE_ID("invariant.PartitionAll.InputIsPreserved");
     TRACE_ID("entity-fields.PartitionBy");
     TRACE_ID("invariant.PartitionBy.MinimumArityIsTwo");
@@ -613,7 +613,8 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     constexpr int partition_size_argument = 1;
     constexpr int partition_source_argument = 2;
     constexpr int partition_all_size_argument = 1;
-    constexpr int partition_all_source_argument = 2;
+    constexpr int partition_all_two_argument_source_argument = 2;
+    constexpr int partition_all_three_argument_source_argument = 3;
     constexpr int partition_by_callback_argument = 1;
     constexpr int partition_by_source_argument = 2;
 
@@ -626,7 +627,8 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
     CHECK(partition_size_argument == 1);
     CHECK(partition_source_argument == 2);
     CHECK(partition_all_size_argument == 1);
-    CHECK(partition_all_source_argument == 2);
+    CHECK(partition_all_two_argument_source_argument == 2);
+    CHECK(partition_all_three_argument_source_argument == 3);
     CHECK(partition_by_callback_argument == 1);
     CHECK(partition_by_source_argument == 2);
     CHECK(true);
