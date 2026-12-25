@@ -128,7 +128,7 @@ Step 13: complete; contract, specifications, implementation, focused/full tests,
 Step 13A: complete; standard std::pair/std::tuple first and second overloads
 Step 13B: complete; HasFirst pair/tuple presence and public HasSecond API
 Step 14: complete; binding contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, documentation, strict traceability, and generated-header convergence pass under REQ-FN-076
-Step 15: blocked by Step 14
+Step 15: complete; partition-all contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, compile-fail, and generated-header convergence pass under REQ-FN-077
 Step 16: deferred contract
 Step 17: deferred contract
 Step 18: blocked by Steps 1-6
@@ -809,6 +809,12 @@ Specify:
 - Lazy construction.
 - Exact count.
 - Callback and nesting behavior.
+
+Step 15 status (2026-12-24): contract and implementation complete under `REQ-FN-077`.
+The two overloads are `partition_all(n, source)` and `partition_all(n, step, source)`.
+The result is a finite owning `PartitionAllProducer` of bounded owning chunks.
+The final nonempty short chunk is included. Positive step values leave gaps or permit overlap.
+Construction is lazy and owning; counts and chunks use independent source traversal.
 
 ## Step 16: Evaluate `partition_by`
 
@@ -1557,7 +1563,7 @@ The plan is internally consistent with the following boundaries:
 
 ## Latest repository upsert
 
-The plan was reconciled against the repository state on 2026-12-22.
+The plan was reconciled against the repository state on 2026-12-24.
 
 - Take, Drop, DropLast, and ButLast implementation and verification are complete.
 - Lazy `next`, `rest`, `has_next`, `has_rest`, `nthnext`, and `nthrest`
@@ -1567,5 +1573,9 @@ The plan was reconciled against the repository state on 2026-12-22.
 - Step 14 Partition implementation is complete under `REQ-FN-076`.
 - Step 14 closeout is complete: no-heap, documentation, strict traceability,
   focused modular/single-header tests, and generated-header convergence pass.
-- Partition-all, Partition-by, and Split-with remain deferred contracts.
+- Step 15 PartitionAll implementation and closeout are complete under
+  REQ-FN-077. It has dedicated ordinary, compile-failure, no-heap, Doxygen,
+  modular/single-header, strict traceability, coverage, and generated-header
+  evidence. PartitionAll is complete across the repository surfaces.
+- Partition-by and Split-with remain deferred contracts.
 - Take-last remains eager until a separate binding migration is approved.
