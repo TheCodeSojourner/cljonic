@@ -698,6 +698,21 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | lifecycle_boundary(x) → binding_requirement_only_until_separate_architecture_propagation_specification_test_and_implementation_approvals
   | traces_to(REQ-FN-076 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_partition_all_function_contract(x). partition_all(n, source) ∨ partition_all(n, step, source)
+  → coordinate_lazy_bounded_chunk_production_with_final_short_chunk
+  | mechanism(x) → compose(normalized_count_admission ∧ positive_step_admission ∧ source_copy
+    ∧ PartitionAllProducer_chunk_services)
+  | responsibility(x) → materialize_each_observed_partition_all_element_as_one_independent_bounded_owning_Vector
+    with_capacity(normalized_n_saturated_at(CollectionMaximumElementCount))
+  | chunk_boundary(x) → include_every_nonempty_final_short_chunk ∧ step_offsets_are_logical_source_positions)
+  | traversal_boundary(x) → no_construction_traversal ∧ no_complete_partition_matrix ∧ no_result_cache ∧ no_ring_buffer
+    ∧ independent_fresh_source_observations_for_chunk_and_count_observation)
+  | callback_boundary(x) → preserve_supported_source_callback_timing_and_callback_state_rules_assuming_pure_callback_replay)
+  | domain_boundary(x) → admit_only(cljonic_collections_and_supported_cljonic_producers)
+    ∧ reject(external_ranges ∧ containers ∧ MapEntry ∧ arrays ∧ scalars)
+  | lifecycle_boundary(x) → binding_contract_specification_tests_implementation_and_generated_header_convergence_complete
+  | traces_to(REQ-FN-077 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_drop_last_function_contract(x). drop_last(count, source) → coordinate_original_window_prefix_retention
   | mechanism(x) → construct_a_finite_owning_DropLastProducer_with_independent_original_window_views)
   | responsibility(x) → preserve_source_count_callback_state_without_materialized_suffix_cache_or_ring_buffer)
