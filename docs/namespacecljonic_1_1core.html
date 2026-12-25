@@ -139,6 +139,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Interleave" id="r_Interleave"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interleave.html">Interleave</a></td></tr>
 <tr class="memitem:Interpose" id="r_Interpose"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interpose.html">Interpose</a></td></tr>
 <tr class="memitem:MapProducer" id="r_MapProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_map_producer.html">MapProducer</a></td></tr>
+<tr class="memitem:PartitionAllProducer" id="r_PartitionAllProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a></td></tr>
 <tr class="memitem:PartitionProducer" id="r_PartitionProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_producer.html">PartitionProducer</a></td></tr>
 <tr class="memitem:TakeNthProducer" id="r_TakeNthProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">TakeNthProducer</a></td></tr>
 <tr class="memitem:TakeProducer" id="r_TakeProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a></td></tr>
@@ -1497,6 +1498,14 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3" id="r_a3eab1fe934c173068dd9c3ef7447b2d3"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3eab1fe934c173068dd9c3ef7447b2d3">nthrest</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:acde2f841a0f12256c707fc5a740e9c02" id="r_acde2f841a0f12256c707fc5a740e9c02"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
+<tr class="memitem:acde2f841a0f12256c707fc5a740e9c02 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acde2f841a0f12256c707fc5a740e9c02">partition_all</a> (Count size, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:adc02225badfea5c4a1a84dfce16238a2" id="r_adc02225badfea5c4a1a84dfce16238a2"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Step, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt; &amp;&amp; concepts_detail::CountedSourceArguments&lt;Step, Source&gt;</td></tr>
+<tr class="memitem:adc02225badfea5c4a1a84dfce16238a2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#adc02225badfea5c4a1a84dfce16238a2">partition_all</a> (Count size, Step step, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Step &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:aac862846741dfd836d2986ec55419507" id="r_aac862846741dfd836d2986ec55419507"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:aac862846741dfd836d2986ec55419507 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aac862846741dfd836d2986ec55419507">partition_all</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a0940289d2efeffbb73988bdef2706e14" id="r_a0940289d2efeffbb73988bdef2706e14"><td class="memTemplParams" colspan="2">template&lt;typename Count, typename Source&gt; <br />
 requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</td></tr>
 <tr class="memitem:a0940289d2efeffbb73988bdef2706e14 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0940289d2efeffbb73988bdef2706e14">partition</a> (Count size, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_partition_producer.html">PartitionProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Count &gt;, void, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
@@ -17483,6 +17492,108 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt; &amp;&amp;
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-partition_8hpp_source.html#l00291">291</a> of file <a class="el" href="cljonic-partition_8hpp_source.html">cljonic-partition.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aac862846741dfd836d2986ec55419507" name="aac862846741dfd836d2986ec55419507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac862846741dfd836d2986ec55419507">&#9670;&#160;</a></span>partition_all() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::partition_all </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-partition-all_8hpp_source.html#l00217">217</a> of file <a class="el" href="cljonic-partition-all_8hpp_source.html">cljonic-partition-all.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acde2f841a0f12256c707fc5a740e9c02" name="acde2f841a0f12256c707fc5a740e9c02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acde2f841a0f12256c707fc5a740e9c02">&#9670;&#160;</a></span>partition_all() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Count, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::partition_all </td>
+          <td>(</td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-partition-all_8hpp_source.html#l00196">196</a> of file <a class="el" href="cljonic-partition-all_8hpp_source.html">cljonic-partition-all.hpp</a>.</p>
+
+</div>
+</div>
+<a id="adc02225badfea5c4a1a84dfce16238a2" name="adc02225badfea5c4a1a84dfce16238a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc02225badfea5c4a1a84dfce16238a2">&#9670;&#160;</a></span>partition_all() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Count, typename Step, typename Source&gt; <br />
+requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt; &amp;&amp; concepts_detail::CountedSourceArguments&lt;Step, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::partition_all </td>
+          <td>(</td>
+          <td class="paramtype">Count</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Step</td>          <td class="paramname"><span class="paramname"><em>step</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a>&lt; std::remove_cvref_t&lt; Count &gt;, std::remove_cvref_t&lt; Step &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-partition-all_8hpp_source.html#l00207">207</a> of file <a class="el" href="cljonic-partition-all_8hpp_source.html">cljonic-partition-all.hpp</a>.</p>
 
 </div>
 </div>
