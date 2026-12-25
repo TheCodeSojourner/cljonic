@@ -775,27 +775,29 @@ entity PartitionAll {
     minimum_arity: Integer
     maximum_arity: Integer
     partition_size_argument_position: Integer
-    source_argument_position: Integer
+    optional_step_argument_position: Integer
+    source_two_argument_position: Integer
+    source_three_argument_position: Integer
     emits_final_partial_partition: Boolean
-    returns_bounded_nested_result: Boolean
+    returns_lazy_owning_partition_all_producer: Boolean
     preserves_source_order: Boolean
-    result_is_bounded_nested_owning_collection: Boolean
-    outer_capacity_is_source_capacity_bound: Boolean
-    inner_capacity_is_partition_size_bound: Boolean
-    failure_policy_is_typed: Boolean
+    chunks_are_bounded_owning_vectors: Boolean
+    construction_is_lazy: Boolean
+    result_cache_is_absent: Boolean
     preserves_input: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant MaximumArityIsThree { this.maximum_arity = 3 }
     invariant PartitionSizeIsFirstArgument { this.partition_size_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
+    invariant OptionalStepIsSecondArgument { this.optional_step_argument_position = 2 }
+    invariant TwoArgumentSourceIsSecondArgument { this.source_two_argument_position = 2 }
+    invariant ThreeArgumentSourceIsThirdArgument { this.source_three_argument_position = 3 }
     invariant FinalPartialPolicyIsDeclared { this.emits_final_partial_partition = true }
-    invariant ReturnsBoundedNestedResult { this.returns_bounded_nested_result = true }
+    invariant ReturnsLazyOwningPartitionAllProducer { this.returns_lazy_owning_partition_all_producer = true }
     invariant SourceOrderIsPreserved { this.preserves_source_order = true }
-    invariant ResultIsBoundedNestedOwningCollection { this.result_is_bounded_nested_owning_collection = true }
-    invariant OuterCapacityIsSourceCapacityBound { this.outer_capacity_is_source_capacity_bound = true }
-    invariant InnerCapacityIsPartitionSizeBound { this.inner_capacity_is_partition_size_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant ChunksAreBoundedOwningVectors { this.chunks_are_bounded_owning_vectors = true }
+    invariant ConstructionIsLazy { this.construction_is_lazy = true }
+    invariant ResultCacheIsAbsent { this.result_cache_is_absent = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
