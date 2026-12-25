@@ -282,6 +282,7 @@ enum class producer_kind {
     filter,
     take_nth,
     partition,
+    partition_all,
     take,
     drop,
     drop_last,
