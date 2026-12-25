@@ -1765,6 +1765,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `NothrowConstInputRange<Vector<int, 4>>`, `NothrowConstInputRange<Queue<int, 4>>`, and `NothrowConstInputRange<Range<int>>` are satisfied by their non-throwing const traversal operations.
 
+### CapabilityBasedSourceAdmission
+- **Definition:** The repository-wide source-admission policy for public sequence-consuming free functions: admit `CljonicSource` or a named operation-specific capability combination instead of enumerating `producer_kind_of_v` values or fixed registered producer-family lists. Operation-specific exclusions require a binding requirement, explicit admitted domain, rationale, and targeted rejection diagnostic.
+- **Deprecated Synonyms:** producer kind whitelist, producer-family source gate
+- **Related:** CljonicSource, CapabilityConcept, ProducerKind
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `map`, `filter`, `take`, and `next` admit capability-compatible sources; a genuinely kind-specific operation may use a nominal producer gate only where a binding semantic distinction requires it.
+
 ### CapabilityConcept
 - **Definition:** A C++20 concept that expresses one of the named semantic capabilities a cljonic collection or producer must expose (`Indexed`, `Lookup`, `Seqable`, `Associative`, or `Conjable`) in order to participate in an operation, layered on top of nominal identity.
 - **Deprecated Synonyms:** capability concept, semantic capability gate
