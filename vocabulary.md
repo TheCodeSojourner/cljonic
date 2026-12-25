@@ -1136,6 +1136,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** Observing the first logical element of `partition(3, vector(1, 2, 3, 4))` yields an independently owned `Vector<int, 3>{1, 2, 3}`; observing it again produces a fresh chunk through an independent traversal.
 
+### PartitionAll
+- **Definition:** The lazy bounded partitioning free function `partition_all(n, source)` or `partition_all(n, step, source)`. It includes the final nonempty short chunk. It returns an owning finite `PartitionAllProducer` whose logical elements are bounded owning `Vector<SourceElement, ChunkCapacity>` chunks. `ChunkCapacity` is normalized positive `n`, saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. The two-argument form uses `step == n`.
+- **Deprecated Synonyms:** partition-all sequence, lazy partition-all sequence
+- **Related:** PartitionAllProducer, Partition, PartitionProducer, Producer, Vector, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `partition_all(2, vector(1, 2, 3, 4, 5))` yields `Vector{1, 2}`, `Vector{3, 4}`, and `Vector{5}`.
+
+### PartitionAllProducer
+- **Definition:** The finite owning lazy producer returned by `partition_all`. It owns copies of normalized `n`, normalized `step`, and the source. Construction performs no traversal or callback invocation. It materializes one bounded owning chunk only when observed and counts the exact emitted chunks independently.
+- **Deprecated Synonyms:** partition-all chunk producer
+- **Related:** PartitionAll, Producer, Vector, OwningValue, BoundedResult, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** Observing `partition_all(3, 2, vector(1, 2, 3, 4))` yields independent chunks at offsets zero and two.
+
 ### TakeLast
 - **Definition:** The trailing-window free function `take_last(count, source)` accepts count first and exactly one cljonic source. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns an independently owning bounded `Vector` of the source element type, with collection declared capacity or producer observation-capacity, saturated at the collection maximum. The runtime count does not change the result type or capacity. It returns up to the normalized count of elements from the end of the original bounded observation window, as presented by iteration, or the complete window when the count exceeds or equals its length. Zero, negative, zero-capacity, and actual-empty cases return a typed empty Vector without traversal or callbacks. Producers are observed once within the original window, with existing callback timing and callback-state preservation. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** None
