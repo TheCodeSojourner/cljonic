@@ -25,23 +25,10 @@
  * ## Producer Types
  *
  * - \ref Cycle "Cycle"
- * - \ref Dedupe "Dedupe"
- * - \ref Distinct "Distinct"
- * - \ref Drop "Drop"
- * - \ref DropLast "DropLast"
- * - \ref DropWhile "DropWhile"
- * - \ref Flatten "Flatten"
- * - \ref FilterFunction "Filter"
- * - \ref Interleave "Interleave"
- * - \ref Interpose "Interpose"
  * - \ref Iterate "Iterate"
- * - \ref MapFunction "Map"
  * - \ref Range "Range"
  * - \ref Repeat "Repeat"
  * - \ref Repeatedly "Repeatedly"
- * - \ref Take "Take"
- * - \ref TakeNth "TakeNth"
- * - \ref TakeWhile "TakeWhile"
  *
  * ## State Type
  *
