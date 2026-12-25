@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-full-producer-convergence
+- current_timestamp: 2026-12-24T17:01:37-07:00
+- session_complete: false
+- task: Reconcile and verify the repository-wide producer-kind-whitelist prohibition across requirements and downstream artifacts.
+- recover: Added binding `REQ-CAP-006A` requiring capability-based sequence-source admission and forbidding avoidable fixed producer-kind/producer-family whitelists. Propagated the policy to the requirements index, vocabulary, architecture, concepts Allium spec, concept tests, and traceability snapshot. Refined `REQ-CAP-006A` structurally with no rewrite. Requirement, vocabulary, Allium, concepts, no-heap, traceability, and `make upsert-gate-fast` validation passed. Full convergence found no required `src/*.hpp` upsert because existing source consumers use `CljonicSource` or capability concepts and retain only operation-specific nominal exclusions. The worktree has preexisting deleted producer-plan and producer-inventory artifacts; this session did not restore or attribute those deletions.
+- questions:
+  - Were the deletions of `producer-plan.md` and `producer-inventory.md` intentional, preexisting, or accidental?
+- decisions:
+  - `REQ-CAP-006A` is the binding no-avoidable-producer-whitelist invariant.
+  - Existing producer registration traits and kind-specific tail implementations remain valid only for nominal identity or genuinely kind-specific behavior.
+  - No source-header upsert is required by the reconciled policy.
+- next:
+  1. Human resolves or restores `producer-plan.md` and `producer-inventory.md` if those deletions are accidental.
+  2. Human reviews and commits the requirements and downstream propagation changes.
+  3. Commit and git automation remain human-owned.
+- validation:
+  - `make requirements-structure`: PASS, 433 unique clauses.
+  - `make vocabulary-structure`: PASS, 276 terms.
+  - Allium check/analyse specs: PASS.
+  - Concepts tests: PASS, 350 assertions in 35 test cases.
+  - traceability-spec-to-code: PASS.
+  - no-heap fast gate evidence: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - scoped and aggregate `git diff --check`: PASS.
+
 - last_session_id: cljonic-mementum-producer-whitelist-policy
 - current_timestamp: 2026-12-24T16:24:06-07:00
 - session_complete: true
