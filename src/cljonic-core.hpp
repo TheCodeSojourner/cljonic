@@ -234,6 +234,7 @@
 #include <cljonic-nth-next.hpp>
 #include <cljonic-nth-rest.hpp>
 #include <cljonic-partition-all.hpp>
+#include <cljonic-partition-by.hpp>
 #include <cljonic-partition.hpp>
 #include <cljonic-peek.hpp>
 #include <cljonic-pop.hpp>
