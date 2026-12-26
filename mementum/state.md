@@ -1,5 +1,59 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-step19-session-close
+- current_timestamp: 2026-12-26T15:52:19-07:00
+- session_complete: true
+- task: Close the Step 18/19 plan discussion and explain subsequent plan stages.
+- recover: Completed the Step 18 lazy-producer compatibility audit and the Step 19 policy audit that keeps aggregate APIs eager. No product implementation was changed. Step 20 is the next final-convergence gate. Step 21 reconciles deferred free-function requirements after convergence; Step 22 is only a member-API audit and is not implementation authorization.
+- questions:
+  - None unresolved.
+- decisions:
+  - Step 18 and Step 19 are complete in session state.
+  - Step 20, 21, and 22 remain separate plan stages and require explicit authorization where implementation or API-surface work may occur.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Explicitly authorize Step 20 before running final convergence.
+- validation:
+  - Step 18: `make cljonic-test`, `make no-heap`, `make traceability-spec-to-code`, and `make upsert-gate-fast` passed.
+  - Step 19: source audit passed; aggregate APIs and sort/sort_by remain unchanged.
+  - `git diff --check`: PASS.
+
+- last_session_id: cljonic-step19-aggregate-policy-audit
+- current_timestamp: 2026-12-26T15:49:26-07:00
+- session_complete: true
+- task: Complete the Step 19 policy audit that keeps aggregate APIs eager.
+- recover: Verified the named aggregate APIs retain eager scalar or collection behavior and no sort/sort_by implementation exists in the current source baseline. No API migration or implementation change was made.
+- questions:
+  - None unresolved for the Step 19 policy boundary.
+- decisions:
+  - Step 19 is complete as a policy-only audit.
+  - Step 20 remains blocked until it is separately authorized.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Proceed to Step 20 only under a separate explicit plan decision.
+- validation:
+  - Source audit: PASS.
+  - Working-tree product paths: unchanged.
+
+- last_session_id: cljonic-step18-lazy-producer-audit
+- current_timestamp: 2026-12-26T15:44:00-07:00
+- session_complete: true
+- task: Complete the Step 18 audit of existing lazy-producer compatibility with TakeProducer and DropProducer.
+- recover: Re-evaluated the post-SplitWith lazy-producer baseline and verified nested Take/Drop and existing producer-admission surfaces. No implementation defect or contract change was found. Modular/single-header cljonic tests, no-heap source/build/symbol gates, strict traceability, and make upsert-gate-fast pass.
+- questions:
+  - None unresolved for Step 18.
+- decisions:
+  - Step 18 is complete without product implementation changes.
+  - Step 19 remains deferred until separately approved.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Proceed to Step 19 only under a separate explicit plan decision.
+- validation:
+  - `make cljonic-test`: PASS.
+  - `make no-heap`: PASS.
+  - `make traceability-spec-to-code`: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: cljonic-fini-split-with-convergence
 - current_timestamp: 2026-12-26T15:42:08-07:00
 - session_complete: true
