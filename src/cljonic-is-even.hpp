@@ -32,6 +32,7 @@ template <typename T>
 }
 
 template <typename T>
+    requires(!concepts::SupportedIntegralScalar<T>)
 constexpr auto is_even([[maybe_unused]] const T& value) noexcept -> void {
     static_assert(concepts_detail::dependent_false<T>, "cljonic::is_even: supported integral scalar operand required.");
 }

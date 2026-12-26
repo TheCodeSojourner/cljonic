@@ -84,7 +84,7 @@
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
  * - \ref Identity "identity", \ref Inc "inc", \ref IndexVariant "index(variant)", \ref Interleave "interleave",
  *   \ref Interpose "interpose", \ref Into "into",
- *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", is_every,
+ *   \ref IsDistinct "is_distinct", \ref IsEmpty "is_empty", \ref IsEven "is_even", \ref IsEvery "is_every",
  *   \ref IsNegative "is_negative", \ref IsOdd "is_odd", \ref IsPositive "is_positive",
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - juxt
@@ -219,6 +219,7 @@
 #include <cljonic-is-distinct.hpp>
 #include <cljonic-is-empty.hpp>
 #include <cljonic-is-even.hpp>
+#include <cljonic-is-every.hpp>
 #include <cljonic-is-negative.hpp>
 #include <cljonic-is-odd.hpp>
 #include <cljonic-is-positive.hpp>
