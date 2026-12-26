@@ -777,6 +777,18 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | require(separate_drop_while_implementation_approval_and_verification)
   | trace_to(REQ-FN-040 ∧ REQ-FN-041 ∧ REQ-SEQ-022)
 
+λ S2_split_with_contract(x). split_with(predicate, source) → pair(TakeWhile(predicate, source) ∧ DropWhile(predicate, source))
+  | predicate_and_source_admission(x) → inherit(REQ-FN-041)
+  | ownership(x) → independent_predicate_and_source_copies_for_both_views
+  | observation_window(x) → shared_original_bounded_source_window
+  | prefix(x) → TakeWhile_true_prefix_excludes_first_false
+  | suffix(x) → DropWhile_initial_true_prefix_skip_retains_first_false_and_remaining_window
+  | construction(x) → no_traversal ∧ no_predicate_invocation
+  | traversal(x) → independent_fresh_views ∧ exact_count_by_fresh_traversal
+  | storage(x) → no_result_cache ∧ no_cross_view_cache ∧ no_ring_buffer
+  | classify_as(RequirementsBacked) ∧ trace_to(REQ-FN-079 ∧ REQ-FN-041 ∧ REQ-SEQ-022)
+  | lifecycle(x) → contract_binding ∧ implementation_and_verification_approval_separate
+
 λ S2_reduce_function_contract(x). reduce(f, source) → coordinate_left_fold_across_supported_source_windows
   | mechanism(x) → share(callable_signature_accumulator_and_source_bound_services)
   | responsibility(x) → fold_one_original_observation_and_preserve_complete_result_semantics)
