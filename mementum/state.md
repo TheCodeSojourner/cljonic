@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-is-every-convergence
+- current_timestamp: 2026-12-26T16:51:00-07:00
+- session_complete: true
+- task: Converge the is_every free-function API and encode session state.
+- recover: Added and validated REQ-FN-080 is_every(predicate, source) across requirements, vocabulary, architecture, a dedicated Allium spec, implementation, ordinary and no-heap tests, compile-failure coverage, Doxygen, and the amalgamated header. The implementation short-circuits on the first false exact-bool predicate result and treats empty or zero-capacity sources as true. Explicit function-template predicates require the template to resolve without ambiguous overload candidates; is_even<int> is now the validated example form. Volatile runtime inputs were removed from is_every evidence.
+- questions:
+  - None unresolved for is_every convergence.
+- decisions:
+  - is_every is capability-admitted through CljonicSource, with no fixed producer-kind whitelist.
+  - Predicate callbacks require a single safe parameter, nothrow invocation/copy, and exactly bool.
+  - Callable Vector, Map, Set, and String collections remain supported through their existing callable lookup behavior.
+  - HTML Doxygen regeneration remains deferred until the human final-gate workflow requests it.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated repository changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - modular/single-header is_every focused tests: PASS, 16 assertions in 1 case each.
+  - is_every compile-failure gate: PASS.
+  - Allium check/analyse: PASS.
+  - strict traceability: PASS.
+  - no-heap source/build/symbol/runtime: PASS.
+  - docs-examples: PASS, 155/155.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: gybis-fini-step19-session-close
 - current_timestamp: 2026-12-26T15:52:19-07:00
 - session_complete: true
