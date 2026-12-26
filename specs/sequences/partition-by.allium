@@ -1,0 +1,68 @@
+-- allium: 3
+
+-- REQ-FN-078 / REQ-SEQ-022: partition_by(callback, source) returns
+-- an owning finite PartitionByProducer of lazy bounded owning Vector chunks.
+
+entity PartitionBy {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    callback_argument_position: Integer
+    source_argument_position: Integer
+    callback_accepts_source_element: Boolean
+    callback_result_is_stable_nothrow_key: Boolean
+    callback_is_pure_non_allocating_and_non_throwing: Boolean
+    source_is_capability_compatible_cljonic_source: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
+    external_ranges_containers_map_entry_arrays_and_scalars_rejected: Boolean
+    result_is_owning_finite_lazy_partition_by_producer: Boolean
+    chunk_elements_are_bounded_owning_vectors: Boolean
+    chunk_capacity_is_source_observation_capacity: Boolean
+    key_change_starts_new_consecutive_chunk: Boolean
+    construction_copies_callback_and_source_without_traversal: Boolean
+    chunks_are_materialized_only_when_observed: Boolean
+    no_complete_partition_matrix_is_cached: Boolean
+    no_key_table_source_window_result_cache_or_ring_buffer_is_used: Boolean
+    callback_is_invoked_for_each_observed_element_per_traversal: Boolean
+    exact_count_uses_independent_bounded_traversal: Boolean
+    empty_source_emits_no_chunks: Boolean
+    independent_traversals_may_repeat_pure_callback_work: Boolean
+    map_set_order_is_semantically_unordered: Boolean
+    vector_queue_fifo_and_string_order_are_preserved: Boolean
+    nested_producers_preserve_copy_callback_and_window_rules: Boolean
+    wrong_arity_callback_source_key_or_element_rejected: Boolean
+    throwing_or_opaque_callback_key_rejected: Boolean
+    targeted_diagnostic_names_partition_by_and_supported_domains: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
+    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
+    invariant CallbackAcceptsSourceElement { this.callback_accepts_source_element = true }
+    invariant StableNothrowCallbackKey { this.callback_result_is_stable_nothrow_key = true }
+    invariant CallbackIsPureNonAllocatingAndNonThrowing { this.callback_is_pure_non_allocating_and_non_throwing = true }
+    invariant SourceDomainIsCapabilityCompatibleCljonicSource { this.source_is_capability_compatible_cljonic_source = true }
+    invariant ProducerRegistrationRequiresNoConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
+    invariant UnsupportedDomainsRejected { this.external_ranges_containers_map_entry_arrays_and_scalars_rejected = true }
+    invariant ResultIsOwningFiniteLazyProducer { this.result_is_owning_finite_lazy_partition_by_producer = true }
+    invariant ChunksAreBoundedOwningVectors { this.chunk_elements_are_bounded_owning_vectors = true }
+    invariant ChunkCapacityIsSourceObservationCapacity { this.chunk_capacity_is_source_observation_capacity = true }
+    invariant KeyChangeStartsNewChunk { this.key_change_starts_new_consecutive_chunk = true }
+    invariant ConstructionIsLazyAndOwning { this.construction_copies_callback_and_source_without_traversal = true }
+    invariant ChunkMaterializationIsLazy { this.chunks_are_materialized_only_when_observed = true }
+    invariant NoCompleteMatrixCache { this.no_complete_partition_matrix_is_cached = true }
+    invariant NoKeyTableWindowResultCacheOrRingBuffer { this.no_key_table_source_window_result_cache_or_ring_buffer_is_used = true }
+    invariant CallbackTimingIsTraversalLocal { this.callback_is_invoked_for_each_observed_element_per_traversal = true }
+    invariant ExactCountUsesIndependentTraversal { this.exact_count_uses_independent_bounded_traversal = true }
+    invariant EmptySourceEmitsNoChunks { this.empty_source_emits_no_chunks = true }
+    invariant PureCallbackReplayIsAllowed { this.independent_traversals_may_repeat_pure_callback_work = true }
+    invariant MapSetOrderIsUnordered { this.map_set_order_is_semantically_unordered = true }
+    invariant VectorQueueAndStringOrderPreserved { this.vector_queue_fifo_and_string_order_are_preserved = true }
+    invariant NestedProducersPreserved { this.nested_producers_preserve_copy_callback_and_window_rules = true }
+    invariant InvalidCallsRejected { this.wrong_arity_callback_source_key_or_element_rejected = true }
+    invariant ThrowingOrOpaqueCallbackKeyRejected { this.throwing_or_opaque_callback_key_rejected = true }
+    invariant RejectionDiagnosticIsTargeted { this.targeted_diagnostic_names_partition_by_and_supported_domains = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
+}
+
+actor PartitionByOperator { identified_by: PartitionBy }

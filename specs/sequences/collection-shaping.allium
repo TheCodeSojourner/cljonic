@@ -806,27 +806,47 @@ entity PartitionBy {
     maximum_arity: Integer
     callback_argument_position: Integer
     source_argument_position: Integer
-    callback_is_pure_and_non_allocating: Boolean
-    starts_new_partition_on_key_change: Boolean
-    returns_bounded_nested_result: Boolean
-    result_is_bounded_nested_owning_collection: Boolean
-    outer_capacity_is_source_capacity_bound: Boolean
-    inner_capacity_is_source_capacity_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
+    callback_accepts_source_element: Boolean
+    callback_result_is_stable_nothrow_key: Boolean
+    callback_is_pure_non_allocating_and_non_throwing: Boolean
+    source_is_capability_compatible_cljonic_source: Boolean
+    producer_registration_requires_no_source_consumer_edit: Boolean
+    result_is_owning_finite_lazy_partition_by_producer: Boolean
+    chunks_are_bounded_owning_vectors: Boolean
+    chunk_capacity_is_source_observation_capacity: Boolean
+    key_change_starts_new_consecutive_chunk: Boolean
+    construction_is_lazy_and_owning: Boolean
+    no_partition_matrix_key_table_result_cache_or_ring_buffer: Boolean
+    callback_timing_is_traversal_local: Boolean
+    exact_count_uses_independent_bounded_traversal: Boolean
+    map_set_order_is_semantically_unordered: Boolean
+    vector_queue_fifo_and_string_order_are_preserved: Boolean
+    unsupported_domains_and_wrong_arity_rejected: Boolean
+    targeted_diagnostic_names_partition_by_and_supported_domains: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
     invariant MaximumArityIsTwo { this.maximum_arity = 2 }
     invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
-    invariant KeyChangePartitionPolicy { this.starts_new_partition_on_key_change = true }
-    invariant ReturnsBoundedNestedResult { this.returns_bounded_nested_result = true }
-    invariant ResultIsBoundedNestedOwningCollection { this.result_is_bounded_nested_owning_collection = true }
-    invariant OuterCapacityIsSourceCapacityBound { this.outer_capacity_is_source_capacity_bound = true }
-    invariant InnerCapacityIsSourceCapacityBound { this.inner_capacity_is_source_capacity_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
+    invariant CallbackAcceptsSourceElement { this.callback_accepts_source_element = true }
+    invariant StableNothrowCallbackKey { this.callback_result_is_stable_nothrow_key = true }
+    invariant CallbackIsPureNonAllocatingAndNonThrowing { this.callback_is_pure_non_allocating_and_non_throwing = true }
+    invariant SourceDomainIsCapabilityCompatibleCljonicSource { this.source_is_capability_compatible_cljonic_source = true }
+    invariant ProducerRegistrationRequiresNoConsumerEdit { this.producer_registration_requires_no_source_consumer_edit = true }
+    invariant ResultIsOwningFiniteLazyProducer { this.result_is_owning_finite_lazy_partition_by_producer = true }
+    invariant ChunksAreBoundedOwningVectors { this.chunks_are_bounded_owning_vectors = true }
+    invariant ChunkCapacityIsSourceObservationCapacity { this.chunk_capacity_is_source_observation_capacity = true }
+    invariant KeyChangeStartsNewChunk { this.key_change_starts_new_consecutive_chunk = true }
+    invariant ConstructionIsLazyAndOwning { this.construction_is_lazy_and_owning = true }
+    invariant NoMatrixKeyTableCacheOrRingBuffer { this.no_partition_matrix_key_table_result_cache_or_ring_buffer = true }
+    invariant CallbackTimingIsTraversalLocal { this.callback_timing_is_traversal_local = true }
+    invariant ExactCountUsesIndependentTraversal { this.exact_count_uses_independent_bounded_traversal = true }
+    invariant MapSetOrderIsUnordered { this.map_set_order_is_semantically_unordered = true }
+    invariant VectorQueueAndStringOrderPreserved { this.vector_queue_fifo_and_string_order_are_preserved = true }
+    invariant InvalidCallsRejected { this.unsupported_domains_and_wrong_arity_rejected = true }
+    invariant RejectionDiagnosticIsTargeted { this.targeted_diagnostic_names_partition_by_and_supported_domains = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
 }
 
 entity Partitionv {
