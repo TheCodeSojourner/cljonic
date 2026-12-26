@@ -130,7 +130,7 @@ Step 13B: complete; HasFirst pair/tuple presence and public HasSecond API
 Step 14: complete; binding contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, documentation, strict traceability, and generated-header convergence pass under REQ-FN-076
 Step 15: complete; partition-all contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, compile-fail, and generated-header convergence pass under REQ-FN-077
 Step 16: contract and implementation complete
-Step 17: deferred contract
+Step 17: complete; contract, implementation, tests, no-heap, Doxygen, compile-fail, traceability, and fast gate converge under REQ-FN-079
 Step 18: blocked by Steps 1-6
 Step 19: policy only
 Step 20: blocked until approved steps are complete
@@ -850,13 +850,27 @@ Do not implement this by composing eager `take` and `drop` operations.
 
 Define a producer pair or another approved result shape.
 
-The likely primitives are:
+The binding contract is complete under `REQ-FN-079`:
 
-- `take_while(predicate, source)`.
-- `drop_while(predicate, source)`.
+- `split_with(predicate, source)` accepts exactly two arguments.
+- The result is one `std::pair` of independently owned finite lazy producer views.
+- The first view is exactly `take_while(predicate, source)`.
+- The second view is exactly `drop_while(predicate, source)`.
+- Both views independently copy predicate/source state and share the same original bounded source window.
+- Construction performs no source traversal or predicate invocation.
+- The first false element is excluded by the prefix and retained by the suffix.
+- Independent exact counts use fresh bounded traversals and no caches or ring buffers.
 
 `split_with` should not be assumed to decompose mechanically into `take` and
 `drop`, because predicate boundaries are semantic rather than count-based.
+
+Step 17 implementation and verification are complete:
+
+- Added `src/cljonic-split-with.hpp` using independent `take_while` and `drop_while` producer views.
+- Added ordinary modular/single-header tests and a dedicated no-heap probe.
+- Added compile-failure coverage, Doxygen evidence, public-header amalgamation, and diagnostic registry classification.
+- Validation passes: focused SplitWith tests in both builds, SplitWith compile-failure gate, no-heap,
+  154 Doxygen examples, strict traceability, and `make upsert-gate-fast`.
 
 ## Step 18: Re-evaluate existing lazy producers
 
@@ -1597,8 +1611,75 @@ The plan was reconciled against the repository state on 2026-12-26.
   probe, Doxygen example, modular/single-header coverage, generated-header
   convergence, strict traceability, and a passing fast upsert gate.
 - The contract term `SourceObservationCapacity` is propagated to vocabulary and architecture.
-- Split-with remains a deferred contract.
+- Step 17 SplitWith implementation and closeout are complete under REQ-FN-079.
+  SplitWith returns one pair of independent finite lazy TakeWhile and DropWhile
+  producer views. Its Doxygen example includes both collection and Range producer
+  sources and uses only free-function pair projections. Working code and evidence
+  converge under the existing public pair/result model.
+- Pair projection for std::pair and std::tuple members remains complete. Producer
+  members are admitted by the pair projection free functions where the existing
+  NothrowProjectionMember or CljonicProducer constraints apply.
 - Take-last remains eager until a separate binding migration is approved.
+
+## Step 17 implementation handoff
+
+```text
+Current step:
+Step 17
+Step status:
+Contract, implementation, tests, no-heap evidence, Doxygen, compile-failure coverage,
+strict traceability, public-header generation, and the fast upsert gate are complete
+under REQ-FN-079.
+Prerequisites confirmed:
+The Clojure split-with result shape and the existing TakeWhile/DropWhile contracts
+were reconciled with the cljonic pair-of-producers model.
+Files changed:
+src/cljonic-split-with.hpp
+src/cljonic-core.hpp
+src/cljonic-first.hpp
+src/cljonic-second.hpp
+cljonic.hpp
+tests/cljonic-split-with-spec-tests.cpp
+tests/no_heap/cljonic-split-with-probes.cpp
+tests/no_heap/probes.hpp
+tests/no_heap/harness_main.cpp
+scripts/check-split-with-compile-failures.py
+scripts/check-free-function-diagnostics.py
+Makefile
+specs/sequences/split-with.allium
+spec-to-code-traceability/spec-to-code-obligation-ids.snapshot.txt
+z-lazy-take-drop-plan.md
+Contract decisions made:
+split_with(predicate, source) returns std::pair<TakeWhileProducer, DropWhileProducer>.
+Pair projection uses first(pair) and second(pair), never direct .first/.second access.
+The prefix excludes the first false element and the suffix retains it.
+The Doxygen example demonstrates Vector/Queue and Range source cases.
+Unresolved questions:
+None in the binding contract or implementation.
+Next step:
+Proceed to Step 18 only under a separate explicit plan decision.
+Validation commands run:
+make split-with-compile-fail
+make cljonic-test
+make no-heap
+make docs-examples
+make traceability-spec-to-code
+make upsert-gate-fast
+git diff --check
+Validation results:
+SplitWith modular/single-header focused tests PASS.
+SplitWith compile-failure gate PASS.
+No-heap modular/single-header probes PASS.
+Docs examples PASS: 154/154.
+The SplitWith extracted example links and executes successfully.
+Strict traceability PASS.
+Fast upsert gate PASS.
+git diff --check PASS.
+Working-tree status:
+SplitWith implementation, tests, documentation, generated header, traceability,
+and plan handoff remain uncommitted.
+HTML documentation remains deferred unless separately requested.
+```
 
 ## Step 16 contract handoff
 
