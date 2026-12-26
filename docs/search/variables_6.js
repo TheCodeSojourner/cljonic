@@ -11,6 +11,7 @@ var searchData=
   ['is_5fcljonic_5fproducer_5fv_8',['is_cljonic_producer_v',['../namespacecljonic_1_1concepts__detail.html#a7f57e54306cbb24bed58228def93466f',1,'cljonic::concepts_detail']]],
   ['is_5fcljonic_5fvariant_9',['is_cljonic_variant',['../structcljonic_1_1concepts__detail_1_1cljonic__variant__traits_3_01cljonic_1_1_variant_3_01_alternatives_8_8_8_01_4_01_4.html#ae63c4cdaeff0c2aa97dc09b505448897',1,'cljonic::concepts_detail::cljonic_variant_traits&lt; cljonic::Variant&lt; Alternatives... &gt; &gt;::is_cljonic_variant'],['../structcljonic_1_1concepts__detail_1_1cljonic__variant__traits.html#a737b4a683133067d89f32dace66cb315',1,'cljonic::concepts_detail::cljonic_variant_traits::is_cljonic_variant']]],
   ['is_5fcljonic_5fvariant_5fv_10',['is_cljonic_variant_v',['../namespacecljonic_1_1concepts__detail.html#a7ee8f3a9044769c0e47cdc29d0df68f6',1,'cljonic::concepts_detail']]],
-  ['is_5fstd_5fvariant_5fv_11',['is_std_variant_v',['../namespacecljonic_1_1concepts__detail.html#a765be20452e6c299fabd87a0818a78a9',1,'cljonic::concepts_detail']]],
-  ['iterators_5f_12',['iterators_',['../classcljonic_1_1core_1_1_interleave_1_1const__iterator.html#adfebbb61f1b9ca814407c103aa9455bc',1,'cljonic::core::Interleave::const_iterator']]]
+  ['is_5fevery_5fpredicate_5fparameters_5fsafe_5fv_11',['is_every_predicate_parameters_safe_v',['../namespacecljonic_1_1core_1_1is__every__detail.html#ae5f1edc364b986a6f45a7c78488e58f9',1,'cljonic::core::is_every_detail']]],
+  ['is_5fstd_5fvariant_5fv_12',['is_std_variant_v',['../namespacecljonic_1_1concepts__detail.html#a765be20452e6c299fabd87a0818a78a9',1,'cljonic::concepts_detail']]],
+  ['iterators_5f_13',['iterators_',['../classcljonic_1_1core_1_1_interleave_1_1const__iterator.html#adfebbb61f1b9ca814407c103aa9455bc',1,'cljonic::core::Interleave::const_iterator']]]
 ];
