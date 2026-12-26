@@ -939,6 +939,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `has_some([](int n) noexcept { return n % 2 == 0 ? n : 0; }, vector(1, 2, 3))` is true; `has_some([](int n) noexcept { return n > 10 ? n : 0; }, vector(1, 2, 3))` is false.
 
+### IsEvery
+- **Definition:** The stakeholder-facing free function `is_every(predicate, source)` that invokes an exact-`bool`, pure, non-allocating, non-throwing predicate once per observed `CljonicSource` element and returns false at the first false result. It returns true for an empty source or a source with zero observable capacity and a complete observed traversal with no false result. Source admission follows the repository `CljonicSource` capability/domain; registering a producer does not require a producer-kind source-consumer edit. A callable `Vector`, `Map`, `Set`, or `String` collection may be used directly as the predicate. Map and Set traversal is semantically unordered; String observations are characters. Wrong arities, unsupported sources or predicates, throwing predicates, and predicate results other than exactly `bool` are rejected at compile time.
+- **Deprecated Synonyms:** every predicate over a sequence, all
+- **Related:** FreeFunction, Some, EveryPred, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `is_every([](int n) noexcept { return n % 2 == 0; }, vector(2, 4, 6))` is true; `is_every([](int n) noexcept { return n > 4; }, vector(2, 4, 6))` is false.
+
 ### Find
 - **Definition:** The map lookup free function `find(map, key)`. For a present key, it returns an owning value-semantic `MapEntry` containing the matching key and associated value; for a missing key, it returns the default `MapEntry`. It returns a `MapEntry` directly and does not use a standard-library optional or expected wrapper. Because a default result may also be a real entry, use `contains(map, key)` when presence must be distinguished. Key admission and equality follow the Map lookup contract. The operation preserves its input and is `constexpr`, non-throwing, non-allocating, and non-mutating.
 - **Deprecated Synonyms:** None
