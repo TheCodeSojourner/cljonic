@@ -1,5 +1,74 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-split-with-convergence
+- current_timestamp: 2026-12-26T15:42:08-07:00
+- session_complete: true
+- task: Finalize SplitWith convergence and session state after implementation, documentation, and idiom corrections.
+- recover: SplitWith now converges as one std::pair of independently owned TakeWhile and DropWhile finite lazy producer views under REQ-FN-079. Added pair projection support to first(pair) and second(pair), replaced direct .first/.second and == usage in SplitWith evidence with cljonic free functions, added a Range producer to the Doxygen example, and upserted z-lazy-take-drop-plan.md Step 17 through its implementation handoff. Validation passes: focused modular/single-header tests, pair first/second regressions, no-heap, 154 Doxygen examples, extracted SplitWith example link/run, strict traceability, compile-failure, and make upsert-gate-fast.
+- questions:
+  - None unresolved for SplitWith convergence.
+- decisions:
+  - SplitWith uses exactly take_while(predicate, source) and drop_while(predicate, source).
+  - Pair views are accessed with first(pair) and second(pair), not direct members.
+  - The public Doxygen example demonstrates Vector/Queue collection sources and Range producer sources.
+  - HTML documentation remains deferred until the human-final-gate workflow requests it.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated repository changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - SplitWith modular/single-header focused tests: PASS.
+  - Pair projection first/second modular/single-header tests: PASS.
+  - SplitWith compile-failure gate: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS, 154/154.
+  - extracted SplitWith Doxygen example: PASS, linked and executed.
+  - strict traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - git diff --check for source paths: PASS.
+
+- last_session_id: cljonic-api-converge-split-with
+- current_timestamp: 2026-12-26T15:02:17-07:00
+- session_complete: true
+- task: Converge the split_with free-function API across implementation and evidence surfaces.
+- recover: Implemented split_with as std::pair of independent TakeWhile and DropWhile finite lazy producer views under REQ-FN-079. Added the public header, umbrella and cheatsheet exposure, ordinary modular/single-header tests, no-heap probe and harness registration, compile-failure gate, Doxygen example, amalgamated-header update, and traceability coverage. Corrected the runtime Doxygen example and a missing diagnostic registry entry found during validation.
+- questions:
+  - None unresolved for SplitWith convergence.
+- decisions:
+  - SplitWith implementation is exactly take_while(predicate, source) plus drop_while(predicate, source), with independent source/predicate copies.
+  - HTML Doxygen regeneration remains deferred under the repository human-final-gate policy.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated changes.
+  2. Commit and git automation remain human-owned outside this mementum commit.
+- validation:
+  - modular/single-header SplitWith focused tests: PASS, 27 assertions in 2 cases each.
+  - SplitWith compile-failure gate: PASS.
+  - no-heap: PASS.
+  - docs-examples: PASS, 154/154.
+  - extracted SplitWith Doxygen example: PASS, linked and executed.
+  - strict traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
+- last_session_id: cljonic-step17-split-with-contract
+- current_timestamp: 2026-12-26T14:46:28-07:00
+- session_complete: true
+- task: Contract split_with under REQ-FN-079 without implementation approval.
+- recover: Added REQ-FN-079 and propagated it to the requirements index, vocabulary, architecture, aggregate and dedicated Allium specs, trace fixture, and lazy plan. SplitWith is a std::pair of independently owned finite lazy TakeWhile/DropWhile producer views over the same bounded source window. Construction has no traversal or predicate callbacks. The prefix excludes the first false element and the suffix retains it; exact counts use independent fresh bounded traversals. Implementation and verification remain separate approval work.
+- questions:
+  - None unresolved in the contract.
+- decisions:
+  - SplitWith uses a pair of lazy producer views, not eager materialized collections.
+  - The first pair member is exactly TakeWhile; the second is exactly DropWhile.
+  - No implementation, publication, or generated-header claim is made.
+- next:
+  1. Human approves implementation separately.
+  2. If approved, add implementation, ordinary and compile-failure tests, no-heap evidence, Doxygen, and generated-header convergence.
+- validation:
+  - requirements-structure: PASS, 436 unique clauses.
+  - vocabulary-structure: PASS, 282 terms.
+  - allium check specs: PASS.
+  - allium analyse specs: PASS.
+
 - last_session_id: cljonic-fini-partition-by-convergence
 - current_timestamp: 2026-12-26T14:41:10-07:00
 - session_complete: true
