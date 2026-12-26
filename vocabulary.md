@@ -157,6 +157,13 @@ the active higher-order algorithms.
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `Vector<int, 4>` has capacity four, `String<32>` has a logical character capacity of thirty-two, and `Vector<int, 0>` is a valid empty collection that reports zero count, supports empty const traversal, and cannot store elements.
 
+### SourceObservationCapacity
+- **Definition:** The canonical bounded-capacity value derived from a source's observable-count bound. For a collection, it is the collection `Capacity`; for a producer, it is the producer's configured observation bound. It is saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`.
+- **Deprecated Synonyms:** source observation bound, source observable-count bound
+- **Related:** Capacity, BoundedResult, BoundedStorage, CollectionMaximumElementCount, FiniteObservation, CljonicSource
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** PartitionBy chunk vectors use `SourceObservationCapacity`, while a collection source contributes its `Capacity` and an unbounded producer contributes its configured observation bound.
+
 ### FreeFunction
 - **Definition:** A public operation expressed as a namespace-level function rather than a member of the value it observes or transforms.
 - **Deprecated Synonyms:** free function API, namespace-level operation
@@ -1149,6 +1156,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** PartitionAll, Producer, Vector, OwningValue, BoundedResult, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** Observing `partition_all(3, 2, vector(1, 2, 3, 4))` yields independent chunks at offsets zero and two.
+
+### PartitionBy
+- **Definition:** The lazy callback-key partitioning free function `partition_by(callback, source)`. It accepts exactly one pure, non-allocating, non-throwing callback and one capability-compatible cljonic source. It starts a new bounded owning chunk whenever the callback key changes from the previous logically observed source element. It returns an owning finite `PartitionByProducer`; construction performs no source traversal or callback invocation.
+- **Deprecated Synonyms:** partition-by sequence, callback-key partition
+- **Related:** PartitionByProducer, SourceObservationCapacity, Partition, PartitionAll, Producer, Vector, StableEquality, CljonicSource, LogicalTraversalOrder, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `partition_by([](int value) { return value / 2; }, vector(1, 2, 3, 4))` groups consecutive observations whose callback keys are equal.
+
+### PartitionByProducer
+- **Definition:** The finite owning lazy producer returned by `partition_by`. It owns copies of the callback and source and contains no complete partition matrix, key table, result cache, source window cache, or ring buffer. Each logical element is independently materialized as a bounded owning `Vector<SourceElement, SourceObservationCapacity>` chunk. Each traversal invokes callback work once per observed source element to recompute consecutive key boundaries; exact count uses an independent bounded traversal. Map and Set traversal is semantically unordered.
+- **Deprecated Synonyms:** partition-by chunk producer
+- **Related:** PartitionBy, SourceObservationCapacity, Producer, Vector, OwningValue, BoundedResult, StableEquality, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** Each observation of the first chunk returns a freshly owned bounded Vector using the source's and callback's independently recomputed logical traversal.
 
 ### TakeLast
 - **Definition:** The trailing-window free function `take_last(count, source)` accepts count first and exactly one cljonic source. It reuses counted `Repeat` integer admission and normalizes nonpositive counts to zero before unsigned conversion. It returns an independently owning bounded `Vector` of the source element type, with collection declared capacity or producer observation-capacity, saturated at the collection maximum. The runtime count does not change the result type or capacity. It returns up to the normalized count of elements from the end of the original bounded observation window, as presented by iteration, or the complete window when the count exceeds or equals its length. Zero, negative, zero-capacity, and actual-empty cases return a typed empty Vector without traversal or callbacks. Producers are observed once within the original window, with existing callback timing and callback-state preservation. Map and Set logical traversal order is semantically unordered; Queue is FIFO, String yields characters, and Map yields MapEntry values. Unsupported sources, invalid counts, wrong arities, and MapEntry inputs are rejected with targeted compile-time diagnostics. The operation is `constexpr`, non-throwing, non-allocating, non-mutating, and uses no RTTI.
