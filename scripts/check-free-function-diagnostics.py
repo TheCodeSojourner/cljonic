@@ -52,6 +52,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-take-nth.hpp": "fallback",
     "cljonic-partition.hpp": "fallback",
     "cljonic-partition-all.hpp": "fallback",
+    "cljonic-partition-by.hpp": "fallback",
     "cljonic-drop.hpp": "fallback",
     "cljonic-drop-last.hpp": "fallback",
     "cljonic-split-at.hpp": "fallback",
