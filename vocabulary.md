@@ -1080,6 +1080,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `auto [prefix, suffix] = split_at(2, vector(1, 2, 3));` yields `prefix` containing `1, 2` and `suffix` containing `3`; `split_at(-1, source)` yields an empty prefix and the complete source suffix.
 
+### SplitWith
+- **Definition:** The `split_with(predicate, source)` free function returns a `std::pair` containing two independently owned finite lazy producer views. The first view is exactly `take_while(predicate, source)` and yields the initial consecutive true prefix, excluding the first false element. The second view is exactly `drop_while(predicate, source)` and skips the initial true prefix while retaining the first false element and every remaining element of the original bounded observation window. Construction copies the predicate and source independently for both views and invokes neither source traversal nor predicate callbacks. Both views use the same original bounded source window, determine exact counts through independent fresh traversals, may replay pure callback work, and use no result cache, cross-view cache, or ring buffer. Predicate admission, source admission, callback timing, callback state, Map/Set unordered traversal, Queue FIFO traversal, String characters, and compile-time rejection follow `TakeWhile` and `DropWhile`.
+- **Deprecated Synonyms:** None
+- **Related:** TakeWhile, DropWhile, SplitAt, CljonicSource, Producer, BoundedResult, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `auto [prefix, suffix] = split_with([](int x) noexcept { return x < 3; }, vector(1, 2, 4, 1));` yields `prefix` containing `1, 2` and `suffix` containing `4, 1`.
+
 ### NthNext
 - **Definition:** The lazy tail free function `nthnext(source, n)` is exactly `drop(n, source)`. It accepts a source first and count second, then returns the same finite owning `DropProducer` of the source element type as `drop(n, source)`. Argument normalization, source admission, bounded observation window, exact count, traversal, callback timing, callback-state behavior, negative-count behavior, overflow protection, and compile-time rejection are inherited unchanged from `Drop`.
 - **Deprecated Synonyms:** None
