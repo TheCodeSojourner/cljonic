@@ -713,6 +713,25 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | lifecycle_boundary(x) → binding_contract_specification_tests_implementation_and_generated_header_convergence_complete
   | traces_to(REQ-FN-077 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_partition_by_function_contract(x). partition_by(callback, source)
+  → coordinate_lazy_consecutive_callback_key_partition_production
+  | mechanism(x) → compose(callback_copy ∧ source_copy ∧ stable_callback_key_equality
+    ∧ PartitionByProducer_chunk_services)
+  | responsibility(x) → materialize_each_observed_consecutive_key_run_as_one_independent_bounded_owning_Vector
+    with_capacity(SourceObservationCapacity_saturated_at(CollectionMaximumElementCount))
+  | key_boundary(x) → invoke(callback, source_element) once_per_logical_element_per_traversal
+    ∧ start_new_chunk_when(stable_key_equality(previous_key, current_key) == false))
+  | traversal_boundary(x) → no_construction_traversal ∧ no_complete_partition_matrix ∧ no_key_table
+    ∧ no_result_cache ∧ no_source_window_cache ∧ no_ring_buffer
+    ∧ independent_fresh_source_observations_for_chunk_and_count)
+  | callback_boundary(x) → callback_and_source_are_owned_copies ∧ pure_callback_replay_is_permitted
+    ∧ independent_chunk_and_count_traversals_may_repeat_callback_work)
+  | domain_boundary(x) → admit_only(capability_compatible_cljonic_sources_and_stable_nothrow_callback_keys)
+    ∧ reject(external_ranges ∧ containers ∧ MapEntry ∧ arrays ∧ scalars ∧ floating_callable_or_opaque_keys)
+  | result_status(x) → finite_owning_lazy_producer ∧ exact_count_uses_fresh_bounded_traversal)
+  | lifecycle_boundary(x) → binding_contract_only_until_separate_specification_test_and_implementation_approvals
+  | traces_to(REQ-FN-078 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_drop_last_function_contract(x). drop_last(count, source) → coordinate_original_window_prefix_retention
   | mechanism(x) → construct_a_finite_owning_DropLastProducer_with_independent_original_window_views)
   | responsibility(x) → preserve_source_count_callback_state_without_materialized_suffix_cache_or_ring_buffer)
