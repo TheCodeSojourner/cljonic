@@ -1,0 +1,41 @@
+-- allium: 3
+
+-- REQ-FN-079 / REQ-SEQ-022: split_with(predicate, source) returns one pair of
+-- independently owned finite lazy producer views. The prefix is exactly
+-- take_while(predicate, source); the suffix is exactly drop_while(predicate, source).
+
+entity SplitWith {
+    predicate_first_source_second_exact_two_arity: Boolean
+    predicate_follows_take_drop_while_admission: Boolean
+    source_follows_take_drop_while_admission: Boolean
+    result_is_pair_of_two_finite_lazy_producers: Boolean
+    prefix_is_exact_take_while_view: Boolean
+    suffix_is_exact_drop_while_view: Boolean
+    independent_predicate_and_source_copies: Boolean
+    construction_invokes_no_traversal_or_callbacks: Boolean
+    both_views_use_same_original_bounded_window: Boolean
+    prefix_excludes_first_false_suffix_retains_it: Boolean
+    independent_exact_count_traversals: Boolean
+    no_result_cross_view_cache_or_ring_buffer: Boolean
+    map_set_unordered_queue_string_semantics_preserved: Boolean
+    invalid_calls_have_targeted_operation_diagnostic: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
+
+    invariant PredicateFirstSourceSecondExactTwoArity { this.predicate_first_source_second_exact_two_arity = true }
+    invariant PredicateFollowsTakeDropWhileAdmission { this.predicate_follows_take_drop_while_admission = true }
+    invariant SourceFollowsTakeDropWhileAdmission { this.source_follows_take_drop_while_admission = true }
+    invariant ResultIsPairOfTwoFiniteLazyProducers { this.result_is_pair_of_two_finite_lazy_producers = true }
+    invariant PrefixIsExactTakeWhileView { this.prefix_is_exact_take_while_view = true }
+    invariant SuffixIsExactDropWhileView { this.suffix_is_exact_drop_while_view = true }
+    invariant IndependentPredicateAndSourceCopies { this.independent_predicate_and_source_copies = true }
+    invariant ConstructionInvokesNoTraversalOrCallbacks { this.construction_invokes_no_traversal_or_callbacks = true }
+    invariant BothViewsUseSameOriginalBoundedWindow { this.both_views_use_same_original_bounded_window = true }
+    invariant PrefixExcludesFirstFalseSuffixRetainsIt { this.prefix_excludes_first_false_suffix_retains_it = true }
+    invariant IndependentExactCountTraversals { this.independent_exact_count_traversals = true }
+    invariant NoResultCrossViewCacheOrRingBuffer { this.no_result_cross_view_cache_or_ring_buffer = true }
+    invariant MapSetUnorderedQueueStringSemanticsPreserved { this.map_set_unordered_queue_string_semantics_preserved = true }
+    invariant InvalidCallsHaveTargetedOperationDiagnostic { this.invalid_calls_have_targeted_operation_diagnostic = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
+}
+
+actor SplitWithOperator { identified_by: SplitWith }

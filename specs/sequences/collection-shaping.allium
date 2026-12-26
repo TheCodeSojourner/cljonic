@@ -723,24 +723,40 @@ entity SplitWith {
     callback_argument_position: Integer
     source_argument_position: Integer
     callback_is_pure_and_non_allocating: Boolean
-    returns_two_bounded_results: Boolean
-    stops_at_first_predicate_failure: Boolean
-    preserves_input: Boolean
-    result_is_two_bounded_owning_collections: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    failure_policy_is_typed: Boolean
+    source_admission_follows_take_drop_while: Boolean
+    result_is_pair_of_two_finite_producers: Boolean
+    prefix_is_exact_take_while_view: Boolean
+    suffix_is_exact_drop_while_view: Boolean
+    independent_predicate_and_source_copies: Boolean
+    construction_invokes_no_traversal_or_callbacks: Boolean
+    both_views_use_same_original_window: Boolean
+    first_false_is_excluded_by_prefix_and_retained_by_suffix: Boolean
+    independent_exact_counts: Boolean
+    independent_fresh_traversal: Boolean
+    no_result_cross_view_cache_or_ring_buffer: Boolean
+    map_set_unordered_queue_string_map_entry_preserved: Boolean
+    invalid_predicate_source_and_arities_have_targeted_diagnostics: Boolean
+    constexpr_noexcept_no_heap_no_rtti_nonmutating: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
     invariant MaximumArityIsTwo { this.maximum_arity = 2 }
     invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
     invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
-    invariant ReturnsTwoResults { this.returns_two_bounded_results = true }
-    invariant TerminationIsDeclared { this.stops_at_first_predicate_failure = true }
-    invariant ResultIsTwoBoundedOwningCollections { this.result_is_two_bounded_owning_collections = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
+    invariant SourceAdmissionFollowsTakeDropWhile { this.source_admission_follows_take_drop_while = true }
+    invariant ResultIsPairOfTwoFiniteProducers { this.result_is_pair_of_two_finite_producers = true }
+    invariant PrefixIsExactTakeWhileView { this.prefix_is_exact_take_while_view = true }
+    invariant SuffixIsExactDropWhileView { this.suffix_is_exact_drop_while_view = true }
+    invariant IndependentPredicateAndSourceCopies { this.independent_predicate_and_source_copies = true }
+    invariant ConstructionInvokesNoTraversalOrCallbacks { this.construction_invokes_no_traversal_or_callbacks = true }
+    invariant BothViewsUseSameOriginalWindow { this.both_views_use_same_original_window = true }
+    invariant FirstFalseIsExcludedByPrefixAndRetainedBySuffix { this.first_false_is_excluded_by_prefix_and_retained_by_suffix = true }
+    invariant IndependentExactCounts { this.independent_exact_counts = true }
+    invariant IndependentFreshTraversal { this.independent_fresh_traversal = true }
+    invariant NoResultCrossViewCacheOrRingBuffer { this.no_result_cross_view_cache_or_ring_buffer = true }
+    invariant MapSetUnorderedQueueStringMapEntryPreserved { this.map_set_unordered_queue_string_map_entry_preserved = true }
+    invariant InvalidPredicateSourceAndAritiesHaveTargetedDiagnostics { this.invalid_predicate_source_and_arities_have_targeted_diagnostics = true }
+    invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
 }
 
 entity Mapcat {
