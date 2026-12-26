@@ -717,6 +717,26 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::try_find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "is_every": {
+        "diagnostic_anchor": "cljonic::is_every:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::is_every([](const auto) noexcept { return true; }, 42);", "predicate followed by exactly one cljonic source"),
+            "map-entry-source": ("(void)cljonic::core::is_every([](const auto) noexcept { return true; }, cljonic::MapEntry<int, int>{1, 2});", "predicate followed by exactly one cljonic source"),
+            "external-range": ("(void)cljonic::core::is_every([](const auto) noexcept { return true; }, std::array<int, 2>{1, 2});", "predicate followed by exactly one cljonic source"),
+            "throwing-predicate": ("(void)cljonic::core::is_every([](const auto) { return true; }, cljonic::core::vector(1));", "predicate must accept"),
+            "non-bool-result": ("(void)cljonic::core::is_every([](const auto) noexcept { return 1; }, cljonic::core::vector(1));", "predicate must accept"),
+            "missing-source": ("(void)cljonic::core::is_every([](const auto) noexcept { return true; });", "expected exactly a predicate"),
+            "missing-predicate": ("(void)cljonic::core::is_every();", "expected exactly a predicate"),
+            "extra-source": ("(void)cljonic::core::is_every([](const auto) noexcept { return true; }, cljonic::core::vector(1), cljonic::core::vector(2));", "expected exactly a predicate"),
+        },
+        "pass_cases": {
+            "vector-int": "static_assert(cljonic::core::is_every([](const auto n) noexcept { return n > 0; }, cljonic::core::vector(1, 2, 3)));",
+            "vector-false": "static_assert(!cljonic::core::is_every([](const auto n) noexcept { return n > 2; }, cljonic::core::vector(1, 2, 3)));",
+            "empty-vector": "static_assert(cljonic::core::is_every([](const auto) noexcept { return true; }, cljonic::Vector<int, 0>{}));",
+            "string-char": "static_assert(cljonic::core::is_every([](const auto c) noexcept { return c >= 'a'; }, cljonic::core::string<4>(\"abc\")));",
+            "repeat": "static_assert(cljonic::core::is_every([](const auto n) noexcept { return n == 7; }, cljonic::core::repeat(3, 7)));",
+        },
+    },
     "some": {
         "diagnostic_anchor": "cljonic::some:",
         "diagnostic_cases": {

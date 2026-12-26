@@ -119,6 +119,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-frequencies.hpp": "fallback",
     "cljonic-group-by.hpp": "fallback",
     "cljonic-some.hpp": "fallback",
+    "cljonic-is-every.hpp": "fallback",
     "cljonic-get-in.hpp": "fallback",
     "cljonic-first.hpp": "fallback",
     "cljonic-ffirst.hpp": "fallback",
