@@ -1,0 +1,47 @@
+-- allium: 3
+-- REQ-FN-080: is_every(predicate, source) short-circuits on the first false
+-- predicate result and is true for empty or zero-capacity observed sources.
+
+entity IsEvery {
+    minimum_arity: Integer
+    maximum_arity: Integer
+    predicate_argument_position: Integer
+    source_argument_position: Integer
+    admits_collections_and_producers: Boolean
+    source_is_cljonic_source: Boolean
+    predicate_is_pure_and_non_allocating: Boolean
+    predicate_is_non_throwing: Boolean
+    predicate_returns_exact_bool: Boolean
+    short_circuits_on_false: Boolean
+    empty_source_returns_true: Boolean
+    map_set_traversal_is_unordered: Boolean
+    string_yields_characters: Boolean
+    preserves_input: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    constexpr_when_supported: Boolean
+    rejection_policy_is_typed: Boolean
+
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant PredicateIsFirstArgument { this.predicate_argument_position = 1 }
+    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
+    invariant CollectionsAndProducersAreAdmitted { this.admits_collections_and_producers = true }
+    invariant SourceIsCljonicSource { this.source_is_cljonic_source = true }
+    invariant PredicateIsPureAndNonAllocating { this.predicate_is_pure_and_non_allocating = true }
+    invariant PredicateIsNonThrowing { this.predicate_is_non_throwing = true }
+    invariant PredicateReturnsExactBool { this.predicate_returns_exact_bool = true }
+    invariant ShortCircuitsOnFalse { this.short_circuits_on_false = true }
+    invariant EmptySourceReturnsTrue { this.empty_source_returns_true = true }
+    invariant MapSetTraversalIsUnordered { this.map_set_traversal_is_unordered = true }
+    invariant StringYieldsCharacters { this.string_yields_characters = true }
+    invariant InputIsPreserved { this.preserves_input = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant RejectionPolicyIsTyped { this.rejection_policy_is_typed = true }
+}
+
+actor IsEveryOperator { identified_by: IsEvery }
