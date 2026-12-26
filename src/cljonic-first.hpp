@@ -74,7 +74,17 @@ template <typename KeyType, typename ValueType>
 
 template <typename FirstType, typename SecondType>
     requires concepts::NothrowProjectionMember<std::remove_cvref_t<FirstType>> &&
-             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>>
+             concepts::NothrowProjectionMember<std::remove_cvref_t<SecondType>> &&
+             (!concepts::CljonicProducer<std::remove_cvref_t<FirstType>>) &&
+             (!concepts::CljonicProducer<std::remove_cvref_t<SecondType>>)
+[[nodiscard]] constexpr auto first(const std::pair<FirstType, SecondType>& value) noexcept(
+    std::is_nothrow_copy_constructible_v<std::remove_cvref_t<FirstType>>) -> std::remove_cvref_t<FirstType> {
+    return value.first;
+}
+
+template <typename FirstType, typename SecondType>
+    requires concepts::CljonicProducer<std::remove_cvref_t<FirstType>> &&
+             concepts::CljonicProducer<std::remove_cvref_t<SecondType>>
 [[nodiscard]] constexpr auto first(const std::pair<FirstType, SecondType>& value) noexcept(
     std::is_nothrow_copy_constructible_v<std::remove_cvref_t<FirstType>>) -> std::remove_cvref_t<FirstType> {
     return value.first;
