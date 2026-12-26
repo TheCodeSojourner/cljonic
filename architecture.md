@@ -384,6 +384,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 
 λ S2_higher_order_function_surface(x). public_higher_order_function(function) → coordinate_with(function_representation ∧ concept_constrained_admission)
   | EveryPred(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
+  | IsEvery(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
   | Fnil(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
   | public_surface_change(function) → preserve(canonical_vocabulary_governs ∧ approved_requirement_authority)
   | mechanism_only(x) → architecture_coordinates(function_integration) ∧ ¬restates(operation_contract)
@@ -882,6 +883,15 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | range_member_accessors(start ∧ end ∧ step) → classify_as(non_canonical)
   | bounded_collection_results(x) → require(explicit ProducerMaterialization)
   | implicit_unbounded_nested_materialization(x) → reject(x)
+
+λ S1_is_every_operation(x). predicate_short_circuit(all_observed_source_elements) → return(false) at first_false ∧ return(true) at exhaustion
+  | source_admission(x) → capability_based_CljonicSource(x) ∧ ¬producer_kind_source_consumer_edit
+  | predicate_admission(x) → copy_constructible_without_throwing ∧ invocable_without_throwing ∧ exact_bool_result
+  | traversal(x) → no_exact_count_prepass ∧ no_materialization ∧ stop_at_first_false
+  | empty_source(x) → return(true) without(predicate_invocation)
+  | unordered_traversal(x) → preserve_Map_and_Set_LogicalTraversalOrder_semantics
+  | resource_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI
+  | traces_to(REQ-FN-080 ∧ REQ-SEQ-022 ∧ REQ-CAP-006A ∧ REQ-DIAG-009)
 
 λ S1_ffirst_operation(x). nested_first_pipeline(argument) → perform_two_sequential_first_calls_only_when_each_call_is_admitted
   | outer_pipeline(x) → dispatch_through_the_existing_first_services_for_every_admitted_input_including_MapEntry)
