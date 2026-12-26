@@ -129,7 +129,7 @@ Step 13A: complete; standard std::pair/std::tuple first and second overloads
 Step 13B: complete; HasFirst pair/tuple presence and public HasSecond API
 Step 14: complete; binding contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, documentation, strict traceability, and generated-header convergence pass under REQ-FN-076
 Step 15: complete; partition-all contract, requirements, vocabulary, architecture, Allium, implementation, modular/single-header tests, no-heap, compile-fail, and generated-header convergence pass under REQ-FN-077
-Step 16: deferred contract
+Step 16: contract and implementation complete
 Step 17: deferred contract
 Step 18: blocked by Steps 1-6
 Step 19: policy only
@@ -820,15 +820,29 @@ Construction is lazy and owning; counts and chunks use independent source traver
 
 Create a separate binding contract.
 
-Specify:
+The binding contract is complete under `REQ-FN-078`:
 
-- Predicate admission and purity expectations.
-- Lazy boundary detection.
-- Chunk ownership and element type.
-- Predicate evaluation timing.
-- Count semantics.
-- Callback/state replay.
-- Map and Set traversal behavior.
+- `partition_by(callback, source)` accepts exactly two arguments.
+- The callback is pure, non-allocating, non-throwing, and returns one stable
+  non-throwing callback key type for source elements.
+- The source is admitted through the capability-compatible CljonicSource domain.
+- The result is a finite owning `PartitionByProducer` of bounded owning
+  `Vector<SourceElement, SourceObservationCapacity>` chunks.
+- Construction copies callback and source and performs no traversal or callback
+  invocation.
+- Consecutive source observations remain in one chunk while their callback
+  keys compare equal; a key change starts a new chunk.
+- Each chunk and exact count recompute boundaries through independent bounded
+  traversals. No partition matrix, key table, source window, result cache, or
+  ring buffer is retained.
+- Pure callback replay is permitted across independent traversals.
+- Map and Set traversal order is semantically unordered; Queue is FIFO, Vector
+  preserves observation order, and String yields characters.
+- Unsupported sources, callback/key/element domains, throwing callbacks,
+  floating or callable callback keys, wrong arity, and opaque/unevaluable
+  keys reject with a targeted compile-time diagnostic.
+- The contract is binding; implementation, tests, no-heap evidence,
+  publication, and generated-header convergence require separate approval.
 
 Do not implement this by composing eager `take` and `drop` operations.
 
@@ -1563,7 +1577,7 @@ The plan is internally consistent with the following boundaries:
 
 ## Latest repository upsert
 
-The plan was reconciled against the repository state on 2026-12-24.
+The plan was reconciled against the repository state on 2026-12-26.
 
 - Take, Drop, DropLast, and ButLast implementation and verification are complete.
 - Lazy `next`, `rest`, `has_next`, `has_rest`, `nthnext`, and `nthrest`
@@ -1577,5 +1591,84 @@ The plan was reconciled against the repository state on 2026-12-24.
   REQ-FN-077. It has dedicated ordinary, compile-failure, no-heap, Doxygen,
   modular/single-header, strict traceability, coverage, and generated-header
   evidence. PartitionAll is complete across the repository surfaces.
-- Partition-by and Split-with remain deferred contracts.
+- Step 16 PartitionBy contract is complete under REQ-FN-078.
+- Step 16 PartitionBy implementation and verification are complete. It has a
+  dedicated implementation header, ordinary and compile-failure tests, no-heap
+  probe, Doxygen example, modular/single-header coverage, generated-header
+  convergence, strict traceability, and a passing fast upsert gate.
+- The contract term `SourceObservationCapacity` is propagated to vocabulary and architecture.
+- Split-with remains a deferred contract.
 - Take-last remains eager until a separate binding migration is approved.
+
+## Step 16 contract handoff
+
+```text
+Current step:
+Step 16
+Step status:
+Contract and implementation complete under REQ-FN-078; modular/single-header tests,
+no-heap probes, compile-failure coverage, docs, traceability, and generated-header
+convergence pass.
+Prerequisites confirmed:
+The deferred Step 16 scope and Clojure partition-by semantics were read.
+Files changed:
+requirements/requirements-module-5.md
+requirements/requirements-index.md
+vocabulary.md
+architecture.md
+specs/sequences/partition-by.allium
+specs/sequences/collection-shaping.allium
+tests/cljonic-collection-shaping-spec-tests.cpp
+tests/cljonic-partition-by-spec-tests.cpp
+tests/no_heap/cljonic-partition-by-probes.cpp
+tests/no_heap/probes.hpp
+tests/no_heap/harness_main.cpp
+scripts/check-partition-by-compile-failures.py
+scripts/check-free-function-diagnostics.py
+src/cljonic-partition-by.hpp
+src/cljonic-concepts.hpp
+src/cljonic-core.hpp
+Makefile
+cljonic.hpp
+spec-to-code-traceability/spec-to-code-obligation-ids.snapshot.txt
+z-lazy-take-drop-plan.md
+Contract decisions made:
+partition_by(callback, source) returns a finite owning lazy PartitionByProducer.
+Consecutive callback-key runs become independent bounded owning Vector chunks.
+Construction performs no traversal or callback invocation.
+Map and Set traversal order is semantically unordered.
+Callback and source are owned copies.
+Unresolved questions:
+None in the binding contract.
+Approval required before later plan steps:
+No separate implementation approval remains for Step 16.
+Next step:
+Proceed to Step 17 or Step 18 only under a separate explicit plan decision.
+Validation commands run:
+make requirements-structure
+make vocabulary-structure
+allium check specs
+allium analyse specs
+make traceability-spec-to-code-update-snapshot
+make traceability-spec-to-code
+make cljonic-test
+make no-heap
+make docs-examples
+make partition-by-compile-fail
+make upsert-gate-fast
+git diff --check
+Validation results:
+Requirements structure PASS.
+Vocabulary structure PASS.
+Allium check and analyse PASS.
+Traceability snapshot refresh and strict gate PASS.
+Full modular/single-header tests PASS.
+No-heap modular/single-header probes PASS.
+Documentation examples PASS: 153/153.
+PartitionBy compile-failure gate PASS.
+Fast upsert gate PASS.
+git diff --check PASS.
+Working-tree status:
+PartitionBy contract, implementation, tests, documentation, generated header,
+and plan handoff remain uncommitted.
+```
