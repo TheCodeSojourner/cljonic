@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: cljonic-fini-partition-by-convergence
+- current_timestamp: 2026-12-26T14:41:10-07:00
+- session_complete: true
+- task: Converge partition_by across contracts, implementation, tests, no-heap evidence, Doxygen, generated-header, and repository gates.
+- recover: Added binding REQ-FN-078 and propagated PartitionBy through vocabulary, architecture, dedicated and aggregate Allium specs, traceability, implementation, ordinary and compile-failure tests, no-heap probes, Doxygen, and cljonic.hpp. PartitionBy returns a finite owning lazy PartitionByProducer of bounded owning Vector chunks, starts runs on callback-key changes, preserves source ordering where applicable, rejects unsupported sources/callback keys, and uses no cache or ring buffer. The full test suite, no-heap source/build/symbol/runtime gates, 153 Doxygen examples, compile-failure gate, strict traceability, complexity, lint, format, and make upsert-gate-fast pass. Updated z-lazy-take-drop-plan.md marks Step 16 complete and records the implementation handoff.
+- questions:
+  - None unresolved for PartitionBy convergence.
+- decisions:
+  - PartitionBy is a lazy finite producer, not an eager nested collection.
+  - Callback-key runs are consecutive key-change runs, with independent bounded observation traversal.
+  - SourceObservationCapacity derives from collection Capacity or producer configured observation bound, saturated at CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE.
+  - Doxygen examples use one factored identity lambda, 2U/3U count literals with equal, and demonstrate Vector, Queue, String, Range, and runtime-derived Queue/String cases.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated repository changes.
+  2. HTML documentation remains deferred until a human explicitly requests regeneration.
+  3. Commit and git automation remain human-owned outside this mementum commit.
+- validation:
+  - cljonic-test: PASS.
+  - PartitionBy modular/single-header tests: PASS.
+  - PartitionBy compile-failure gate: PASS.
+  - no-heap source/build/symbol/runtime: PASS.
+  - docs-examples: PASS, 153/153.
+  - PartitionBy extracted example: PASS, linked and executed.
+  - Allium check/analyse: PASS.
+  - strict traceability: PASS.
+  - complexity/lint/format: PASS.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: cljonic-fini-partition-all-convergence
 - current_timestamp: 2026-12-24T19:07:02-07:00
 - session_complete: true
