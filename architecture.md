@@ -549,6 +549,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
   | deferred_collection_shaping_traversal_family(x) ≡ map_indexed ∧ rseq ∧ remaining_deferred_operations
   | nth_contract(x) → binding_positional_lookup under REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D
+    ∧ tuple_runtime_lookup_under(REQ-FN-081E) ∧ pair_runtime_lookup_under(REQ-FN-081F)
   | nthnext_and_nthrest_contract(x) → active_lazy_drop_aliases under REQ-FN-071 ∧ REQ-FN-038
   | deferred_collection_shaping_traversal_family(x) → remain_outside(current_collection_api(x))
   | traces_to(REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
