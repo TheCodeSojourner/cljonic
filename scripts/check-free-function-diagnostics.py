@@ -136,6 +136,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-next.hpp": "fallback",
     "cljonic-nth-next.hpp": "fallback",
     "cljonic-nth-rest.hpp": "fallback",
+    "cljonic-nth.hpp": "fallback",
     "cljonic-not-empty.hpp": "fallback",
     "cljonic-seq.hpp": "fallback",
     # Infrastructure / type-only headers: no public free-function subject.

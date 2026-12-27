@@ -717,6 +717,31 @@ PRIMITIVES = {
             "safe-key-widening": "(void)cljonic::core::try_find(cljonic::Map<long, int, 2>{}, short{1});",
         },
     },
+    "nth": {
+        "diagnostic_anchor": "cljonic::nth:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::nth(42, 0);", "a cljonic source"),
+            "map-entry-source": ("(void)cljonic::core::nth(cljonic::MapEntry<int, int>{1, 2}, 0);", "a cljonic source"),
+            "external-range": ("(void)cljonic::core::nth(std::array<int, 2>{1, 2}, 0);", "a cljonic source"),
+            "bool-index": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2), true);", "non-boolean, non-character integral index"),
+            "char-index": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2), 'a');", "non-boolean, non-character integral index"),
+            "float-index": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2), 1.5);", "non-boolean, non-character integral index"),
+            "incompatible-fallback": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2), 9, 1.5);", "fallback must safely convert"),
+            "missing-index": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2));", "integral index"),
+            "missing-source": ("(void)cljonic::core::nth();", "integral index"),
+            "extra-argument": ("(void)cljonic::core::nth(cljonic::core::vector(1, 2), 0, 1, 2);", "integral index"),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::nth(cljonic::core::vector(10, 20), 1);",
+            "vector-fallback": "(void)cljonic::core::nth(cljonic::core::vector(10, 20), 9, -1);",
+            "queue": "(void)cljonic::core::nth(cljonic::core::queue(10, 20), 1);",
+            "string": "(void)cljonic::core::nth(cljonic::core::string<4>(\"ab\"), 1);",
+            "range": "(void)cljonic::core::nth(cljonic::core::range(0, 3), 2);",
+            "repeat": "(void)cljonic::core::nth(cljonic::core::repeat(3, 7), 1);",
+            "negative-index": "(void)cljonic::core::nth(cljonic::core::vector(10, 20), -1);",
+            "unsigned-index": "(void)cljonic::core::nth(cljonic::core::vector(10, 20), std::size_t{1});",
+        },
+    },
     "is_every": {
         "diagnostic_anchor": "cljonic::is_every:",
         "diagnostic_cases": {

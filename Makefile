@@ -48,6 +48,7 @@ COMPILE_FAIL_TARGETS = \
 	distinct-compile-fail \
 	some-compile-fail \
 	is-every-compile-fail \
+	nth-compile-fail \
 	has-some-compile-fail \
 	flatten-compile-fail \
 	interleave-compile-fail \
@@ -105,7 +106,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: is-every-compile-fail
 .PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail juxt-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
 .PHONY: interleave-compile-fail
-.PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
+.PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail nth-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
 .PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail second-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail take-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
@@ -144,6 +145,7 @@ help:
 	@printf '%-12s %s\n' 'complement-compile-fail' 'Verify complement arity, copy, and predicate-result rejection diagnostics'
 	@printf '%-12s %s\n' 'every-pred-compile-fail' 'Verify EveryPred arity, copy, invocation, result, and throwing predicate rejection diagnostics'
 	@printf '%-12s %s\n' 'is-every-compile-fail' 'Verify is_every callback, source-domain, result, and arity rejection diagnostics'
+	@printf '%-12s %s\n' 'nth-compile-fail' 'Verify nth source-domain, index, fallback, and arity rejection diagnostics'
 	@printf '%-12s %s\n' 'fnil-compile-fail' 'Verify Fnil arity, copy, conversion, and invocation rejection diagnostics'
 	@printf '%-12s %s\n' 'juxt-compile-fail' 'Verify Juxt arity, copy, invocation, and parameter rejection diagnostics'
 	@printf '%-12s %s\n' 'compare-compile-fail' 'Verify compare and boolean-ordering operand-domain rejection diagnostics'
@@ -378,6 +380,9 @@ some-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 
 is-every-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive is_every
+
+nth-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive nth
 
 has-some-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive has_some
