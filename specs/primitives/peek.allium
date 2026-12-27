@@ -15,6 +15,12 @@ entity Peek {
     referential_transparency: Boolean
     rejects_unsupported_domain_with_targeted_diagnostic: Boolean
     diagnostic_names_supported_domains: Boolean
+    supports_try_peek: Boolean
+    try_peek_admits_vector_and_queue_only: Boolean
+    try_peek_present_default_value_remains_present: Boolean
+    try_peek_empty_is_explicitly_absent: Boolean
+    try_peek_uses_try_result: Boolean
+    try_peek_preserves_peek_candidate: Boolean
 
     invariant PeekFreeFunctionSupported {
         this.supports_peek_free_function = true
@@ -70,6 +76,24 @@ entity Peek {
 
     invariant DiagnosticNamesSupportedDomains {
         this.diagnostic_names_supported_domains = true
+    }
+    invariant TryPeekSupported {
+        this.supports_try_peek = true
+    }
+    invariant TryPeekAdmitsVectorAndQueueOnly {
+        this.try_peek_admits_vector_and_queue_only = true
+    }
+    invariant TryPeekPresentDefaultValueRemainsPresent {
+        this.try_peek_present_default_value_remains_present = true
+    }
+    invariant TryPeekEmptyIsExplicitlyAbsent {
+        this.try_peek_empty_is_explicitly_absent = true
+    }
+    invariant TryPeekUsesTryResult {
+        this.try_peek_uses_try_result = true
+    }
+    invariant TryPeekPreservesPeekCandidate {
+        this.try_peek_preserves_peek_candidate = true
     }
 }
 
