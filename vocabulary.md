@@ -1397,6 +1397,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `try_nth(vector(10, 20), 1)` is present with candidate `20`; `try_nth(vector(10, 20), 9)` is absent with candidate `0`.
 
+### TryPeek
+- **Definition:** The presence-carrying stack/queue access free function `try_peek(collection)`. It admits only `Vector<T, N>` and `Queue<T, N>`. A nonempty Vector returns `TryResult<T>` containing its last logical element; a nonempty Queue returns `TryResult<T>` containing its front logical element. Empty and zero-capacity inputs return `TryResult<T>{T{}, false}`. A present candidate equal to `T{}` remains present; absence is explicit and never inferred from candidate equality. Extraction follows `present` and `deref`; the operation is constexpr, noexcept, non-allocating, non-mutating, preserving input, and uses no RTTI.
+- **Deprecated Synonyms:** none
+- **Related:** Peek, Vector, Queue, TryResult, Present, Deref, DefaultElement
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_peek(vector(10, 20))` is present with candidate `20`; `try_peek(queue(10, 20))` is present with candidate `10`; `try_peek(Vector<int, 4>{})` is absent with candidate `0`.
+
 ### TryLookupSequenceFamily
 - **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`, `try_fnext`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, and `has_some` remain independently useful and may share a presence decision.
 - **Deprecated Synonyms:** lookup presence family, try sequence family
