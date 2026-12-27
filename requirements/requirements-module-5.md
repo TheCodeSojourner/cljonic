@@ -594,6 +594,18 @@ The `split_at(n, source)` free-function API is binding under `REQ-FN-072` as a p
   rationale: `try_nth` preserves meaningful indexed absence across cljonic sources and existing runtime tuple/pair nth lookup by carrying the candidate and explicit presence together, without replacing nth fallback or inventing a separate preflight
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-27, rationale_source: origin_artifact, origin_artifact: try-free-function-api-surface.md and explicit user approval, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-083(x).
+  ∀ `try_peek(collection)`: accept exactly one admitted `Vector<T, N>` or `Queue<T, N>` collection ∧ preserve the exact `peek(collection)` candidate and result value type
+  ∧ ∀ nonempty `Vector<T, N>`: return `TryResult<T>` containing the last logical element with presence true
+  ∧ ∀ nonempty `Queue<T, N>`: return `TryResult<T>` containing the front logical element with presence true
+  ∧ ∀ empty or zero-capacity admitted collection: return `TryResult<T>{T{}, false}` ∧ no value equal to `T{}` establishes presence
+  ∧ ∀ extraction: present and absent results follow `REQ-ERR-011` `deref` and `present` semantics ∧ no implicit conversion from `TryResult<T>` to T is introduced
+  ∧ ∀ operation: constexpr ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ preserve input ∧ no RTTI
+  ∧ ∀ scalar, producer, Map, Set, MapEntry, String, external range/container, array, wrong-arity, or unsupported collection call: fail compilation with one targeted diagnostic naming `try_peek`, `Vector`, `Queue`, and the one-argument domain
+  ∧ ∀ lifecycle: this contract is binding ∧ implementation approval, verification, publication, generated-header propagation, and downstream behavioral-specification approval remain explicit and separate
+  rationale: `try_peek` complements the existing sentinel-based `peek` contract by carrying the accessible element and explicit presence together, while preserving the collection-specific stack/queue end and empty-boundary policy
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-27, rationale_source: origin_artifact, origin_artifact: try-free-function-api-surface.md and explicit user approval, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-FN-059(x).
   ∀ higher-order free function whose parameter accepts a callback: a callable cljonic `Vector`, `Map`, `Set`, or `String` collection MAY satisfy that callback parameter
   ∧ ∀ callable collection: uses its existing `CallableLookup` invocation result and requires no collection-specific callback implementation in the consuming API
