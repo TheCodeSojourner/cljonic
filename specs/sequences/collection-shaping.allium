@@ -843,58 +843,6 @@ entity PartitionBy {
     invariant ConstexprNoexceptNoHeapNoRttiNonmutating { this.constexpr_noexcept_no_heap_no_rtti_nonmutating = true }
 }
 
-entity Partitionv {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    partition_size_argument_position: Integer
-    source_argument_position: Integer
-    emits_full_partitions_only: Boolean
-    returns_bounded_nested_result: Boolean
-    result_is_bounded_nested_owning_collection: Boolean
-    outer_capacity_is_source_capacity_bound: Boolean
-    inner_capacity_is_partition_size_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant PartitionSizeIsFirstArgument { this.partition_size_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant FullPartitionPolicyIsDeclared { this.emits_full_partitions_only = true }
-    invariant ReturnsBoundedNestedResult { this.returns_bounded_nested_result = true }
-    invariant ResultIsBoundedNestedOwningCollection { this.result_is_bounded_nested_owning_collection = true }
-    invariant OuterCapacityIsSourceCapacityBound { this.outer_capacity_is_source_capacity_bound = true }
-    invariant InnerCapacityIsPartitionSizeBound { this.inner_capacity_is_partition_size_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
-entity PartitionvAll {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    partition_size_argument_position: Integer
-    source_argument_position: Integer
-    emits_final_partial_partition: Boolean
-    returns_bounded_nested_result: Boolean
-    result_is_bounded_nested_owning_collection: Boolean
-    outer_capacity_is_source_capacity_bound: Boolean
-    inner_capacity_is_partition_size_bound: Boolean
-    failure_policy_is_typed: Boolean
-    preserves_input: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant PartitionSizeIsFirstArgument { this.partition_size_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant FinalPartialPolicyIsDeclared { this.emits_final_partial_partition = true }
-    invariant ReturnsBoundedNestedResult { this.returns_bounded_nested_result = true }
-    invariant ResultIsBoundedNestedOwningCollection { this.result_is_bounded_nested_owning_collection = true }
-    invariant OuterCapacityIsSourceCapacityBound { this.outer_capacity_is_source_capacity_bound = true }
-    invariant InnerCapacityIsPartitionSizeBound { this.inner_capacity_is_partition_size_bound = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-}
-
 entity TreeSeq {
     minimum_arity: Integer
     maximum_arity: Integer
@@ -944,8 +892,6 @@ actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
 actor PartitionAllOperator { identified_by: PartitionAll }
 actor PartitionByOperator { identified_by: PartitionBy }
-actor PartitionvOperator { identified_by: Partitionv }
-actor PartitionvAllOperator { identified_by: PartitionvAll }
 actor TreeSeqOperator { identified_by: TreeSeq }
 actor KeepOperator { identified_by: Keep }
 actor KeepIndexedOperator { identified_by: KeepIndexed }
