@@ -236,6 +236,9 @@ requires (!<a class="el" href="namespacecljonic_1_1concepts__detail.html#adb71ab
 <tr class="memitem:a93af6a963828c58b5b1333147c6c9d32 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a93af6a963828c58b5b1333147c6c9d32">cljonic::core::try_get_in</a> (const C &amp;root, const <a class="el" href="classcljonic_1_1_vector.html">cljonic::Vector</a>&lt; P, N &gt; &amp;path) noexcept -&gt; void</td></tr>
 <tr class="memitem:a4e9c52fb538f048c707e669f56bd1ea1" id="r_a4e9c52fb538f048c707e669f56bd1ea1"><td class="memTemplParams" colspan="2">template&lt;typename C, typename P, typename... Args&gt; </td></tr>
 <tr class="memitem:a4e9c52fb538f048c707e669f56bd1ea1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a4e9c52fb538f048c707e669f56bd1ea1">cljonic::core::try_get_in</a> (const C &amp;root, const P &amp;path, Args &amp;&amp;... args) noexcept -&gt; void requires(!<a class="el" href="namespacecljonic_1_1concepts__detail.html#a73f7ff005d9e039617b5e5cebc565db1">cljonic::concepts_detail::is_cljonic_collection_v</a>&lt; P &gt;)</td></tr>
+<tr class="memitem:a218104ef1b0356b0213f895c3b8976dc" id="r_a218104ef1b0356b0213f895c3b8976dc"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2U)</td></tr>
+<tr class="memitem:a218104ef1b0356b0213f895c3b8976dc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a218104ef1b0356b0213f895c3b8976dc">cljonic::core::try_get_in</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>

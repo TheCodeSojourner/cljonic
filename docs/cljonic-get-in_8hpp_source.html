@@ -802,7 +802,16 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>}</div>
 </div>
 <div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span> </div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>} <span class="comment">// namespace cljonic::core</span></div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>    <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Args) != 2U)</div>
+<div class="foldopen" id="foldopen00643" data-start="{" data-end="}">
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno"><a class="line" href="namespacecljonic_1_1core.html#a218104ef1b0356b0213f895c3b8976dc">  643</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a49872ec8d9c5ab9af25f8b89bd8e2546">try_get_in</a>([[maybe_unused]] Args&amp;&amp;... args) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">void</span> {</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#ab8fd50010c5a1e2e4f202ac1d645d757">cljonic::concepts_detail::dependent_false</a>&lt;Args...&gt;,</div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>                  <span class="stringliteral">&quot;cljonic::try_get_in: expected exactly a root and one cljonic::Vector path.&quot;</span>);</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>}</div>
+</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span> </div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>} <span class="comment">// namespace cljonic::core</span></div>
 <div class="ttc" id="aclasscljonic_1_1_map_html"><div class="ttname"><a href="classcljonic_1_1_map.html">cljonic::Map</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map_8hpp_source.html#l00140">cljonic-collection-map.hpp:140</a></div></div>
 <div class="ttc" id="aclasscljonic_1_1_set_html"><div class="ttname"><a href="classcljonic_1_1_set.html">cljonic::Set</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-set_8hpp_source.html#l00123">cljonic-collection-set.hpp:123</a></div></div>
 <div class="ttc" id="aclasscljonic_1_1_string_html"><div class="ttname"><a href="classcljonic_1_1_string.html">cljonic::String</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-string_8hpp_source.html#l00113">cljonic-collection-string.hpp:113</a></div></div>
