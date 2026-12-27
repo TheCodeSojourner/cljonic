@@ -1614,6 +1614,12 @@ requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</td
 <tr class="memitem:a487c5307082cbe81766066bbb0df9672" id="r_a487c5307082cbe81766066bbb0df9672"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&lt;C&gt;)</td></tr>
 <tr class="memitem:a487c5307082cbe81766066bbb0df9672 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a487c5307082cbe81766066bbb0df9672">peek</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
+<tr class="memitem:aaf0ba9125f7fe19d6f8127ff9a49bb17" id="r_aaf0ba9125f7fe19d6f8127ff9a49bb17"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</td></tr>
+<tr class="memitem:aaf0ba9125f7fe19d6f8127ff9a49bb17 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a> (const C &amp;collection) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; typename C::value_type &gt;</td></tr>
+<tr class="memitem:a669a7b6a73e9cf1258fedda36130e9d1" id="r_a669a7b6a73e9cf1258fedda36130e9d1"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&lt;C&gt;)</td></tr>
+<tr class="memitem:a669a7b6a73e9cf1258fedda36130e9d1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a669a7b6a73e9cf1258fedda36130e9d1">try_peek</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
 <tr class="memitem:ae054764d8cc10debecda40689285beee" id="r_ae054764d8cc10debecda40689285beee"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires concepts::CljonicCollection&lt;C&gt; &amp;&amp; requires(const C&amp; value) { value.pop(); }</td></tr>
 <tr class="memitem:ae054764d8cc10debecda40689285beee template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae054764d8cc10debecda40689285beee">pop</a> (const C &amp;collection) noexcept</td></tr>
@@ -6295,7 +6301,7 @@ requires concepts_detail::ConjValueAdmissible&lt;C, T&gt;</div>
 <div class="line">  <span class="keywordflow">return</span> (<a class="code hl_function" href="#ad9f6320d0a941f6c5fdf1fa611e47628">peek</a>(q1) == 100) ? 0 : 1;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_aac371f0bb2b285efe2e02a8b4edb8bad"><div class="ttname"><a href="#aac371f0bb2b285efe2e02a8b4edb8bad">cljonic::core::conj</a></div><div class="ttdeci">constexpr auto conj(const C &amp;collection, const T &amp;value) noexcept(noexcept(collection.conj(value))) -&gt; C</div><div class="ttdef"><b>Definition</b> <a href="cljonic-conj_8hpp_source.html#l00078">cljonic-conj.hpp:78</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad9f6320d0a941f6c5fdf1fa611e47628"><div class="ttname"><a href="#ad9f6320d0a941f6c5fdf1fa611e47628">cljonic::core::peek</a></div><div class="ttdeci">constexpr auto peek(const C &amp;collection) noexcept -&gt; C::value_type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-peek_8hpp_source.html#l00054">cljonic-peek.hpp:54</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ad9f6320d0a941f6c5fdf1fa611e47628"><div class="ttname"><a href="#ad9f6320d0a941f6c5fdf1fa611e47628">cljonic::core::peek</a></div><div class="ttdeci">constexpr auto peek(const C &amp;collection) noexcept -&gt; C::value_type</div><div class="ttdef"><b>Definition</b> <a href="cljonic-peek_8hpp_source.html#l00055">cljonic-peek.hpp:55</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-conj_8hpp_source.html#l00078">78</a> of file <a class="el" href="cljonic-conj_8hpp_source.html">cljonic-conj.hpp</a>.</p>
 
@@ -18550,7 +18556,7 @@ requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</di
 <div class="line">             : 1;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00054">54</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00055">55</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
 
 </div>
 </div>
@@ -18580,7 +18586,7 @@ requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&l
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00060">60</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
 
 </div>
 </div>
@@ -22821,6 +22827,98 @@ requires (sizeof...(Types) &gt;= 1U) &amp;&amp; (... &amp;&amp; concepts::Nothro
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00366">366</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aaf0ba9125f7fe19d6f8127ff9a49bb17" name="aaf0ba9125f7fe19d6f8127ff9a49bb17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">&#9670;&#160;</a></span>try_peek() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C&gt; <br />
+requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_peek </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; typename C::value_type &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="TryPeek"></a> The <b>try_peek</b> free function returns <a class="el" href="#Peek" title="Peek">peek</a> together with explicit presence.</p>
+<p>Empty and zero-capacity <a class="el" href="classcljonic_1_1_vector.html">Vector</a> and <a class="el" href="classcljonic_1_1_queue.html">Queue</a> values are absent. A present default-valued element remains present.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> q = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(30, 40);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_values = <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;int, 4&gt;</a>{};</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(<a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(values)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(<a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(q)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(<a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(empty_values)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(<a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(values)), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(<a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(q)), 30));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_vector_value = 11;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_vector_last = 22;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_queue_front = 33;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_queue_back = 44;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_vector_value, runtime_vector_last);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_q = <a class="code hl_function" href="#a222b1d8ca6cab849b4c87b6b4b04f3e3">queue</a>(runtime_queue_front, runtime_queue_back);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> vector_result = <a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(runtime_values);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> queue_result = <a class="code hl_function" href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">try_peek</a>(runtime_q);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(vector_result) &amp;&amp; <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(queue_result) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(vector_result), runtime_vector_last) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(queue_result), runtime_queue_front)</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aaf0ba9125f7fe19d6f8127ff9a49bb17"><div class="ttname"><a href="#aaf0ba9125f7fe19d6f8127ff9a49bb17">cljonic::core::try_peek</a></div><div class="ttdeci">constexpr auto try_peek(const C &amp;collection) noexcept -&gt; TryResult&lt; typename C::value_type &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-peek_8hpp_source.html#l00105">cljonic-peek.hpp:105</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00105">105</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a669a7b6a73e9cf1258fedda36130e9d1" name="a669a7b6a73e9cf1258fedda36130e9d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a669a7b6a73e9cf1258fedda36130e9d1">&#9670;&#160;</a></span>try_peek() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C&gt; <br />
+requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&lt;C&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_peek </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-peek_8hpp_source.html#l00115">115</a> of file <a class="el" href="cljonic-peek_8hpp_source.html">cljonic-peek.hpp</a>.</p>
 
 </div>
 </div>

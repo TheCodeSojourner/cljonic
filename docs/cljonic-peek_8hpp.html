@@ -107,6 +107,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 </div>
 <p><a href="cljonic-peek_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -124,6 +125,12 @@ requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</td
 <tr class="memitem:a487c5307082cbe81766066bbb0df9672" id="r_a487c5307082cbe81766066bbb0df9672"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&lt;C&gt;)</td></tr>
 <tr class="memitem:a487c5307082cbe81766066bbb0df9672 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a487c5307082cbe81766066bbb0df9672">cljonic::core::peek</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
+<tr class="memitem:aaf0ba9125f7fe19d6f8127ff9a49bb17" id="r_aaf0ba9125f7fe19d6f8127ff9a49bb17"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires concepts::CljonicVector&lt;C&gt; || concepts::CljonicQueue&lt;C&gt;</td></tr>
+<tr class="memitem:aaf0ba9125f7fe19d6f8127ff9a49bb17 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#aaf0ba9125f7fe19d6f8127ff9a49bb17">cljonic::core::try_peek</a> (const C &amp;collection) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; typename C::value_type &gt;</td></tr>
+<tr class="memitem:a669a7b6a73e9cf1258fedda36130e9d1" id="r_a669a7b6a73e9cf1258fedda36130e9d1"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
+requires (!concepts::CljonicVector&lt;C&gt; &amp;&amp; !concepts::CljonicQueue&lt;C&gt;)</td></tr>
+<tr class="memitem:a669a7b6a73e9cf1258fedda36130e9d1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a669a7b6a73e9cf1258fedda36130e9d1">cljonic::core::try_peek</a> (const C &amp;collection) noexcept -&gt; void</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->
