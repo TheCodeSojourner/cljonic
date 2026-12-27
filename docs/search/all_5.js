@@ -67,5 +67,6 @@ var searchData=
   ['frequenciessource_64',['FrequenciesSource',['../conceptcljonic_1_1core_1_1frequencies__detail_1_1_frequencies_source.html',1,'cljonic::core::frequencies_detail']]],
   ['fully_5fobservable_65',['fully_observable',['../structcljonic_1_1concepts__detail_1_1_range_materialization_access.html#a58909772cf5a72650fc919a76daa473b',1,'cljonic::concepts_detail::RangeMaterializationAccess']]],
   ['function_66',['function',['../structcljonic_1_1core_1_1fnil__detail_1_1_fnil_callable.html#a44e4739c0567265c87eb217756081878',1,'cljonic::core::fnil_detail::FnilCallable']]],
-  ['functions_67',['Functions',['../index.html#autotoc_md7',1,'Core Functions'],['../index.html#autotoc_md8',1,'Set Library Functions'],['../index.html#autotoc_md9',1,'String Library Functions']]]
+  ['functions_67',['Functions',['../index.html#autotoc_md7',1,'Core Functions'],['../index.html#autotoc_md8',1,'Set Library Functions'],['../index.html#autotoc_md9',1,'String Library Functions']]],
+  ['functions_68',['functions',['../structcljonic_1_1core_1_1juxt__detail_1_1_juxt_callable.html#a222839a454c0a23a0c26f5050f665984',1,'cljonic::core::juxt_detail::JuxtCallable']]]
 ];
