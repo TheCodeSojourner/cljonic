@@ -1529,6 +1529,23 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3" id="r_a3eab1fe934c173068dd9c3ef7447b2d3"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:a3eab1fe934c173068dd9c3ef7447b2d3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3eab1fe934c173068dd9c3ef7447b2d3">nthrest</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:add7e1b0385e8cd53c13105920b757534" id="r_add7e1b0385e8cd53c13105920b757534"><td class="memTemplParams" colspan="2">template&lt;typename... Types, typename Index&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;Types&gt;&gt;) &amp;&amp;<br class="typebreak" />
+ concepts_detail::ProducerCount&lt;Index&gt;</td></tr>
+<tr class="memitem:add7e1b0385e8cd53c13105920b757534 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#add7e1b0385e8cd53c13105920b757534">nth</a> (const std::tuple&lt; Types... &gt; &amp;tuple, const Index index) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; Types... &gt;</td></tr>
+<tr class="memitem:a5cd4ab04d34ed7c474cb3839ca3b4f41" id="r_a5cd4ab04d34ed7c474cb3839ca3b4f41"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType, typename Index&gt; <br />
+requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowVariantAlternative<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt; &amp;&amp; concepts_detail::ProducerCount&lt;Index&gt;</td></tr>
+<tr class="memitem:a5cd4ab04d34ed7c474cb3839ca3b4f41 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5cd4ab04d34ed7c474cb3839ca3b4f41">nth</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;pair, const Index index) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; FirstType, SecondType &gt;</td></tr>
+<tr class="memitem:a5e73362c00623c7a25cc42b4bc410c0f" id="r_a5e73362c00623c7a25cc42b4bc410c0f"><td class="memTemplParams" colspan="2">template&lt;typename... Types, typename Index, typename Fallback&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;Types&gt;&gt;) &amp;&amp;<br class="typebreak" />
+ concepts_detail::ProducerCount&lt;Index&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#af55a81481a75c03e67ca6ca51b7f9602">nth_detail::safe_fallback_count_v</a>&lt;Fallback, Types...&gt; == 1U)</td></tr>
+<tr class="memitem:a5e73362c00623c7a25cc42b4bc410c0f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5e73362c00623c7a25cc42b4bc410c0f">nth</a> (const std::tuple&lt; Types... &gt; &amp;tuple, const Index index, const Fallback &amp;fallback) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; Types... &gt;</td></tr>
+<tr class="memitem:aae281746f97519a6e9b3a06bf5cccb2f" id="r_aae281746f97519a6e9b3a06bf5cccb2f"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType, typename Index, typename Fallback&gt; <br />
+requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowVariantAlternative<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt; &amp;&amp; concepts_detail::ProducerCount&lt;Index&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#af55a81481a75c03e67ca6ca51b7f9602">nth_detail::safe_fallback_count_v</a><br class="typebreak" />
+&lt;Fallback, FirstType, SecondType&gt; == 1U)</td></tr>
+<tr class="memitem:aae281746f97519a6e9b3a06bf5cccb2f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aae281746f97519a6e9b3a06bf5cccb2f">nth</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;pair, const Index index, const Fallback &amp;fallback) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; FirstType, SecondType &gt;</td></tr>
 <tr class="memitem:a87b9325246a276e5d10a1e58f6022722" id="r_a87b9325246a276e5d10a1e58f6022722"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Index&gt; <br />
 requires nth_detail::Admissible&lt;Source, Index&gt;</td></tr>
 <tr class="memitem:a87b9325246a276e5d10a1e58f6022722 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a87b9325246a276e5d10a1e58f6022722">nth</a> (const Source &amp;source, const Index index) noexcept -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#afb442259773b8a5ab9ea8c4c0ea8dfe8">nth_detail::value_type</a>&lt; Source &gt;</td></tr>
@@ -17490,7 +17507,7 @@ requires concepts_detail::EqualPairAdmissible&lt;T, T&gt;</div>
 </div>
 </div>
 <a id="a8e7fa4a3a543b6b9e330b0eeef01e334" name="a8e7fa4a3a543b6b9e330b0eeef01e334"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e7fa4a3a543b6b9e330b0eeef01e334">&#9670;&#160;</a></span>nth() <span class="overload">[1/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e7fa4a3a543b6b9e330b0eeef01e334">&#9670;&#160;</a></span>nth() <span class="overload">[1/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17515,12 +17532,12 @@ requires (sizeof...(Args) != 2U &amp;&amp; sizeof...(Args) != 3U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00139">139</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00330">330</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a87b9325246a276e5d10a1e58f6022722" name="a87b9325246a276e5d10a1e58f6022722"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87b9325246a276e5d10a1e58f6022722">&#9670;&#160;</a></span>nth() <span class="overload">[2/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a87b9325246a276e5d10a1e58f6022722">&#9670;&#160;</a></span>nth() <span class="overload">[2/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17548,32 +17565,13 @@ requires nth_detail::Admissible&lt;Source, Index&gt;</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="anchor" id="Nth"></a> The <b>nth</b> free function returns the element at a zero-based index in a cljonic collection or producer.</p>
-<p>The two-argument form returns the element type's default value for a negative or out-of-bounds index. The three-argument form returns a supplied fallback. Compile-time-known invalid indexes produce a targeted diagnostic. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order is semantically unordered; <a class="el" href="classcljonic_1_1_queue.html">Queue</a> preserves FIFO order and <a class="el" href="classcljonic_1_1_string.html">String</a> yields characters.</p>
-<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
-<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
-<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;ab&quot;</span>);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a87b9325246a276e5d10a1e58f6022722">nth</a>(values, 1), 20));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a87b9325246a276e5d10a1e58f6022722">nth</a>(text, 0), <span class="charliteral">&#39;a&#39;</span>));</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_index = 2;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#a87b9325246a276e5d10a1e58f6022722">nth</a>(runtime_source, runtime_index);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> fallback_result = <a class="code hl_function" href="#a87b9325246a276e5d10a1e58f6022722">nth</a>(runtime_source, 9, -1);</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, 12) &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(fallback_result, -1) ? 0 : 1;</div>
-<div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a87b9325246a276e5d10a1e58f6022722"><div class="ttname"><a href="#a87b9325246a276e5d10a1e58f6022722">cljonic::core::nth</a></div><div class="ttdeci">constexpr auto nth(const Source &amp;source, const Index index) noexcept -&gt; nth_detail::value_type&lt; Source &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth_8hpp_source.html#l00109">cljonic-nth.hpp:109</a></div></div>
-</div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00300">300</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a7e6b42a9bbdc4c47386428d6d1de55f2" name="a7e6b42a9bbdc4c47386428d6d1de55f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e6b42a9bbdc4c47386428d6d1de55f2">&#9670;&#160;</a></span>nth() <span class="overload">[3/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e6b42a9bbdc4c47386428d6d1de55f2">&#9670;&#160;</a></span>nth() <span class="overload">[3/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17602,12 +17600,12 @@ requires (!nth_detail::Admissible&lt;Source, Index&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00124">124</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00315">315</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a6e19902678345f1375769203056e53f1" name="a6e19902678345f1375769203056e53f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e19902678345f1375769203056e53f1">&#9670;&#160;</a></span>nth() <span class="overload">[4/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e19902678345f1375769203056e53f1">&#9670;&#160;</a></span>nth() <span class="overload">[4/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17641,12 +17639,12 @@ requires nth_detail::FallbackAdmissible&lt;Source, Index, Fallback&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00307">307</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
 <a id="a037f7cfd2595bfc4dc94812284939cc6" name="a037f7cfd2595bfc4dc94812284939cc6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a037f7cfd2595bfc4dc94812284939cc6">&#9670;&#160;</a></span>nth() <span class="overload">[5/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a037f7cfd2595bfc4dc94812284939cc6">&#9670;&#160;</a></span>nth() <span class="overload">[5/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -17680,7 +17678,188 @@ requires (!nth_detail::FallbackAdmissible&lt;Source, Index, Fallback&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00131">131</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00322">322</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5cd4ab04d34ed7c474cb3839ca3b4f41" name="a5cd4ab04d34ed7c474cb3839ca3b4f41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cd4ab04d34ed7c474cb3839ca3b4f41">&#9670;&#160;</a></span>nth() <span class="overload">[6/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType, typename Index&gt; <br />
+requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowVariantAlternative<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt; &amp;&amp; concepts_detail::ProducerCount&lt;Index&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nth </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pair</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; FirstType, SecondType &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00268">268</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aae281746f97519a6e9b3a06bf5cccb2f" name="aae281746f97519a6e9b3a06bf5cccb2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae281746f97519a6e9b3a06bf5cccb2f">&#9670;&#160;</a></span>nth() <span class="overload">[7/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType, typename Index, typename Fallback&gt; <br />
+requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowVariantAlternative<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt; &amp;&amp; concepts_detail::ProducerCount&lt;Index&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#af55a81481a75c03e67ca6ca51b7f9602">nth_detail::safe_fallback_count_v</a><br class="typebreak" />
+&lt;Fallback, FirstType, SecondType&gt; == 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nth </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pair</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fallback &amp;</td>          <td class="paramname"><span class="paramname"><em>fallback</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; FirstType, SecondType &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00290">290</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="add7e1b0385e8cd53c13105920b757534" name="add7e1b0385e8cd53c13105920b757534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add7e1b0385e8cd53c13105920b757534">&#9670;&#160;</a></span>nth() <span class="overload">[8/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types, typename Index&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;Types&gt;&gt;) &amp;&amp;<br class="typebreak" />
+ concepts_detail::ProducerCount&lt;Index&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nth </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tuple</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; Types... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Nth"></a> The <b>nth</b> free function returns the element at a zero-based index in a cljonic collection or producer.</p>
+<p>The two-argument form returns the element type's default value for a negative or out-of-bounds index. The three-argument form returns a supplied fallback. Compile-time-known invalid indexes produce a targeted diagnostic. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order is semantically unordered; <a class="el" href="classcljonic_1_1_queue.html">Queue</a> preserves FIFO order and <a class="el" href="classcljonic_1_1_string.html">String</a> yields characters. <span class="tt">std::tuple</span> and <span class="tt">std::pair</span> also support runtime zero-based indexing, returning a <span class="tt"><a class="el" href="classcljonic_1_1_variant.html">Variant</a></span> over their normalized, deduplicated member types. Empty tuples and out-of-range fixed-arity lookups are rejected or use <a class="el" href="classcljonic_1_1_variant.html">Variant</a> fallback rules. Fixed-position <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> and <span class="tt"><a class="el" href="#af51451145ab024d220607497980679c6">second</a></span> projection remains distinct.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;ab&quot;</span>);</div>
+<div class="line">  <span class="keyword">constexpr</span> std::tuple values_tuple{42, 99L};</div>
+<div class="line">  <span class="keyword">constexpr</span> std::pair pair_values{42, 99L};</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values, 1), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(text, 0), <span class="charliteral">&#39;a&#39;</span>));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;0&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values_tuple, 0)) == 42);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(pair_values, 1)) == 99L);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_index = 2;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> tuple_missing_index = 9;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> pair_missing_index = 9;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(runtime_source, runtime_index);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> fallback_result = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(runtime_source, 9, -1);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> tuple_fallback = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values_tuple, tuple_missing_index, 7L);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> pair_fallback = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(pair_values, pair_missing_index, 7L);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, 12) &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(fallback_result, -1) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(tuple_fallback) == 7L &amp;&amp; <a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(pair_fallback) == 7L</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_add7e1b0385e8cd53c13105920b757534"><div class="ttname"><a href="#add7e1b0385e8cd53c13105920b757534">cljonic::core::nth</a></div><div class="ttdeci">constexpr auto nth(const std::tuple&lt; Types... &gt; &amp;tuple, const Index index) noexcept -&gt; nth_detail::tuple_variant&lt; Types... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth_8hpp_source.html#l00258">cljonic-nth.hpp:258</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00258">258</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e73362c00623c7a25cc42b4bc410c0f" name="a5e73362c00623c7a25cc42b4bc410c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e73362c00623c7a25cc42b4bc410c0f">&#9670;&#160;</a></span>nth() <span class="overload">[9/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types, typename Index, typename Fallback&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;Types&gt;&gt;) &amp;&amp;<br class="typebreak" />
+ concepts_detail::ProducerCount&lt;Index&gt; &amp;&amp; (<a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#af55a81481a75c03e67ca6ca51b7f9602">nth_detail::safe_fallback_count_v</a>&lt;Fallback, Types...&gt; == 1U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nth </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tuple</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Fallback &amp;</td>          <td class="paramname"><span class="paramname"><em>fallback</em></span>&#160;) -&gt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; Types... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00277">277</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
