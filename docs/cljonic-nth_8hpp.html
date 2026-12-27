@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-collection-variant_8hpp_source.html">cljonic-collection-variant.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cljonic-concepts_8hpp_source.html">cljonic-concepts.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cljonic-try-result_8hpp_source.html">cljonic-try-result.hpp</a>&gt;</code><br />
 </div>
 <p><a href="cljonic-nth_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -204,6 +205,23 @@ requires (!nth_detail::Admissible&lt;Source, Index&gt;)</td></tr>
 <tr class="memitem:a037f7cfd2595bfc4dc94812284939cc6" id="r_a037f7cfd2595bfc4dc94812284939cc6"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Index, typename Fallback&gt; <br />
 requires (!nth_detail::FallbackAdmissible&lt;Source, Index, Fallback&gt;)</td></tr>
 <tr class="memitem:a037f7cfd2595bfc4dc94812284939cc6 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a037f7cfd2595bfc4dc94812284939cc6">cljonic::core::nth</a> (const Source &amp;source, const Index index, const Fallback &amp;fallback) noexcept -&gt; void</td></tr>
+<tr class="memitem:a29a46f490da235c69d4834ec98ed650b" id="r_a29a46f490da235c69d4834ec98ed650b"><td class="memTemplParams" colspan="2">template&lt;typename... Types, typename Index&gt; <br />
+requires (sizeof...(Types) &gt;= 1U) &amp;&amp; (... &amp;&amp; concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;Types&gt;&gt;) &amp;&amp;<br class="typebreak" />
+ concepts_detail::ProducerCount&lt;Index&gt;</td></tr>
+<tr class="memitem:a29a46f490da235c69d4834ec98ed650b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a29a46f490da235c69d4834ec98ed650b">cljonic::core::try_nth</a> (const std::tuple&lt; Types... &gt; &amp;tuple, const Index index) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; Types... &gt; &gt;</td></tr>
+<tr class="memitem:a151b8aa86417971b81a3cc5e04a7c8d0" id="r_a151b8aa86417971b81a3cc5e04a7c8d0"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType, typename Index&gt; <br />
+requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType&gt;&gt; &amp;&amp; concepts::NothrowVariantAlternative<br class="typebreak" />
+&lt;std::remove_cvref_t&lt;SecondType&gt;&gt; &amp;&amp; concepts_detail::ProducerCount&lt;Index&gt;</td></tr>
+<tr class="memitem:a151b8aa86417971b81a3cc5e04a7c8d0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a151b8aa86417971b81a3cc5e04a7c8d0">cljonic::core::try_nth</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;pair, const Index index) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#a2cf6d9c2a1fd2fdab4c27632d0d04dc1">nth_detail::tuple_variant</a>&lt; FirstType, SecondType &gt; &gt;</td></tr>
+<tr class="memitem:a9caf3f1b54aeb14fbafb5eb8540ccd66" id="r_a9caf3f1b54aeb14fbafb5eb8540ccd66"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Index&gt; <br />
+requires nth_detail::Admissible&lt;Source, Index&gt;</td></tr>
+<tr class="memitem:a9caf3f1b54aeb14fbafb5eb8540ccd66 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a9caf3f1b54aeb14fbafb5eb8540ccd66">cljonic::core::try_nth</a> (const Source &amp;source, const Index index) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; <a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html#afb442259773b8a5ab9ea8c4c0ea8dfe8">nth_detail::value_type</a>&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:af09c5e1b8f9bb3e80e2277fe27bdbbb3" id="r_af09c5e1b8f9bb3e80e2277fe27bdbbb3"><td class="memTemplParams" colspan="2">template&lt;typename Source, typename Index&gt; <br />
+requires (!nth_detail::Admissible&lt;Source, Index&gt;)</td></tr>
+<tr class="memitem:af09c5e1b8f9bb3e80e2277fe27bdbbb3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#af09c5e1b8f9bb3e80e2277fe27bdbbb3">cljonic::core::try_nth</a> (const Source &amp;source, const Index index) noexcept -&gt; void</td></tr>
+<tr class="memitem:a1f649efd37129016992fbb0a6cc5a3aa" id="r_a1f649efd37129016992fbb0a6cc5a3aa"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 2U)</td></tr>
+<tr class="memitem:a1f649efd37129016992fbb0a6cc5a3aa template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a1f649efd37129016992fbb0a6cc5a3aa">cljonic::core::try_nth</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a8e7fa4a3a543b6b9e330b0eeef01e334" id="r_a8e7fa4a3a543b6b9e330b0eeef01e334"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2U &amp;&amp; sizeof...(Args) != 3U)</td></tr>
 <tr class="memitem:a8e7fa4a3a543b6b9e330b0eeef01e334 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core.html#a8e7fa4a3a543b6b9e330b0eeef01e334">cljonic::core::nth</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
