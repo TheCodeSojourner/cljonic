@@ -1,5 +1,33 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-nth-convergence
+- current_timestamp: 2026-12-27T12:33:53-07:00
+- session_complete: true
+- task: Converge the nth free-function API and encode the session state.
+- recover: Added and validated the nth(source, index) and nth(source, index, not_found) free-function API under REQ-FN-081A-D across requirements, vocabulary, architecture, Allium specs, implementation, ordinary tests, compile-failure diagnostics, no-heap probes, traceability, the amalgamated header, and Doxygen source examples. Added a runtime Range-based example and replaced direct equality syntax with cljonic equal. Removed a direct cljonic.hpp include from the modular nth spec test. Added LCOV exclusions for defensive count/traversal invariant branches after confirming valid CljonicSource count and traversal agreement makes the fallback non-user-reachable. The fast gate, modular/single-header tests, no-heap, coverage, docs-examples, compile-fail, Allium, and strict traceability pass.
+- questions:
+  - None unresolved for nth API convergence.
+- decisions:
+  - nth accepts capability-compatible cljonic Collection or Producer sources, integral non-boolean, non-character indexes, a two-argument DefaultElement fallback, and a three-argument safe compatible fallback.
+  - Compile-time-known invalid indexes use targeted compile-time diagnostics; runtime valid indexes return exact elements.
+  - Doxygen examples use equal rather than == and use no volatile inputs.
+  - Defensive iterator-end fallback branches are excluded from LCOV because valid source count/traversal invariants prevent normal reachability.
+  - HTML Doxygen regeneration remains deferred until the human final-gate workflow requests it.
+- next:
+  1. Human reviews and commits or otherwise finalizes the repository's accumulated changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - make cljonic-test: PASS.
+  - make nth-compile-fail: PASS.
+  - make no-heap: PASS.
+  - make coverage-cli: PASS, 100.0% lines.
+  - make docs-examples: PASS, 157 examples.
+  - extracted nth example: linked and executed successfully.
+  - Allium check/analyse: PASS.
+  - make traceability-spec-to-code: PASS.
+  - make upsert-gate-fast: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: gybis-fini-juxt-doxygen-convergence
 - current_timestamp: 2026-12-26T17:51:29-07:00
 - session_complete: true
