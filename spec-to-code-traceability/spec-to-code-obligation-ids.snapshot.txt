@@ -1822,6 +1822,9 @@ invariant.NthNextTail.SourceOrderIsPreserved
 invariant.Nth.NoexceptOperation
 invariant.Nth.NonAllocatingOperation
 invariant.Nth.NoRttiOperation
+invariant.Nth.PairLookupIsFixedSizeAndNonMutating
+invariant.Nth.PairLookupSupported
+invariant.Nth.PairMembersAreNormalizedAndDeduplicated
 invariant.Nth.PublicApiNameIsNth
 invariant.NthRestTail.CountIsSecondArgument
 invariant.NthRestTail.FailurePolicyIsTyped
@@ -1837,6 +1840,9 @@ invariant.Nth.RuntimeValidIndexReturnsExactElement
 invariant.Nth.SourceIsCljonicSource
 invariant.Nth.SourceIsPreserved
 invariant.Nth.ThreeArgumentAbsenceReturnsFallback
+invariant.Nth.TupleLookupIsFixedSizeAndNonMutating
+invariant.Nth.TupleLookupSupported
+invariant.Nth.TupleMembersAreNormalizedAndDeduplicated
 invariant.Nth.TwoArgumentAbsenceReturnsDefaultElement
 invariant.PartitionAll.ChunkCapacityIsNormalizedSize
 invariant.PartitionAll.ChunkMaterializationIsLazy

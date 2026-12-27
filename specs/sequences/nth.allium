@@ -1,8 +1,8 @@
 -- allium: 3
 
--- REQ-FN-081A-D / REQ-SEQ-022: nth(source, index) and
+-- REQ-FN-081A-F / REQ-SEQ-022: nth(source, index) and
 -- nth(source, index, not_found) provide bounded positional lookup over
--- cljonic collections and producers.
+-- cljonic collections and producers, std::tuple, and std::pair.
 
 entity Nth {
     public_api_name: String
@@ -21,6 +21,12 @@ entity Nth {
     is_noexcept: Boolean
     is_non_allocating: Boolean
     is_no_rtti: Boolean
+    tuple_lookup_supported: Boolean
+    pair_lookup_supported: Boolean
+    tuple_member_types_are_normalized_and_deduplicated: Boolean
+    pair_member_types_are_normalized_and_deduplicated: Boolean
+    tuple_lookup_is_fixed_size_non_mutating: Boolean
+    pair_lookup_is_fixed_size_non_mutating: Boolean
 
     invariant PublicApiNameIsNth { this.public_api_name = "nth" }
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
@@ -38,6 +44,12 @@ entity Nth {
     invariant NoexceptOperation { this.is_noexcept = true }
     invariant NonAllocatingOperation { this.is_non_allocating = true }
     invariant NoRttiOperation { this.is_no_rtti = true }
+    invariant TupleLookupSupported { this.tuple_lookup_supported = true }
+    invariant PairLookupSupported { this.pair_lookup_supported = true }
+    invariant TupleMembersAreNormalizedAndDeduplicated { this.tuple_member_types_are_normalized_and_deduplicated = true }
+    invariant PairMembersAreNormalizedAndDeduplicated { this.pair_member_types_are_normalized_and_deduplicated = true }
+    invariant TupleLookupIsFixedSizeAndNonMutating { this.tuple_lookup_is_fixed_size_non_mutating = true }
+    invariant PairLookupIsFixedSizeAndNonMutating { this.pair_lookup_is_fixed_size_non_mutating = true }
 }
 
 actor NthOperator { identified_by: Nth }
