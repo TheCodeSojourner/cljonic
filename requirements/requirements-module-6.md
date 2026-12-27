@@ -608,7 +608,19 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
   rationale: Clojure-compatible fnil patches default/nil argument positions while cljonic uses the typed `T{}` DefaultElement and stable, nothrow equality as the C++ absence representation
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-09, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
+λ REQ-FN-025F(x).
+  ∀ `juxt(f₁, …, fₙ)` with `n ≥ 1`: public higher-order function captures or represents non-throwing copies of every supplied function
+  ∧ ∀ invocation of the returned function: accepts a common invocation argument list ∧ forwards the complete argument list unchanged to each function from left to right
+  ∧ ∀ result: contains the exact invocation result of each function at the corresponding tuple position, in left-to-right function order
+  ∧ ∀ tuple position: preserves the exact C++ result type of that function's invocation
+  ∧ ∀ function: copy-constructible without throwing ∧ invocable without throwing for every common invocation argument list accepted by the returned function ∧ every invocation parameter accepts its corresponding argument through the existing safe implicit-conversion policy
+  ∧ ∀ (`juxt()` ∨ throwing-copy function ∨ incompatible invocation argument list ∨ potentially throwing function invocation ∨ unsafe function-parameter conversion): rejected at compile time with a targeted diagnostic naming `juxt`
+  ∧ ∀ `juxt(f₁, …, fₙ)`: is constexpr when the captured functions and invocations support constant evaluation ∧ invocation is noexcept for admitted arguments ∧ non-mutating ∧ non-allocating ∧ ordinary function behavior
+  ∧ ∀ `juxt`: ¬∃ (transducer semantics ∨ runtime type dispatch ∨ hidden mutable caching ∨ implicit callback retention by collection results)
+  rationale: Clojure-compatible juxt juxtaposes functions over the same argument list and returns their results in left-to-right order; a C++ tuple preserves heterogeneous result types
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-26, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
+
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Numeric functions, checked arithmetic helpers, bitwise functions, `compare`, boolean ordering functions (`greater`, `greater_equal`, `less`, `less_equal`), integral scalar selection functions (`min`, `max`), and higher-order functions (`identity`, `constantly`, `complement`, `every_pred`, `partial`, `juxt`, `fnil`, `apply`).
-- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015X`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025E`.
+- **Governed REQs**: `REQ-NUM-000`–`019`, `REQ-NUM-010A`–`010E`, `REQ-NUM-015A`–`015X`, `REQ-FN-002N`, `REQ-VAL-021`, `REQ-FN-025`–`025F`.
