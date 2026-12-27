@@ -93,7 +93,7 @@
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
  *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
- *   not_every, nth, \ref NthNext "nthnext", \ref NthRest "nthrest"
+ *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
  * - partial, \ref Partition "partition", \ref PartitionAll "partition_all", \ref PartitionBy "partition_by",
  *   partitionv, partitionv_all, \ref Peek "peek", \ref Pop "pop",
  *   pr_str, print_to, prn_str
@@ -236,6 +236,7 @@
 #include <cljonic-not-equal.hpp>
 #include <cljonic-nth-next.hpp>
 #include <cljonic-nth-rest.hpp>
+#include <cljonic-nth.hpp>
 #include <cljonic-partition-all.hpp>
 #include <cljonic-partition-by.hpp>
 #include <cljonic-partition.hpp>
