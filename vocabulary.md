@@ -1101,6 +1101,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `auto [prefix, suffix] = split_with([](int x) noexcept { return x < 3; }, vector(1, 2, 4, 1));` yields `prefix` containing `1, 2` and `suffix` containing `4, 1`.
 
+### Nth
+- **Definition:** The positional lookup free function `nth(source, index)` returns the exact observed source element at a zero-based integral index, or the source element type's `DefaultElement` for an out-of-bounds index. `nth(source, index, not_found)` returns the supplied `not_found` value for an out-of-bounds index. Compile-time-known negative or out-of-bounds indexes produce a targeted compile-time diagnostic naming `nth`; runtime indexes use the documented typed fallback behavior.
+- **Deprecated Synonyms:** None
+- **Related:** NthNext, Indexed, CljonicSource, Producer, DefaultElement
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `nth(vector(10, 20, 30), 1)` is `20`; `nth(vector(10, 20), 5)` is the vector element type's `DefaultElement`; `nth(vector(10, 20), 5, -1)` is `-1`.
+
 ### NthNext
 - **Definition:** The lazy tail free function `nthnext(source, n)` is exactly `drop(n, source)`. It accepts a source first and count second, then returns the same finite owning `DropProducer` of the source element type as `drop(n, source)`. Argument normalization, source admission, bounded observation window, exact count, traversal, callback timing, callback-state behavior, negative-count behavior, overflow protection, and compile-time rejection are inherited unchanged from `Drop`.
 - **Deprecated Synonyms:** None
