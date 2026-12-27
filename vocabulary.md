@@ -17,7 +17,7 @@ primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
 `filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, `last`, and `juxt`; producer
 materialization through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
-`try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`,
+`try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
 collections and supported producers to bounded `Vector` values under
 `REQ-SEQ-010`. The `interleave` free function is a binding producer operation
@@ -1390,12 +1390,19 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `TryResult<MapEntry<K, V>>{entry, true}` is present; `TryResult<T>{T{}, false}` is absent; neither `T{}` equality nor fallback value equality determines presence.
 
+### TryNth
+- **Definition:** The presence-carrying positional lookup free function `try_nth(source, index)`. It accepts exactly the admitted source and integral-index domain of `nth(source, index)`. A valid lookup returns `TryResult<T>` with presence true and the exact candidate; an invalid index returns `T{}` with presence false. `std::tuple` and `std::pair` inputs return `TryResult<Variant<...>>` using the same normalized, deduplicated member alternatives as `nth`. A present default-valued candidate remains present. `try_nth` has no fallback argument and introduces no synthetic preflight.
+- **Deprecated Synonyms:** none
+- **Related:** Nth, TryResult, Present, Deref, DefaultElement, TryLookupSequenceFamily
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_nth(vector(10, 20), 1)` is present with candidate `20`; `try_nth(vector(10, 20), 9)` is absent with candidate `0`.
+
 ### TryLookupSequenceFamily
-- **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`, `try_fnext`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, and `has_some` remain independently useful and may share a presence decision.
+- **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`, `try_fnext`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, and `has_some` remain independently useful and may share a presence decision.
 - **Deprecated Synonyms:** lookup presence family, try sequence family
 - **Related:** TryResult, TryFind, Present, Deref, Fallback, Lookup, Indexed, Seqable
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
-- **Examples:** `try_get(m, key)`, `try_get_in(root, path)`, `try_first(source)`, `try_last(source)`, `try_ffirst(source)`, `try_fnext(source)`, and `try_some(predicate, source)`.
+- **Examples:** `try_get(m, key)`, `try_get_in(root, path)`, `try_first(source)`, `try_last(source)`, `try_nth(source, index)`, `try_ffirst(source)`, `try_fnext(source)`, and `try_some(predicate, source)`.
 
 ### Present
 - **Definition:** The convenience presence predicate `present(result)` for a `TryResult<T>`. It returns the aggregate's explicit presence state and does not inspect or compare the candidate value. When `operator bool()` is provided, it is equivalent to `Present` semantics. `Present` is distinct from a preflight predicate: it reports the already-computed result, while `contains`, `has_*`, and `can_*` may independently measure feasibility or lookup presence before or alongside an operation.
