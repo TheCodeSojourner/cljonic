@@ -20,9 +20,10 @@ var searchData=
   ['cljonic_3a_3acore_3a_3agroup_5fby_5fdetail_17',['group_by_detail',['../namespacecljonic_1_1core_1_1group__by__detail.html',1,'cljonic::core']]],
   ['cljonic_3a_3acore_3a_3ais_5fevery_5fdetail_18',['is_every_detail',['../namespacecljonic_1_1core_1_1is__every__detail.html',1,'cljonic::core']]],
   ['cljonic_3a_3acore_3a_3ajuxt_5fdetail_19',['juxt_detail',['../namespacecljonic_1_1core_1_1juxt__detail.html',1,'cljonic::core']]],
-  ['cljonic_3a_3acore_3a_3apartition_5fby_5fdetail_20',['partition_by_detail',['../namespacecljonic_1_1core_1_1partition__by__detail.html',1,'cljonic::core']]],
-  ['cljonic_3a_3acore_3a_3asome_5fdetail_21',['some_detail',['../namespacecljonic_1_1core_1_1some__detail.html',1,'cljonic::core']]],
-  ['cljonic_3a_3aequal_5fmatch_5fdetail_22',['equal_match_detail',['../namespacecljonic_1_1equal__match__detail.html',1,'cljonic']]],
-  ['cljonic_3a_3apresence_5fdetail_23',['presence_detail',['../namespacecljonic_1_1presence__detail.html',1,'cljonic']]],
-  ['cljonic_3a_3avariant_5fdetail_24',['variant_detail',['../namespacecljonic_1_1variant__detail.html',1,'cljonic']]]
+  ['cljonic_3a_3acore_3a_3anth_5fdetail_20',['nth_detail',['../namespacecljonic_1_1core_1_1nth__detail.html',1,'cljonic::core']]],
+  ['cljonic_3a_3acore_3a_3apartition_5fby_5fdetail_21',['partition_by_detail',['../namespacecljonic_1_1core_1_1partition__by__detail.html',1,'cljonic::core']]],
+  ['cljonic_3a_3acore_3a_3asome_5fdetail_22',['some_detail',['../namespacecljonic_1_1core_1_1some__detail.html',1,'cljonic::core']]],
+  ['cljonic_3a_3aequal_5fmatch_5fdetail_23',['equal_match_detail',['../namespacecljonic_1_1equal__match__detail.html',1,'cljonic']]],
+  ['cljonic_3a_3apresence_5fdetail_24',['presence_detail',['../namespacecljonic_1_1presence__detail.html',1,'cljonic']]],
+  ['cljonic_3a_3avariant_5fdetail_25',['variant_detail',['../namespacecljonic_1_1variant__detail.html',1,'cljonic']]]
 ];
