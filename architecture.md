@@ -7,7 +7,6 @@
   ∧ vector_factory(x) ∧ hash_map_factory(x) ∧ map_entry_factory(x) ∧ set_factory(x)
   ∧ queue_factory(x) ∧ string_factory(x) ∧ variant_factory(x)
   ∧ producer_factories(range ∧ repeat ∧ cycle ∧ iterate ∧ repeatedly ∧ take_while ∧ drop_while)(x)
-  ∧ primitive_free_functions(x) ∧ presence_free_functions(TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_ffirst ∧ try_fnext ∧ try_some)(x)
   ∧ producer_materialization(into ∧ preflight(fits_into))(x)
   | collection_callable_lookup(x) → Vector ∨ Map ∨ Set ∨ String
   | module3(x) → concrete_array_backed_bounded_types(x)
@@ -353,8 +352,10 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | mechanism(x) → preserve_existing_operation_admission_and_derive_presence_from_authoritative_access_or_match
   | responsibility(x) → share_one_TryResult<T>_surface_without_replacing_find_get_first_last_nth_or_some
   | preflight_role(x) → contains_has_first_has_fnext_and_has_some_remain_independent_public_presence_queries
+  | try_correspondence_role(x) → every_try_lookup_has(a_public_has_or_is_presence_api) ∧ existing_authoritative_preflights_remain_canonical
+  | presence_api_correspondence(x) → coordinate_presence_services_without_repeating_requirements_contract_details under REQ-FN-084
   | nested_lookup_role(x) → get_in_presence_stops_at_first_missing_exact_lookup_or_invalid_index
-  | traces_to(REQ-FN-062 ∧ REQ-FN-063 ∧ REQ-FN-064 ∧ REQ-FN-065 ∧ REQ-FN-066 ∧ REQ-FN-067 ∧ REQ-FN-068)
+  | traces_to(REQ-FN-061 ∧ REQ-FN-062 ∧ REQ-FN-063 ∧ REQ-FN-064 ∧ REQ-FN-065 ∧ REQ-FN-066 ∧ REQ-FN-067 ∧ REQ-FN-068 ∧ REQ-FN-082 ∧ REQ-FN-083 ∧ REQ-FN-084)
 
 λ S2_api_lifecycle_gate(x). public_function(x) → classify_as(RequirementsBacked ∨ CandidateStatus ∨ DeferredStatus ∨ ExcludedStatus)
   | classify_as(RequirementsBacked) → requires(approved_behavioral_contracts)
@@ -549,8 +550,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
   | deferred_collection_shaping_traversal_family(x) ≡ map_indexed ∧ rseq ∧ remaining_deferred_operations
   | nth_contract(x) → binding_positional_lookup under REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D
-  | try_nth_contract(x) → presence_carrying_nth_alternative under REQ-FN-082 ∧ preserves nth_source_tuple_pair_admission
-    ∧ tuple_runtime_lookup_under(REQ-FN-081E) ∧ pair_runtime_lookup_under(REQ-FN-081F)
+  | try_nth_contract(x) → preserve_authoritative_nth_admission_and_trace_presence_result under REQ-FN-081E ∧ REQ-FN-081F ∧ REQ-FN-082
   | nthnext_and_nthrest_contract(x) → active_lazy_drop_aliases under REQ-FN-071 ∧ REQ-FN-038
   | deferred_collection_shaping_traversal_family(x) → remain_outside(current_collection_api(x))
   | traces_to(REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
@@ -1272,7 +1272,9 @@ concept SequenceableProducer =
   | module6_numeric_authority(x) ≡ requirements/requirements-module-6.md → govern(checked_arithmetic ∧ callables)
   | module7_extended_domain_authority(x) ≡ requirements/requirements-module-7.md → govern(relations ∧ set_algebra ∧ regex ∧ Atom ∧ formatting ∧ KeywordEnumNameMapping)
 
-λ current_implementation_boundary(x). active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_peek ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
+λ current_implementation_boundary(x).
+  active_presence_surface(x) ≡ TryResult ∧ try_get ∧ try_find ∧ try_get_in ∧ try_first ∧ try_last ∧ try_nth ∧ try_peek ∧ try_ffirst ∧ try_fnext ∧ try_some ∧ has_find ∧ has_get ∧ has_get_in ∧ has_first ∧ has_last ∧ has_nth ∧ has_peek ∧ has_ffirst ∧ has_fnext ∧ has_some
+  active_surface(x) ≡ Vector ∧ MapEntry ∧ Map ∧ Set ∧ Queue ∧ String ∧ Variant ∧ Atom ∧ active_presence_surface(x) ∧ Range ∧ Repeat ∧ Cycle ∧ Iterate ∧ Repeatedly ∧ TakeWhile ∧ DropWhile ∧ DropLastProducer ∧ primitive_free_functions ∧ checked_arithmetic_operations ∧ explicit_conversions ∧ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ vector_factory ∧ hash_map_factory ∧ map_entry_factory ∧ set_factory ∧ queue_factory ∧ string_factory ∧ variant_factory ∧ atom_factory ∧ deref ∧ reset ∧ swap ∧ into ∧ fits_into
   | approved_but_unimplemented(algorithms_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ deref ∧ reset ∧ swap) ∨ regexes) → remain_outside(active_surface(x))
   | partition(x) → remain_outside(active_surface(x)) until(requirement_vocabulary_architecture_specification_test_and_implementation_approvals_propagated)
   | approved_but_unimplemented(x) → require(specification_and_implementation_propagated(x)) before(active_surface_inclusion(x))
