@@ -349,9 +349,9 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-ERR-011 ∧ REQ-FN-060 ∧ REQ-FN-061)
 
 λ S2_try_lookup_sequence_family(x). try_lookup_sequence_family(x) →
-  try_get(x) ∧ try_get_in(x) ∧ try_first(x) ∧ try_last(x) ∧ try_ffirst(x) ∧ try_fnext(x) ∧ try_some(x)
+  try_get(x) ∧ try_get_in(x) ∧ try_first(x) ∧ try_last(x) ∧ try_nth(x) ∧ try_ffirst(x) ∧ try_fnext(x) ∧ try_some(x)
   | mechanism(x) → preserve_existing_operation_admission_and_derive_presence_from_authoritative_access_or_match
-  | responsibility(x) → share_one_TryResult<T>_surface_without_replacing_find_get_first_last_or_some
+  | responsibility(x) → share_one_TryResult<T>_surface_without_replacing_find_get_first_last_nth_or_some
   | preflight_role(x) → contains_has_first_has_fnext_and_has_some_remain_independent_public_presence_queries
   | nested_lookup_role(x) → get_in_presence_stops_at_first_missing_exact_lookup_or_invalid_index
   | traces_to(REQ-FN-062 ∧ REQ-FN-063 ∧ REQ-FN-064 ∧ REQ-FN-065 ∧ REQ-FN-066 ∧ REQ-FN-067 ∧ REQ-FN-068)
@@ -549,6 +549,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
   | deferred_collection_shaping_traversal_family(x) ≡ map_indexed ∧ rseq ∧ remaining_deferred_operations
   | nth_contract(x) → binding_positional_lookup under REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D
+  | try_nth_contract(x) → presence_carrying_nth_alternative under REQ-FN-082 ∧ preserves nth_source_tuple_pair_admission
     ∧ tuple_runtime_lookup_under(REQ-FN-081E) ∧ pair_runtime_lookup_under(REQ-FN-081F)
   | nthnext_and_nthrest_contract(x) → active_lazy_drop_aliases under REQ-FN-071 ∧ REQ-FN-038
   | deferred_collection_shaping_traversal_family(x) → remain_outside(current_collection_api(x))
