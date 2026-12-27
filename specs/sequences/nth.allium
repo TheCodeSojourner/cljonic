@@ -27,6 +27,11 @@ entity Nth {
     pair_member_types_are_normalized_and_deduplicated: Boolean
     tuple_lookup_is_fixed_size_non_mutating: Boolean
     pair_lookup_is_fixed_size_non_mutating: Boolean
+    try_nth_supported: Boolean
+    try_nth_presence_is_explicit: Boolean
+    try_nth_present_default_value_remains_present: Boolean
+    try_nth_tuple_pair_lookup_supported: Boolean
+    try_nth_has_no_fallback_or_preflight: Boolean
 
     invariant PublicApiNameIsNth { this.public_api_name = "nth" }
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
@@ -50,6 +55,11 @@ entity Nth {
     invariant PairMembersAreNormalizedAndDeduplicated { this.pair_member_types_are_normalized_and_deduplicated = true }
     invariant TupleLookupIsFixedSizeAndNonMutating { this.tuple_lookup_is_fixed_size_non_mutating = true }
     invariant PairLookupIsFixedSizeAndNonMutating { this.pair_lookup_is_fixed_size_non_mutating = true }
+    invariant TryNthSupported { this.try_nth_supported = true }
+    invariant TryNthPresenceIsExplicit { this.try_nth_presence_is_explicit = true }
+    invariant TryNthPresentDefaultValueRemainsPresent { this.try_nth_present_default_value_remains_present = true }
+    invariant TryNthTuplePairLookupSupported { this.try_nth_tuple_pair_lookup_supported = true }
+    invariant TryNthHasNoFallbackOrPreflight { this.try_nth_has_no_fallback_or_preflight = true }
 }
 
 actor NthOperator { identified_by: Nth }
