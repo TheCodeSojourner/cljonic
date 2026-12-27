@@ -24,10 +24,10 @@ namespace cljonic::core {
    constexpr auto q = queue(30, 40);
    constexpr auto empty_vector = vector<int, 4>();
    constexpr auto empty_queue = queue<int, 4>();
-   static_assert(peek(values) == 20);
-   static_assert(peek(q) == 30);
-   static_assert(peek(empty_vector) == 0);
-   static_assert(peek(empty_queue) == 0);
+   static_assert(equal(peek(values), 20));
+   static_assert(equal(peek(q), 30));
+   static_assert(equal(peek(empty_vector), 0));
+   static_assert(equal(peek(empty_queue), 0));
 
    // Runtime demonstration.
    const auto vector_first = 11;
@@ -41,10 +41,13 @@ namespace cljonic::core {
    const auto empty_runtime_vector = empty(runtime_vector);
    const auto empty_runtime_queue = empty(runtime_queue);
 
-   return (vector_last_value == 22 && queue_front_value == 33 &&
-           peek(empty_runtime_vector) == 0 && peek(empty_runtime_queue) == 0 &&
-           count(runtime_vector) == 2 && peek(runtime_vector) == 22 &&
-           count(runtime_queue) == 2 && peek(runtime_queue) == 33)
+   return (equal(vector_last_value, 22) && equal(queue_front_value, 33) &&
+           equal(peek(empty_runtime_vector), 0) &&
+           equal(peek(empty_runtime_queue), 0) &&
+           equal(count(runtime_vector), std::size_t{2}) &&
+           equal(peek(runtime_vector), 22) &&
+           equal(count(runtime_queue), std::size_t{2}) &&
+           equal(peek(runtime_queue), 33))
               ? 0
               : 1;
  }
@@ -56,10 +59,60 @@ template <typename C>
     return collection.peek();
 }
 
+/** \anchor HasPeek
+ * The \b has_peek free function reports whether \ref Peek "peek" has an observable Vector or Queue element.
+ *
+ * Empty and zero-capacity values are absent. A present default-valued element remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto q = queue(30, 40);
+   constexpr auto empty_values = Vector<int, 4>{};
+   constexpr auto empty_queue = Queue<int, 4>{};
+   static_assert(has_peek(values));
+   static_assert(has_peek(q));
+   static_assert(!has_peek(empty_values));
+   static_assert(!has_peek(empty_queue));
+   static_assert(has_peek(Vector<int, 4>{0}));
+
+   const auto runtime_values = vector(50, 60);
+   const auto runtime_q = queue(70, 80);
+   const auto runtime_present = has_peek(runtime_values) && has_peek(runtime_q);
+   const auto runtime_absent = has_peek(empty_values) || has_peek(empty_queue);
+   return runtime_present && !runtime_absent ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <typename C>
+    requires concepts::CljonicVector<C> || concepts::CljonicQueue<C>
+[[nodiscard]] constexpr auto has_peek(const C& collection) noexcept -> bool {
+    return collection.count() != 0U;
+}
+
 template <typename C>
     requires(!concepts::CljonicVector<C> && !concepts::CljonicQueue<C>)
 constexpr auto peek([[maybe_unused]] const C& collection) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>, "cljonic::peek: the first argument must be a Vector or Queue.");
+}
+
+template <typename C>
+    requires(!concepts::CljonicVector<C> && !concepts::CljonicQueue<C>)
+constexpr auto has_peek([[maybe_unused]] const C& collection) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_peek: the first argument must be a Vector or Queue.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 1U)
+constexpr auto has_peek([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::has_peek: expected exactly one Vector or Queue.");
 }
 
 /** \anchor TryPeek
@@ -115,6 +168,13 @@ template <typename C>
 constexpr auto try_peek([[maybe_unused]] const C& collection) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>,
                   "cljonic::try_peek: the first argument must be a Vector or Queue.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 1U)
+constexpr auto try_peek([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_peek: expected exactly one Vector or Queue.");
 }
 
 } // namespace cljonic::core

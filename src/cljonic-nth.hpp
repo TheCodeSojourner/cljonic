@@ -360,6 +360,80 @@ constexpr auto nth([[maybe_unused]] const Source& source, [[maybe_unused]] const
                   "cljonic::nth: the fallback must safely convert to the source element type.");
 }
 
+/** \anchor HasNth
+ * The \b has_nth free function reports whether \ref Nth "nth" can locate an admitted source position.
+ *
+ * It accepts cljonic sources plus `std::tuple` and `std::pair` values. Negative and out-of-range positions are absent.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ #include <tuple>
+ #include <utility>
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto ranged = range(30, 36, 2);
+   constexpr std::tuple tuple_values{40, 50L};
+   constexpr std::pair pair_values{60, 70L};
+   static_assert(has_nth(values, 1));
+   static_assert(!has_nth(values, 9));
+   static_assert(has_nth(ranged, 1));
+   static_assert(has_nth(tuple_values, 1));
+   static_assert(!has_nth(pair_values, 9));
+
+   const auto runtime_values = vector(80, 90);
+   const auto runtime_index = 1;
+   const auto runtime_absent_index = 9;
+   const auto runtime_collection = has_nth(runtime_values, runtime_index);
+   const auto runtime_absent = has_nth(runtime_values, runtime_absent_index);
+   const auto runtime_producer = range(100, 106, 3);
+   return runtime_collection && !runtime_absent && has_nth(runtime_producer, 1)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename... Types, typename Index>
+    requires(sizeof...(Types) >= 1U) && concepts_detail::ProducerCount<Index>
+[[nodiscard]] constexpr auto has_nth([[maybe_unused]] const std::tuple<Types...>& tuple, const Index index) noexcept
+    -> bool {
+    const auto normalized = nth_detail::normalized_index(index);
+    return normalized.found && normalized.value < sizeof...(Types);
+}
+
+template <typename FirstType, typename SecondType, typename Index>
+    requires concepts_detail::ProducerCount<Index>
+[[nodiscard]] constexpr auto has_nth([[maybe_unused]] const std::pair<FirstType, SecondType>& pair,
+                                     const Index index) noexcept -> bool {
+    const auto normalized = nth_detail::normalized_index(index);
+    return normalized.found && normalized.value < 2U;
+}
+
+template <typename Source, typename Index>
+    requires nth_detail::Admissible<Source, Index>
+[[nodiscard]] constexpr auto has_nth(const Source& source, const Index index) noexcept -> bool {
+    const auto normalized = nth_detail::normalized_index(index);
+    return normalized.found && normalized.value < source.count();
+}
+
+template <typename Source, typename Index>
+    requires(!nth_detail::Admissible<Source, Index>)
+constexpr auto has_nth([[maybe_unused]] const Source& source, [[maybe_unused]] const Index index) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Source, Index>,
+                  "cljonic::has_nth: expected a cljonic source or std::tuple/std::pair and a non-boolean, "
+                  "non-character integral index.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto has_nth([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::has_nth: expected exactly a source and an integral index.");
+}
+
 template <typename... Types, typename Index>
     requires(sizeof...(Types) >= 1U) && (... && concepts::NothrowVariantAlternative<std::remove_cvref_t<Types>>) &&
             concepts_detail::ProducerCount<Index>

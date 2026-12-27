@@ -638,4 +638,11 @@ constexpr auto try_get_in([[maybe_unused]] const C& root, [[maybe_unused]] const
                   "cljonic::try_get_in: path must be exactly one cljonic::Vector.");
 }
 
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_get_in([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(cljonic::concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_get_in: expected exactly a root and one cljonic::Vector path.");
+}
+
 } // namespace cljonic::core

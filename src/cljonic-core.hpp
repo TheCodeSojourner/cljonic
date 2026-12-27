@@ -78,7 +78,9 @@
  *   \ref Frequencies "frequencies"
  * - \ref Get "get", \ref GetVariant "get(variant)", \ref GetIn "get_in", \ref Greater "greater",
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
- * - \ref HasFfirst "has_ffirst", \ref HasFirst "has_first", \ref HasFnext "has_fnext", \ref HasNext "has_next",
+ * - \ref HasFfirst "has_ffirst", \ref HasFind "has_find", \ref HasFirst "has_first", \ref HasFnext "has_fnext",
+ *   \ref HasGet "has_get", \ref HasGetIn "has_get_in", \ref HasLast "has_last", \ref HasNext "has_next",
+ *   \ref HasNth "has_nth", \ref HasPeek "has_peek",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", \ref HasSecond "has_second", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
@@ -207,8 +209,12 @@
 #include <cljonic-greater.hpp>
 #include <cljonic-group-by.hpp>
 #include <cljonic-has-ffirst.hpp>
+#include <cljonic-has-find.hpp>
 #include <cljonic-has-first.hpp>
 #include <cljonic-has-fnext.hpp>
+#include <cljonic-has-get-in.hpp>
+#include <cljonic-has-get.hpp>
+#include <cljonic-has-last.hpp>
 #include <cljonic-has-next.hpp>
 #include <cljonic-has-rest.hpp>
 #include <cljonic-has-second.hpp>
