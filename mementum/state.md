@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-nth-tuple-pair-convergence
+- current_timestamp: 2026-12-27T13:30:00-07:00
+- session_complete: true
+- task: Converge runtime std::tuple and std::pair overloads for the nth free function and encode the session state.
+- recover: Extended nth with runtime-indexed std::tuple and std::pair overloads under REQ-FN-081E and REQ-FN-081F. Results use deduplicated normalized cljonic Variant alternatives, with source tuple/pair position handled separately from Variant alternative position. Compile-time-known invalid fixed-arity indexes reject; runtime negative and out-of-range indexes use two-argument first-alternative defaults or uniquely safe three-argument Variant fallbacks. Added ordinary tuple/pair tests, no-heap runtime probes, Allium obligations, vocabulary and architecture propagation, compile-fail pass coverage, Doxygen, amalgamation, and trace snapshot updates. Replaced the initial direct std::tuple/std::pair Doxygen construction with cljonic idioms, `auto`, and `equal`; kept explicit std::tuple/std::pair only in implementation signatures and interoperability contracts.
+- questions:
+  - No unresolved nth tuple/pair requirement or implementation question remains.
+  - Rendered HTML documentation remains deferred under the repository human-final-gate policy.
+- decisions:
+  - Source-based nth behavior remains unchanged and tuple/pair lookup is fixed-size positional access, not CljonicSource traversal.
+  - Tuple/pair member types normalize with remove_cvref and deduplicate by first occurrence for Variant alternatives.
+  - Repeated pair/tuple types use one alternative; alternative index does not represent original repeated tuple/pair position.
+  - Runtime tuple/pair missing lookup uses Variant default or an exactly uniquely safe fallback alternative.
+  - IDE-idiomatic constant evaluation uses if consteval for compile-time rejection.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - make cljonic-test: PASS.
+  - make nth-compile-fail: PASS.
+  - make no-heap: PASS.
+  - make coverage-cli: PASS, 100.0% lines.
+  - make docs-examples: PASS, 157 examples.
+  - make traceability-spec-to-code: PASS.
+  - make upsert-gate-fast: PASS.
+  - Allium check/analyse: PASS.
+  - make format twice: PASS.
+  - git diff --check: PASS.
+
 - last_session_id: gybis-fini-nth-convergence
 - current_timestamp: 2026-12-27T12:33:53-07:00
 - session_complete: true
