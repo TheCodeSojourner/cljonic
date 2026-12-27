@@ -1,5 +1,30 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-partitionv-removal
+- current_timestamp: 2026-12-27T13:41:05-07:00
+- session_complete: true
+- task: Remove unsupported partitionv and partitionv_all cheatsheet names and encode the session state.
+- recover: Removed `partitionv` and `partitionv_all` from the collection-shaping requirements inventory, Core and amalgamated public cheatsheets, collection-shaping test inventory, and rendered `docs/index.html`. No implementation or behavioral specification existed for either name. Ran `/gybis-check` across requirements, vocabulary, architecture, and Allium specifications: requirements structure passed, vocabulary structure passed, Allium check/analyse passed, traceability passed, and the standalone public-header test passed. Ran `/gybis-refine`: no structural refinements were needed and no files were written. Confirmed no remaining partitionv references exist in requirements, vocabulary, architecture, specs, source, tests, public headers, or docs.
+- questions:
+  - None unresolved for this removal.
+  - Rendered HTML remains a human-owned final-gate concern.
+- decisions:
+  - `partitionv` and `partitionv_all` are not Clojure API names and were removed rather than specified or implemented.
+  - Preserve Clojure-associated `partition`, `partition_all`, and `partition_by` entries.
+- next:
+  1. Human reviews and commits or otherwise finalizes the accumulated product changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - `make requirements-structure`: PASS, 444 clauses.
+  - `make vocabulary-structure`: PASS, 285 terms.
+  - `allium check specs`: PASS, no diagnostics.
+  - `allium analyse specs`: PASS, no findings.
+  - `make traceability-spec-to-code`: PASS.
+  - `make cljonic-test`: PASS.
+  - `git diff --check`: PASS.
+
+## Previous Session State
+
 - last_session_id: gybis-fini-nth-tuple-pair-convergence
 - current_timestamp: 2026-12-27T13:30:00-07:00
 - session_complete: true
