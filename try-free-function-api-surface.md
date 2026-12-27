@@ -263,7 +263,7 @@ implementation:
 | `try_get(source, key)` | `get(source, key, fallback)` | Collection or Variant value present versus missing | Recommended lookup family |
 | `try_first(source)` | `first(source)` | First observable value versus empty or absent | Recommended sequence-access family |
 | `try_last(source)` | `last(source)` | Last observable value versus empty or absent | Recommended sequence-access family |
-| `try_nth(source, index)` | `nth(source, index, fallback)` | Requested value versus invalid index or exhaustion | Recommended sequence-access family |
+| `try_nth(source, index)` | `nth(source, index, fallback)` | Requested value versus invalid index or exhaustion | Implemented and converged for cljonic sources, `std::tuple`, and `std::pair`; no synthetic fallback overload or `has_nth` preflight |
 | `try_ffirst(source)` | `ffirst(source)` | Nested first value versus absence at either level | Recommended sequence-access family |
 | `try_fnext(source)` | `fnext(source)` and `has_fnext(source)` | Tail and nested first value versus absence | Recommended sequence-access family |
 | `try_some(predicate, source)` | `some(predicate, source)` and `has_some(predicate, source)` | First truthy predicate result versus no match | Recommended traversal family |
@@ -282,6 +282,14 @@ implementation:
 The proof case must be governed by binding requirements and its existing
 convenience and preflight requirements. The generic surface does not grant
 `try_*` to any operation automatically.
+
+`try_nth(source, index)` is implemented and converged. It returns the exact
+source element type in `TryResult<T>` for a present cljonic source lookup and
+`TryResult<Variant<...>>` for a present fixed-arity `std::tuple` or `std::pair`
+lookup. Tuple and pair candidates use the normalized, first-occurrence-
+deduplicated alternatives already established by `nth`. An absent lookup carries
+the corresponding default candidate with `present == false`. `try_nth` has no
+third fallback argument and introduces no synthetic `has_nth` preflight.
 
 ### Surface Decision Matrix
 
