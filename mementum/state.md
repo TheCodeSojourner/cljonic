@@ -1,5 +1,53 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-diagnostics-doxygen-convergence
+- current_timestamp: 2026-12-27T16:23:14-07:00
+- session_complete: true
+- task: Converge Doxygen documentation and compile-failure coverage for try/has presence APIs.
+- recover: Added dedicated Doxygen descriptions and constexpr/runtime example programs for has_find, has_get, has_get_in, has_last, has_nth, and has_peek. Expanded has_get and has_get_in examples to demonstrate at least two admitted CljonicSource collection types; has_get uses Vector and Map, and has_get_in uses nested Map and nested Vector. Replaced Doxygen Peek equality operators with cljonic equal and used std::size_t for count comparisons. Added has_nth and has_peek to the Core cheatsheet and retained existing try/has entries. Added compile-failure registry coverage and Make targets for try_get_in, try_peek, has_find, has_get, has_get_in, has_last, has_nth, has_peek, pop, dissoc, disj, drop_last, take_last, nthnext, nthrest, has_next, has_rest, has_first, and has_second. Added wrong-arity fallbacks in source where needed. Regenerated the public header and documentation, and fixed generated HTML trailing whitespace. Full compile-fail sweep passed all 88 registry targets.
+- questions:
+  - No unresolved try/has API contract, Doxygen, or compile-diagnostic question remains.
+  - Rendered HTML remains a human-owned final-gate concern.
+- decisions:
+  - Every try/has API with compiler diagnostics retains targeted compile-fail coverage.
+  - Doxygen presence examples use constexpr and runtime demonstrations, collection and producer cases where appropriate, auto, and equal rather than ==.
+  - has_get and has_get_in demonstrate multiple accepted collection domains.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - 165 documentation examples: PASS.
+  - New presence examples: compiled with constexpr and runtime Vector/Map/producer coverage.
+  - Full compile-fail registry: PASS, 88 targets.
+  - Modular focused presence/Nth/Peek tests: PASS.
+  - No-heap suite: PASS.
+  - Allium check/analyse: PASS.
+  - Traceability: PASS.
+  - `git diff --check`: PASS.
+
+- last_session_id: try-presence-correspondence
+- current_timestamp: 2026-12-27T15:06:00-07:00
+- session_complete: true
+- task: Add consistent has_* presence counterparts for the try_* free-function family.
+- recover: Added REQ-FN-084 and TryLookupSequenceFamily correspondence invariants. Added has_find, has_get, has_get_in, has_last, has_nth, and has_peek while retaining existing has_first, has_ffirst, has_fnext, and has_some. Existing contains remains the canonical lookup predicate for find/get. Added a focused modular test and diagnostic-coverage registry entries. Regenerated the amalgamated header and updated the traceability snapshot.
+- questions:
+  - None unresolved for the presence-correspondence scope.
+  - Rendered HTML remains a human-owned final-gate concern.
+- decisions:
+  - All try_* APIs now have a public has_* or is_* counterpart or an existing authoritative predicate counterpart.
+  - has_find and has_get preserve their existing find/get lookup domains.
+  - has_nth and has_peek preserve source, tuple/pair, Vector, and Queue bounds.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Commit and git automation remain human-owned outside this mementum commit.
+- validation:
+  - Focused try/presence correspondence test: PASS, 22 assertions.
+  - Modular and single-header builds: PASS.
+  - Requirements and vocabulary structure: PASS, 447 clauses and 287 terms.
+  - Allium check/analyse: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - `git diff --check`: PASS.
+
 - last_session_id: gybis-fini-try-peek-convergence
 - current_timestamp: 2026-12-27T14:52:20-07:00
 - session_complete: true
