@@ -101,6 +101,7 @@ entity-fields.NotEmpty
 entity-fields.NotEqualFunction
 entity-fields.NothrowEqualityComparable
 entity-fields.NothrowStableEqualityComparable
+entity-fields.Nth
 entity-fields.NthNextTail
 entity-fields.NthRestTail
 entity-fields.Partition
@@ -1799,6 +1800,13 @@ invariant.NothrowStableEqualityComparable.ExtendsNothrowCollectionElement
 invariant.NothrowStableEqualityComparable.ExtendsStableEquality
 invariant.NothrowStableEqualityComparable.RejectsParameterizedStandardWrapperRegardlessOfInstantiation
 invariant.NothrowStableEqualityComparable.RequiresNothrowComparison
+invariant.Nth.CompileTimeInvalidIndexIsRejected
+invariant.Nth.ConstexprOperation
+invariant.Nth.FallbackUsesSafeImplicitConversion
+invariant.Nth.IndexIsAdmittedIntegralType
+invariant.Nth.MaximumArityIsThree
+invariant.Nth.MinimumArityIsTwo
+invariant.Nth.NegativeIndexIsOutOfBounds
 invariant.NthNextTail.CountIsSecondArgument
 invariant.NthNextTail.ExcessCountMatchesDrop
 invariant.NthNextTail.FailurePolicyIsTyped
@@ -1811,6 +1819,10 @@ invariant.NthNextTail.ResultIsDropAlias
 invariant.NthNextTail.ResultIsLazyOwningDropProducer
 invariant.NthNextTail.SourceIsFirstArgument
 invariant.NthNextTail.SourceOrderIsPreserved
+invariant.Nth.NoexceptOperation
+invariant.Nth.NonAllocatingOperation
+invariant.Nth.NoRttiOperation
+invariant.Nth.PublicApiNameIsNth
 invariant.NthRestTail.CountIsSecondArgument
 invariant.NthRestTail.FailurePolicyIsTyped
 invariant.NthRestTail.InputIsPreserved
@@ -1821,6 +1833,11 @@ invariant.NthRestTail.NthRestFreeFunctionSupported
 invariant.NthRestTail.ResultIsLazyOwningDropProducer
 invariant.NthRestTail.SourceIsFirstArgument
 invariant.NthRestTail.SourceOrderIsPreserved
+invariant.Nth.RuntimeValidIndexReturnsExactElement
+invariant.Nth.SourceIsCljonicSource
+invariant.Nth.SourceIsPreserved
+invariant.Nth.ThreeArgumentAbsenceReturnsFallback
+invariant.Nth.TwoArgumentAbsenceReturnsDefaultElement
 invariant.PartitionAll.ChunkCapacityIsNormalizedSize
 invariant.PartitionAll.ChunkMaterializationIsLazy
 invariant.PartitionAll.ChunksAreBoundedOwningVectors

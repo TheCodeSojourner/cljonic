@@ -2,6 +2,8 @@
 -- lifecycle: deferred
 -- REQ-FN-071: nthnext(source, n) exactly aliases drop(n, source);
 -- nthrest(source, n) exactly aliases nthnext(source, n).
+-- REQ-FN-081A-D: nth(source, index) and nth(source, index, not_found)
+-- define binding positional lookup, fallback, and diagnostic behavior.
 
 -- First-pass behavioral contract shared by the REQ-SEQ-022 operation family.
 -- take_while and drop_while are active under their separate producer contracts
@@ -332,30 +334,6 @@ entity TakeNth {
     invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
-}
-
-entity Nth {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    source_argument_position: Integer
-    index_argument_position: Integer
-    fallback_argument_is_optional: Boolean
-    returns_default_or_fallback_on_absence: Boolean
-    contains_is_preflight: Boolean
-    result_is_scalar_element_or_fallback: Boolean
-    preserves_input: Boolean
-    failure_policy_is_typed: Boolean
-
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsThree { this.maximum_arity = 3 }
-    invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant IndexIsSecondArgument { this.index_argument_position = 2 }
-    invariant FallbackIsOptional { this.fallback_argument_is_optional = true }
-    invariant TypedAbsenceIsDeclared { this.returns_default_or_fallback_on_absence = true }
-    invariant ContainsIsPreflight { this.contains_is_preflight = true }
-    invariant ResultIsScalarElementOrFallback { this.result_is_scalar_element_or_fallback = true }
-    invariant InputIsPreserved { this.preserves_input = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
 }
 
 entity ButLast {
@@ -949,7 +927,6 @@ actor CollectionShapingTraversalPolicyOperator { identified_by: CollectionShapin
 actor TakeOperator { identified_by: Take }
 actor DropLastOperator { identified_by: DropLast }
 actor TakeNthOperator { identified_by: TakeNth }
-actor NthOperator { identified_by: Nth }
 actor ButLastOperator { identified_by: ButLast }
 actor MapIndexedOperator { identified_by: MapIndexed }
 actor RseqOperator { identified_by: Rseq }

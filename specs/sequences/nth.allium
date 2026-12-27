@@ -1,0 +1,43 @@
+-- allium: 3
+
+-- REQ-FN-081A-D / REQ-SEQ-022: nth(source, index) and
+-- nth(source, index, not_found) provide bounded positional lookup over
+-- cljonic collections and producers.
+
+entity Nth {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    source_is_cljonic_source: Boolean
+    index_is_non_boolean_non_character_integral: Boolean
+    negative_index_is_out_of_bounds: Boolean
+    two_argument_absence_returns_default_element: Boolean
+    three_argument_absence_returns_fallback: Boolean
+    fallback_is_safe_implicit_conversion: Boolean
+    compile_time_invalid_index_rejected: Boolean
+    runtime_valid_index_returns_exact_element: Boolean
+    preserves_source: Boolean
+    is_constexpr: Boolean
+    is_noexcept: Boolean
+    is_non_allocating: Boolean
+    is_no_rtti: Boolean
+
+    invariant PublicApiNameIsNth { this.public_api_name = "nth" }
+    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
+    invariant MaximumArityIsThree { this.maximum_arity = 3 }
+    invariant SourceIsCljonicSource { this.source_is_cljonic_source = true }
+    invariant IndexIsAdmittedIntegralType { this.index_is_non_boolean_non_character_integral = true }
+    invariant NegativeIndexIsOutOfBounds { this.negative_index_is_out_of_bounds = true }
+    invariant TwoArgumentAbsenceReturnsDefaultElement { this.two_argument_absence_returns_default_element = true }
+    invariant ThreeArgumentAbsenceReturnsFallback { this.three_argument_absence_returns_fallback = true }
+    invariant FallbackUsesSafeImplicitConversion { this.fallback_is_safe_implicit_conversion = true }
+    invariant CompileTimeInvalidIndexIsRejected { this.compile_time_invalid_index_rejected = true }
+    invariant RuntimeValidIndexReturnsExactElement { this.runtime_valid_index_returns_exact_element = true }
+    invariant SourceIsPreserved { this.preserves_source = true }
+    invariant ConstexprOperation { this.is_constexpr = true }
+    invariant NoexceptOperation { this.is_noexcept = true }
+    invariant NonAllocatingOperation { this.is_non_allocating = true }
+    invariant NoRttiOperation { this.is_no_rtti = true }
+}
+
+actor NthOperator { identified_by: Nth }
