@@ -78,6 +78,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto complement_probe() noexcept -> bool;
 [[nodiscard]] auto every_pred_probe() noexcept -> bool;
 [[nodiscard]] auto fnil_probe() noexcept -> bool;
+[[nodiscard]] auto juxt_probe() noexcept -> bool;
 [[nodiscard]] auto iterate_probe() noexcept -> bool;
 [[nodiscard]] auto empty_probe() noexcept -> bool;
 [[nodiscard]] auto is_empty_probe() noexcept -> bool;

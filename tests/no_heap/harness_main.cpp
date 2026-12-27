@@ -10,7 +10,7 @@ namespace {
            comp_probe() && compare_probe() && min_probe() && max_probe() && greater_probe() && greater_equal_probe() &&
            less_probe() && less_equal_probe() && disj_probe() && dissoc_probe() && fits_into_probe() && get_probe() &&
            get_in_probe() && into_probe() && identity_probe() && constantly_probe() && complement_probe() &&
-           every_pred_probe() && fnil_probe() && iterate_probe() && empty_probe() && is_empty_probe() &&
+           every_pred_probe() && fnil_probe() && juxt_probe() && iterate_probe() && empty_probe() && is_empty_probe() &&
            is_zero_probe() && is_positive_probe() && is_negative_probe() && is_even_probe() && is_odd_probe() &&
            is_every_probe() && first_probe() && find_probe() && try_find_probe() && ffirst_probe() && fnext_probe() &&
            second_probe() && has_first_probe() && has_second_probe() && try_lookup_sequence_family_probe() &&

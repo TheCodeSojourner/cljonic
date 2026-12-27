@@ -71,6 +71,7 @@ COMPILE_FAIL_TARGETS = \
 	complement-compile-fail \
 	every-pred-compile-fail \
 	fnil-compile-fail \
+	juxt-compile-fail \
 	compare-compile-fail \
 	equal-compile-fail \
 	is-distinct-compile-fail \
@@ -102,7 +103,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 
 .PHONY: compile-fail compile-fail-registry
 .PHONY: is-every-compile-fail
-.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
+.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail juxt-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
 .PHONY: interleave-compile-fail
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
@@ -144,6 +145,7 @@ help:
 	@printf '%-12s %s\n' 'every-pred-compile-fail' 'Verify EveryPred arity, copy, invocation, result, and throwing predicate rejection diagnostics'
 	@printf '%-12s %s\n' 'is-every-compile-fail' 'Verify is_every callback, source-domain, result, and arity rejection diagnostics'
 	@printf '%-12s %s\n' 'fnil-compile-fail' 'Verify Fnil arity, copy, conversion, and invocation rejection diagnostics'
+	@printf '%-12s %s\n' 'juxt-compile-fail' 'Verify Juxt arity, copy, invocation, and parameter rejection diagnostics'
 	@printf '%-12s %s\n' 'compare-compile-fail' 'Verify compare and boolean-ordering operand-domain rejection diagnostics'
 	@printf '%-12s %s\n' 'diagnostic-message-labels' 'Verify every src/ diagnostic message opens with a cljonic::<entity>: label (REQ-DIAG-011)'
 	@printf '%-12s %s\n' 'requirements-structure' 'Audit requirement IDs, declared domains, attribution, and rationale provenance'
@@ -445,6 +447,9 @@ every-pred-compile-fail: cljonic scripts/check-every-pred-compile-failures.py
 
 fnil-compile-fail: cljonic scripts/check-fnil-compile-failures.py
 	@python3 scripts/check-fnil-compile-failures.py
+
+juxt-compile-fail: cljonic scripts/check-juxt-compile-failures.py
+	@python3 scripts/check-juxt-compile-failures.py
 
 compare-compile-fail: cljonic scripts/check-compare-compile-failures.py
 	@python3 scripts/check-compare-compile-failures.py
