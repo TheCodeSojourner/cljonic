@@ -32,6 +32,7 @@ entity Nth {
     try_nth_present_default_value_remains_present: Boolean
     try_nth_tuple_pair_lookup_supported: Boolean
     try_nth_has_no_fallback_or_preflight: Boolean
+    has_nth_presence_api_supported: Boolean
 
     invariant PublicApiNameIsNth { this.public_api_name = "nth" }
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
@@ -60,6 +61,7 @@ entity Nth {
     invariant TryNthPresentDefaultValueRemainsPresent { this.try_nth_present_default_value_remains_present = true }
     invariant TryNthTuplePairLookupSupported { this.try_nth_tuple_pair_lookup_supported = true }
     invariant TryNthHasNoFallbackOrPreflight { this.try_nth_has_no_fallback_or_preflight = true }
+    invariant HasNthPresenceApiSupported { this.has_nth_presence_api_supported = true }
 }
 
 actor NthOperator { identified_by: Nth }

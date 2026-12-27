@@ -21,6 +21,7 @@ entity Peek {
     try_peek_empty_is_explicitly_absent: Boolean
     try_peek_uses_try_result: Boolean
     try_peek_preserves_peek_candidate: Boolean
+    has_peek_presence_api_supported: Boolean
 
     invariant PeekFreeFunctionSupported {
         this.supports_peek_free_function = true
@@ -94,6 +95,9 @@ entity Peek {
     }
     invariant TryPeekPreservesPeekCandidate {
         this.try_peek_preserves_peek_candidate = true
+    }
+    invariant HasPeekPresenceApiSupported {
+        this.has_peek_presence_api_supported = true
     }
 }
 

@@ -1,9 +1,11 @@
 -- allium: 3
 -- REQ-FN-062 through REQ-FN-068 / REQ-ERR-011:
--- try_get, try_get_in, try_first, try_last, try_ffirst, try_fnext, and try_some
+-- try_find, try_get, try_get_in, try_first, try_last, try_nth, try_peek,
+-- try_ffirst, try_fnext, and try_some
 -- preserve their convenience operations while carrying explicit presence.
 
 entity TryLookupSequenceFamily {
+    supports_try_find: Boolean
     supports_try_get: Boolean
     supports_try_get_in: Boolean
     supports_try_first: Boolean
@@ -13,6 +15,25 @@ entity TryLookupSequenceFamily {
     supports_try_some: Boolean
     supports_try_nth: Boolean
     supports_try_peek: Boolean
+    try_get_has_presence_api: Boolean
+    try_get_in_has_presence_api: Boolean
+    try_first_has_presence_api: Boolean
+    try_last_has_presence_api: Boolean
+    try_ffirst_has_presence_api: Boolean
+    try_fnext_has_presence_api: Boolean
+    try_some_has_presence_api: Boolean
+    try_nth_has_presence_api: Boolean
+    try_peek_has_presence_api: Boolean
+    try_find_presence_api_name: String
+    try_get_presence_api_name: String
+    try_get_in_presence_api_name: String
+    try_first_presence_api_name: String
+    try_last_presence_api_name: String
+    try_ffirst_presence_api_name: String
+    try_fnext_presence_api_name: String
+    try_some_presence_api_name: String
+    try_nth_presence_api_name: String
+    try_peek_presence_api_name: String
     try_some_source_is_cljonic_source: Boolean
     try_some_registration_requires_no_source_consumer_edit: Boolean
     present_default_valued_candidate_remains_present: Boolean
@@ -23,6 +44,7 @@ entity TryLookupSequenceFamily {
     no_heap_allocation: Boolean
     constexpr_capable: Boolean
 
+    invariant TryFindSupported { this.supports_try_find = true }
     invariant TryGetSupported { this.supports_try_get = true }
     invariant TryGetInSupported { this.supports_try_get_in = true }
     invariant TryFirstSupported { this.supports_try_first = true }
@@ -32,6 +54,25 @@ entity TryLookupSequenceFamily {
     invariant TrySomeSupported { this.supports_try_some = true }
     invariant TryNthSupported { this.supports_try_nth = true }
     invariant TryPeekSupported { this.supports_try_peek = true }
+    invariant TryFindPresenceApiName { this.try_find_presence_api_name = "has_find" }
+    invariant TryGetPresenceApiName { this.try_get_presence_api_name = "has_get" }
+    invariant TryGetInPresenceApiName { this.try_get_in_presence_api_name = "has_get_in" }
+    invariant TryFirstPresenceApiName { this.try_first_presence_api_name = "has_first" }
+    invariant TryLastPresenceApiName { this.try_last_presence_api_name = "has_last" }
+    invariant TryFfirstPresenceApiName { this.try_ffirst_presence_api_name = "has_ffirst" }
+    invariant TryFnextPresenceApiName { this.try_fnext_presence_api_name = "has_fnext" }
+    invariant TrySomePresenceApiName { this.try_some_presence_api_name = "has_some" }
+    invariant TryNthPresenceApiName { this.try_nth_presence_api_name = "has_nth" }
+    invariant TryPeekPresenceApiName { this.try_peek_presence_api_name = "has_peek" }
+    invariant TryGetPresenceApiCorrespondence { this.try_get_has_presence_api = true }
+    invariant TryGetInPresenceApiCorrespondence { this.try_get_in_has_presence_api = true }
+    invariant TryFirstPresenceApiCorrespondence { this.try_first_has_presence_api = true }
+    invariant TryLastPresenceApiCorrespondence { this.try_last_has_presence_api = true }
+    invariant TryFfirstPresenceApiCorrespondence { this.try_ffirst_has_presence_api = true }
+    invariant TryFnextPresenceApiCorrespondence { this.try_fnext_has_presence_api = true }
+    invariant TrySomePresenceApiCorrespondence { this.try_some_has_presence_api = true }
+    invariant TryNthPresenceApiCorrespondence { this.try_nth_has_presence_api = true }
+    invariant TryPeekPresenceApiCorrespondence { this.try_peek_has_presence_api = true }
     invariant TrySomeSourceIsCljonicSource { this.try_some_source_is_cljonic_source = true }
     invariant TrySomeRegistrationNeedsNoSourceConsumerEdit { this.try_some_registration_requires_no_source_consumer_edit = true }
     invariant PresentDefaultValueRemainsPresent { this.present_default_valued_candidate_remains_present = true }
