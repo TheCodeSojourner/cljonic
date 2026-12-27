@@ -386,8 +386,11 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | EveryPred(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
   | IsEvery(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
   | Fnil(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
+  | Juxt(function) → participate_in(shared_higher_order_function_surface_and_lifecycle)
+  | Juxt(function) → preserve(tuple_result_position_type_and_left_to_right_invocation)
   | public_surface_change(function) → preserve(canonical_vocabulary_governs ∧ approved_requirement_authority)
   | mechanism_only(x) → architecture_coordinates(function_integration) ∧ ¬restates(operation_contract)
+  | Juxt(function) → traces_to(REQ-FN-025F)
 
 λ S2_capability_model(x). public_capability(x) → express_as(named_concept_or_equivalent_constraint)
   | capability(x) → remain_orthogonal_to(nominal_collection_identity)
