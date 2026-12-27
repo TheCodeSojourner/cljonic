@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 status: draft
 ---
 
@@ -1396,6 +1396,48 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** Nth, TryResult, Present, Deref, DefaultElement, TryLookupSequenceFamily
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `try_nth(vector(10, 20), 1)` is present with candidate `20`; `try_nth(vector(10, 20), 9)` is absent with candidate `0`.
+
+### HasFind
+- **Definition:** The presence predicate `has_find(map, key)` for the admitted Map lookup domain. It reports whether `find(map, key)` can locate a matching entry, independent of whether the entry fields equal their default values.
+- **Deprecated Synonyms:** none
+- **Related:** Find, Contains, TryFind, Map, MapEntry
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_find(hash_map(1, 100, 2, 200), 2)` is true; `has_find(hash_map(1, 100), 9)` is false.
+
+### HasGet
+- **Definition:** The presence predicate `has_get(collection, key)` for an admitted Lookup or Indexed collection. It reports whether the collection contains or can index the key without retrieving or comparing the candidate value.
+- **Deprecated Synonyms:** none
+- **Related:** Contains, Lookup, Indexed
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_get(vector(10, 20), 1)` is true; `has_get(vector(10, 20), 9)` is false.
+
+### HasGetIn
+- **Definition:** The presence predicate `has_get_in(root, path)` for an admitted nested Map, Set, Vector, or String lookup path. It reports whether every path position resolves completely.
+- **Deprecated Synonyms:** none
+- **Related:** GetIn, Contains, Map, Set, Vector, String
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_get_in(root, vector(1, 2))` is true only when the complete nested path resolves.
+
+### HasLast
+- **Definition:** The presence predicate `has_last(source)` for an admitted collection, producer, or MapEntry domain. It reports whether `last(source)` has an observable result.
+- **Deprecated Synonyms:** none
+- **Related:** Last, HasFirst, SequenceableCollection, CljonicProducer, MapEntry
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_last(vector(10, 20))` is true; `has_last(Vector<int, 4>{})` is false.
+
+### HasNth
+- **Definition:** The presence predicate `has_nth(source, index)` for admitted `CljonicSource`, `std::tuple`, and `std::pair` domains. It reports whether the runtime position is present without selecting or constructing the candidate result.
+- **Deprecated Synonyms:** none
+- **Related:** Nth, TryNth, TryResult, PreflightPredicate
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_nth(vector(10, 20), 1)` is true; `has_nth(vector(10, 20), 9)` is false.
+
+### HasPeek
+- **Definition:** The presence predicate `has_peek(collection)` for admitted Vector and Queue values. It reports whether the collection has a logical front or last element.
+- **Deprecated Synonyms:** none
+- **Related:** Peek, TryPeek, Vector, Queue, PreflightPredicate
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_peek(vector(10, 20))` is true; `has_peek(Vector<int, 4>{})` is false.
 
 ### TryPeek
 - **Definition:** The presence-carrying stack/queue access free function `try_peek(collection)`. It admits only `Vector<T, N>` and `Queue<T, N>`. A nonempty Vector returns `TryResult<T>` containing its last logical element; a nonempty Queue returns `TryResult<T>` containing its front logical element. Empty and zero-capacity inputs return `TryResult<T>{T{}, false}`. A present candidate equal to `T{}` remains present; absence is explicit and never inferred from candidate equality. Extraction follows `present` and `deref`; the operation is constexpr, noexcept, non-allocating, non-mutating, preserving input, and uses no RTTI.
