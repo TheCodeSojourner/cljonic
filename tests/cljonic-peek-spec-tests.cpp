@@ -38,6 +38,7 @@ TEST_CASE("Peek free function operations", "[peek]") {
     TRACE_ID("invariant.Peek.TryPeekEmptyIsExplicitlyAbsent");
     TRACE_ID("invariant.Peek.TryPeekUsesTryResult");
     TRACE_ID("invariant.Peek.TryPeekPreservesPeekCandidate");
+    TRACE_ID("invariant.Peek.HasPeekPresenceApiSupported");
 
     constexpr auto vector = Vector<int, 4>{10, 20, 99};
     constexpr auto queue = conj(conj(Queue<int, 4>{}, 99), 100);

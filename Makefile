@@ -42,6 +42,8 @@ COMPILE_FAIL_TARGETS = \
 	identity-compile-fail \
 	find-compile-fail \
 	try-find-compile-fail \
+	try-get-in-compile-fail \
+	try-peek-compile-fail \
 	get-in-compile-fail \
 	frequencies-compile-fail \
 	group-by-compile-fail \
@@ -49,6 +51,12 @@ COMPILE_FAIL_TARGETS = \
 	some-compile-fail \
 	is-every-compile-fail \
 	nth-compile-fail \
+	has-find-compile-fail \
+	has-get-compile-fail \
+	has-get-in-compile-fail \
+	has-last-compile-fail \
+	has-nth-compile-fail \
+	has-peek-compile-fail \
 	has-some-compile-fail \
 	flatten-compile-fail \
 	interleave-compile-fail \
@@ -66,6 +74,17 @@ COMPILE_FAIL_TARGETS = \
 	fnext-compile-fail \
 	first-compile-fail \
 	second-compile-fail \
+	pop-compile-fail \
+	dissoc-compile-fail \
+	disj-compile-fail \
+	drop-last-compile-fail \
+	take-last-compile-fail \
+	nthnext-compile-fail \
+	nthrest-compile-fail \
+	has-next-compile-fail \
+	has-rest-compile-fail \
+	has-first-compile-fail \
+	has-second-compile-fail \
 	has-fnext-compile-fail \
 	has-ffirst-compile-fail \
 	constantly-compile-fail \
@@ -105,6 +124,9 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: compile-fail compile-fail-registry
 .PHONY: is-every-compile-fail
 .PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail juxt-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
+.PHONY: try-get-in-compile-fail try-peek-compile-fail has-find-compile-fail has-get-compile-fail has-get-in-compile-fail has-last-compile-fail has-nth-compile-fail has-peek-compile-fail
+.PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
+.PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
 .PHONY: interleave-compile-fail
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail nth-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
@@ -363,6 +385,30 @@ find-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 try-find-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive try_find
 
+try-get-in-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive try_get_in
+
+try-peek-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive try_peek
+
+has-find-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_find
+
+has-get-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_get
+
+has-get-in-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_get_in
+
+has-last-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_last
+
+has-nth-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_nth
+
+has-peek-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_peek
+
 get-in-compile-fail: cljonic scripts/check-get-in-compile-failures.py
 	@python3 scripts/check-get-in-compile-failures.py
 
@@ -434,6 +480,39 @@ first-compile-fail: cljonic scripts/check-first-compile-failures.py
 
 second-compile-fail: cljonic scripts/check-second-compile-failures.py
 	@python3 scripts/check-second-compile-failures.py
+
+pop-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive pop
+
+dissoc-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive dissoc
+
+disj-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive disj
+
+drop-last-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive drop_last
+
+take-last-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive take_last
+
+nthnext-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive nthnext
+
+nthrest-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive nthrest
+
+has-next-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_next
+
+has-rest-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_rest
+
+has-first-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_first
+
+has-second-compile-fail: cljonic scripts/check-primitive-compile-failures.py
+	@python3 scripts/check-primitive-compile-failures.py --primitive has_second
 
 has-fnext-compile-fail: cljonic scripts/check-has-fnext-compile-failures.py
 	@python3 scripts/check-has-fnext-compile-failures.py

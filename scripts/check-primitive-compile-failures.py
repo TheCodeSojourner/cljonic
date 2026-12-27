@@ -628,6 +628,33 @@ PRIMITIVES = {
             "present-map": "static_assert(cljonic::core::present(cljonic::core::try_get(cljonic::core::hash_map(1, 100), 1)));",
         },
     },
+    "try_get_in": {
+        "diagnostic_anchor": "cljonic::try_get_in:",
+        "diagnostic_cases": {
+            "unsupported-root": ("(void)cljonic::core::try_get_in(42, cljonic::core::vector(0));", "root and every intermediate shape"),
+            "scalar-path": ("(void)cljonic::core::try_get_in(cljonic::core::hash_map(1, 100), 0);", "path must be exactly one cljonic::Vector"),
+            "missing-arguments": ("(void)cljonic::core::try_get_in();", "expected exactly a root"),
+        },
+        "pass_cases": {
+            "present-map-path": "static_assert(cljonic::core::present(cljonic::core::try_get_in(cljonic::core::hash_map(1, cljonic::core::hash_map(2, 42)), cljonic::core::vector(1, 2))));",
+            "absent-map-path": "static_assert(!cljonic::core::present(cljonic::core::try_get_in(cljonic::core::hash_map(1, cljonic::core::hash_map(2, 42)), cljonic::core::vector(1, 9))));",
+            "present-vector-path": "static_assert(cljonic::core::present(cljonic::core::try_get_in(cljonic::core::vector(cljonic::core::vector(10, 20)), cljonic::core::vector(0, 1))));",
+        },
+    },
+    "try_peek": {
+        "diagnostic_anchor": "cljonic::try_peek:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_peek(42);", "try_peek"),
+            "unsupported-queue": ("(void)cljonic::core::try_peek(cljonic::core::range(0, 3));", "try_peek"),
+            "missing-argument": ("(void)cljonic::core::try_peek();", "exactly one Vector or Queue"),
+            "extra-argument": ("(void)cljonic::core::try_peek(cljonic::core::vector(1), 2);", "exactly one Vector or Queue"),
+        },
+        "pass_cases": {
+            "present-vector": "static_assert(cljonic::core::present(cljonic::core::try_peek(cljonic::core::vector(10, 20))));",
+            "present-queue": "static_assert(cljonic::core::present(cljonic::core::try_peek(cljonic::core::queue(10, 20))));",
+            "empty-vector": "static_assert(!cljonic::core::present(cljonic::core::try_peek(cljonic::Vector<int, 4>{})));",
+        },
+    },
     "try_first": {
         "diagnostic_anchor": "cljonic::try_first:",
         "diagnostic_cases": {
@@ -763,6 +790,137 @@ PRIMITIVES = {
             "range": "(void)cljonic::core::try_nth(cljonic::core::range(0, 3), 2);",
             "tuple": "(void)cljonic::core::try_nth(std::tuple{42, 99L}, 1);",
             "pair": "(void)cljonic::core::try_nth(std::pair{42, 99L}, 1);",
+        },
+    },
+    "has_find": {
+        "diagnostic_anchor": "cljonic::has_find:",
+        "diagnostic_cases": {
+            "scalar-map": ("(void)cljonic::core::has_find(42, 1);", "expected a Map"),
+            "wrong-key-domain": ("(void)cljonic::core::has_find(cljonic::Map<int, int, 2>{}, 1.5);", "key admitted by find"),
+            "missing-arguments": ("(void)cljonic::core::has_find();", "expected exactly a Map and a key"),
+            "extra-argument": ("(void)cljonic::core::has_find(cljonic::Map<int, int, 2>{}, 1, 2);", "expected exactly a Map and a key"),
+        },
+        "pass_cases": {
+            "present": "(void)cljonic::core::has_find(cljonic::Map<int, int, 2>{cljonic::MapEntry<int, int>{1, 2}}, 1);",
+            "absent": "(void)cljonic::core::has_find(cljonic::Map<int, int, 2>{}, 1);",
+        },
+    },
+    "has_get": {
+        "diagnostic_anchor": "cljonic::has_get:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::has_get(42, 0);", "Lookup or Indexed collection"),
+            "unsupported-queue": ("(void)cljonic::core::has_get(cljonic::Queue<int, 4>{}, 0);", "Lookup or Indexed collection"),
+            "invalid-index": ("(void)cljonic::core::has_get(cljonic::Vector<int, 4>{}, 1.5);", "Lookup or Indexed collection"),
+            "missing-arguments": ("(void)cljonic::core::has_get();", "exactly a Lookup or Indexed collection"),
+            "extra-argument": ("(void)cljonic::core::has_get(cljonic::Vector<int, 4>{}, 0, 1);", "exactly a Lookup or Indexed collection"),
+        },
+        "pass_cases": {
+            "present-vector": "static_assert(cljonic::core::has_get(cljonic::core::vector(10, 20), 1));",
+            "absent-vector": "static_assert(!cljonic::core::has_get(cljonic::core::vector(10, 20), 9));",
+            "present-map": "static_assert(cljonic::core::has_get(cljonic::core::hash_map(1, 100), 1));",
+        },
+    },
+    "has_get_in": {
+        "diagnostic_anchor": "cljonic::has_get_in:",
+        "diagnostic_cases": {
+            "unsupported-root": ("(void)cljonic::core::has_get_in(42, cljonic::core::vector(0));", "root and every intermediate shape"),
+            "scalar-path": ("(void)cljonic::core::has_get_in(cljonic::core::hash_map(1, 100), 0);", "path must be exactly one cljonic::Vector"),
+            "missing-arguments": ("(void)cljonic::core::has_get_in();", "expected exactly a root"),
+            "extra-argument": ("(void)cljonic::core::has_get_in(cljonic::core::vector(1), cljonic::core::vector(0), 1);", "expected exactly a root"),
+        },
+        "pass_cases": {
+            "present-map-path": "static_assert(cljonic::core::has_get_in(cljonic::core::hash_map(1, cljonic::core::hash_map(2, 42)), cljonic::core::vector(1, 2)));",
+            "absent-map-path": "static_assert(!cljonic::core::has_get_in(cljonic::core::hash_map(1, cljonic::core::hash_map(2, 42)), cljonic::core::vector(1, 9)));",
+            "present-vector-path": "static_assert(cljonic::core::has_get_in(cljonic::core::vector(cljonic::core::vector(10, 20)), cljonic::core::vector(0, 1)));",
+        },
+    },
+    "has_last": {
+        "diagnostic_anchor": "cljonic::has_last:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::has_last(42);", "collection, producer, or MapEntry"),
+            "external-range": ("int values[]{1, 2}; (void)cljonic::core::has_last(values);", "collection, producer, or MapEntry"),
+            "missing-argument": ("(void)cljonic::core::has_last();", "collection, producer, or MapEntry"),
+            "extra-argument": ("(void)cljonic::core::has_last(cljonic::core::vector(1), 2);", "collection, producer, or MapEntry"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::has_last(cljonic::core::vector(10, 20)));",
+            "empty": "static_assert(!cljonic::core::has_last(cljonic::Vector<int, 2>{}));",
+            "producer": "static_assert(cljonic::core::has_last(cljonic::core::range(7, 9)));",
+            "map-entry": "static_assert(cljonic::core::has_last(cljonic::MapEntry<int, int>{1, 2}));",
+        },
+    },
+    "has_nth": {
+        "diagnostic_anchor": "cljonic::has_nth:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::has_nth(42, 0);", "cljonic source"),
+            "external-range": ("(void)cljonic::core::has_nth(std::array<int, 2>{1, 2}, 0);", "cljonic source"),
+            "bool-index": ("(void)cljonic::core::has_nth(cljonic::core::vector(1, 2), true);", "non-boolean"),
+            "float-index": ("(void)cljonic::core::has_nth(cljonic::core::vector(1, 2), 1.5);", "integral index"),
+            "missing-index": ("(void)cljonic::core::has_nth(cljonic::core::vector(1, 2));", "exactly a source"),
+            "extra-argument": ("(void)cljonic::core::has_nth(cljonic::core::vector(1, 2), 0, 1);", "exactly a source"),
+        },
+        "pass_cases": {
+            "vector-present": "static_assert(cljonic::core::has_nth(cljonic::core::vector(10, 20), 1));",
+            "vector-missing": "static_assert(!cljonic::core::has_nth(cljonic::core::vector(10, 20), 9));",
+            "producer": "(void)cljonic::core::has_nth(cljonic::core::range(0, 3), 2);",
+            "tuple": "(void)cljonic::core::has_nth(std::tuple{42, 99L}, 1);",
+            "pair": "(void)cljonic::core::has_nth(std::pair{42, 99L}, 1);",
+        },
+    },
+    "has_peek": {
+        "diagnostic_anchor": "cljonic::has_peek:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::has_peek(42);", "has_peek"),
+            "unsupported-producer": ("(void)cljonic::core::has_peek(cljonic::core::range(0, 3));", "has_peek"),
+            "missing-argument": ("(void)cljonic::core::has_peek();", "Vector or Queue"),
+            "extra-argument": ("(void)cljonic::core::has_peek(cljonic::core::vector(1), 2);", "Vector or Queue"),
+        },
+        "pass_cases": {
+            "present-vector": "static_assert(cljonic::core::has_peek(cljonic::core::vector(10, 20)));",
+            "present-queue": "static_assert(cljonic::core::has_peek(cljonic::core::queue(10, 20)));",
+            "empty-vector": "static_assert(!cljonic::core::has_peek(cljonic::Vector<int, 4>{}));",
+            "present-default": "static_assert(cljonic::core::has_peek(cljonic::Vector<int, 4>{0}));",
+        },
+    },
+    "take_last": {
+        "diagnostic_anchor": "cljonic::take_last:",
+        "diagnostic_cases": {
+            "missing-count": ("(void)cljonic::core::take_last(cljonic::core::vector(1, 2));", "count"),
+            "missing-source": ("(void)cljonic::core::take_last(2);", "source"),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::take_last(1, cljonic::core::vector(1, 2));",
+        },
+    },
+    "nthnext": {
+        "diagnostic_anchor": "cljonic::nthnext:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::nthnext(42, 1);", "cljonic source"),
+            "invalid-count": ("(void)cljonic::core::nthnext(cljonic::core::vector(1, 2), 1.5);", "non-boolean, non-character integer count"),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::nthnext(cljonic::core::vector(1, 2), 1);",
+        },
+    },
+    "nthrest": {
+        "diagnostic_anchor": "cljonic::nthrest:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::nthrest(42, 1);", "cljonic source"),
+            "invalid-count": ("(void)cljonic::core::nthrest(cljonic::core::vector(1, 2), 1.5);", "non-boolean, non-character integer count"),
+        },
+        "pass_cases": {
+            "vector": "(void)cljonic::core::nthrest(cljonic::core::vector(1, 2), 1);",
+        },
+    },
+    "second": {
+        "diagnostic_anchor": "cljonic::second:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::second(42);", "second"),
+            "external-range": ("int values[]{1, 2}; (void)cljonic::core::second(values);", "second"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::equal(cljonic::core::second(cljonic::core::vector(10, 20)), 20));",
+            "map-entry": "static_assert(cljonic::core::equal(cljonic::core::second(cljonic::MapEntry<int, int>{1, 2}), 2));",
         },
     },
     "is_every": {

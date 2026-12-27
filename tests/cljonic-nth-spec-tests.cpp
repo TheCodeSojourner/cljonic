@@ -35,6 +35,7 @@ TEST_CASE("Nth returns exact elements and typed absence fallbacks", "[nth][seque
     TRACE_ID("invariant.Nth.TryNthPresentDefaultValueRemainsPresent");
     TRACE_ID("invariant.Nth.TryNthTuplePairLookupSupported");
     TRACE_ID("invariant.Nth.TryNthHasNoFallbackOrPreflight");
+    TRACE_ID("invariant.Nth.HasNthPresenceApiSupported");
 
     constexpr auto values = cljonic::core::vector(10, 20, 30);
     static_assert(cljonic::core::nth(values, 0) == 10);
