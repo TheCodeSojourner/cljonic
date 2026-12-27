@@ -1,0 +1,79 @@
+-- allium: 3
+
+entity Juxt {
+    accepts_at_least_one_function: Boolean
+    captures_functions_by_copy: Boolean
+    forwards_common_invocation_arguments: Boolean
+    evaluates_functions_left_to_right: Boolean
+    returns_tuple_of_exact_results: Boolean
+    supports_compile_time_evaluation: Boolean
+    is_nothrow_for_admitted_invocation: Boolean
+    is_non_mutating: Boolean
+    is_non_allocating: Boolean
+    has_no_rtti: Boolean
+    has_no_exceptions: Boolean
+    uses_single_threaded_execution: Boolean
+    is_referentially_transparent: Boolean
+    rejects_zero_functions: Boolean
+    rejects_throwing_copy_functions: Boolean
+    rejects_incompatible_invocations: Boolean
+    rejects_throwing_function_invocations: Boolean
+    rejects_unsafe_parameter_conversions: Boolean
+
+    invariant JuxtAcceptsAtLeastOneFunction {
+        this.accepts_at_least_one_function = true
+    }
+    invariant JuxtCapturesFunctionsByCopy {
+        this.captures_functions_by_copy = true
+    }
+    invariant JuxtForwardsCommonInvocationArguments {
+        this.forwards_common_invocation_arguments = true
+    }
+    invariant JuxtEvaluatesFunctionsLeftToRight {
+        this.evaluates_functions_left_to_right = true
+    }
+    invariant JuxtReturnsTupleOfExactResults {
+        this.returns_tuple_of_exact_results = true
+    }
+    invariant JuxtSupportsCompileTimeEvaluation {
+        this.supports_compile_time_evaluation = true
+    }
+    invariant JuxtIsNothrowForAdmittedInvocation {
+        this.is_nothrow_for_admitted_invocation = true
+    }
+    invariant JuxtIsNonMutating {
+        this.is_non_mutating = true
+    }
+    invariant JuxtIsNonAllocating {
+        this.is_non_allocating = true
+    }
+    invariant JuxtHasNoRtti {
+        this.has_no_rtti = true
+    }
+    invariant JuxtHasNoExceptions {
+        this.has_no_exceptions = true
+    }
+    invariant JuxtUsesSingleThreadedExecution {
+        this.uses_single_threaded_execution = true
+    }
+    invariant JuxtIsReferentiallyTransparent {
+        this.is_referentially_transparent = true
+    }
+    invariant JuxtRejectsZeroFunctions {
+        this.rejects_zero_functions = true
+    }
+    invariant JuxtRejectsThrowingCopyFunctions {
+        this.rejects_throwing_copy_functions = true
+    }
+    invariant JuxtRejectsIncompatibleInvocations {
+        this.rejects_incompatible_invocations = true
+    }
+    invariant JuxtRejectsThrowingFunctionInvocations {
+        this.rejects_throwing_function_invocations = true
+    }
+    invariant JuxtRejectsUnsafeParameterConversions {
+        this.rejects_unsafe_parameter_conversions = true
+    }
+}
+
+actor JuxtOperator { identified_by: Juxt }
