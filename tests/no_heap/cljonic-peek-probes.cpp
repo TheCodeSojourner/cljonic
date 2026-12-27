@@ -20,10 +20,15 @@ namespace cljonic::no_heap::probes {
     const auto empty_queue = empty(queue);
     const auto zero_capacity_vector = Vector<int, 0>{};
     const auto zero_capacity_queue = Queue<int, 0>{};
+    const auto present_default_vector = Vector<int, 4>{0};
 
     return peek(vector) == 42 && peek(queue) == 63 && peek(empty_vector) == 0 && peek(empty_queue) == 0 &&
            peek(zero_capacity_vector) == 0 && peek(zero_capacity_queue) == 0 && count(vector) == 2 &&
-           peek(vector) == 42 && count(queue) == 2 && peek(queue) == 63;
+           peek(vector) == 42 && count(queue) == 2 && peek(queue) == 63 && present(try_peek(vector)) &&
+           deref(try_peek(vector)) == 42 && present(try_peek(queue)) && deref(try_peek(queue)) == 63 &&
+           !present(try_peek(empty_vector)) && !present(try_peek(empty_queue)) &&
+           !present(try_peek(zero_capacity_vector)) && !present(try_peek(zero_capacity_queue)) &&
+           present(try_peek(present_default_vector)) && deref(try_peek(present_default_vector)) == 0;
 }
 
 } // namespace cljonic::no_heap::probes

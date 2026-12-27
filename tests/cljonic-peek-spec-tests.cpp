@@ -11,8 +11,11 @@ TEST_CASE("Peek free function operations", "[peek]") {
     using cljonic::Vector;
     using cljonic::core::conj;
     using cljonic::core::count;
+    using cljonic::core::deref;
     using cljonic::core::empty;
     using cljonic::core::peek;
+    using cljonic::core::present;
+    using cljonic::core::try_peek;
 
     TRACE_ID("entity-fields.Peek");
     TRACE_ID("invariant.Peek.PeekFreeFunctionSupported");
@@ -29,6 +32,12 @@ TEST_CASE("Peek free function operations", "[peek]") {
     TRACE_ID("invariant.Peek.ReferentialTransparency");
     TRACE_ID("invariant.Peek.RejectsUnsupportedDomainWithTargetedDiagnostic");
     TRACE_ID("invariant.Peek.DiagnosticNamesSupportedDomains");
+    TRACE_ID("invariant.Peek.TryPeekSupported");
+    TRACE_ID("invariant.Peek.TryPeekAdmitsVectorAndQueueOnly");
+    TRACE_ID("invariant.Peek.TryPeekPresentDefaultValueRemainsPresent");
+    TRACE_ID("invariant.Peek.TryPeekEmptyIsExplicitlyAbsent");
+    TRACE_ID("invariant.Peek.TryPeekUsesTryResult");
+    TRACE_ID("invariant.Peek.TryPeekPreservesPeekCandidate");
 
     constexpr auto vector = Vector<int, 4>{10, 20, 99};
     constexpr auto queue = conj(conj(Queue<int, 4>{}, 99), 100);
@@ -46,6 +55,17 @@ TEST_CASE("Peek free function operations", "[peek]") {
     STATIC_REQUIRE(std::same_as<decltype(peek(queue)), int>);
     STATIC_REQUIRE(noexcept(peek(vector)));
     STATIC_REQUIRE(noexcept(peek(queue)));
+    STATIC_REQUIRE(present(try_peek(vector)));
+    STATIC_REQUIRE(present(try_peek(queue)));
+    STATIC_REQUIRE(!present(try_peek(empty_vector)));
+    STATIC_REQUIRE(!present(try_peek(empty_queue)));
+    STATIC_REQUIRE(!present(try_peek(zero_capacity_vector)));
+    STATIC_REQUIRE(!present(try_peek(zero_capacity_queue)));
+    STATIC_REQUIRE(deref(try_peek(vector)) == 99);
+    STATIC_REQUIRE(deref(try_peek(queue)) == 99);
+    constexpr auto present_default_vector = Vector<int, 4>{0};
+    STATIC_REQUIRE(present(try_peek(present_default_vector)));
+    STATIC_REQUIRE(deref(try_peek(present_default_vector)) == 0);
 
     volatile int vector_first_raw = 123;
     volatile int vector_last_raw = 456;
