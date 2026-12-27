@@ -746,6 +746,25 @@ PRIMITIVES = {
             "unsigned-index": "(void)cljonic::core::nth(cljonic::core::vector(10, 20), std::size_t{1});",
         },
     },
+    "try_nth": {
+        "diagnostic_anchor": "cljonic::try_nth:",
+        "diagnostic_cases": {
+            "scalar-source": ("(void)cljonic::core::try_nth(42, 0);", "cljonic source"),
+            "external-range": ("(void)cljonic::core::try_nth(std::array<int, 2>{1, 2}, 0);", "cljonic source"),
+            "bool-index": ("(void)cljonic::core::try_nth(cljonic::core::vector(1, 2), true);", "non-boolean"),
+            "char-index": ("(void)cljonic::core::try_nth(cljonic::core::vector(1, 2), 'a');", "non-character"),
+            "float-index": ("(void)cljonic::core::try_nth(cljonic::core::vector(1, 2), 1.5);", "integral index"),
+            "missing-index": ("(void)cljonic::core::try_nth(cljonic::core::vector(1, 2));", "exactly"),
+            "extra-argument": ("(void)cljonic::core::try_nth(cljonic::core::vector(1, 2), 0, -1);", "exactly"),
+        },
+        "pass_cases": {
+            "vector": "static_assert(cljonic::core::present(cljonic::core::try_nth(cljonic::core::vector(10, 20), 1)));",
+            "missing": "static_assert(!cljonic::core::present(cljonic::core::try_nth(cljonic::core::vector(10, 20), 9)));",
+            "range": "(void)cljonic::core::try_nth(cljonic::core::range(0, 3), 2);",
+            "tuple": "(void)cljonic::core::try_nth(std::tuple{42, 99L}, 1);",
+            "pair": "(void)cljonic::core::try_nth(std::pair{42, 99L}, 1);",
+        },
+    },
     "is_every": {
         "diagnostic_anchor": "cljonic::is_every:",
         "diagnostic_cases": {

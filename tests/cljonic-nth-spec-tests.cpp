@@ -30,6 +30,11 @@ TEST_CASE("Nth returns exact elements and typed absence fallbacks", "[nth][seque
     TRACE_ID("invariant.Nth.PairMembersAreNormalizedAndDeduplicated");
     TRACE_ID("invariant.Nth.TupleLookupIsFixedSizeAndNonMutating");
     TRACE_ID("invariant.Nth.PairLookupIsFixedSizeAndNonMutating");
+    TRACE_ID("invariant.Nth.TryNthSupported");
+    TRACE_ID("invariant.Nth.TryNthPresenceIsExplicit");
+    TRACE_ID("invariant.Nth.TryNthPresentDefaultValueRemainsPresent");
+    TRACE_ID("invariant.Nth.TryNthTuplePairLookupSupported");
+    TRACE_ID("invariant.Nth.TryNthHasNoFallbackOrPreflight");
 
     constexpr auto values = cljonic::core::vector(10, 20, 30);
     static_assert(cljonic::core::nth(values, 0) == 10);
@@ -39,6 +44,10 @@ TEST_CASE("Nth returns exact elements and typed absence fallbacks", "[nth][seque
     REQUIRE(cljonic::core::nth(values, 9) == 0);
     REQUIRE(cljonic::core::nth(values, -1) == 0);
     REQUIRE(cljonic::core::nth(values, 9, -1) == -1);
+    static_assert(cljonic::core::present(cljonic::core::try_nth(values, 1)));
+    static_assert(!cljonic::core::present(cljonic::core::try_nth(values, 9)));
+    static_assert(cljonic::core::deref(cljonic::core::try_nth(values, 1)) == 20);
+    static_assert(cljonic::core::deref(cljonic::core::try_nth(values, 9)) == 0);
 
     volatile int index_raw = 2;
     const auto runtime_index = index_raw;
@@ -84,4 +93,17 @@ TEST_CASE("Nth supports runtime tuple and pair positions", "[nth][sequences][tup
     const auto pair_default = cljonic::core::nth(values_pair, pair_negative_index);
     REQUIRE(cljonic::core::index(pair_default) == 0);
     REQUIRE(cljonic::core::get<0>(pair_default) == 0);
+
+    const auto try_tuple = cljonic::core::try_nth(values_tuple, tuple_index);
+    REQUIRE(cljonic::core::present(try_tuple));
+    REQUIRE(cljonic::core::holds<1>(try_tuple.value));
+    REQUIRE(cljonic::core::get<1>(try_tuple.value) == 99L);
+
+    volatile int try_tuple_missing_raw = 9;
+    const auto try_tuple_missing_index = try_tuple_missing_raw;
+    const auto try_tuple_missing = cljonic::core::try_nth(values_tuple, try_tuple_missing_index);
+    REQUIRE(!cljonic::core::present(try_tuple_missing));
+    const auto missing_variant = cljonic::core::deref(try_tuple_missing);
+    REQUIRE(cljonic::core::index(missing_variant) == 0);
+    REQUIRE(cljonic::core::get<0>(missing_variant) == 0);
 }
