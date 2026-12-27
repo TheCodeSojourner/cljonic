@@ -1,5 +1,27 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-juxt-doxygen-convergence
+- current_timestamp: 2026-12-26T17:51:29-07:00
+- session_complete: true
+- task: Converge the juxt Doxygen example and encode the session state.
+- recover: Finalized the `juxt` Doxygen program with two mixed-result supplied functions, a callable `Vector` parameter, a two-argument function pair, `const auto` lambda parameters, `auto` runtime values, structured binding, and cljonic `equal` rather than `==`. The example demonstrates callable collections and multi-parameter invocation in a runnable public API program. The worktree is clean and the prior `juxt` implementation, diagnostics, tests, no-heap evidence, traceability, and docs changes are already committed.
+- questions:
+  - None unresolved for the `juxt` Doxygen example.
+- decisions:
+  - Keep compile-time tuple access through `first(results)` and `second(results)`.
+  - Use structured binding only in the runtime demonstration because constexpr structured bindings require C++26.
+  - Use `const auto` for lambda parameters and `equal` for cljonic value comparison in documentation examples.
+  - HTML Doxygen regeneration remains deferred until the human final-gate workflow requests it.
+- next:
+  1. Human reviews and commits or otherwise finalizes the repository's accumulated changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - `make docs-examples`: PASS, 156 examples.
+  - extracted `juxt` example: linked and executed successfully.
+  - modular and single-header Juxt focused tests: PASS.
+  - `make juxt-compile-fail`: PASS.
+  - `git diff --check`: PASS.
+
 - last_session_id: gybis-fini-is-every-convergence
 - current_timestamp: 2026-12-26T16:51:00-07:00
 - session_complete: true
