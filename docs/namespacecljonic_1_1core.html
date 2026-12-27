@@ -17532,7 +17532,7 @@ requires (sizeof...(Args) != 2U &amp;&amp; sizeof...(Args) != 3U)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00330">330</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00329">329</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17566,7 +17566,7 @@ requires nth_detail::Admissible&lt;Source, Index&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00300">300</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00299">299</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17600,7 +17600,7 @@ requires (!nth_detail::Admissible&lt;Source, Index&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00315">315</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00314">314</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17639,7 +17639,7 @@ requires nth_detail::FallbackAdmissible&lt;Source, Index, Fallback&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00307">307</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00306">306</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17678,7 +17678,7 @@ requires (!nth_detail::FallbackAdmissible&lt;Source, Index, Fallback&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00322">322</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00321">321</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17713,7 +17713,7 @@ requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00268">268</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00267">267</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17754,7 +17754,7 @@ requires concepts::NothrowVariantAlternative&lt;std::remove_cvref_t&lt;FirstType
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00290">290</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00289">289</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17797,29 +17797,28 @@ requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::Nothrow
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> text = <a class="code hl_function" href="#aa1f4778a4ed7763f106998406ac416c2">string</a>(<span class="stringliteral">&quot;ab&quot;</span>);</div>
-<div class="line">  <span class="keyword">constexpr</span> std::tuple values_tuple{42, 99L};</div>
-<div class="line">  <span class="keyword">constexpr</span> std::pair pair_values{42, 99L};</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> tuple_values =</div>
+<div class="line">      <a class="code hl_function" href="#a5fa0069e54e4559a89acb13ac9c7931b">juxt</a>([](<span class="keywordtype">int</span>) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">int</span> { <span class="keywordflow">return</span> 42; },</div>
+<div class="line">           [](int) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">long</span> { <span class="keywordflow">return</span> 99L; })(0);</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values, 1), 20));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(text, 0), <span class="charliteral">&#39;a&#39;</span>));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;0&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values_tuple, 0)) == 42);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(pair_values, 1)) == 99L);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;0&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(tuple_values, 0)), 42));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(<a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(tuple_values, 1)), 99L));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_index = 2;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> tuple_missing_index = 9;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> pair_missing_index = 9;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> tuple_missing_index = 9;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(runtime_source, runtime_index);</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> fallback_result = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(runtime_source, 9, -1);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> tuple_fallback = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(values_tuple, tuple_missing_index, 7L);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> pair_fallback = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(pair_values, pair_missing_index, 7L);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> tuple_fallback = <a class="code hl_function" href="#add7e1b0385e8cd53c13105920b757534">nth</a>(tuple_values, tuple_missing_index, 7L);</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, 12) &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(fallback_result, -1) &amp;&amp;</div>
-<div class="line">                 <a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(tuple_fallback) == 7L &amp;&amp; <a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(pair_fallback) == 7L</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a0f046169cb1980f6492d9bead6416293">get&lt;1&gt;</a>(tuple_fallback), 7L)</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_add7e1b0385e8cd53c13105920b757534"><div class="ttname"><a href="#add7e1b0385e8cd53c13105920b757534">cljonic::core::nth</a></div><div class="ttdeci">constexpr auto nth(const std::tuple&lt; Types... &gt; &amp;tuple, const Index index) noexcept -&gt; nth_detail::tuple_variant&lt; Types... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth_8hpp_source.html#l00258">cljonic-nth.hpp:258</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_add7e1b0385e8cd53c13105920b757534"><div class="ttname"><a href="#add7e1b0385e8cd53c13105920b757534">cljonic::core::nth</a></div><div class="ttdeci">constexpr auto nth(const std::tuple&lt; Types... &gt; &amp;tuple, const Index index) noexcept -&gt; nth_detail::tuple_variant&lt; Types... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nth_8hpp_source.html#l00257">cljonic-nth.hpp:257</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00258">258</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00257">257</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
@@ -17859,7 +17858,7 @@ requires (sizeof...(Types) &gt;= 1) &amp;&amp; (... &amp;&amp; concepts::Nothrow
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00277">277</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-nth_8hpp_source.html#l00276">276</a> of file <a class="el" href="cljonic-nth_8hpp_source.html">cljonic-nth.hpp</a>.</p>
 
 </div>
 </div>
