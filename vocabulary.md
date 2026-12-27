@@ -1102,7 +1102,7 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `auto [prefix, suffix] = split_with([](int x) noexcept { return x < 3; }, vector(1, 2, 4, 1));` yields `prefix` containing `1, 2` and `suffix` containing `4, 1`.
 
 ### Nth
-- **Definition:** The positional lookup free function `nth(source, index)` returns the exact observed source element at a zero-based integral index, or the source element type's `DefaultElement` for an out-of-bounds index. `nth(source, index, not_found)` returns the supplied `not_found` value for an out-of-bounds index. Compile-time-known negative or out-of-bounds indexes produce a targeted compile-time diagnostic naming `nth`; runtime indexes use the documented typed fallback behavior.
+- **Definition:** The positional lookup free function `nth(source, index)` returns the exact observed source element at a zero-based integral index, or the source element type's `DefaultElement` for an out-of-bounds index. `nth(source, index, not_found)` returns the supplied `not_found` value for an out-of-bounds index. Compile-time-known negative or out-of-bounds indexes produce a targeted compile-time diagnostic naming `nth`; runtime indexes use the documented typed fallback behavior. For `std::tuple<Ts...>` and `std::pair<T1,T2>`, runtime `nth` lookup returns a cljonic `Variant` over normalized, first-occurrence-deduplicated member types; tuple and pair lookup are fixed-size, non-traversing, non-mutating operations, not CljonicSource admission or sequence traversal.
 - **Deprecated Synonyms:** None
 - **Related:** NthNext, Indexed, CljonicSource, Producer, DefaultElement
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
