@@ -1,5 +1,34 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-try-nth-convergence
+- current_timestamp: 2026-12-27T14:23:37-07:00
+- session_complete: true
+- task: Converge the try_nth presence-carrying free function and encode the session state.
+- recover: Added and validated REQ-FN-082, TryNth vocabulary, architecture propagation, the Nth Allium and try-family specs, ordinary tuple/source tests, compile-failure coverage, no-heap runtime coverage, Doxygen, the amalgamated header, and the try-free-function API surface status. Fixed the constexpr out-of-bounds return path, replaced direct tuple construction and direct equality in Doxygen examples with juxt and equal idioms, and corrected tuple absence coverage by deriving the runtime index through a volatile local. Final validation passed: 158 Doxygen examples, modular/single-header no-heap, modular nth tests, compile-fail, traceability, coverage CLI at 100.0%, requirements/vocabulary structure, Allium check/analyse, and make upsert-gate-fast.
+- questions:
+  - None unresolved for try_nth convergence.
+  - Rendered HTML remains a human-owned final-gate concern.
+- decisions:
+  - try_nth(source, index) uses TryResult<T> for source lookup and TryResult<Variant<...>> for tuple/pair lookup.
+  - Invalid indexes return the corresponding default candidate with presence false; present default-valued candidates remain present.
+  - try_nth has no fallback overload and no synthetic has_nth preflight.
+  - Tuple/pair lookup preserves existing nth normalized, deduplicated Variant alternatives.
+- next:
+  1. Human reviews and commits or otherwise finalizes repository changes.
+  2. Commit and git automation for product changes remain human-owned outside this mementum commit.
+- validation:
+  - `make upsert-gate-fast`: PASS.
+  - `make coverage-cli`: PASS, 100.0% lines.
+  - `make no-heap`: PASS.
+  - `make docs-examples`: PASS, 158 examples.
+  - Modular nth tests: PASS, 25 assertions in 2 test cases.
+  - `make nth-compile-fail` and direct try_nth primitive compile-fail: PASS.
+  - `make traceability-spec-to-code`: PASS.
+  - Allium check/analyse: PASS.
+  - `make requirements-structure`: PASS, 445 clauses.
+  - `make vocabulary-structure`: PASS, 286 terms.
+  - `git diff --check`: PASS.
+
 - last_session_id: gybis-fini-collection-shaping-model-reconciliation
 - current_timestamp: 2026-12-27T13:47:11-07:00
 - session_complete: true
