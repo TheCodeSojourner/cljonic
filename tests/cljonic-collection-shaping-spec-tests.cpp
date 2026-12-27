@@ -670,30 +670,6 @@ TEST_CASE("Collection shaping split and partition contracts", "[collection-shapi
 }
 
 TEST_CASE("Collection shaping grouping and tree traversal contracts", "[collection-shaping][sequences]") {
-    TRACE_ID("entity-fields.Partitionv");
-    TRACE_ID("invariant.Partitionv.MinimumArityIsTwo");
-    TRACE_ID("invariant.Partitionv.MaximumArityIsTwo");
-    TRACE_ID("invariant.Partitionv.PartitionSizeIsFirstArgument");
-    TRACE_ID("invariant.Partitionv.SourceIsSecondArgument");
-    TRACE_ID("invariant.Partitionv.FullPartitionPolicyIsDeclared");
-    TRACE_ID("invariant.Partitionv.ReturnsBoundedNestedResult");
-    TRACE_ID("invariant.Partitionv.ResultIsBoundedNestedOwningCollection");
-    TRACE_ID("invariant.Partitionv.OuterCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.Partitionv.InnerCapacityIsPartitionSizeBound");
-    TRACE_ID("invariant.Partitionv.FailurePolicyIsTyped");
-    TRACE_ID("invariant.Partitionv.InputIsPreserved");
-    TRACE_ID("entity-fields.PartitionvAll");
-    TRACE_ID("invariant.PartitionvAll.MinimumArityIsTwo");
-    TRACE_ID("invariant.PartitionvAll.MaximumArityIsTwo");
-    TRACE_ID("invariant.PartitionvAll.PartitionSizeIsFirstArgument");
-    TRACE_ID("invariant.PartitionvAll.SourceIsSecondArgument");
-    TRACE_ID("invariant.PartitionvAll.FinalPartialPolicyIsDeclared");
-    TRACE_ID("invariant.PartitionvAll.ReturnsBoundedNestedResult");
-    TRACE_ID("invariant.PartitionvAll.ResultIsBoundedNestedOwningCollection");
-    TRACE_ID("invariant.PartitionvAll.OuterCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.PartitionvAll.InnerCapacityIsPartitionSizeBound");
-    TRACE_ID("invariant.PartitionvAll.FailurePolicyIsTyped");
-    TRACE_ID("invariant.PartitionvAll.InputIsPreserved");
     TRACE_ID("entity-fields.GroupBy");
     TRACE_ID("invariant.GroupBy.MinimumArityIsTwo");
     TRACE_ID("invariant.GroupBy.MaximumArityIsTwo");
@@ -732,10 +708,6 @@ TEST_CASE("Collection shaping grouping and tree traversal contracts", "[collecti
     TRACE_ID("invariant.TreeSeq.FailurePolicyIsTyped");
     TRACE_ID("invariant.TreeSeq.InputIsPreserved");
 
-    constexpr int partitionv_size_argument = 1;
-    constexpr int partitionv_source_argument = 2;
-    constexpr int partitionv_all_size_argument = 1;
-    constexpr int partitionv_all_source_argument = 2;
     constexpr int group_by_callback_argument = 1;
     constexpr int group_by_source_argument = 2;
     constexpr int flatten_source_argument = 1;
@@ -743,10 +715,6 @@ TEST_CASE("Collection shaping grouping and tree traversal contracts", "[collecti
     constexpr int tree_seq_children_function_argument = 2;
     constexpr int tree_seq_root_argument = 3;
 
-    CHECK(partitionv_size_argument == 1);
-    CHECK(partitionv_source_argument == 2);
-    CHECK(partitionv_all_size_argument == 1);
-    CHECK(partitionv_all_source_argument == 2);
     CHECK(group_by_callback_argument == 1);
     CHECK(group_by_source_argument == 2);
     CHECK(flatten_source_argument == 1);
