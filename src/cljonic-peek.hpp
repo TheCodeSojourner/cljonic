@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cljonic-concepts.hpp>
+#include <cljonic-try-result.hpp>
 #include <utility>
 
 namespace cljonic::core {
@@ -59,6 +60,61 @@ template <typename C>
     requires(!concepts::CljonicVector<C> && !concepts::CljonicQueue<C>)
 constexpr auto peek([[maybe_unused]] const C& collection) noexcept -> void {
     static_assert(concepts_detail::dependent_false<C>, "cljonic::peek: the first argument must be a Vector or Queue.");
+}
+
+/** \anchor TryPeek
+ * The \b try_peek free function returns \ref Peek "peek" together with explicit presence.
+ *
+ * Empty and zero-capacity Vector and Queue values are absent. A present default-valued element remains present.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto values = vector(10, 20);
+   constexpr auto q = queue(30, 40);
+   constexpr auto empty_values = Vector<int, 4>{};
+   static_assert(present(try_peek(values)));
+   static_assert(present(try_peek(q)));
+   static_assert(!present(try_peek(empty_values)));
+   static_assert(equal(deref(try_peek(values)), 20));
+   static_assert(equal(deref(try_peek(q)), 30));
+
+   const auto runtime_vector_value = 11;
+   const auto runtime_vector_last = 22;
+   const auto runtime_queue_front = 33;
+   const auto runtime_queue_back = 44;
+   const auto runtime_values = vector(runtime_vector_value, runtime_vector_last);
+   const auto runtime_q = queue(runtime_queue_front, runtime_queue_back);
+   const auto vector_result = try_peek(runtime_values);
+   const auto queue_result = try_peek(runtime_q);
+
+   return present(vector_result) && present(queue_result) &&
+                  equal(deref(vector_result), runtime_vector_last) &&
+                  equal(deref(queue_result), runtime_queue_front)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename C>
+    requires concepts::CljonicVector<C> || concepts::CljonicQueue<C>
+[[nodiscard]] constexpr auto try_peek(const C& collection) noexcept -> TryResult<typename C::value_type> {
+    using T = C::value_type;
+    if (collection.count() == 0U) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{collection.peek(), true};
+}
+
+template <typename C>
+    requires(!concepts::CljonicVector<C> && !concepts::CljonicQueue<C>)
+constexpr auto try_peek([[maybe_unused]] const C& collection) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_peek: the first argument must be a Vector or Queue.");
 }
 
 } // namespace cljonic::core
