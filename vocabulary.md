@@ -15,7 +15,7 @@ producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
 observation, callable collection forms, and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
-`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, and `last`; producer
+`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, `last`, and `juxt`; producer
 materialization through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
@@ -198,6 +198,13 @@ the active higher-order algorithms.
 - **Related:** FreeFunction, Identity, Complement, Comp
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `every_pred(is_positive, is_even)(4)` is `true`; `every_pred(is_positive, is_even)(3)` is `false` after evaluating `is_positive` and before invoking `is_even`.
+
+### Juxt
+- **Definition:** The Clojure-compatible public `cljonic::core::juxt(...)` higher-order function. It accepts at least one nothrow-copy-constructible function and returns a function that forwards the complete common invocation argument list to each captured function from left to right. The returned result is a `std::tuple` whose positions preserve each function's exact invocation result type and left-to-right invocation order. Functions require nothrow invocation for admitted arguments and safe implicit-conversion parameter admission.
+- **Deprecated Synonyms:** juxtaposition function, function tuple
+- **Related:** FreeFunction, Identity, Complement, EveryPred, Fnil, Comp
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `juxt([](int x) noexcept { return x + 1; }, [](int x) noexcept { return x * 2; })(3)` returns a tuple containing `4` and `6`.
 
 ### Fnil
 - **Definition:** The Clojure-compatible public `cljonic::core::fnil(f, replacements...)` higher-order function. It requires at least one replacement and returns a function that copies the callable and replacements. It patches the first corresponding arguments by value when an argument exactly equals its typed `T{}` default under cljonic stable, non-throwing equality. Non-default arguments and unpatched variadic arguments are forwarded unchanged. Fixed callables require exact invocation arity; generic callables are checked for concrete invocations. Replacements require exact parameter types or cljonic safe implicit conversions. Throwing-copy callables or replacements, incompatible invocations, and replacement counts beyond a fixed callable's parameter count are rejected at compile time.
