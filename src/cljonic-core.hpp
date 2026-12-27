@@ -114,7 +114,7 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFfirst "try_ffirst", \ref TryFind "try_find",
  *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
- *   \ref TryLast "try_last", \ref TrySome "try_some"
+ *   \ref TryLast "try_last", \ref TryNth "try_nth", \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap

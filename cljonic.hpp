@@ -125,7 +125,7 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFfirst "try_ffirst", \ref TryFind "try_find",
  *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
- *   \ref TryLast "try_last", \ref TrySome "try_some"
+ *   \ref TryLast "try_last", \ref TryNth "try_nth", \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
@@ -20978,6 +20978,10 @@ int main() {
   static_assert(equal(nth(text, 0), 'a'));
   static_assert(equal(get<0>(nth(tuple_values, 0)), 42));
   static_assert(equal(get<1>(nth(tuple_values, 1)), 99L));
+  static_assert(present(try_nth(values, 1)));
+  static_assert(!present(try_nth(values, 9)));
+  static_assert(equal(deref(try_nth(values, 1)), 20));
+  static_assert(equal(deref(try_nth(values, 9)), 0));
 
   const auto runtime_index = 2;
   const auto tuple_missing_index = 9;
@@ -20987,6 +20991,37 @@ int main() {
   const auto tuple_fallback = nth(tuple_values, tuple_missing_index, 7L);
   return equal(runtime_result, 12) && equal(fallback_result, -1) &&
                  equal(get<1>(tuple_fallback), 7L)
+             ? 0
+             : 1;
+}
+~~~~~
+ */
+/** \anchor TryNth
+ * The \b try_nth free function carries the candidate from \ref Nth "nth" and explicit presence together.
+ *
+ * A valid index produces the exact candidate with presence true. An invalid index produces the candidate default value
+ * with presence false. `std::tuple` and `std::pair` candidates use the same normalized `Variant` result as `nth`;
+ * present default-valued candidates remain present.
+ *
+ * \b Examples
+~~~~~{.cpp}
+#include "cljonic.hpp"
+using namespace cljonic;
+using namespace cljonic::core;
+
+int main() {
+  constexpr auto values = vector(10, 20, 30);
+  static_assert(present(try_nth(values, 1)));
+  static_assert(equal(deref(try_nth(values, 1)), 20));
+  static_assert(!present(try_nth(values, 9)));
+  static_assert(equal(deref(try_nth(values, 9)), 0));
+
+  const auto runtime_index = 1;
+  const auto tuple_values = juxt([](int) noexcept -> int { return 42; },
+                                 [](int) noexcept -> long { return 99L; })(0);
+  const auto tuple_result = try_nth(tuple_values, runtime_index);
+  return present(tuple_result) && holds<1>(deref(tuple_result)) &&
+                 equal(get<1>(deref(tuple_result)), 99L)
              ? 0
              : 1;
 }
@@ -21063,6 +21098,63 @@ constexpr auto nth([[maybe_unused]] const Source& source, [[maybe_unused]] const
                    [[maybe_unused]] const Fallback& fallback) noexcept -> void {
     static_assert(concepts_detail::dependent_false<Source, Index, Fallback>,
                   "cljonic::nth: the fallback must safely convert to the source element type.");
+}
+
+template <typename... Types, typename Index>
+    requires(sizeof...(Types) >= 1U) && (... && concepts::NothrowVariantAlternative<std::remove_cvref_t<Types>>) &&
+            concepts_detail::ProducerCount<Index>
+[[nodiscard]] constexpr auto try_nth(const std::tuple<Types...>& tuple, const Index index) noexcept
+    -> TryResult<nth_detail::tuple_variant<Types...>> {
+    using Result = nth_detail::tuple_variant<Types...>;
+    const auto normalized = nth_detail::normalized_index(index);
+    if (!normalized.found || normalized.value >= sizeof...(Types)) {
+        return TryResult<Result>{Result{}, false};
+    }
+    const auto result = nth_detail::tuple_lookup<decltype(tuple), Index, Result, sizeof...(Types)>(tuple, index);
+    return TryResult<Result>{result, true};
+}
+
+template <typename FirstType, typename SecondType, typename Index>
+    requires concepts::NothrowVariantAlternative<std::remove_cvref_t<FirstType>> &&
+             concepts::NothrowVariantAlternative<std::remove_cvref_t<SecondType>> &&
+             concepts_detail::ProducerCount<Index>
+[[nodiscard]] constexpr auto try_nth(const std::pair<FirstType, SecondType>& pair, const Index index) noexcept
+    -> TryResult<nth_detail::tuple_variant<FirstType, SecondType>> {
+    using Result = nth_detail::tuple_variant<FirstType, SecondType>;
+    const auto normalized = nth_detail::normalized_index(index);
+    if (!normalized.found || normalized.value >= 2U) {
+        return TryResult<Result>{Result{}, false};
+    }
+    const auto result = nth_detail::tuple_lookup<decltype(pair), Index, Result, 2U>(pair, index);
+    return TryResult<Result>{result, true};
+}
+
+template <typename Source, typename Index>
+    requires nth_detail::Admissible<Source, Index>
+[[nodiscard]] constexpr auto try_nth(const Source& source, const Index index) noexcept
+    -> TryResult<nth_detail::value_type<Source>> {
+    using T = nth_detail::value_type<Source>;
+    const auto normalized = nth_detail::normalized_index(index);
+    if (!normalized.found || normalized.value >= source.count()) {
+        return TryResult<T>{T{}, false};
+    }
+    const auto result = nth_detail::lookup(source, index);
+    return TryResult<T>{result.value, result.found};
+}
+
+template <typename Source, typename Index>
+    requires(!nth_detail::Admissible<Source, Index>)
+constexpr auto try_nth([[maybe_unused]] const Source& source, [[maybe_unused]] const Index index) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Source, Index>,
+                  "cljonic::try_nth: expected a cljonic source or std::tuple/std::pair and a non-boolean, "
+                  "non-character integral index.");
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) != 2U)
+constexpr auto try_nth([[maybe_unused]] Args&&... args) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Args...>,
+                  "cljonic::try_nth: expected exactly a source and an integral index.");
 }
 
 template <typename... Args>
