@@ -1,15 +1,15 @@
 ## Current Session State
 
-- last_session_id: gybis-fini-partitionv-removal
-- current_timestamp: 2026-12-27T13:41:05-07:00
+- last_session_id: gybis-fini-collection-shaping-model-reconciliation
+- current_timestamp: 2026-12-27T13:47:11-07:00
 - session_complete: true
-- task: Remove unsupported partitionv and partitionv_all cheatsheet names and encode the session state.
-- recover: Removed `partitionv` and `partitionv_all` from the collection-shaping requirements inventory, Core and amalgamated public cheatsheets, collection-shaping test inventory, and rendered `docs/index.html`. No implementation or behavioral specification existed for either name. Ran `/gybis-check` across requirements, vocabulary, architecture, and Allium specifications: requirements structure passed, vocabulary structure passed, Allium check/analyse passed, traceability passed, and the standalone public-header test passed. Ran `/gybis-refine`: no structural refinements were needed and no files were written. Confirmed no remaining partitionv references exist in requirements, vocabulary, architecture, specs, source, tests, public headers, or docs.
+- task: Remove unsupported collection-shaping model placeholders and encode the reconciled session state.
+- recover: Removed the unsupported collection-shaping entities, operators, and trace identifiers. No implementation, requirement, vocabulary term, architecture entry, or behavioral specification remains. Ran `/gybis-check` across requirements, vocabulary, architecture, and Allium specifications: requirements structure passed, vocabulary structure passed, Allium check/analyse passed, traceability passed, and the standalone public-header test passed. Ran `/gybis-refine`: no structural refinements were needed and no files were written. Confirmed no remaining unsupported placeholder references exist in requirements, vocabulary, architecture, specs, source, tests, public headers, or docs.
 - questions:
   - None unresolved for this removal.
   - Rendered HTML remains a human-owned final-gate concern.
 - decisions:
-  - `partitionv` and `partitionv_all` are not Clojure API names and were removed rather than specified or implemented.
+  - Unsupported collection-shaping aliases are not Clojure API names and have no retained model, specification, or implementation.
   - Preserve Clojure-associated `partition`, `partition_all`, and `partition_by` entries.
 - next:
   1. Human reviews and commits or otherwise finalizes the accumulated product changes.
@@ -20,7 +20,8 @@
   - `allium check specs`: PASS, no diagnostics.
   - `allium analyse specs`: PASS, no findings.
   - `make traceability-spec-to-code`: PASS.
-  - `make cljonic-test`: PASS.
+  - repository-wide unsupported-name search: PASS, no matches.
+  - collection-shaping test binary: PASS, 94 assertions in 7 test cases.
   - `git diff --check`: PASS.
 
 ## Previous Session State
