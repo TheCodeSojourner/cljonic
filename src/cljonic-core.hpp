@@ -95,7 +95,7 @@
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
  * - partial, \ref Partition "partition", \ref PartitionAll "partition_all", \ref PartitionBy "partition_by",
- *   partitionv, partitionv_all, \ref Peek "peek", \ref Pop "pop",
+ *   \ref Peek "peek", \ref Pop "pop",
  *   pr_str, print_to, prn_str
  * - \ref QueueFactory "queue", \ref Quot "quot"
  * - \ref RangeFactory "range", re_find, re_groups, re_matcher, re_matches, re_pattern, re_seq,
