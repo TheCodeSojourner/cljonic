@@ -35,6 +35,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto is_distinct_probe() noexcept -> bool;
 [[nodiscard]] auto fits_into_probe() noexcept -> bool;
 [[nodiscard]] auto filter_probe() noexcept -> bool;
+[[nodiscard]] auto keep_probe() noexcept -> bool;
 [[nodiscard]] auto filterv_probe() noexcept -> bool;
 [[nodiscard]] auto take_probe() noexcept -> bool;
 [[nodiscard]] auto drop_probe() noexcept -> bool;
