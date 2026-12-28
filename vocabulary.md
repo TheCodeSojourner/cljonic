@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: draft
 ---
 
@@ -11,11 +11,11 @@ status: draft
 The current implementation and tests cover the collection and value types
 (`Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String`, and `Variant`), the
 producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
-`DropWhile`, and `DropLastProducer`, with its direct construction, member
+`DropWhile`, `DropLastProducer`, and `KeepProducer`, with its direct construction, member
 observation, callable collection forms, and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
-`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, `last`, and `juxt`; producer
+`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, `last`, `juxt`, and `keep`; producer
 materialization through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
@@ -1051,6 +1051,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** FilterFunction, Producer, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `filter(is_even, vector(1, 2, 3, 4))` yields a `FilterProducer`; materializing or observing it yields `2, 4`.
+
+### KeepFunction
+- **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.
+- **Deprecated Synonyms:** None
+- **Related:** TryResult, KeepProducer, FilterFunction, MapFunction, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keep([](const int n) noexcept { return is_even(n) ? TryResult{n, true} : TryResult{int{}, false}; }, vector(1,2,3))`.
+
+### KeepProducer
+- **Definition:** The owning lazy producer returned by `KeepFunction`. It owns transformer and source copies, has no cached materialized output, and yields present `TryResult<T>` transformer values in bounded source traversal order.
+- **Deprecated Synonyms:** None
+- **Related:** KeepFunction, TryResult, Producer, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keep(present_even_text, vector(1,2,3))` lazily yields present text outputs.
 
 ### FiltervFunction
 - **Definition:** The Clojure-style `filterv` free function accepts the same predicate and cljonic source contract as `filter`, but eagerly returns a bounded owning `Vector` containing source elements for which the predicate returns logical true. It does not return a `FilterProducer`. Its result element type is the source element type and its capacity is the source's observable-count bound.
