@@ -280,6 +280,7 @@ enum class producer_kind {
     interpose,
     map,
     filter,
+    keep,
     take_nth,
     partition,
     partition_all,
