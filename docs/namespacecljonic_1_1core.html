@@ -103,9 +103,11 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="summary">
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#concepts">Concepts</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">cljonic::core Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -142,12 +144,21 @@ Classes</h2></td></tr>
 <tr class="memitem:FilterProducer" id="r_FilterProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_filter_producer.html">FilterProducer</a></td></tr>
 <tr class="memitem:Interleave" id="r_Interleave"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interleave.html">Interleave</a></td></tr>
 <tr class="memitem:Interpose" id="r_Interpose"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_interpose.html">Interpose</a></td></tr>
+<tr class="memitem:KeepOutputElement" id="r_KeepOutputElement"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_keep_output_element.html">KeepOutputElement</a></td></tr>
+<tr class="memitem:KeepOutputElement_3C_20cljonic_3A_3ATryResult_3C_20T_20_3E_20_3E" id="r_KeepOutputElement_3C_20cljonic_3A_3ATryResult_3C_20T_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_keep_output_element_3_01cljonic_1_1_try_result_3_01_t_01_4_01_4.html">KeepOutputElement&lt; cljonic::TryResult&lt; T &gt; &gt;</a></td></tr>
+<tr class="memitem:KeepProducer" id="r_KeepProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_keep_producer.html">KeepProducer</a></td></tr>
+<tr class="memitem:KeepTransformerResult" id="r_KeepTransformerResult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_keep_transformer_result.html">KeepTransformerResult</a></td></tr>
+<tr class="memitem:KeepTransformerResult_3C_20F_2C_20Source_2C_20std_3A_3Avoid_5Ft_3C_20std_3A_3Ainvoke_5Fresult_5Ft_3C_20const_20std_3A_3Adecay_5Ft_3C_20F_20_3E_20_26_2C_20std_3A_3Aranges_3A_3Arange_5Freference_5Ft_3C_20const_20Source_20_3E_20_3E_20_3E_20_3E" id="r_KeepTransformerResult_3C_20F_2C_20Source_2C_20std_3A_3Avoid_5Ft_3C_20std_3A_3Ainvoke_5Fresult_5Ft_3C_20const_20std_3A_3Adecay_5Ft_3C_20F_20_3E_20_26_2C_20std_3A_3Aranges_3A_3Arange_5Freference_5Ft_3C_20const_20Source_20_3E_20_3E_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_keep_transformer_result_3_01_f_00_01_source_00_01std_1_1void__t_3_01sta420015cc835258b7b515f3b4c7d9d5d.html">KeepTransformerResult&lt; F, Source, std::void_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</a></td></tr>
 <tr class="memitem:MapProducer" id="r_MapProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_map_producer.html">MapProducer</a></td></tr>
 <tr class="memitem:PartitionAllProducer" id="r_PartitionAllProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a></td></tr>
 <tr class="memitem:PartitionByProducer" id="r_PartitionByProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_by_producer.html">PartitionByProducer</a></td></tr>
 <tr class="memitem:PartitionProducer" id="r_PartitionProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_producer.html">PartitionProducer</a></td></tr>
 <tr class="memitem:TakeNthProducer" id="r_TakeNthProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">TakeNthProducer</a></td></tr>
 <tr class="memitem:TakeProducer" id="r_TakeProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
+Concepts</h2></td></tr>
+<tr class="memitem:KeepCallable" id="r_KeepCallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1core_1_1_keep_callable.html">KeepCallable</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -1413,6 +1424,11 @@ requires (sizeof...(Functions) == 0U)</td></tr>
 <tr class="memitem:a14cb9e5881a1e0e41620fc5aee508cbe" id="r_a14cb9e5881a1e0e41620fc5aee508cbe"><td class="memTemplParams" colspan="2">template&lt;typename... Functions&gt; <br />
 requires (sizeof...(Functions) &gt;= 1U &amp;&amp; !((std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Functions&gt;&gt; &amp;&amp; ...)))</td></tr>
 <tr class="memitem:a14cb9e5881a1e0e41620fc5aee508cbe template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a14cb9e5881a1e0e41620fc5aee508cbe">juxt</a> (Functions &amp;&amp;... functions) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4af94df60cc620ec985e5a0bddd8d3d4" id="r_a4af94df60cc620ec985e5a0bddd8d3d4"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
+requires KeepCallable&lt;F, Source&gt;</td></tr>
+<tr class="memitem:a4af94df60cc620ec985e5a0bddd8d3d4 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a> (const F &amp;transformer, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_keep_producer.html">KeepProducer</a>&lt; std::decay_t&lt; F &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a4c67358faf493d08cbbb53311889757d" id="r_a4c67358faf493d08cbbb53311889757d"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a4c67358faf493d08cbbb53311889757d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4c67358faf493d08cbbb53311889757d">keep</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:ab1d97fba1732b5b8dc775c317177a081" id="r_ab1d97fba1732b5b8dc775c317177a081"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; </td></tr>
 <tr class="memitem:ab1d97fba1732b5b8dc775c317177a081 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab1d97fba1732b5b8dc775c317177a081">last</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; ValueType</td></tr>
 <tr class="memitem:a80f434681c9daa3efa51bba82559b5cb" id="r_a80f434681c9daa3efa51bba82559b5cb"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
@@ -1879,6 +1895,11 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c" id="r_af982864927b004c94ce7ac1a7d01669c"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af982864927b004c94ce7ac1a7d01669c">take</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a558e3e63233df91220ba316a20a159f1" id="r_a558e3e63233df91220ba316a20a159f1"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; </td></tr>
+<tr class="memitem:a558e3e63233df91220ba316a20a159f1 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a558e3e63233df91220ba316a20a159f1">keep_parameters_safe_v</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="anchor" id="Namespace_Core"></a>The <b>Core</b> namespace provides the vast majority of <b>cljonic</b> functions. The current Core surface provides the bounded collections and the active producers, and its free-function collection operations are introduced module by module as their requirements are approved. </p>
@@ -16217,6 +16238,105 @@ requires (sizeof...(Functions) &gt;= 1U &amp;&amp; (std::is_nothrow_copy_constru
 
 </div>
 </div>
+<a id="a4c67358faf493d08cbbb53311889757d" name="a4c67358faf493d08cbbb53311889757d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c67358faf493d08cbbb53311889757d">&#9670;&#160;</a></span>keep() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::keep </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-keep_8hpp_source.html#l00236">236</a> of file <a class="el" href="cljonic-keep_8hpp_source.html">cljonic-keep.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4af94df60cc620ec985e5a0bddd8d3d4" name="a4af94df60cc620ec985e5a0bddd8d3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4af94df60cc620ec985e5a0bddd8d3d4">&#9670;&#160;</a></span>keep() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename Source&gt; <br />
+requires KeepCallable&lt;F, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::keep </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>transformer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1core_1_1_keep_producer.html">KeepProducer</a>&lt; std::decay_t&lt; F &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="KeepFunction"></a> <code>keep(transformer, source)</code> returns an owning lazy producer. The transformer must return <a class="el" href="structcljonic_1_1_try_result.html#TryResult" title="TryResult">TryResult&lt;T&gt;</a>; only present values are yielded. Traversal and count stay within the source's bounded observation window.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> keep_even = [](<span class="keyword">const</span> <span class="keyword">auto</span> value) <span class="keyword">noexcept</span> {</div>
+<div class="line">    <span class="keyword">using </span>T = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(value)&gt;;</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="#aaa366d0b8cf8610ef30ef14ac87c9425">is_even</a>(value) ? <a class="code hl_struct" href="structcljonic_1_1_try_result.html">TryResult</a>{value, <span class="keyword">true</span>} : <a class="code hl_struct" href="structcljonic_1_1_try_result.html">TryResult</a>{T{}, <span class="keyword">false</span>};</div>
+<div class="line">  };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> kept = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3, 4));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(6, 2));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> ranged = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(1, 6));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(kept), std::size_t{2}));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(kept, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(kept), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(4)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(repeated, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 2, 2, 2, 2, 2)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(ranged, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(2, 4)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> start = 1;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(start, start + 1, start + 2, start + 3);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_kept = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, runtime_values);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_repeated = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(start + 1, start + 1));</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_ranged = <a class="code hl_function" href="#a4af94df60cc620ec985e5a0bddd8d3d4">keep</a>(keep_even, <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(start, start + 5));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_kept), 2U) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_kept, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(start + 1, start + 3)) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(runtime_kept), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(start + 3)) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_repeated), start + 1U) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_ranged, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(start + 1, start + 3))</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a4af94df60cc620ec985e5a0bddd8d3d4"><div class="ttname"><a href="#a4af94df60cc620ec985e5a0bddd8d3d4">cljonic::core::keep</a></div><div class="ttdeci">constexpr auto keep(const F &amp;transformer, const Source &amp;source) noexcept -&gt; KeepProducer&lt; std::decay_t&lt; F &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-keep_8hpp_source.html#l00230">cljonic-keep.hpp:230</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a8ea2306b7dd2a07c6f7b52d828051fb7"><div class="ttname"><a href="#a8ea2306b7dd2a07c6f7b52d828051fb7">cljonic::core::next</a></div><div class="ttdeci">constexpr auto next(const C &amp;collection) noexcept -&gt; decltype(drop(1, collection))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-next_8hpp_source.html#l00397">cljonic-next.hpp:397</a></div></div>
+<div class="ttc" id="astructcljonic_1_1_try_result_html"><div class="ttname"><a href="structcljonic_1_1_try_result.html">cljonic::TryResult</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-try-result_8hpp_source.html#l00036">cljonic-try-result.hpp:36</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-keep_8hpp_source.html#l00230">230</a> of file <a class="el" href="cljonic-keep_8hpp_source.html">cljonic-keep.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a80f434681c9daa3efa51bba82559b5cb" name="a80f434681c9daa3efa51bba82559b5cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80f434681c9daa3efa51bba82559b5cb">&#9670;&#160;</a></span>last() <span class="overload">[1/4]</span></h2>
 
@@ -18096,7 +18216,6 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a8ea2306b7dd2a07c6f7b52d828051fb7"><div class="ttname"><a href="#a8ea2306b7dd2a07c6f7b52d828051fb7">cljonic::core::next</a></div><div class="ttdeci">constexpr auto next(const C &amp;collection) noexcept -&gt; decltype(drop(1, collection))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-next_8hpp_source.html#l00397">cljonic-next.hpp:397</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00397">397</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
 
@@ -24299,6 +24418,49 @@ requires concepts_detail::VectorFactoryCapacityArguments&lt;ElementType, Capacit
 <p>Creates a bounded <a class="el" href="classcljonic_1_1_vector.html">Vector</a> with an explicit capacity, including for an empty argument pack. </p>
 
 <p class="definition">Definition at line <a class="el" href="cljonic-collection-vector_8hpp_source.html#l00435">435</a> of file <a class="el" href="cljonic-collection-vector_8hpp_source.html">cljonic-collection-vector.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a558e3e63233df91220ba316a20a159f1" name="a558e3e63233df91220ba316a20a159f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a558e3e63233df91220ba316a20a159f1">&#9670;&#160;</a></span>keep_parameters_safe_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename Source&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cljonic::core::keep_parameters_safe_v</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">                                             = [] <span class="keyword">constexpr</span> {</div>
+<div class="line">    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (!<a class="code hl_struct" href="structcljonic_1_1concepts__detail_1_1_callable_parameters.html">cljonic::concepts_detail::CallableParameters&lt;std::decay_t&lt;F&gt;</a>&gt;::known) {</div>
+<div class="line">        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line">    } <span class="keywordflow">else</span> {</div>
+<div class="line">        <span class="keyword">using </span>Params = <a class="code hl_typedef" href="namespacecljonic_1_1concepts__detail.html#a21d18a5fa2793a101149643b79c1684f">cljonic::concepts_detail::CallableParameterTypes&lt;F&gt;</a>;</div>
+<div class="line">        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::tuple_size_v&lt;Params&gt; &gt;= 1) {</div>
+<div class="line">            <span class="keywordflow">return</span> <a class="code hl_concept" href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion&lt;std::tuple_element_t&lt;0, Params&gt;</a>,</div>
+<div class="line">                                                             std::ranges::range_value_t&lt;const Source&gt;&gt;;</div>
+<div class="line">        } <span class="keywordflow">else</span> {</div>
+<div class="line">            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line">}()</div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00452">cljonic-concepts.hpp:452</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a21d18a5fa2793a101149643b79c1684f"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a21d18a5fa2793a101149643b79c1684f">cljonic::concepts_detail::CallableParameterTypes</a></div><div class="ttdeci">CallableParameters&lt; std::decay_t&lt; F &gt; &gt;::type CallableParameterTypes</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00136">cljonic-concepts.hpp:136</a></div></div>
+<div class="ttc" id="astructcljonic_1_1concepts__detail_1_1_callable_parameters_html"><div class="ttname"><a href="structcljonic_1_1concepts__detail_1_1_callable_parameters.html">cljonic::concepts_detail::CallableParameters</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00129">cljonic-concepts.hpp:129</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="cljonic-keep_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-keep_8hpp_source.html">cljonic-keep.hpp</a>.</p>
 
 </div>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lookupcollection_0',['LookupCollection',['../conceptcljonic_1_1concepts_1_1_lookup_collection.html',1,'cljonic::concepts']]]
+  ['keepcallable_0',['KeepCallable',['../conceptcljonic_1_1core_1_1_keep_callable.html',1,'cljonic::core']]]
 ];
