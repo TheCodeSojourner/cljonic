@@ -17,10 +17,10 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest
+  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
-  | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
+  | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
       ∨ relational_models ∨ regexes ∨ formatting ∨ KeywordEnumNameMapping)
     → describe(approved_future_expansion) ∧ remain_inactive_until(module_propagated(x))
 
@@ -783,6 +783,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | count(x) → count(yielded_suffix_by_fresh_traversal_without_retesting_suffix_values)
   | require(separate_drop_while_implementation_approval_and_verification)
   | trace_to(REQ-FN-040 ∧ REQ-FN-041 ∧ REQ-SEQ-022)
+
+λ S2_keep_producer_contract(x). keep(transformer, source) → owning_lazy(KeepProducer)
+  | mechanism(x) → coordinate(TryResult_presence ∧ bounded_source_traversal ∧ output_type_storage)
+  | responsibility(x) → own(transformer_copy ∧ source_copy) ∧ emit_only_explicit_present_outputs
+  | resource_boundary(x) → preserve(no_heap ∧ no_materialized_cache ∧ bounded_window ∧ independent_traversal)
+  | output_type(x) → derive(T) from(TryResult<T>) ∧ permit(T != source_element_type)
+  | traces_to(REQ-FN-085 ∧ REQ-SEQ-022)
 
 λ S2_split_with_contract(x). split_with(predicate, source) → pair(TakeWhile(predicate, source) ∧ DropWhile(predicate, source))
   | predicate_and_source_admission(x) → inherit(REQ-FN-041)
