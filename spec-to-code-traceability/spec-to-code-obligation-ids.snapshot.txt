@@ -85,6 +85,7 @@ entity-fields.IsPositive
 entity-fields.IsZero
 entity-fields.Iterate
 entity-fields.Juxt
+entity-fields.KeepFunction
 entity-fields.Last
 entity-fields.LessEqualFunction
 entity-fields.LessFunction
@@ -1553,6 +1554,19 @@ invariant.Juxt.JuxtRejectsZeroFunctions
 invariant.Juxt.JuxtReturnsTupleOfExactResults
 invariant.Juxt.JuxtSupportsCompileTimeEvaluation
 invariant.Juxt.JuxtUsesSingleThreadedExecution
+invariant.KeepFunction.AbsentResultsEmitNothing
+invariant.KeepFunction.BoundedObservation
+invariant.KeepFunction.CanonicalKeepOperation
+invariant.KeepFunction.ConstructionHasNoTraversalOrCallback
+invariant.KeepFunction.CountIsExactPresentCardinality
+invariant.KeepFunction.InputOutputTypesMayDiffer
+invariant.KeepFunction.InvalidCallsHaveTargetedKeepDiagnostic
+invariant.KeepFunction.MapAndSetOrderIsSemanticallyUnordered
+invariant.KeepFunction.PresenceIsExplicit
+invariant.KeepFunction.RepeatedTraversalIsIndependent
+invariant.KeepFunction.ResultIsLazy
+invariant.KeepFunction.ResultIsOwningKeepProducer
+invariant.KeepFunction.SourceIsSecondArgument
 invariant.Last.AllCljonicCollectionsProducersAndMapEntryAdmitted
 invariant.Last.ConstexprNoexceptNoHeapNoRttiNonmutating
 invariant.Last.CyclePreservesCurrentLogicalPositionAndExistingRestartPolicy

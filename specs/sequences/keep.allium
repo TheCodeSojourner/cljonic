@@ -1,0 +1,38 @@
+-- allium: 3
+
+-- Keep free function (keep, REQ-FN-085).
+-- `keep(transformer, source)` returns an owning finite lazy KeepProducer.
+-- The transformer returns exactly TryResult<T>; present T values include zero,
+-- false, and default-valued T objects. Absent results emit no output.
+
+entity KeepFunction {
+    canonical_keep_operation: Boolean
+    source_is_second_argument: Boolean
+    result_is_owning_keep_producer: Boolean
+    result_is_lazy: Boolean
+    presence_is_explicit: Boolean
+    input_output_types_may_differ: Boolean
+    absent_results_emit_nothing: Boolean
+    bounded_observation: Boolean
+    construction_has_no_traversal_or_callback: Boolean
+    count_is_exact_present_cardinality: Boolean
+    repeated_traversal_is_independent: Boolean
+    map_and_set_order_is_semantically_unordered: Boolean
+    invalid_calls_have_targeted_keep_diagnostic: Boolean
+
+    invariant CanonicalKeepOperation { this.canonical_keep_operation = true }
+    invariant SourceIsSecondArgument { this.source_is_second_argument = true }
+    invariant ResultIsOwningKeepProducer { this.result_is_owning_keep_producer = true }
+    invariant ResultIsLazy { this.result_is_lazy = true }
+    invariant PresenceIsExplicit { this.presence_is_explicit = true }
+    invariant InputOutputTypesMayDiffer { this.input_output_types_may_differ = true }
+    invariant AbsentResultsEmitNothing { this.absent_results_emit_nothing = true }
+    invariant BoundedObservation { this.bounded_observation = true }
+    invariant ConstructionHasNoTraversalOrCallback { this.construction_has_no_traversal_or_callback = true }
+    invariant CountIsExactPresentCardinality { this.count_is_exact_present_cardinality = true }
+    invariant RepeatedTraversalIsIndependent { this.repeated_traversal_is_independent = true }
+    invariant MapAndSetOrderIsSemanticallyUnordered { this.map_and_set_order_is_semantically_unordered = true }
+    invariant InvalidCallsHaveTargetedKeepDiagnostic { this.invalid_calls_have_targeted_keep_diagnostic = true }
+}
+
+actor KeepFunctionOperator { identified_by: KeepFunction }
