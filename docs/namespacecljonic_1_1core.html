@@ -160,6 +160,8 @@ Classes</h2></td></tr>
 <tr class="memitem:PartitionProducer" id="r_PartitionProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_producer.html">PartitionProducer</a></td></tr>
 <tr class="memitem:TakeNthProducer" id="r_TakeNthProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_nth_producer.html">TakeNthProducer</a></td></tr>
 <tr class="memitem:TakeProducer" id="r_TakeProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_take_producer.html">TakeProducer</a></td></tr>
+<tr class="memitem:ValsProducer" id="r_ValsProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_vals_producer.html">ValsProducer</a></td></tr>
+<tr class="memitem:ValsProducer_3C_20cljonic_3A_3AMap_3C_20K_2C_20V_2C_20CapacityValue_20_3E_20_3E" id="r_ValsProducer_3C_20cljonic_3A_3AMap_3C_20K_2C_20V_2C_20CapacityValue_20_3E_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_vals_producer_3_01cljonic_1_1_map_3_01_k_00_01_v_00_01_capacity_value_01_4_01_4.html">ValsProducer&lt; cljonic::Map&lt; K, V, CapacityValue &gt; &gt;</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
@@ -1914,6 +1916,14 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c" id="r_af982864927b004c94ce7ac1a7d01669c"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af982864927b004c94ce7ac1a7d01669c">take</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:acca305c3505b321e1552cfc024e336f8" id="r_acca305c3505b321e1552cfc024e336f8"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicMap Map&gt; </td></tr>
+<tr class="memitem:acca305c3505b321e1552cfc024e336f8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acca305c3505b321e1552cfc024e336f8">vals</a> (const <a class="el" href="classcljonic_1_1_map.html">Map</a> &amp;map) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_vals_producer.html">ValsProducer</a>&lt; <a class="el" href="classcljonic_1_1_map.html">Map</a> &gt;</td></tr>
+<tr class="memitem:a4b0a343cfdebc49b886bf406b1b28f82" id="r_a4b0a343cfdebc49b886bf406b1b28f82"><td class="memTemplParams" colspan="2">template&lt;typename Arg&gt; <br />
+requires (!concepts::CljonicMap&lt;Arg&gt;)</td></tr>
+<tr class="memitem:a4b0a343cfdebc49b886bf406b1b28f82 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4b0a343cfdebc49b886bf406b1b28f82">vals</a> (const Arg &amp;arg) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa0e64d94cb7ef3f899c5d1865e9387e0" id="r_aa0e64d94cb7ef3f899c5d1865e9387e0"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 1)</td></tr>
+<tr class="memitem:aa0e64d94cb7ef3f899c5d1865e9387e0 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa0e64d94cb7ef3f899c5d1865e9387e0">vals</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -24452,6 +24462,95 @@ requires arithmetic_detail::SupportedInteger&lt;T&gt; &amp;&amp; arithmetic_deta
 
 </div>
 </div>
+<a id="a4b0a343cfdebc49b886bf406b1b28f82" name="a4b0a343cfdebc49b886bf406b1b28f82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b0a343cfdebc49b886bf406b1b28f82">&#9670;&#160;</a></span>vals() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Arg&gt; <br />
+requires (!concepts::CljonicMap&lt;Arg&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::vals </td>
+          <td>(</td>
+          <td class="paramtype">const Arg &amp;</td>          <td class="paramname"><span class="paramname"><em>arg</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-vals_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-vals_8hpp_source.html">cljonic-vals.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa0e64d94cb7ef3f899c5d1865e9387e0" name="aa0e64d94cb7ef3f899c5d1865e9387e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e64d94cb7ef3f899c5d1865e9387e0">&#9670;&#160;</a></span>vals() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) != 1)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::vals </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-vals_8hpp_source.html#l00122">122</a> of file <a class="el" href="cljonic-vals_8hpp_source.html">cljonic-vals.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acca305c3505b321e1552cfc024e336f8" name="acca305c3505b321e1552cfc024e336f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca305c3505b321e1552cfc024e336f8">&#9670;&#160;</a></span>vals() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicMap Map&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::vals </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_map.html">Map</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>map</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_vals_producer.html">ValsProducer</a>&lt; <a class="el" href="classcljonic_1_1_map.html">Map</a> &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-vals_8hpp_source.html#l00110">110</a> of file <a class="el" href="cljonic-vals_8hpp_source.html">cljonic-vals.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a76feb30f68f310e69724d807f5ef0c57" name="a76feb30f68f310e69724d807f5ef0c57"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76feb30f68f310e69724d807f5ef0c57">&#9670;&#160;</a></span>variant() <span class="overload">[1/2]</span></h2>
 
@@ -24670,7 +24769,7 @@ template&lt;typename F, typename Source&gt; </div>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line">}()</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00454">cljonic-concepts.hpp:454</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00455">cljonic-concepts.hpp:455</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a21d18a5fa2793a101149643b79c1684f"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a21d18a5fa2793a101149643b79c1684f">cljonic::concepts_detail::CallableParameterTypes</a></div><div class="ttdeci">CallableParameters&lt; std::decay_t&lt; F &gt; &gt;::type CallableParameterTypes</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00136">cljonic-concepts.hpp:136</a></div></div>
 <div class="ttc" id="astructcljonic_1_1concepts__detail_1_1_callable_parameters_html"><div class="ttname"><a href="structcljonic_1_1concepts__detail_1_1_callable_parameters.html">cljonic::concepts_detail::CallableParameters</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00129">cljonic-concepts.hpp:129</a></div></div>
 </div><!-- fragment -->

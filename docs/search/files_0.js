@@ -112,5 +112,6 @@ var searchData=
   ['cljonic_2dtake_2dlast_2ehpp_109',['cljonic-take-last.hpp',['../cljonic-take-last_8hpp.html',1,'']]],
   ['cljonic_2dtake_2dnth_2ehpp_110',['cljonic-take-nth.hpp',['../cljonic-take-nth_8hpp.html',1,'']]],
   ['cljonic_2dtake_2ehpp_111',['cljonic-take.hpp',['../cljonic-take_8hpp.html',1,'']]],
-  ['cljonic_2dtry_2dresult_2ehpp_112',['cljonic-try-result.hpp',['../cljonic-try-result_8hpp.html',1,'']]]
+  ['cljonic_2dtry_2dresult_2ehpp_112',['cljonic-try-result.hpp',['../cljonic-try-result_8hpp.html',1,'']]],
+  ['cljonic_2dvals_2ehpp_113',['cljonic-vals.hpp',['../cljonic-vals_8hpp.html',1,'']]]
 ];
