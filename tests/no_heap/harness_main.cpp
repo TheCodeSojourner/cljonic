@@ -16,9 +16,9 @@ namespace {
            second_probe() && has_first_probe() && has_second_probe() && try_lookup_sequence_family_probe() &&
            has_ffirst_probe() && has_fnext_probe() && has_next_probe() && has_rest_probe() && map_entry_probe() &&
            map_probe() && equal_probe() && not_equal_probe() && is_distinct_probe() && map_function_probe() &&
-           keys_probe() && reduce_function_probe() && filter_probe() && keep_probe() && keep_indexed_probe() &&
-           filterv_probe() && take_probe() && drop_probe() && split_at_probe() && split_with_probe() &&
-           take_last_probe() && take_nth_probe() && partition_probe() && partition_all_probe() &&
+           keys_probe() && vals_probe() && reduce_function_probe() && filter_probe() && keep_probe() &&
+           keep_indexed_probe() && filterv_probe() && take_probe() && drop_probe() && split_at_probe() &&
+           split_with_probe() && take_last_probe() && take_nth_probe() && partition_probe() && partition_all_probe() &&
            partition_by_probe() && drop_last_probe() && butlast_probe() && last_probe() && nth_probe() &&
            take_while_probe() && drop_while_probe() && dedupe_probe() && distinct_probe() && flatten_probe() &&
            interleave_probe() && interpose_probe() && frequencies_probe() && group_by_probe() && not_empty_probe() &&
