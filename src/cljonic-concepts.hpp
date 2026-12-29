@@ -283,6 +283,7 @@ enum class producer_kind {
     keep,
     keep_indexed,
     keys,
+    vals,
     take_nth,
     partition,
     partition_all,

@@ -91,6 +91,7 @@
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - \ref Juxt "juxt"
  * - \ref KeepFunction "keep", \ref KeepIndexedFunction "keep_indexed", \ref KeysFunction "keys"
+ * - \ref ValsFunction "vals"
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
  *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
@@ -269,5 +270,6 @@
 #include <cljonic-take-nth.hpp>
 #include <cljonic-take.hpp>
 #include <cljonic-try-result.hpp>
+#include <cljonic-vals.hpp>
 
 namespace cljonic::core {}
