@@ -160,6 +160,17 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∀ context: the additional core convenience family includes `get_in`, `assoc_in`, `update`, `update_in`, `merge`, `merge_with`, `select_keys`, `keys`, `vals`, `zipmap`, `update_keys`, `update_vals`, `vector`, `vec`, `hash_map`, `hash_set`, `swap_vals`, `reset_vals`, `str`, `pr_str`, `prn_str`, and `replicate`
   {source: stakeholder_decided, decided_by: original_spec_author}
 
+λ REQ-FN-029J(x).
+  ∀ `keys(map)`: accepts exactly one `Map<K, V, Capacity>` and returns an owning finite lazy `KeysProducer<K, V, Capacity>` over copied Map keys
+  ∧ result traversal: yields each key exactly once in the Map's logical traversal order ∧ has the same key order as `seq(map)`'s MapEntry key projection ∧ independent traversals observe equivalent key sequences
+  ∧ Map: remains unchanged ∧ key values: are independently copied ∧ result: requires no dynamic allocation ∧ is constexpr and noexcept when Map traversal and key construction permit
+  ∧ empty Map: yields no keys ∧ a zero-capacity Map: yields no keys
+  ∧ wrong arity, non-Map input, Map key storage outside the existing collection element contract, or unsupported source/result type: rejected at compile time with one targeted `keys` diagnostic naming the supported Map domain
+  ∧ callback, mutation, hidden-state, exception, RTTI, and external-range behavior: none ∧ no separate free-function or member ordering contract is introduced for Map traversal
+  ∧ lifecycle: this contract is binding ∧ implementation approval and verification remain explicit and separate ∧ no publication or implementation claim follows from contract approval
+  rationale: `keys(map)` projects Clojure-compatible Map key sequence semantics onto cljonic's bounded Map traversal while preserving Map's unordered-semantic and immutable-value model
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-29, rationale_source: origin_artifact, origin_artifact: Clojure keys documentation and explicit user approval, rationale_approved_by: human, compound_by_design: true}
+
 λ REQ-FN-029A(x).
   ∀ user-facing Vector creation guidance: prefers the lowercase `vector` factory at runtime and compile time ∧ the public `Vector<T, Capacity>` type and its existing constructors remain supported, including direct construction from external non-cljonic C++ ranges and views
   ∧ ∀ `vector<T>()`: returns an empty owning `Vector<T, 0>` ∧ `T` satisfies the `NothrowCollectionElement` storage contract
@@ -341,4 +352,4 @@ This module specifies specialized domain conveniences built on top of lower modu
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, nested `get_in` lookup, and the test suite (`REQ-TEST-*`).
-- **Governed REQs**: `REQ-FN-023`, `REQ-FN-024`, `REQ-FN-028`, `REQ-FN-030`, `REQ-FN-002J`, `REQ-FN-015`, `REQ-FN-016`, `REQ-FN-017`, `REQ-FN-018`, `REQ-FN-019`, `REQ-FN-020`, `REQ-FN-022`, `REQ-FN-031`, `REQ-PLAT-033`, `REQ-PLAT-034`, `REQ-PLAT-035`, `REQ-PLAT-038`, `REQ-PLAT-039`, `REQ-PLAT-040`, `REQ-PLAT-041`, `REQ-PLAT-042`, `REQ-FN-002K`, `REQ-FN-002O`, `REQ-VAL-022`, `REQ-FN-002I`, `REQ-FN-002I1`, `REQ-FN-021`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029B`, `REQ-FN-029I`, `REQ-FN-029H`, `REQ-FN-029D`, `REQ-FN-029E`, `REQ-FN-029F`, `REQ-FN-029G`, `REQ-PLAT-024`, `REQ-PLAT-025`, `REQ-PLAT-026`, `REQ-PLAT-027`, `REQ-PLAT-028`, `REQ-PLAT-029`, `REQ-PLAT-030`, `REQ-PLAT-031`, `REQ-PLAT-032`, `REQ-TEST-001`, `REQ-TEST-002`, `REQ-TEST-003`, `REQ-TEST-004`, `REQ-TEST-005`.
+- **Governed REQs**: `REQ-FN-023`, `REQ-FN-024`, `REQ-FN-028`, `REQ-FN-030`, `REQ-FN-002J`, `REQ-FN-015`, `REQ-FN-016`, `REQ-FN-017`, `REQ-FN-018`, `REQ-FN-019`, `REQ-FN-020`, `REQ-FN-022`, `REQ-FN-031`, `REQ-PLAT-033`, `REQ-PLAT-034`, `REQ-PLAT-035`, `REQ-PLAT-038`, `REQ-PLAT-039`, `REQ-PLAT-040`, `REQ-PLAT-041`, `REQ-PLAT-042`, `REQ-FN-002K`, `REQ-FN-002O`, `REQ-VAL-022`, `REQ-FN-002I`, `REQ-FN-002I1`, `REQ-FN-021`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029B`, `REQ-FN-029I`, `REQ-FN-029J`, `REQ-FN-029H`, `REQ-FN-029D`, `REQ-FN-029E`, `REQ-FN-029F`, `REQ-FN-029G`, `REQ-PLAT-024`, `REQ-PLAT-025`, `REQ-PLAT-026`, `REQ-PLAT-027`, `REQ-PLAT-028`, `REQ-PLAT-029`, `REQ-PLAT-030`, `REQ-PLAT-031`, `REQ-PLAT-032`, `REQ-TEST-001`, `REQ-TEST-002`, `REQ-TEST-003`, `REQ-TEST-004`, `REQ-TEST-005`.
