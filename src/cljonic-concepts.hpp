@@ -279,6 +279,7 @@ enum class producer_kind {
     interleave,
     interpose,
     map,
+    map_indexed,
     filter,
     keep,
     keep_indexed,

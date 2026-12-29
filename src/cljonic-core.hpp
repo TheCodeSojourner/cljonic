@@ -92,7 +92,8 @@
  * - \ref Juxt "juxt"
  * - \ref KeepFunction "keep", \ref KeepIndexedFunction "keep_indexed", \ref KeysFunction "keys"
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
- * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
+ * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry",
+ *   \ref MapIndexedFunction "map_indexed", mapcat, mapv,
  *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
@@ -236,6 +237,7 @@
 #include <cljonic-last.hpp>
 #include <cljonic-less-equal.hpp>
 #include <cljonic-less.hpp>
+#include <cljonic-map-indexed.hpp>
 #include <cljonic-map.hpp>
 #include <cljonic-max.hpp>
 #include <cljonic-min.hpp>
