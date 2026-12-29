@@ -1,5 +1,5 @@
 -- allium: 3
--- lifecycle: deferred
+-- lifecycle: active
 -- REQ-FN-071: nthnext(source, n) exactly aliases drop(n, source);
 -- nthrest(source, n) exactly aliases nthnext(source, n).
 -- REQ-FN-081A-D: nth(source, index) and nth(source, index, not_found)
@@ -377,11 +377,14 @@ entity MapIndexed {
     source_argument_position: Integer
     callback_is_pure_and_non_allocating: Boolean
     receives_zero_based_index: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
+    result_is_finite_owning_map_indexed_producer: Boolean
+    construction_is_lazy: Boolean
+    result_source_window_is_bounded: Boolean
     result_element_type_is_callback_result_type: Boolean
-    failure_policy_is_typed: Boolean
+    independent_traversals_restart_at_zero: Boolean
+    count_is_exact_source_window: Boolean
+    map_set_order_is_semantically_unordered: Boolean
+    rejected_calls_are_compile_time_diagnostics: Boolean
     preserves_input: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
@@ -390,11 +393,14 @@ entity MapIndexed {
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
     invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
     invariant ZeroBasedIndexIsDeclared { this.receives_zero_based_index = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
+    invariant ResultIsFiniteOwningMapIndexedProducer { this.result_is_finite_owning_map_indexed_producer = true }
+    invariant ConstructionIsLazy { this.construction_is_lazy = true }
+    invariant ResultSourceWindowIsBounded { this.result_source_window_is_bounded = true }
     invariant ResultElementTypeIsCallbackResultType { this.result_element_type_is_callback_result_type = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant IndependentTraversalsRestartAtZero { this.independent_traversals_restart_at_zero = true }
+    invariant CountIsExactSourceWindow { this.count_is_exact_source_window = true }
+    invariant MapSetOrderIsSemanticallyUnordered { this.map_set_order_is_semantically_unordered = true }
+    invariant RejectedCallsAreCompileTimeDiagnostics { this.rejected_calls_are_compile_time_diagnostics = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
