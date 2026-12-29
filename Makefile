@@ -99,6 +99,7 @@ COMPILE_FAIL_TARGETS = \
 	reduce-compile-fail \
 	filter-compile-fail \
 	keep-indexed-compile-fail \
+	keys-compile-fail \
 	not-equal-compile-fail \
 	assoc-compile-fail \
 	assoc-in-compile-fail \
@@ -335,6 +336,9 @@ filter-compile-fail: cljonic scripts/check-filter-compile-failures.py
 
 keep-indexed-compile-fail: cljonic scripts/check-keep-indexed-compile-failures.py
 	@python3 scripts/check-keep-indexed-compile-failures.py
+
+keys-compile-fail: cljonic scripts/check-keys-compile-failures.py
+	@python3 scripts/check-keys-compile-failures.py
 
 assoc-compile-fail: cljonic scripts/check-assoc-compile-failures.py
 	@python3 scripts/check-assoc-compile-failures.py
