@@ -86,6 +86,7 @@ entity-fields.IsZero
 entity-fields.Iterate
 entity-fields.Juxt
 entity-fields.KeepFunction
+entity-fields.KeysFunction
 entity-fields.Last
 entity-fields.LessEqualFunction
 entity-fields.LessFunction
@@ -1567,6 +1568,14 @@ invariant.KeepFunction.RepeatedTraversalIsIndependent
 invariant.KeepFunction.ResultIsLazy
 invariant.KeepFunction.ResultIsOwningKeepProducer
 invariant.KeepFunction.SourceIsSecondArgument
+invariant.KeysFunction.AcceptsExactlyOneMap
+invariant.KeysFunction.CanonicalKeysOperation
+invariant.KeysFunction.EmptyMapYieldsNoKeys
+invariant.KeysFunction.InvalidCallsHaveTargetedKeysDiagnostic
+invariant.KeysFunction.RepeatedTraversalIsIndependent
+invariant.KeysFunction.ResultIsLazy
+invariant.KeysFunction.ResultIsOwningKeysProducer
+invariant.KeysFunction.YieldsCopiedKeysInMapTraversalOrder
 invariant.Last.AllCljonicCollectionsProducersAndMapEntryAdmitted
 invariant.Last.ConstexprNoexceptNoHeapNoRttiNonmutating
 invariant.Last.CyclePreservesCurrentLogicalPositionAndExistingRestartPolicy

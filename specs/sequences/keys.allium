@@ -1,0 +1,26 @@
+-- allium: 1
+
+-- Keys free function (REQ-FN-029J).
+-- `keys(map)` returns an owning finite lazy producer of copied Map keys.
+
+entity KeysFunction {
+    canonical_keys_operation: Boolean
+    accepts_exactly_one_map: Boolean
+    result_is_owning_keys_producer: Boolean
+    result_is_lazy: Boolean
+    yields_copied_keys_in_map_traversal_order: Boolean
+    repeated_traversal_is_independent: Boolean
+    empty_map_yields_no_keys: Boolean
+    invalid_calls_have_targeted_keys_diagnostic: Boolean
+
+    invariant CanonicalKeysOperation { this.canonical_keys_operation = true }
+    invariant AcceptsExactlyOneMap { this.accepts_exactly_one_map = true }
+    invariant ResultIsOwningKeysProducer { this.result_is_owning_keys_producer = true }
+    invariant ResultIsLazy { this.result_is_lazy = true }
+    invariant YieldsCopiedKeysInMapTraversalOrder { this.yields_copied_keys_in_map_traversal_order = true }
+    invariant RepeatedTraversalIsIndependent { this.repeated_traversal_is_independent = true }
+    invariant EmptyMapYieldsNoKeys { this.empty_map_yields_no_keys = true }
+    invariant InvalidCallsHaveTargetedKeysDiagnostic { this.invalid_calls_have_targeted_keys_diagnostic = true }
+}
+
+actor KeysFunctionOperator { identified_by: KeysFunction }
