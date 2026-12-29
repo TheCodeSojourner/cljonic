@@ -93,6 +93,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto is_odd_probe() noexcept -> bool;
 [[nodiscard]] auto map_entry_probe() noexcept -> bool;
 [[nodiscard]] auto map_probe() noexcept -> bool;
+[[nodiscard]] auto map_indexed_probe() noexcept -> bool;
 [[nodiscard]] auto not_equal_probe() noexcept -> bool;
 [[nodiscard]] auto map_function_probe() noexcept -> bool;
 [[nodiscard]] auto keys_probe() noexcept -> bool;

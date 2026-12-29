@@ -96,6 +96,7 @@ COMPILE_FAIL_TARGETS = \
 	equal-compile-fail \
 	is-distinct-compile-fail \
 	map-compile-fail \
+	map-indexed-compile-fail \
 	reduce-compile-fail \
 	filter-compile-fail \
 	keep-indexed-compile-fail \
@@ -206,6 +207,7 @@ help:
 	@printf '%-12s %s\n' 'string-factory-compile-fail' 'Verify string factory admission, capacity bounds, and targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'map-entry-factory-compile-fail' 'Verify map_entry factory arity, element admission, and targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'map-compile-fail' 'Verify map source, callback, and result admission with targeted rejection diagnostics'
+	@printf '%-12s %s\n' 'map-indexed-compile-fail' 'Verify map_indexed source, callback, and result admission'
 	@printf '%-12s %s\n' 'reduce-compile-fail' 'Verify reduce source, function, accumulator, and conversion admission with targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'filter-compile-fail' 'Verify filter source, predicate, conversion, and targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'keep-indexed-compile-fail' 'Verify Keep Indexed source, transformer, conversion, and targeted rejection diagnostics'
@@ -328,6 +330,9 @@ not-equal-compile-fail: cljonic scripts/check-not-equal-compile-failures.py
 
 map-compile-fail: cljonic scripts/check-map-compile-failures.py
 	@python3 scripts/check-map-compile-failures.py
+
+map-indexed-compile-fail: cljonic scripts/check-map-indexed-compile-failures.py
+	@python3 scripts/check-map-indexed-compile-failures.py
 
 reduce-compile-fail: cljonic scripts/check-reduce-compile-failures.py
 	@python3 scripts/check-reduce-compile-failures.py

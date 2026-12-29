@@ -87,6 +87,8 @@ TEST_CASE("Collection shaping transformation contracts", "[collection-shaping][s
     TRACE_ID("invariant.KeepIndexed.RepeatedTraversalIsIndependent");
     TRACE_ID("invariant.KeepIndexed.MapAndSetOrderIsSemanticallyUnordered");
     TRACE_ID("invariant.KeepIndexed.InvalidCallsHaveTargetedKeepIndexedDiagnostic");
+    TRACE_ID("invariant.KeepIndexed.FailurePolicyIsTyped");
+    TRACE_ID("invariant.KeepIndexed.InputIsPreserved");
     TRACE_ID("entity-fields.Remove");
     TRACE_ID("invariant.Remove.MinimumArityIsTwo");
     TRACE_ID("invariant.Remove.MaximumArityIsTwo");
@@ -308,11 +310,14 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     TRACE_ID("invariant.MapIndexed.SourceIsSecondArgument");
     TRACE_ID("invariant.MapIndexed.CallbackIsPureAndNonAllocating");
     TRACE_ID("invariant.MapIndexed.ZeroBasedIndexIsDeclared");
-    TRACE_ID("invariant.MapIndexed.ReturnsBoundedResult");
-    TRACE_ID("invariant.MapIndexed.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.MapIndexed.ResultCapacityIsSourceCapacityBound");
+    TRACE_ID("invariant.MapIndexed.ResultIsFiniteOwningMapIndexedProducer");
+    TRACE_ID("invariant.MapIndexed.ConstructionIsLazy");
+    TRACE_ID("invariant.MapIndexed.ResultSourceWindowIsBounded");
     TRACE_ID("invariant.MapIndexed.ResultElementTypeIsCallbackResultType");
-    TRACE_ID("invariant.MapIndexed.FailurePolicyIsTyped");
+    TRACE_ID("invariant.MapIndexed.IndependentTraversalsRestartAtZero");
+    TRACE_ID("invariant.MapIndexed.CountIsExactSourceWindow");
+    TRACE_ID("invariant.MapIndexed.MapSetOrderIsSemanticallyUnordered");
+    TRACE_ID("invariant.MapIndexed.RejectedCallsAreCompileTimeDiagnostics");
     TRACE_ID("invariant.MapIndexed.InputIsPreserved");
     TRACE_ID("entity-fields.Rseq");
     TRACE_ID("invariant.Rseq.MinimumArityIsOne");
