@@ -101,29 +101,37 @@ entity Keep {
 }
 
 entity KeepIndexed {
-    minimum_arity: Integer
-    maximum_arity: Integer
-    callback_argument_position: Integer
-    source_argument_position: Integer
-    callback_is_pure_and_non_allocating: Boolean
+    canonical_keep_indexed_operation: Boolean
+    source_is_second_argument: Boolean
+    result_is_owning_keep_indexed_producer: Boolean
+    result_is_lazy: Boolean
     receives_zero_based_index: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    result_element_type_is_callback_result_type: Boolean
+    presence_is_explicit: Boolean
+    input_output_types_may_differ: Boolean
+    absent_results_emit_nothing: Boolean
+    bounded_observation: Boolean
+    construction_has_no_traversal_or_callback: Boolean
+    count_is_exact_present_cardinality: Boolean
+    repeated_traversal_is_independent: Boolean
+    map_and_set_order_is_semantically_unordered: Boolean
+    invalid_calls_have_targeted_keep_indexed_diagnostic: Boolean
     failure_policy_is_typed: Boolean
     preserves_input: Boolean
 
-    invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
-    invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
-    invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
+    invariant CanonicalKeepIndexedOperation { this.canonical_keep_indexed_operation = true }
+    invariant SourceIsSecondArgument { this.source_is_second_argument = true }
+    invariant ResultIsOwningKeepIndexedProducer { this.result_is_owning_keep_indexed_producer = true }
+    invariant ResultIsLazy { this.result_is_lazy = true }
     invariant ZeroBasedIndexIsDeclared { this.receives_zero_based_index = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant ResultElementTypeIsCallbackResultType { this.result_element_type_is_callback_result_type = true }
+    invariant PresenceIsExplicit { this.presence_is_explicit = true }
+    invariant InputOutputTypesMayDiffer { this.input_output_types_may_differ = true }
+    invariant AbsentResultsEmitNothing { this.absent_results_emit_nothing = true }
+    invariant BoundedObservation { this.bounded_observation = true }
+    invariant ConstructionHasNoTraversalOrCallback { this.construction_has_no_traversal_or_callback = true }
+    invariant CountIsExactPresentCardinality { this.count_is_exact_present_cardinality = true }
+    invariant RepeatedTraversalIsIndependent { this.repeated_traversal_is_independent = true }
+    invariant MapAndSetOrderIsSemanticallyUnordered { this.map_and_set_order_is_semantically_unordered = true }
+    invariant InvalidCallsHaveTargetedKeepIndexedDiagnostic { this.invalid_calls_have_targeted_keep_indexed_diagnostic = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
