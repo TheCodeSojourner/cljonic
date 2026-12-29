@@ -1,5 +1,35 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-map-indexed-api-complete
+- current_timestamp: 2026-12-29T13:59:33-07:00
+- session_complete: true
+- task: Complete and converge the map_indexed free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, Doxygen, no-heap evidence, traceability, and repository validation.
+- recover: Added binding REQ-FN-087, MapIndexedFunction and MapIndexedProducer vocabulary, S2 architecture coordination, active collection-shaping Allium MapIndexed entity, implementation, modular and single-header tests, compile-failure coverage, no-heap runtime coverage, public-header and cheatsheet publication, a Doxygen example, and the traceability snapshot. Corrected the collection-shaping spec lifecycle from deferred to active. Updated generic Doxygen and test callbacks to const auto and decltype, and replaced plus expressions with add. Regenerated the 3269-obligation snapshot from current specs. Ordinary test TRACE_ID coverage has zero snapshot gaps. No-heap and aggregate gates pass.
+- questions:
+  - None unresolved for the map_indexed contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - map_indexed(callback, source) accepts exactly one callback and one cljonic source.
+  - The callback receives a zero-based std::size_t index and the const source element.
+  - The result is an owning finite lazy MapIndexedProducer; independent traversals restart at zero.
+  - Map and Set traversal order remains semantically unordered.
+  - Doxygen and tests use const auto, decltype(value), cljonic add, and cljonic equal idioms.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements structure: PASS, 452 unique clauses.
+  - Vocabulary structure: PASS, 303 terms.
+  - Allium check/analyse: PASS.
+  - Architecture S5>S4>S3>S2>S1: PASS.
+  - Modular/single-header map_indexed tests: PASS.
+  - MapIndexed compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Docs examples: PASS, 169 compiled examples.
+  - Traceability: PASS, snapshot 3269 obligations.
+  - Ordinary test TRACE_ID gaps: 0.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: gybis-fini-vals-api-complete
 - current_timestamp: 2026-12-29T12:11:04-07:00
 - session_complete: true
