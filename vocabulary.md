@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 status: draft
 ---
 
@@ -11,13 +11,13 @@ status: draft
 The current implementation and tests cover the collection and value types
 (`Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String`, and `Variant`), the
 producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
-`DropWhile`, `DropLastProducer`, `KeepProducer`, and `KeepIndexedProducer`,
+`DropWhile`, `DropLastProducer`, `KeepProducer`, `KeepIndexedProducer`, and `KeysProducer`,
 with their direct construction, member observation, callable collection forms,
 and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
 `filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`,
-`butlast`, `last`, `juxt`, `keep`, and `keep_indexed`; producer materialization
+`butlast`, `last`, `juxt`, `keep`, `keep_indexed`, and `keys`; producer materialization
 through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
@@ -1053,6 +1053,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** FilterFunction, Producer, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `filter(is_even, vector(1, 2, 3, 4))` yields a `FilterProducer`; materializing or observing it yields `2, 4`.
+
+### KeysFunction
+- **Definition:** The `keys(map)` free function returning an owning finite lazy `KeysProducer`. It accepts exactly one Map and yields independent copies of each Map key in the Map's logical traversal order. Empty Maps yield no keys; the input Map remains unchanged.
+- **Deprecated Synonyms:** keys function, Map key projection
+- **Related:** KeysProducer, Map, MapEntry, Seq, Producer, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keys(hash_map(1, 10, 2, 20))` yields keys `1` and `2` in Map logical traversal order.
+
+### KeysProducer
+- **Definition:** The owning lazy producer returned by `KeysFunction`. It owns a copy of the input Map, performs no traversal or key materialization during construction, yields copied keys through independent const traversal, and exposes the copied Map key count as its bounded count.
+- **Deprecated Synonyms:** None
+- **Related:** KeysFunction, Map, MapEntry, Seq, Producer
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keys(hash_map(1, 10, 2, 20))` yields a `KeysProducer` that can be observed or counted without mutating the Map.
 
 ### KeepFunction
 - **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.
