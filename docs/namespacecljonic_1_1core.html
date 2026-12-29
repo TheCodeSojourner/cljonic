@@ -154,6 +154,8 @@ Classes</h2></td></tr>
 <tr class="memitem:KeepTransformerResult_3C_20F_2C_20Source_2C_20std_3A_3Avoid_5Ft_3C_20std_3A_3Ainvoke_5Fresult_5Ft_3C_20const_20std_3A_3Adecay_5Ft_3C_20F_20_3E_20_26_2C_20std_3A_3Aranges_3A_3Arange_5Freference_5Ft_3C_20const_20Source_20_3E_20_3E_20_3E_20_3E" id="r_KeepTransformerResult_3C_20F_2C_20Source_2C_20std_3A_3Avoid_5Ft_3C_20std_3A_3Ainvoke_5Fresult_5Ft_3C_20const_20std_3A_3Adecay_5Ft_3C_20F_20_3E_20_26_2C_20std_3A_3Aranges_3A_3Arange_5Freference_5Ft_3C_20const_20Source_20_3E_20_3E_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_keep_transformer_result_3_01_f_00_01_source_00_01std_1_1void__t_3_01sta420015cc835258b7b515f3b4c7d9d5d.html">KeepTransformerResult&lt; F, Source, std::void_t&lt; std::invoke_result_t&lt; const std::decay_t&lt; F &gt; &amp;, std::ranges::range_reference_t&lt; const Source &gt; &gt; &gt; &gt;</a></td></tr>
 <tr class="memitem:KeysProducer" id="r_KeysProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_keys_producer.html">KeysProducer</a></td></tr>
 <tr class="memitem:KeysProducer_3C_20cljonic_3A_3AMap_3C_20K_2C_20V_2C_20CapacityValue_20_3E_20_3E" id="r_KeysProducer_3C_20cljonic_3A_3AMap_3C_20K_2C_20V_2C_20CapacityValue_20_3E_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_keys_producer_3_01cljonic_1_1_map_3_01_k_00_01_v_00_01_capacity_value_01_4_01_4.html">KeysProducer&lt; cljonic::Map&lt; K, V, CapacityValue &gt; &gt;</a></td></tr>
+<tr class="memitem:MapIndexedProducer" id="r_MapIndexedProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_map_indexed_producer.html">MapIndexedProducer</a></td></tr>
+<tr class="memitem:MapIndexedProducerTraits" id="r_MapIndexedProducerTraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcljonic_1_1core_1_1_map_indexed_producer_traits.html">MapIndexedProducerTraits</a></td></tr>
 <tr class="memitem:MapProducer" id="r_MapProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_map_producer.html">MapProducer</a></td></tr>
 <tr class="memitem:PartitionAllProducer" id="r_PartitionAllProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_all_producer.html">PartitionAllProducer</a></td></tr>
 <tr class="memitem:PartitionByProducer" id="r_PartitionByProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_partition_by_producer.html">PartitionByProducer</a></td></tr>
@@ -1514,6 +1516,11 @@ requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pa
 <tr class="memitem:ac871a4ec8271e0879837568fe2ca7325" id="r_ac871a4ec8271e0879837568fe2ca7325"><td class="memTemplParams" colspan="2">template&lt;typename Lhs, typename Rhs, typename Third&gt; <br />
 requires (!<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Lhs, Rhs&gt; || !<a class="el" href="conceptcljonic_1_1concepts__detail_1_1_compare_pair_admissible.html">cljonic::concepts_detail::ComparePairAdmissible</a>&lt;Rhs, Third&gt;)</td></tr>
 <tr class="memitem:ac871a4ec8271e0879837568fe2ca7325 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac871a4ec8271e0879837568fe2ca7325">less</a> (const Lhs &amp;lhs, const Rhs &amp;rhs, const Third &amp;third) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac165ca72d64715ab390c47eb43f8014a" id="r_ac165ca72d64715ab390c47eb43f8014a"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; <br />
+requires concepts_detail::MapIndexedCallable&lt;F, Source&gt;</td></tr>
+<tr class="memitem:ac165ca72d64715ab390c47eb43f8014a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac165ca72d64715ab390c47eb43f8014a">map_indexed</a> (const F &amp;callback, const Source &amp;source) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_map_indexed_producer.html">MapIndexedProducer</a>&lt; std::decay_t&lt; F &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td></tr>
+<tr class="memitem:a0cf01fdc8b2e5ef16f3709cb098268ba" id="r_a0cf01fdc8b2e5ef16f3709cb098268ba"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a0cf01fdc8b2e5ef16f3709cb098268ba template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0cf01fdc8b2e5ef16f3709cb098268ba">map_indexed</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:a8a66f58aec858e29cbae48ad7fc364be" id="r_a8a66f58aec858e29cbae48ad7fc364be"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
 requires concepts_detail::MapCallable&lt;F, Sources...&gt;</td></tr>
 <tr class="memitem:a8a66f58aec858e29cbae48ad7fc364be template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8a66f58aec858e29cbae48ad7fc364be">map</a> (const F &amp;function, const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_map_producer.html">core::MapProducer</a>&lt; std::remove_cvref_t&lt; F &gt;, std::remove_cvref_t&lt; Sources &gt;... &gt;</td></tr>
@@ -17518,6 +17525,69 @@ requires (sizeof...(Args) != 2U)</div>
 
 </div>
 </div>
+<a id="a0cf01fdc8b2e5ef16f3709cb098268ba" name="a0cf01fdc8b2e5ef16f3709cb098268ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cf01fdc8b2e5ef16f3709cb098268ba">&#9670;&#160;</a></span>map_indexed() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::map_indexed </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-map-indexed_8hpp_source.html#l00174">174</a> of file <a class="el" href="cljonic-map-indexed_8hpp_source.html">cljonic-map-indexed.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac165ca72d64715ab390c47eb43f8014a" name="ac165ca72d64715ab390c47eb43f8014a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac165ca72d64715ab390c47eb43f8014a">&#9670;&#160;</a></span>map_indexed() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename Source&gt; <br />
+requires concepts_detail::MapIndexedCallable&lt;F, Source&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::map_indexed </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1core_1_1_map_indexed_producer.html">MapIndexedProducer</a>&lt; std::decay_t&lt; F &gt;, std::remove_cvref_t&lt; Source &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-map-indexed_8hpp_source.html#l00168">168</a> of file <a class="el" href="cljonic-map-indexed_8hpp_source.html">cljonic-map-indexed.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a2229b0806202d2255efcee233bbaa991" name="a2229b0806202d2255efcee233bbaa991"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2229b0806202d2255efcee233bbaa991">&#9670;&#160;</a></span>max() <span class="overload">[1/7]</span></h2>
 
@@ -24769,7 +24839,7 @@ template&lt;typename F, typename Source&gt; </div>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line">}()</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00455">cljonic-concepts.hpp:455</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00456">cljonic-concepts.hpp:456</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a21d18a5fa2793a101149643b79c1684f"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a21d18a5fa2793a101149643b79c1684f">cljonic::concepts_detail::CallableParameterTypes</a></div><div class="ttdeci">CallableParameters&lt; std::decay_t&lt; F &gt; &gt;::type CallableParameterTypes</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00136">cljonic-concepts.hpp:136</a></div></div>
 <div class="ttc" id="astructcljonic_1_1concepts__detail_1_1_callable_parameters_html"><div class="ttname"><a href="structcljonic_1_1concepts__detail_1_1_callable_parameters.html">cljonic::concepts_detail::CallableParameters</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00129">cljonic-concepts.hpp:129</a></div></div>
 </div><!-- fragment -->
