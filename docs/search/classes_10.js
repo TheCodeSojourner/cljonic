@@ -27,5 +27,5 @@ var searchData=
   ['repeatelementdomainviolation_24',['RepeatElementDomainViolation',['../structcljonic_1_1concepts__detail_1_1_repeat_element_domain_violation.html',1,'cljonic::concepts_detail']]],
   ['repeatnextaccess_25',['RepeatNextAccess',['../structcljonic_1_1concepts__detail_1_1_repeat_next_access.html',1,'cljonic::concepts_detail']]],
   ['result_26',['Result',['../structcljonic_1_1core_1_1conversion__detail_1_1_result.html',1,'cljonic::core::conversion_detail']]],
-  ['result_5ftype_27',['result_type',['../structcljonic_1_1core_1_1_keep_transformer_result.html',1,'cljonic::core']]]
+  ['result_5ftype_27',['result_type',['../structcljonic_1_1core_1_1_keep_indexed_transformer_result.html',1,'cljonic::core::result_type&lt; F, Source &gt;'],['../structcljonic_1_1core_1_1_keep_transformer_result.html',1,'cljonic::core::result_type&lt; F, Source &gt;']]]
 ];

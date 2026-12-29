@@ -12,7 +12,7 @@ var searchData=
   ['to_9',['to',['../namespacecljonic_1_1core.html#a4bfe7bca39378bfa739797855f867f4f',1,'cljonic::core::to(SourceType &amp;&amp;source, Policy policy={}) noexcept -&gt; conversion_detail::ValueType&lt; Destination &gt;'],['../namespacecljonic_1_1core.html#ab02aca684dc15e2b718d5d9ea8c08c37',1,'cljonic::core::to(SourceType &amp;&amp;source, Policy policy={}) noexcept -&gt; void']]],
   ['to_20do_20when_20a_20call_20is_20rejected_10',['What to do when a call is rejected',['../implicit-conversions.html#conversion-explicit',1,'']]],
   ['totallyordered_11',['TotallyOrdered',['../conceptcljonic_1_1concepts_1_1_totally_ordered.html',1,'cljonic::concepts']]],
-  ['transformer_12',['Transformer',['../classcljonic_1_1core_1_1_keep_producer.html#a3721e97386d60df28065a8b2f62dd588',1,'cljonic::core::KeepProducer']]],
+  ['transformer_12',['Transformer',['../classcljonic_1_1core_1_1_keep_producer.html#a3721e97386d60df28065a8b2f62dd588',1,'cljonic::core::KeepProducer::Transformer'],['../classcljonic_1_1core_1_1_keep_indexed_producer.html#a7494456bf7a445bdc50aa3651595c30a',1,'cljonic::core::KeepIndexedProducer::Transformer']]],
   ['truncate_13',['truncate',['../namespacecljonic_1_1core_1_1conversion.html#ac1384d21a05fe00e8fe067ef5c70e8d4',1,'cljonic::core::conversion']]],
   ['truncated_5ffloat_5fin_5finteger_5frange_14',['truncated_float_in_integer_range',['../namespacecljonic_1_1core_1_1conversion__detail.html#a14dc99f6131c87bbfdcbd19dbb62df13',1,'cljonic::core::conversion_detail']]],
   ['truncatetag_15',['TruncateTag',['../structcljonic_1_1core_1_1conversion_1_1_truncate_tag.html',1,'cljonic::core::conversion']]],
