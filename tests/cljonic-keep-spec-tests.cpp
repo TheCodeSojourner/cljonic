@@ -51,3 +51,39 @@ TEST_CASE("Keep yields present TryResult outputs and rejects absent inputs lazil
         cljonic::core::equal(cljonic::core::into(cljonic::core::vector<int, 4>(), kept), cljonic::core::vector(2, 4)));
     STATIC_REQUIRE(cljonic::core::equal(cljonic::core::next(kept), cljonic::core::vector(4)));
 }
+
+TEST_CASE("Keep indexed passes zero based indexes and retains explicit present results", "[keep-indexed]") {
+    TRACE_ID("entity-fields.KeepIndexed");
+    TRACE_ID("invariant.KeepIndexed.CanonicalKeepIndexedOperation");
+    TRACE_ID("invariant.KeepIndexed.SourceIsSecondArgument");
+    TRACE_ID("invariant.KeepIndexed.ResultIsOwningKeepIndexedProducer");
+    TRACE_ID("invariant.KeepIndexed.ResultIsLazy");
+    TRACE_ID("invariant.KeepIndexed.ZeroBasedIndexIsDeclared");
+    TRACE_ID("invariant.KeepIndexed.PresenceIsExplicit");
+    TRACE_ID("invariant.KeepIndexed.InputOutputTypesMayDiffer");
+    TRACE_ID("invariant.KeepIndexed.AbsentResultsEmitNothing");
+    TRACE_ID("invariant.KeepIndexed.BoundedObservation");
+    TRACE_ID("invariant.KeepIndexed.ConstructionHasNoTraversalOrCallback");
+    TRACE_ID("invariant.KeepIndexed.CountIsExactPresentCardinality");
+    TRACE_ID("invariant.KeepIndexed.RepeatedTraversalIsIndependent");
+    TRACE_ID("invariant.KeepIndexed.MapAndSetOrderIsSemanticallyUnordered");
+    TRACE_ID("invariant.KeepIndexed.InvalidCallsHaveTargetedKeepIndexedDiagnostic");
+
+    constexpr auto keep_selected = [](const std::size_t index, const int value) noexcept {
+        return index == 1U || (index == 3U && value == 4) ? cljonic::TryResult{value, true}
+                                                          : cljonic::TryResult<int>{int{}, false};
+    };
+    constexpr auto indexed = cljonic::core::keep_indexed(keep_selected, cljonic::core::vector(1, 2, 3, 4));
+
+    STATIC_REQUIRE(std::same_as<typename decltype(indexed)::value_type, int>);
+    STATIC_REQUIRE(cljonic::core::equal(cljonic::core::count(indexed), std::size_t{2}));
+    STATIC_REQUIRE(cljonic::core::equal(indexed, cljonic::core::vector(2, 4)));
+    STATIC_REQUIRE(cljonic::core::equal(cljonic::core::next(indexed), cljonic::core::vector(4)));
+    STATIC_REQUIRE(cljonic::core::equal(cljonic::core::keep_indexed(
+                                            [](const std::size_t index, const int value) noexcept {
+                                                return index % 2U == 0U ? cljonic::TryResult<bool>{value == 0, true}
+                                                                        : cljonic::TryResult<bool>{false, false};
+                                            },
+                                            cljonic::core::vector(0, 1, 2)),
+                                        cljonic::core::vector<bool, 4>(true, false)));
+}

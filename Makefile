@@ -98,6 +98,7 @@ COMPILE_FAIL_TARGETS = \
 	map-compile-fail \
 	reduce-compile-fail \
 	filter-compile-fail \
+	keep-indexed-compile-fail \
 	not-equal-compile-fail \
 	assoc-compile-fail \
 	assoc-in-compile-fail \
@@ -131,7 +132,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail nth-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
-.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail second-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail take-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
+.PHONY: help all test clean configure coverage coverage-cli sanitizer sanitizer-cli complexity complexity-cli format format-doc-samples core-cheatsheet-format docs-examples lint no-heap-src single-threaded-src no-heap-symbols no-heap-build no-heap-runtime no-heap range-compile-fail find-compile-fail frequencies-compile-fail group-by-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail second-compile-fail has-ffirst-compile-fail variant-compile-fail equal-compile-fail is-distinct-compile-fail every-pred-compile-fail fnil-compile-fail map-compile-fail reduce-compile-fail filter-compile-fail keep-indexed-compile-fail take-compile-fail not-equal-compile-fail assoc-compile-fail assoc-in-compile-fail can-assoc-compile-fail can-conj-compile-fail conj-compile-fail character-is-valid-compile-fail primitive-compile-fail source-construction-compile-fail producer-compile-fail ctad-compile-fail vector-factory-compile-fail hash-map-factory-compile-fail map-entry-factory-compile-fail hash-set-factory-compile-fail queue-factory-compile-fail string-factory-compile-fail header-guards diagnostic-coverage diagnostic-message-labels requirements-structure vocabulary-structure audit-scripts trace-id-check _traceability-obligation-ids-current _traceability-test-ids-current traceability-spec-to-code traceability-spec-to-code-update-snapshot traceability-category-report upsert-fast upsert-gate-fast upsert-gate upsert-gate-strict docs git validate cljonic cljonic-test
 
 help:
 	@printf '%-12s %s\n' 'all' 'Incremental parallel build and test run'
@@ -205,6 +206,7 @@ help:
 	@printf '%-12s %s\n' 'map-compile-fail' 'Verify map source, callback, and result admission with targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'reduce-compile-fail' 'Verify reduce source, function, accumulator, and conversion admission with targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'filter-compile-fail' 'Verify filter source, predicate, conversion, and targeted rejection diagnostics'
+	@printf '%-12s %s\n' 'keep-indexed-compile-fail' 'Verify Keep Indexed source, transformer, conversion, and targeted rejection diagnostics'
 	@printf '%-12s %s\n' 'partition-compile-fail' 'Verify partition source, pad, count, step, and arity rejection diagnostics'
 	@printf '%-12s %s\n' 'ctad-compile-fail' 'Verify out-of-domain Range deduction fails with one labeled REQ-DIAG-012 message'
 	@printf '%-12s %s\n' 'test' 'Incremental parallel rebuild and modular/generated parallel test run'
@@ -330,6 +332,9 @@ reduce-compile-fail: cljonic scripts/check-reduce-compile-failures.py
 
 filter-compile-fail: cljonic scripts/check-filter-compile-failures.py
 	@python3 scripts/check-filter-compile-failures.py
+
+keep-indexed-compile-fail: cljonic scripts/check-keep-indexed-compile-failures.py
+	@python3 scripts/check-keep-indexed-compile-failures.py
 
 assoc-compile-fail: cljonic scripts/check-assoc-compile-failures.py
 	@python3 scripts/check-assoc-compile-failures.py
