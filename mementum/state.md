@@ -1,5 +1,32 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-keys-api-doxygen
+- current_timestamp: 2026-12-29T10:41:27-07:00
+- session_complete: true
+- task: Converge the keys free-function API and correct its Doxygen example idioms.
+- recover: Added binding REQ-FN-029J, KeysFunction and KeysProducer vocabulary, S2 architecture coordination, an active keys Allium spec, implementation, modular and single-header tests, no-heap evidence, compile-failure coverage, public-header publication, Doxygen, traceability, and repository validation. Later corrected the tagged keys Doxygen example to use cljonic equal instead of native == for count and scalar comparisons. Modular/single-header keys tests passed 8 assertions, no-heap passed, 168 documentation examples passed, traceability passed, and make upsert-gate-fast passed.
+- questions:
+  - None unresolved for the keys contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - keys(map) accepts exactly one Map and returns an owning finite lazy KeysProducer of copied keys in Map logical traversal order.
+  - Independent observations are repeatable over the owned Map copy.
+  - Doxygen examples use cljonic equal rather than native ==.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements structure: PASS, 450 unique clauses.
+  - Vocabulary structure: PASS, 299 terms.
+  - Allium check/analyse: PASS.
+  - Architecture S5>S4>S3>S2>S1: PASS.
+  - Modular/single-header keys tests: PASS, 8 assertions each.
+  - Keys compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Docs examples: PASS, 168 compiled examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: gybis-fini-keep-indexed-cheatsheet
 - current_timestamp: 2026-12-28T18:36:05-07:00
 - session_complete: true
