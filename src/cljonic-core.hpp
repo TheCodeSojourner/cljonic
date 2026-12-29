@@ -91,7 +91,6 @@
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - \ref Juxt "juxt"
  * - \ref KeepFunction "keep", \ref KeepIndexedFunction "keep_indexed", \ref KeysFunction "keys"
- * - \ref ValsFunction "vals"
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
  *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
@@ -119,7 +118,7 @@
  *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
  *   \ref TryLast "try_last", \ref TryNth "try_nth", \ref TryPeek "try_peek", \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
- * - vals, \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
+ * - \ref ValsFunction "vals", \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
  *
  * See \ref ExplicitConversions "Explicit conversions" for numeric, character, and byte conversion policies, and \ref
