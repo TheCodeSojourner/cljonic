@@ -90,7 +90,7 @@
  *   \ref IsNegative "is_negative", \ref IsOdd "is_odd", \ref IsPositive "is_positive",
  *   \ref IsZero "is_zero", \ref Iterate "iterate"
  * - \ref Juxt "juxt"
- * - \ref KeepFunction "keep", \ref KeepIndexedFunction "keep_indexed", keys
+ * - \ref KeepFunction "keep", \ref KeepIndexedFunction "keep_indexed", \ref KeysFunction "keys"
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry", map_indexed, mapcat, mapv,
  *   \ref Max "max", max_key, merge, merge_with, \ref Min "min", min_key, \ref Mod "mod", \ref Mult "mult"
@@ -232,6 +232,7 @@
 #include <cljonic-is-zero.hpp>
 #include <cljonic-juxt.hpp>
 #include <cljonic-keep.hpp>
+#include <cljonic-keys.hpp>
 #include <cljonic-last.hpp>
 #include <cljonic-less-equal.hpp>
 #include <cljonic-less.hpp>
