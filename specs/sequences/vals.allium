@@ -1,0 +1,26 @@
+-- allium: 1
+
+-- Vals free function (REQ-FN-029K).
+-- `vals(map)` returns an owning finite lazy producer of copied Map values.
+
+entity ValsFunction {
+    canonical_vals_operation: Boolean
+    accepts_exactly_one_map: Boolean
+    result_is_owning_vals_producer: Boolean
+    result_is_lazy: Boolean
+    yields_copied_values_in_map_traversal_order: Boolean
+    repeated_traversal_is_independent: Boolean
+    empty_map_yields_no_values: Boolean
+    invalid_calls_have_targeted_vals_diagnostic: Boolean
+
+    invariant CanonicalValsOperation { this.canonical_vals_operation = true }
+    invariant AcceptsExactlyOneMap { this.accepts_exactly_one_map = true }
+    invariant ResultIsOwningValsProducer { this.result_is_owning_vals_producer = true }
+    invariant ResultIsLazy { this.result_is_lazy = true }
+    invariant YieldsCopiedValuesInMapTraversalOrder { this.yields_copied_values_in_map_traversal_order = true }
+    invariant RepeatedTraversalIsIndependent { this.repeated_traversal_is_independent = true }
+    invariant EmptyMapYieldsNoValues { this.empty_map_yields_no_values = true }
+    invariant InvalidCallsHaveTargetedValsDiagnostic { this.invalid_calls_have_targeted_vals_diagnostic = true }
+}
+
+actor ValsFunctionOperator { identified_by: ValsFunction }
