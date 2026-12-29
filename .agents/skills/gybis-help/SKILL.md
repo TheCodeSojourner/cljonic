@@ -25,7 +25,7 @@ CRITICAL CONSTRAINTS:
 
 | Skill Name | Description |
 |---|---|
-| `/gybis-arch-check` (`/ga-check`) | Validate architecture.md integrity & coherence |
+| `/gybis-arch-check` (`/ga-check`) | Check architecture.md internal structure and coherence |
 | `/gybis-arch-describe` (`/ga-describe`) | Describe arch in stakeholder prose |
 | `/gybis-arch-distill` (`/ga-distill`) | Create initial arch from specs |
 | `/gybis-arch-explain` (`/ga-explain`) | Explain arch in dev prose |
@@ -42,7 +42,7 @@ CRITICAL CONSTRAINTS:
 | `/gybis-memory-store {insight}` (`/gm-store {insight}`) | Store insight |
 | `/gybis-memory-synthesize` (`/gm-synthesize`) | Synthesize knowledge |
 | `/gybis-refine` | Refine req, vocab, arch, and specs structurally, preserving meaning |
-| `/gybis-req-check` (`/gr-check`) | Check requirements and stage coverage; optional repair after plan approval |
+| `/gybis-req-check` (`/gr-check`) | Check internal requirements consistency and completeness; optional repair after plan approval |
 | `/gybis-req-describe` (`/gr-describe`) | Describe requirements in stakeholder prose |
 | `/gybis-req-distill` (`/gr-distill`) | Create initial requirements from vocab/arch/specs/code |
 | `/gybis-req-elicit` (`/gr-elicit`) | Elicit requirements via grilling interview rounds |
@@ -51,14 +51,14 @@ CRITICAL CONSTRAINTS:
 | `/gybis-req-refine` (`/gr-refine`) | Refine requirements structure & clarity; explicit interactive or safe-only autonomous mode |
 | `/gybis-req-tend` (`/gr-tend`) | Update requirements with impact analysis |
 | `/gybis-req-weed` (`/gr-weed`) | Resolve divergence between requirements and downstream |
-| `/gybis-spec-check` (`/gs-check {concern\|domain\|all}`) | Validate and repair spec syntax |
+| `/gybis-spec-check` (`/gs-check {concern\|domain\|all}`) | Validate selected Allium specs with external verification |
 | `/gybis-spec-describe` (`/gs-describe {concern\|domain\|all}`) | Describe specs in stakeholder prose |
 | `/gybis-spec-distill` (`/gs-distill`) | Create initial specs from code/tests |
 | `/gybis-spec-explain` (`/gs-explain {concern\|domain\|all}`) | Explain specs in dev prose |
 | `/gybis-spec-propagate` (`/gs-propagate {concern\|domain\|all}`) | Create initial code/tests |
 | `/gybis-spec-tend` (`/gs-tend`) | Update specs with impact analysis |
 | `/gybis-spec-weed` (`/gs-weed`) | Resolve divergence between specs and code |
-| `/gybis-vocab-check` (`/gv-check`) | Validate vocabulary.md syntax & semantics |
+| `/gybis-vocab-check` (`/gv-check`) | Check vocabulary.md internal syntax, completeness, and associations |
 | `/gybis-vocab-describe` (`/gv-describe`) | Describe vocabulary in stakeholder prose |
 | `/gybis-vocab-distill` (`/gv-distill`) | Extract vocabulary from arch/specs/code |
 | `/gybis-vocab-explain` (`/gv-explain`) | Explain vocabulary in dev prose |

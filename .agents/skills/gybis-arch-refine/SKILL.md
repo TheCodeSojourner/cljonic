@@ -9,6 +9,8 @@ disable-model-invocation: true
   purpose: Refine architecture.md structure, clarity, and maintainability while preserving architectural intent
   | input: architecture.md ∃ ∧ parseable
   | output: architecture.md structurally refined with dependency-preservation evidence
+  | report_contract: consume ValidationReport ∧ emit RefinementReport
+  | stale_report: run gybis-arch-check only_if report_missing ∨ snapshot_hash_changed
   | interaction: interactive ∨ autonomous(safe_only)
   | gate: architecture.md ∃ ∧ explicit_human_mode_selection() ≡ true
   | fail_closed: missing_human_mode_selection → halt("Human mode selection is required")
@@ -102,6 +104,8 @@ disable-model-invocation: true
   | derive(circular_dependency_candidates, from: internal_dependency_edges) → circular_dependency_candidates
   | derive(orphan_principle_candidates, from: architecture.content ∧ internal_dependency_edges) → orphan_principle_candidates
   | derive(non_canonical_terms, from: architecture.content ∧ vocab_terms) if(vocab_available = true) → non_canonical_terms
+  | derive(requirement_duplicate_spans, from: architecture.content ∧ requirements/) if(requirements/ ∃) → requirement_duplicate_spans
+  | derive(observable_behavior_spans, from: architecture.content ∧ specs/**/*.allium) if(specs/**/*.allium ∃) → observable_behavior_spans
   | return(structure_report ≔ {
       layer_presence,
       hierarchy_integrity,

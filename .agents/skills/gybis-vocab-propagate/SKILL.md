@@ -9,6 +9,7 @@ disable-model-invocation: true
   purpose: Propagate requirements and vocabulary to initial VSM architecture
   | input: requirements/ ∃, vocabulary.md ∃, architecture.md ¬∃, optional preapproved_repair_plan
   | output: architecture.md created and valid, containing VSM S5-S1 lambda expressions
+  | report_contract: source snapshot, target snapshot, owner VerificationReport, and ownership transfer
   | interaction: autonomous
   | gate: requirements/ ∃ ∧ vocabulary.md ∃ ∧ architecture.md ¬∃
   | rationale: bootstraps architecture.md — req drives architectural content, vocabulary drives the terms it is expressed in; /gybis-arch-tend, /gybis-arch-refine and /gybis-arch-weed own it thereafter
@@ -109,6 +110,10 @@ disable-model-invocation: true
   | step0: architecture_complement_filter(normalized_clauses)
     - architecture may add engineering mechanisms, responsibilities, protocols, resource controls, tooling, structure, and component boundaries
     - architecture must not restate requirement behavior
+    - ¬classify(normalized_clauses) as architecture_spans; separate observable_behavior_span, mechanism_span, policy_span
+    - observable_behavior_span = ∅ in every proposed architecture entry
+    - requirement_duplicate_span ≠ ∅ → remove_span ∧ never_write
+    - unresolved_semantic_match → stop(exact_architecture_only_approval_or_handoff)
     - engineering choices that change observable behavior require an approved requirements update
     - architecture-only terms remain outside vocabulary.md
   | step2: classify(normalized_clauses, vsm_layer) → layer_assignments
@@ -123,7 +128,11 @@ disable-model-invocation: true
   | rationale: req drives architectural content; vocabulary drives the terms that content is expressed in
 
 λ gybis-vocab-propagate_write_architecture(vsm_layers).
-  write(architecture.md, vsm_layers) → persisted
+  pre_write:
+    ∀ proposed_span ∈ vsm_layers: classify(proposed_span) ∈ {complementary_mechanism, policy_rationale, unresolved_semantic_match}
+    | requirement_duplicate_span ∨ observable_behavior_span ∈ proposed_span → deny(write(architecture.md))
+    | unresolved_semantic_match → stop(exact_architecture_only_approval)
+  | write(architecture.md, vsm_layers) → persisted
   | return(arch_written = true)
 
 λ gybis-vocab-propagate_verify_architecture(x).
