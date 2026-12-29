@@ -11,13 +11,13 @@ status: draft
 The current implementation and tests cover the collection and value types
 (`Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String`, and `Variant`), the
 producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
-`DropWhile`, `DropLastProducer`, `KeepProducer`, `KeepIndexedProducer`, and `KeysProducer`,
+`DropWhile`, `DropLastProducer`, `KeepProducer`, `KeepIndexedProducer`, `KeysProducer`, and `ValsProducer`,
 with their direct construction, member observation, callable collection forms,
 and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
 `filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`,
-`butlast`, `last`, `juxt`, `keep`, `keep_indexed`, and `keys`; producer materialization
+`butlast`, `last`, `juxt`, `keep`, `keep_indexed`, `keys`, and `vals`; producer materialization
 through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
@@ -1067,6 +1067,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** KeysFunction, Map, MapEntry, Seq, Producer
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `keys(hash_map(1, 10, 2, 20))` yields a `KeysProducer` that can be observed or counted without mutating the Map.
+
+### ValsFunction
+- **Definition:** The `vals(map)` free function returning an owning finite lazy `ValsProducer`. It accepts exactly one Map and yields independent copies of each Map value in the Map's logical traversal order. Empty Maps yield no values; the input Map remains unchanged.
+- **Deprecated Synonyms:** vals function, Map value projection
+- **Related:** ValsProducer, Map, MapEntry, Seq, Producer, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `vals(hash_map(1, 10, 2, 20))` yields values `10` and `20` in Map logical traversal order.
+
+### ValsProducer
+- **Definition:** The owning lazy producer returned by `ValsFunction`. It owns a copy of the input Map, performs no traversal or value materialization during construction, yields copied values through independent const traversal, and exposes the input Map entry count as its bounded count.
+- **Deprecated Synonyms:** None
+- **Related:** ValsFunction, Map, MapEntry, Seq, Producer
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `vals(hash_map(1, 10, 2, 20))` yields a `ValsProducer` that can be observed or counted without mutating the Map.
 
 ### KeepFunction
 - **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.
