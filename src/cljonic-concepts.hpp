@@ -281,6 +281,7 @@ enum class producer_kind {
     map,
     filter,
     keep,
+    keep_indexed,
     take_nth,
     partition,
     partition_all,
