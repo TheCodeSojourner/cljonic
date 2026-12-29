@@ -17,10 +17,10 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed
+  | active_higher_order_algorithms(x) ≡ map ∧ map_indexed ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
-  | future_expansion(transformations_except(map ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
+  | future_expansion(transformations_except(map ∧ map_indexed ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
       ∨ relational_models ∨ regexes ∨ formatting ∨ KeywordEnumNameMapping)
     → describe(approved_future_expansion) ∧ remain_inactive_until(module_propagated(x))
 
@@ -548,7 +548,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 λ S2_operation_vocabulary(x). canonical_collection_operations(x) ∧ requirements_backed_operations(x)
   | mechanism(x) → centralize_operation_naming_admission_and_header_taxonomy)
   | responsibility(x) → preserve_canonical_vocabulary_and_requirements_backed_lifecycle_boundaries)
-  | deferred_collection_shaping_traversal_family(x) ≡ map_indexed ∧ rseq ∧ remaining_deferred_operations
+  | deferred_collection_shaping_traversal_family(x) ≡ rseq ∧ remaining_deferred_operations
   | nth_contract(x) → binding_positional_lookup under REQ-FN-081A ∧ REQ-FN-081B ∧ REQ-FN-081C ∧ REQ-FN-081D
   | try_nth_contract(x) → preserve_authoritative_nth_admission_and_trace_presence_result under REQ-FN-081E ∧ REQ-FN-081F ∧ REQ-FN-082
   | nthnext_and_nthrest_contract(x) → active_lazy_drop_aliases under REQ-FN-071 ∧ REQ-FN-038
@@ -797,6 +797,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | resource_boundary(x) → preserve(no_heap ∧ no_materialized_cache ∧ bounded_window ∧ independent_traversal)
   | callback_boundary(x) → pass(std::size_t_index ∧ const_source_element) ∧ follow_KeepFunction_source_admission
   | traces_to(REQ-FN-086 ∧ REQ-SEQ-022)
+
+λ S2_map_indexed_producer_contract(x). map_indexed(callback, source) → owning_lazy(MapIndexedProducer)
+  | mechanism(x) → coordinate(zero_based_index ∧ callback_result_storage ∧ bounded_source_traversal)
+  | responsibility(x) → own(callback_copy ∧ source_copy) ∧ restart(index) at each_independent_traversal
+  | resource_boundary(x) → preserve(no_heap ∧ no_materialized_cache ∧ bounded_window ∧ independent_traversal)
+  | callback_boundary(x) → pass(std::size_t_index ∧ const_source_element) ∧ follow_MapFunction_source_admission
+  | traces_to(REQ-FN-087 ∧ REQ-SEQ-022)
 
 λ S2_keys_producer_contract(x). keys(map) → owning_lazy(KeysProducer)
   | mechanism(x) → coordinate(Map_owned_copy ∧ const_key_traversal ∧ logical_Map_iteration)
