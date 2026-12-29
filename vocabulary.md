@@ -1033,6 +1033,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `map(inc_fn, vector(1, 2, 3))` yields `Vector<int, 3>` containing `2, 3, 4`; `map(f, vector(1, 2), queue(10, 20, 30))` terminates at the shorter source's two steps; mapping over an unbounded producer yields the observation-cap capacity.
 
+### MapIndexedFunction
+- **Definition:** The indexed mapping free function (`map_indexed`) that accepts exactly one callback followed by exactly one cljonic collection or producer. It invokes `callback(index, element)` with a zero-based `std::size_t` index and yields callback results in source traversal order. The callback is copy-constructible and nothrow-invocable; Map and Set source order remains semantically unordered.
+- **Deprecated Synonyms:** None
+- **Related:** MapIndexedProducer, MapFunction, MapProducer, Producer, CljonicSource, Traversal, NothrowCollectionElement
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `map_indexed(callback, vector(10, 20, 30))` yields callback results for indexes 0, 1, and 2.
+
+### MapIndexedProducer
+- **Definition:** The finite owning lazy Producer returned by `MapIndexedFunction`. It owns copies of the callback and source, performs no traversal or callback invocation during construction or count, and lazily invokes the callback with restarting zero-based indexes for independent traversals. It uses no heap allocation or result cache and its exact count is the bounded source window.
+- **Deprecated Synonyms:** None
+- **Related:** MapIndexedFunction, MapFunction, MapProducer, Producer, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `map_indexed(callback, range(1, 4))` yields callback results for indexes 0, 1, and 2.
+
 ### MapProducer
 - **Definition:** The finite owning lazy Producer returned by `MapFunction` for `map(function, sources...)`. It owns copies of the callback and every source, performs no callback invocation or source traversal during construction or count observation, and lazily invokes the callback for corresponding source elements. Traversal terminates at the shortest effective source, and exact count is the minimum effective source count capped at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. It uses no heap allocation, dynamic traversal state, result cache, or ring buffer. Map and Set source order remains semantically unordered.
 - **Deprecated Synonyms:** None
