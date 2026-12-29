@@ -1,5 +1,52 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-keep-indexed-cheatsheet
+- current_timestamp: 2026-12-28T18:36:05-07:00
+- session_complete: true
+- task: Converge Keep Indexed across Gybis workflow checks and highlight keep_indexed in the Core cheatsheet.
+- recover: Completed requirements, vocabulary, architecture, Allium, implementation, tests, no-heap, docs, and weed/check/refine/migrate review phases for the Keep Indexed API. Corrected the Core cheatsheet entry to link keep_indexed to KeepIndexedFunction. Regenerated cljonic.hpp and verified 167 extracted Doxygen examples. Final all-layer checks passed, including Allium check/analyse, requirement/vocabulary structure, modular tests, no-heap, compile-failure coverage, traceability, and docs examples.
+- questions:
+  - None unresolved for the Keep Indexed contract or implementation.
+  - Rendered HTML remains a human-owned final-gate concern.
+- decisions:
+  - Keep Indexed uses a zero-based `const auto` index and the const source-element callback contract.
+  - Keep Indexed retains TryResult presence semantics and follows Keep for source, ownership, bounded traversal, and no-heap contracts.
+  - Keep Indexed is publicly highlighted in the Core cheatsheet with a Doxygen link to KeepIndexedFunction.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements structure: PASS, 449 unique clauses.
+  - Vocabulary structure: PASS, 297 terms.
+  - Allium check/analyse: PASS.
+  - Architecture S5>S4>S3>S2>S1: PASS.
+  - Modular/single-header tests: PASS.
+  - Keep Indexed compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Traceability: PASS.
+  - Docs examples: PASS, 167 compiled examples.
+
+- last_session_id: cljonic-api-complete-keep-indexed
+- current_timestamp: 2026-12-28T17:03:05-07:00
+- session_complete: true
+- task: Complete the keep_indexed free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, probes, docs examples, and validation.
+- recover: Added REQ-FN-086 binding requirements and index coverage. Added KeepIndexedFunction and KeepIndexedProducer vocabulary and S2 architecture mechanism. Reconciled the collection-shaping Allium placeholder to owning lazy producer behavior and producer-kind identity. Implemented zero-based `std::size_t` callback invocation, TryResult presence, bounded traversal/count, and existing cljonic source admission in cljonic-keep.hpp. Added dedicated ordinary assertions, no-heap runtime coverage, compile-failure gate, Doxygen example, amalgamated-header publication, and traceability snapshot synchronization.
+- decisions:
+  - Keep Indexed follows Keep's admitted source, TryResult, ownership, bounded traversal, and no-heap contracts.
+  - The callback is `(std::size_t index, const source_element&)`, with indexes restarting at zero per independent traversal.
+- validation:
+  - Requirements/vocabulary structure: PASS.
+  - Allium check/analyse: PASS.
+  - Modular and single-header Keep/Keep Indexed tests: PASS.
+  - Keep Indexed compile-failure gate: PASS.
+  - No-heap suite: PASS in modular and single-header builds.
+  - Docs examples: PASS, 167 compiled examples including Keep Indexed.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+- next:
+  - Human review and commit remain human-owned.
+  - Rendered HTML remains deferred.
+
 - last_session_id: gybis-fini-keep-convergence
 - current_timestamp: 2026-12-28T16:35:04-07:00
 - session_complete: true
