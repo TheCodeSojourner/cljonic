@@ -11,12 +11,14 @@ status: draft
 The current implementation and tests cover the collection and value types
 (`Vector`, `MapEntry`, `Map`, `Set`, `Queue`, `String`, and `Variant`), the
 producers `Range`, `Repeat`, `Cycle`, `Iterate`, `Repeatedly`, `TakeWhile`,
-`DropWhile`, `DropLastProducer`, and `KeepProducer`, with its direct construction, member
-observation, callable collection forms, and factories. The active free-function surface includes
+`DropWhile`, `DropLastProducer`, `KeepProducer`, and `KeepIndexedProducer`,
+with their direct construction, member observation, callable collection forms,
+and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
-`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`, `butlast`, `last`, `juxt`, and `keep`; producer
-materialization through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
+`filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`,
+`butlast`, `last`, `juxt`, `keep`, and `keep_indexed`; producer materialization
+through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
 collections and supported producers to bounded `Vector` values under
@@ -1055,16 +1057,33 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 ### KeepFunction
 - **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.
 - **Deprecated Synonyms:** None
-- **Related:** TryResult, KeepProducer, FilterFunction, MapFunction, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly
+- **Related:** TryResult, KeepProducer, KeepIndexedFunction, KeepIndexedProducer, FilterFunction, MapFunction, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `keep([](const int n) noexcept { return is_even(n) ? TryResult{n, true} : TryResult{int{}, false}; }, vector(1,2,3))`.
 
 ### KeepProducer
 - **Definition:** The owning lazy producer returned by `KeepFunction`. It owns transformer and source copies, has no cached materialized output, and yields present `TryResult<T>` transformer values in bounded source traversal order.
 - **Deprecated Synonyms:** None
-- **Related:** KeepFunction, TryResult, Producer, CljonicSource, Traversal
+- **Related:** KeepFunction, KeepIndexedFunction, KeepIndexedProducer, TryResult, Producer, CljonicSource, Traversal
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `keep(present_even_text, vector(1,2,3))` lazily yields present text outputs.
+
+### KeepIndexedFunction
+- **Definition:** The `keep_indexed(transformer, source)` free function returning an owning finite lazy `KeepIndexedProducer`.
+  It invokes a nonthrowing transformer as `transformer(index, element)`, where `index` is a zero-based `std::size_t`
+  and `element` is the same const source element passed to `KeepFunction`, and retains exactly the present
+  `TryResult<T>` values.
+- **Deprecated Synonyms:** None
+- **Related:** KeepFunction, KeepProducer, KeepIndexedProducer, TryResult, Producer, CljonicSource, Vector, Map, Set, Queue, String, Range, Repeat, Cycle, Iterate, Repeatedly
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keep_indexed([](const auto index, const auto value) noexcept { using T = std::remove_cvref_t<decltype(value)>; return is_odd(index) && is_even(value) ? TryResult{value, true} : TryResult{T{}, false}; }, vector(1,2,3))`.
+
+### KeepIndexedProducer
+- **Definition:** The owning lazy producer returned by `KeepIndexedFunction`. It owns transformer and source copies, invokes the transformer with a fresh zero-based traversal index on independent observations, has no cached materialized output, and yields present `TryResult<T>` values in bounded source traversal order.
+- **Deprecated Synonyms:** None
+- **Related:** KeepIndexedFunction, KeepFunction, KeepProducer, TryResult, Producer, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `keep_indexed([](const auto index, const auto value) noexcept { using T = std::remove_cvref_t<decltype(value)>; return is_odd(index) && is_even(value) ? TryResult{value, true} : TryResult{T{}, false}; }, vector(1,2,3))`.
 
 ### FiltervFunction
 - **Definition:** The Clojure-style `filterv` free function accepts the same predicate and cljonic source contract as `filter`, but eagerly returns a bounded owning `Vector` containing source elements for which the predicate returns logical true. It does not return a `FilterProducer`. Its result element type is the source element type and its capacity is the source's observable-count bound.
