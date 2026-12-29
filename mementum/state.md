@@ -1,5 +1,32 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-vals-api-complete
+- current_timestamp: 2026-12-29T12:11:04-07:00
+- session_complete: true
+- task: Complete the vals free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, Doxygen, no-heap evidence, traceability, and repository validation.
+- recover: Added binding REQ-FN-029K, ValsFunction and ValsProducer vocabulary terms, S2 architecture coordination, an active vals Allium spec, implementation in cljonic-vals.hpp, producer_kind::vals registration, modular and single-header tests, a dedicated no-heap probe, compile-failure coverage, public-header and cheatsheet publication, a Doxygen example, and the traceability snapshot update. Requirements/vocabulary weed and check passes found no remaining vals drift. Architecture/spec weed passes found no divergence. Modular and single-header vals tests passed 8 assertions each, vals compile-fail passed, no-heap passed, 169 documentation examples passed, Allium check/analyse passed, traceability passed, and make upsert-gate-fast passed.
+- questions:
+  - None unresolved for the vals contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - vals(map) accepts exactly one Map and returns an owning finite lazy ValsProducer of copied values in Map logical traversal order.
+  - Independent observations repeat over the owned Map copy.
+  - Doxygen and tests use cljonic equal idioms and a runtime-derived no-heap input.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements structure: PASS, 451 unique clauses.
+  - Vocabulary structure: PASS, 301 terms.
+  - Allium check/analyse: PASS.
+  - Architecture S5>S4>S3>S2>S1: PASS.
+  - Modular/single-header vals tests: PASS, 8 assertions each.
+  - Vals compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Docs examples: PASS, 169 compiled examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: gybis-fini-keys-api-doxygen
 - current_timestamp: 2026-12-29T10:41:27-07:00
 - session_complete: true
