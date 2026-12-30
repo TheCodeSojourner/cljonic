@@ -758,24 +758,26 @@ entity Mapcat {
     source_argument_position: Integer
     callback_is_pure_and_non_allocating: Boolean
     flattens_one_result_level: Boolean
-    returns_bounded_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    result_element_type_is_inner_result_element_type: Boolean
-    failure_policy_is_typed: Boolean
+    returns_owning_finite_lazy_producer: Boolean
+    sources_advance_in_lockstep: Boolean
+    callback_result_is_cljonic_source: Boolean
+    result_capacity_is_capped_exact_count: Boolean
+    map_set_callback_result_order_is_unordered: Boolean
+    invalid_calls_have_targeted_diagnostics: Boolean
     preserves_input: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant MaximumArityIsVariable { this.maximum_arity = 2147483647 }
     invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
     invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
     invariant OneLevelFlatteningIsDeclared { this.flattens_one_result_level = true }
-    invariant ReturnsBoundedResult { this.returns_bounded_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant ResultElementTypeIsInnerResultElementType { this.result_element_type_is_inner_result_element_type = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant ResultIsOwningFiniteLazyProducer { this.returns_owning_finite_lazy_producer = true }
+    invariant SourcesAdvanceInLockstep { this.sources_advance_in_lockstep = true }
+    invariant CallbackResultIsCljonicSource { this.callback_result_is_cljonic_source = true }
+    invariant ResultCountIsExactCappedCount { this.result_capacity_is_capped_exact_count = true }
+    invariant MapSetCallbackResultOrderIsUnordered { this.map_set_callback_result_order_is_unordered = true }
+    invariant InvalidCallsRejected { this.invalid_calls_have_targeted_diagnostics = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
