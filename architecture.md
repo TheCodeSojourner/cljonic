@@ -17,11 +17,11 @@
   | module4_active_slice(x) → Range(x) ∧ Repeat(x) ∧ Cycle(x) ∧ Iterate(x) ∧ Repeatedly(x) ∧ into(x) ∧ fits_into(x)
   | sequence_conversion(x) → seq(x) ∈ current_collection_api(x) under REQ-SEQ-010
   | stored_collection_building_blocks(x) → govern(higher_order_algorithms(x))
-  | active_higher_order_algorithms(x) ≡ map ∧ map_indexed ∧ concat ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed
+  | active_higher_order_algorithms(x) ≡ map ∧ map_indexed ∧ mapv ∧ concat ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed
   | concat_producer(x) ≡ concat(source...) ∧ sequential_owned_sources(x) ∧ exact_bounded_count(x)
   | interleave_producer(x) ≡ interleave(x) ∧ round_robin(x) ∧ shortest_source_termination(x)
   | interpose_producer(x) ≡ interpose(separator, source) ∧ owning_finite_source_traversal(separator_insertion(x))
-  | future_expansion(transformations_except(map ∧ map_indexed ∧ concat ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
+  | future_expansion(transformations_except(map ∧ map_indexed ∧ mapv ∧ concat ∧ reduce ∧ filter ∧ filterv ∧ take ∧ drop ∧ split_at ∧ second ∧ take_while ∧ drop_while ∧ drop_last ∧ butlast ∧ nth ∧ nthnext ∧ nthrest ∧ keep ∧ keep_indexed) ∨ numeric_algorithms ∨ callable_adapters ∨ set_algebra
       ∨ relational_models ∨ regexes ∨ formatting ∨ KeywordEnumNameMapping)
     → describe(approved_future_expansion) ∧ remain_inactive_until(module_propagated(x))
 
@@ -819,6 +819,14 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | resource_boundary(x) → preserve(no_heap ∧ no_materialized_cache ∧ bounded_window ∧ exact_capped_count ∧ independent_traversal)
   | callback_boundary(x) → admit(nothrow_callback ∧ safe_source_parameters ∧ CljonicSource_result) ∧ reject(external_ranges_and_unsafe_results)
   | traces_to(REQ-FN-089 ∧ REQ-SEQ-022)
+
+λ S2_mapv_eager_vector_contract(x). mapv(callback, source...) → eager_bounded_owned_Vector
+  | mechanism(x) → coordinate(callback_copy ∧ source_copies ∧ lockstep_traversal ∧ callback_result_storage)
+  | responsibility(x) → advance_to_first_exhausted_source ∧ eagerly_append(each_callback_result) ∧ ignore_remaining_elements
+  | resource_boundary(x) → preserve(no_heap ∧ bounded_owning_result ∧ no_hidden_source_mutation)
+  | callback_boundary(x) → share(MapFunction_source_admission ∧ safe_nothrow_callback_policy) ∧ reject(external_ranges_and_unsafe_results)
+  | result_boundary(x) → distinguish(MapProducer_from_mapv) ∧ emit(storable_nothrow_callback_result)
+  | traces_to(REQ-FN-090 ∧ REQ-FN-032 ∧ REQ-SEQ-022)
 
 λ S2_keys_producer_contract(x). keys(map) → owning_lazy(KeysProducer)
   | mechanism(x) → coordinate(Map_owned_copy ∧ const_key_traversal ∧ logical_Map_iteration)
