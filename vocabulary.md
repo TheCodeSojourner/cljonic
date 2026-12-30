@@ -1061,6 +1061,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `mapcat([](int value) noexcept { return repeat(2, value); }, vector(1, 2))` yields `1, 1, 2, 2`.
 
+### MapvFunction
+- **Definition:** The eager bounded Vector-producing mapping free function (`mapv`) that accepts one callback followed by one or more admitted cljonic sources. It invokes `callback(element₁, …, elementₙ)` for corresponding source elements, terminates at the first exhausted source, and eagerly returns an owning `Vector` of callback results. Its callback and result storage contracts follow `map`, but it is distinct from `MapProducer` and never exposes lazy producer behavior.
+- **Deprecated Synonyms:** None
+- **Related:** MapFunction, MapProducer, Vector, CljonicSource, Traversal, NothrowCollectionElement, BoundedResult
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `mapv(add, vector(1, 2, 3), vector(10, 20))` eagerly returns `Vector<int, 2>` containing `11, 22`.
+
 ### MapProducer
 - **Definition:** The finite owning lazy Producer returned by `MapFunction` for `map(function, sources...)`. It owns copies of the callback and every source, performs no callback invocation or source traversal during construction or count observation, and lazily invokes the callback for corresponding source elements. Traversal terminates at the shortest effective source, and exact count is the minimum effective source count capped at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. It uses no heap allocation, dynamic traversal state, result cache, or ring buffer. Map and Set source order remains semantically unordered.
 - **Deprecated Synonyms:** None
