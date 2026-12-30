@@ -1,5 +1,47 @@
 ## Current Session State
 
+- last_session_id: gybis-api-complete-mapv
+- current_timestamp: 2026-12-30T14:46:58-07:00
+- session_complete: true
+- task: Complete the mapv free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, no-heap evidence, Doxygen, traceability, and repository validation.
+- recover: Added binding REQ-FN-090, MapvFunction vocabulary, S2 architecture coordination, and active Allium Mapv fields. Implemented src/cljonic-mapv.hpp, public umbrella inclusion, dedicated ordinary and no-heap probes, compile-failure registration and script, Doxygen executable example, and traceability synchronization. Corrected the Doxygen callback to const auto parameters and the empty source to auto vector construction. Full test suite, Mapv compile-failure gate, no-heap suite, 172 Doxygen examples, Allium check/analyse, traceability, and make upsert-gate-fast pass.
+- questions:
+  - None unresolved for the mapv contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - mapv(callback, source₁, …, sourceₙ) maps corresponding elements in lockstep and stops at the first exhausted source.
+  - The result is a bounded owning eager Vector, distinct from MapProducer.
+  - Map and Set source order remains semantically unordered.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements/vocabulary/Allium structure: PASS.
+  - Modular/single-header tests: PASS.
+  - Mapv compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Doxygen examples: PASS, 172 examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
+- last_session_id: mapv-api-requirement-distillation
+- current_timestamp: 2026-12-30T14:03:43-07:00
+- session_complete: false
+- task: Distill and propagate the mapv free-function API through requirements, vocabulary, architecture, and Allium specifications before test and implementation work.
+- recover: Added binding REQ-FN-090 for mapv(callback, source₁, …, sourceₙ), an eager bounded owning Vector sibling of map that advances sources in lockstep and stops at the first exhausted source. Added MapvFunction vocabulary, S2 mapv eager Vector architecture coordination, and an active collection-shaping Allium Mapv entity. Requirements structure validation passed with 455 unique clauses.
+- questions:
+  - Continue with implementation, tests, no-heap evidence, Doxygen, traceability, and repository validation after the human approves the downstream convergence sequence.
+- decisions:
+  - mapv accepts one callback and one or more admitted cljonic sources.
+  - It eagerly returns an owning bounded Vector and never exposes MapProducer behavior.
+  - It invokes callback once per corresponding element group and ignores elements after the first exhausted source.
+  - Map and Set source order remains semantically unordered.
+- next:
+  - Human approval of downstream implementation and test propagation.
+  - Add focused behavioral tests and compile-failure coverage, implement, publish, verify, and converge.
+- validation:
+  - Requirements structure: PASS, 455 unique clauses.
+
 - last_session_id: gybis-fini-mapcat-api-closeout
 - current_timestamp: 2026-12-30T13:48:55-07:00
 - session_complete: true
