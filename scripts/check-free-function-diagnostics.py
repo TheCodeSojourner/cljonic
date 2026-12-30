@@ -48,6 +48,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-map-indexed.hpp": "fallback",
     "cljonic-concat.hpp": "fallback",
     "cljonic-mapcat.hpp": "fallback",
+    "cljonic-mapv.hpp": "fallback",
     "cljonic-reduce.hpp": "fallback",
     "cljonic-filter.hpp": "fallback",
     "cljonic-keep.hpp": "fallback",

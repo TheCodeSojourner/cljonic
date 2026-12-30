@@ -13,12 +13,13 @@ namespace cljonic::no_heap::probes {
     volatile int runtime_base_raw = 7;
     const int runtime_base = runtime_base_raw;
     const auto source = cljonic::core::vector(runtime_base, runtime_base + 1);
-    const auto result =
-        cljonic::core::mapcat([](const auto value) noexcept { return cljonic::core::vector(value, cljonic::core::add(value, 1)); }, source);
-    const auto repeated_result =
-        cljonic::core::mapcat([](const auto value) noexcept { return cljonic::core::vector(value, cljonic::core::add(value, 1)); }, source);
+    const auto result = cljonic::core::mapcat(
+        [](const auto value) noexcept { return cljonic::core::vector(value, cljonic::core::add(value, 1)); }, source);
+    const auto repeated_result = cljonic::core::mapcat(
+        [](const auto value) noexcept { return cljonic::core::vector(value, cljonic::core::add(value, 1)); }, source);
 
-    return cljonic::core::equal(cljonic::core::count(result), 4U) && cljonic::core::equal(result, cljonic::core::vector(7, 8, 8, 9)) &&
+    return cljonic::core::equal(cljonic::core::count(result), 4U) &&
+           cljonic::core::equal(result, cljonic::core::vector(7, 8, 8, 9)) &&
            cljonic::core::equal(repeated_result, cljonic::core::vector(7, 8, 8, 9)) && source.count() == 2U;
 }
 

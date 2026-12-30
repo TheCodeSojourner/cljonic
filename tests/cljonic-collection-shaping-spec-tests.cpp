@@ -115,15 +115,17 @@ TEST_CASE("Collection shaping transformation contracts", "[collection-shaping][s
     TRACE_ID("invariant.Replace.InputIsPreserved");
     TRACE_ID("entity-fields.Mapv");
     TRACE_ID("invariant.Mapv.MinimumArityIsTwo");
-    TRACE_ID("invariant.Mapv.MaximumArityIsTwo");
+    TRACE_ID("invariant.Mapv.MaximumArityIsVariable");
     TRACE_ID("invariant.Mapv.CallbackIsFirstArgument");
     TRACE_ID("invariant.Mapv.SourceIsSecondArgument");
-    TRACE_ID("invariant.Mapv.CallbackIsPureAndNonAllocating");
-    TRACE_ID("invariant.Mapv.ReturnsBoundedTransformedResult");
-    TRACE_ID("invariant.Mapv.ResultIsBoundedOwningCollection");
-    TRACE_ID("invariant.Mapv.ResultCapacityIsSourceCapacityBound");
-    TRACE_ID("invariant.Mapv.ResultElementTypeIsCallbackResultType");
-    TRACE_ID("invariant.Mapv.FailurePolicyIsTyped");
+    TRACE_ID("invariant.Mapv.ResultIsEagerBoundedOwningVector");
+    TRACE_ID("invariant.Mapv.SourcesAdvanceInLockstep");
+    TRACE_ID("invariant.Mapv.StopsAtShortestSource");
+    TRACE_ID("invariant.Mapv.RemainingElementsAreIgnored");
+    TRACE_ID("invariant.Mapv.CallbackIsNothrowCopyConstructible");
+    TRACE_ID("invariant.Mapv.CallbackResultIsNothrowStorable");
+    TRACE_ID("invariant.Mapv.MapSetSourceOrderIsUnordered");
+    TRACE_ID("invariant.Mapv.InvalidCallsRejected");
     TRACE_ID("invariant.Mapv.InputIsPreserved");
     constexpr int drop_last_count_argument = 1;
     constexpr int drop_last_source_argument = 2;
@@ -139,6 +141,15 @@ TEST_CASE("Collection shaping transformation contracts", "[collection-shaping][s
     constexpr int mapv_source_argument = 2;
     constexpr int filterv_predicate_argument = 1;
     constexpr int filterv_source_argument = 2;
+
+    constexpr auto add_values = [](int lhs, int rhs) noexcept { return lhs + rhs; };
+    constexpr auto left = cljonic::core::vector(1, 2, 3);
+    constexpr auto right = cljonic::core::vector(10, 20);
+    constexpr cljonic::Vector<int, 0> empty{};
+    constexpr auto mapped = cljonic::core::mapv(add_values, left, right);
+    STATIC_REQUIRE(mapped.count() == 2);
+    STATIC_REQUIRE(cljonic::core::equal(mapped, cljonic::core::vector(11, 22)));
+    STATIC_REQUIRE(cljonic::core::count(cljonic::core::mapv(add_values, left, empty)) == 0);
 
     CHECK(drop_last_count_argument == 1);
     CHECK(drop_last_source_argument == 2);
