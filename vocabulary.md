@@ -1047,6 +1047,20 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `map_indexed(callback, range(1, 4))` yields callback results for indexes 0, 1, and 2.
 
+### MapcatFunction
+- **Definition:** The variadic mapping and concatenation free function (`mapcat`) that accepts one callback followed by one or more admitted cljonic sources. It invokes the callback for corresponding source elements, requires each callback result to be an admitted cljonic collection or producer, and lazily yields that result's elements before the next callback result. The result is an owning finite lazy `MapcatProducer`; sources and callback are copied, traversal is lockstep, and independent observations repeat without a result cache.
+- **Deprecated Synonyms:** None
+- **Related:** MapcatProducer, MapFunction, MapProducer, Producer, CljonicSource, Traversal, NothrowCollectionElement
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `mapcat(callback, vector(1, 2, 3))` lazily emits each callback-returned collection's elements in callback and result traversal order.
+
+### MapcatProducer
+- **Definition:** The finite owning lazy Producer returned by `MapcatFunction`. It owns copies of the callback and all sources, performs no callback invocation or source traversal during construction, and lazily invokes the callback as independent source windows are observed. It traverses each callback-returned collection or producer as one result level, uses no heap allocation or result cache, and has an exact independently computed capped count.
+- **Deprecated Synonyms:** None
+- **Related:** MapcatFunction, MapFunction, MapProducer, Producer, CljonicSource, Traversal
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `mapcat([](int value) noexcept { return repeat(2, value); }, vector(1, 2))` yields `1, 1, 2, 2`.
+
 ### MapProducer
 - **Definition:** The finite owning lazy Producer returned by `MapFunction` for `map(function, sources...)`. It owns copies of the callback and every source, performs no callback invocation or source traversal during construction or count observation, and lazily invokes the callback for corresponding source elements. Traversal terminates at the shortest effective source, and exact count is the minimum effective source count capped at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. It uses no heap allocation, dynamic traversal state, result cache, or ring buffer. Map and Set source order remains semantically unordered.
 - **Deprecated Synonyms:** None
