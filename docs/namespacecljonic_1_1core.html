@@ -139,6 +139,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Composed" id="r_Composed"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed.html">Composed</a></td></tr>
 <tr class="memitem:Composed_3C_20First_2C_20Second_2C_20Rest_2E_2E_2E_20_3E" id="r_Composed_3C_20First_2C_20Second_2C_20Rest_2E_2E_2E_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed_3_01_first_00_01_second_00_01_rest_8_8_8_01_4.html">Composed&lt; First, Second, Rest... &gt;</a></td></tr>
 <tr class="memitem:Composed_3C_20Function_20_3E" id="r_Composed_3C_20Function_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_composed_3_01_function_01_4.html">Composed&lt; Function &gt;</a></td></tr>
+<tr class="memitem:Concat" id="r_Concat"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_concat.html">Concat</a></td></tr>
 <tr class="memitem:DropLastProducer" id="r_DropLastProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_drop_last_producer.html">DropLastProducer</a></td></tr>
 <tr class="memitem:DropProducer" id="r_DropProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_drop_producer.html">DropProducer</a></td></tr>
 <tr class="memitem:FilterProducer" id="r_FilterProducer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classcljonic_1_1core_1_1_filter_producer.html">FilterProducer</a></td></tr>
@@ -783,6 +784,15 @@ requires (!std::is_nothrow_copy_constructible_v&lt;std::remove_cvref_t&lt;Predic
 <tr class="memitem:af8e10fe2bc554e8c8226e5cb6d75064a" id="r_af8e10fe2bc554e8c8226e5cb6d75064a"><td class="memTemplParams" colspan="2">template&lt;typename... Predicates&gt; <br />
 requires (sizeof...(Predicates) != 1U)</td></tr>
 <tr class="memitem:af8e10fe2bc554e8c8226e5cb6d75064a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af8e10fe2bc554e8c8226e5cb6d75064a">complement</a> (Predicates &amp;&amp;... predicates) noexcept -&gt; void</td></tr>
+<tr class="memitem:acbfdb5708d3591a22fadaea16b46fde1" id="r_acbfdb5708d3591a22fadaea16b46fde1"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acbfdb5708d3591a22fadaea16b46fde1">concat</a> () noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_concat.html">core::Concat</a>&lt;&gt;</td></tr>
+<tr class="memitem:a397d3ed8f950e1f072cdc57ad81e6d72" id="r_a397d3ed8f950e1f072cdc57ad81e6d72"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U) &amp;&amp; concepts_detail::ConcatSourceArguments&lt;Sources...&gt; &amp;&amp; concepts_detail::ConcatElementType<br class="typebreak" />
+&lt;Sources...&gt;</td></tr>
+<tr class="memitem:a397d3ed8f950e1f072cdc57ad81e6d72 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a397d3ed8f950e1f072cdc57ad81e6d72">concat</a> (const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_concat.html">core::Concat</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt;</td></tr>
+<tr class="memitem:ae5098de77e5fd9bbf6f81353588dba47" id="r_ae5098de77e5fd9bbf6f81353588dba47"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U &amp;&amp; (!concepts_detail::ConcatSourceArguments&lt;Sources...&gt; || !concepts_detail::ConcatElementType<br class="typebreak" />
+&lt;Sources...&gt;))</td></tr>
+<tr class="memitem:ae5098de77e5fd9bbf6f81353588dba47 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae5098de77e5fd9bbf6f81353588dba47">concat</a> (const Sources &amp;... sources) noexcept -&gt; void</td></tr>
 <tr class="memitem:aac371f0bb2b285efe2e02a8b4edb8bad" id="r_aac371f0bb2b285efe2e02a8b4edb8bad"><td class="memTemplParams" colspan="2">template&lt;typename C, typename T&gt; <br />
 requires concepts_detail::ConjValueAdmissible&lt;C, T&gt;</td></tr>
 <tr class="memitem:aac371f0bb2b285efe2e02a8b4edb8bad template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aac371f0bb2b285efe2e02a8b4edb8bad">conj</a> (const C &amp;collection, const T &amp;value) noexcept(noexcept(collection.conj(value))) -&gt; C</td></tr>
@@ -6231,6 +6241,95 @@ requires (sizeof...(Predicates) != 1U)</div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-complement_8hpp_source.html#l00136">136</a> of file <a class="el" href="cljonic-complement_8hpp_source.html">cljonic-complement.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acbfdb5708d3591a22fadaea16b46fde1" name="acbfdb5708d3591a22fadaea16b46fde1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbfdb5708d3591a22fadaea16b46fde1">&#9670;&#160;</a></span>concat() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::concat </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_concat.html">core::Concat</a>&lt;&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-concat_8hpp_source.html#l00223">223</a> of file <a class="el" href="cljonic-concat_8hpp_source.html">cljonic-concat.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a397d3ed8f950e1f072cdc57ad81e6d72" name="a397d3ed8f950e1f072cdc57ad81e6d72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397d3ed8f950e1f072cdc57ad81e6d72">&#9670;&#160;</a></span>concat() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U) &amp;&amp; concepts_detail::ConcatSourceArguments&lt;Sources...&gt; &amp;&amp; concepts_detail::ConcatElementType<br class="typebreak" />
+&lt;Sources...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::concat </td>
+          <td>(</td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1core_1_1_concat.html">core::Concat</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-concat_8hpp_source.html#l00230">230</a> of file <a class="el" href="cljonic-concat_8hpp_source.html">cljonic-concat.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae5098de77e5fd9bbf6f81353588dba47" name="ae5098de77e5fd9bbf6f81353588dba47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5098de77e5fd9bbf6f81353588dba47">&#9670;&#160;</a></span>concat() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0U &amp;&amp; (!concepts_detail::ConcatSourceArguments&lt;Sources...&gt; || !concepts_detail::ConcatElementType<br class="typebreak" />
+&lt;Sources...&gt;))</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::concat </td>
+          <td>(</td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-concat_8hpp_source.html#l00238">238</a> of file <a class="el" href="cljonic-concat_8hpp_source.html">cljonic-concat.hpp</a>.</p>
 
 </div>
 </div>
@@ -24839,7 +24938,7 @@ template&lt;typename F, typename Source&gt; </div>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line">}()</div>
-<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00456">cljonic-concepts.hpp:456</a></div></div>
+<div class="ttc" id="aconceptcljonic_1_1concepts_1_1_safe_implicit_conversion_html"><div class="ttname"><a href="conceptcljonic_1_1concepts_1_1_safe_implicit_conversion.html">cljonic::concepts::SafeImplicitConversion</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00457">cljonic-concepts.hpp:457</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a21d18a5fa2793a101149643b79c1684f"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a21d18a5fa2793a101149643b79c1684f">cljonic::concepts_detail::CallableParameterTypes</a></div><div class="ttdeci">CallableParameters&lt; std::decay_t&lt; F &gt; &gt;::type CallableParameterTypes</div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00136">cljonic-concepts.hpp:136</a></div></div>
 <div class="ttc" id="astructcljonic_1_1concepts__detail_1_1_callable_parameters_html"><div class="ttname"><a href="structcljonic_1_1concepts__detail_1_1_callable_parameters.html">cljonic::concepts_detail::CallableParameters</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-concepts_8hpp_source.html#l00129">cljonic-concepts.hpp:129</a></div></div>
 </div><!-- fragment -->
