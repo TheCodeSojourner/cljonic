@@ -813,6 +813,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | source_boundary(x) → admit(CljonicSource) ∧ reject(external_ranges_and_incompatible_element_types)
   | traces_to(REQ-FN-088 ∧ REQ-SEQ-022)
 
+λ S2_mapcat_producer_contract(x). mapcat(callback, source...) → owning_lazy(MapcatProducer)
+  | mechanism(x) → coordinate(callback_copy ∧ source_copies ∧ lockstep_traversal ∧ callback_result_traversal ∧ common_element_storage)
+  | responsibility(x) → own(callback_copy ∧ all_source_copies) ∧ advance_to_first_exhausted_source ∧ emit(each_callback_result_in_traversal_order)
+  | resource_boundary(x) → preserve(no_heap ∧ no_materialized_cache ∧ bounded_window ∧ exact_capped_count ∧ independent_traversal)
+  | callback_boundary(x) → admit(nothrow_callback ∧ safe_source_parameters ∧ CljonicSource_result) ∧ reject(external_ranges_and_unsafe_results)
+  | traces_to(REQ-FN-089 ∧ REQ-SEQ-022)
+
 λ S2_keys_producer_contract(x). keys(map) → owning_lazy(KeysProducer)
   | mechanism(x) → coordinate(Map_owned_copy ∧ const_key_traversal ∧ logical_Map_iteration)
   | responsibility(x) → yield(copied_map_keys) ∧ preserve(input_map) ∧ provide_bounded_count
