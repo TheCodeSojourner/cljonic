@@ -87,15 +87,17 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto repeated = [](const auto value) noexcept { return repeat(2, value); };
+  constexpr auto repeated = [](const auto value) noexcept {
+    return repeat(2, value);
+  };
   constexpr auto result = mapcat(repeated, vector(1, 2, 3));
   static_assert(equal(count(result), 6U));
   static_assert(equal(result, vector(1, 1, 2, 2, 3, 3)));
 
   constexpr auto runtime_source = vector(7, 8);
-  const auto runtime_result =
-      mapcat([](const auto value) noexcept { return vector(value, add(value, 1)); },
-             runtime_source);
+  const auto runtime_result = mapcat(
+      [](const auto value) noexcept { return vector(value, add(value, 1)); },
+      runtime_source);
   return equal(count(runtime_result), 4U) &&
                  equal(runtime_result, vector(7, 8, 8, 9))
              ? 0
