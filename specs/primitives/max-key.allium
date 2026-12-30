@@ -1,0 +1,35 @@
+-- allium: 3
+
+-- Numeric key maximum selection (REQ-NUM-015Y).
+
+entity MaxKeyFunction {
+    accepts_unary_binary_and_variadic_candidates: Boolean
+    unary_returns_candidate_unchanged: Boolean
+    greatest_key_returns_selected_candidate: Boolean
+    last_candidate_wins_comparison_ties: Boolean
+    rejects_incompatible_keys_or_candidates: Boolean
+    candidate_equality_not_required: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant MaxKeyAcceptsCandidates {
+        this.accepts_unary_binary_and_variadic_candidates = true
+    }
+    invariant MaxKeyUnaryIdentity {
+        this.unary_returns_candidate_unchanged = true
+    }
+    invariant MaxKeyGreatestKeySelection {
+        this.greatest_key_returns_selected_candidate = true
+        this.last_candidate_wins_comparison_ties = true
+        this.candidate_equality_not_required = true
+    }
+    invariant MaxKeyRejectsUnsupportedDomains {
+        this.rejects_incompatible_keys_or_candidates = true
+    }
+    invariant MaxKeyResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor MaxKeyFunctionOperator { identified_by: MaxKeyFunction }

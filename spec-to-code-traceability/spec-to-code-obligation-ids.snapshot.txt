@@ -104,6 +104,7 @@ entity-fields.MapFunction
 entity-fields.MapIndexed
 entity-fields.Mapv
 entity-fields.MaxFunction
+entity-fields.MaxKeyFunction
 entity-fields.MinFunction
 entity-fields.Next
 entity-fields.Nfirst
@@ -1908,6 +1909,11 @@ invariant.MaxFunction.MaxGreatestCommonTypeSelection
 invariant.MaxFunction.MaxRejectsUnsupportedDomains
 invariant.MaxFunction.MaxResourceContract
 invariant.MaxFunction.MaxUnaryIdentity
+invariant.MaxKeyFunction.MaxKeyAcceptsCandidates
+invariant.MaxKeyFunction.MaxKeyGreatestKeySelection
+invariant.MaxKeyFunction.MaxKeyRejectsUnsupportedDomains
+invariant.MaxKeyFunction.MaxKeyResourceContract
+invariant.MaxKeyFunction.MaxKeyUnaryIdentity
 invariant.MinFunction.MinAcceptsUnaryBinaryAndVariadic
 invariant.MinFunction.MinLeastCommonTypeSelection
 invariant.MinFunction.MinRejectsUnsupportedDomains
