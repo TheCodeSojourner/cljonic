@@ -1,5 +1,51 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-max-key-coverage
+- current_timestamp: 2026-12-30T15:39:35-07:00
+- session_complete: true
+- task: Close the max_key session after documentation idiom correction and line coverage convergence.
+- recover: Replaced native `%`, `*`, and `==` usage in max_key examples and tests with rem, mult, and equal. Added a runtime right-candidate assertion covering the binary max_key return branch. Modular/single-header focused tests, max-key compile-failure gate, no-heap, 173 Doxygen examples, upsert-gate-fast, and make coverage-cli pass; coverage-cli reports 100.0% line coverage.
+- questions:
+  - Rendered HTML remains deferred.
+  - Human review and guided commit remain outstanding.
+- decisions:
+  - max_key key callbacks use cljonic rem/mult idioms.
+  - Candidate and result comparisons use cljonic equal idioms.
+  - Binary coverage includes both lhs-winner and rhs-winner runtime paths.
+- next:
+  - Commit or otherwise finalize repository changes through the human-owned workflow.
+- validation:
+  - Modular/single-header max_key tests: PASS.
+  - Max-key compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Doxygen examples: PASS, 173 examples.
+  - `make upsert-gate-fast`: PASS.
+  - `make coverage-cli`: PASS, 100.0% line coverage.
+
+- last_session_id: gybis-api-complete-max-key
+- current_timestamp: 2026-12-30T14:56:23-07:00
+- session_complete: true
+- task: Complete the max_key free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, no-heap evidence, Doxygen, traceability, and repository validation.
+- recover: Completed REQ-NUM-015Y, MaxKey vocabulary, S4 numeric selection architecture coordination, active MaxKey Allium fields, src/cljonic-max-key.hpp implementation, core umbrella inclusion, amalgamation, ordinary and no-heap probes, compile-failure registration, Doxygen executable example, and traceability snapshot synchronization. Modular/single-header max_key tests pass 5 assertions each. Allium check/analyse, compile-failure gate, no-heap suite, 173 Doxygen examples, requirements/vocabulary structure, traceability, and make upsert-gate-fast pass.
+- questions:
+  - Rendered HTML remains deferred.
+- decisions:
+  - max_key(k, x) unary returns x.
+  - Binary and variadic calls invoke k per candidate and return the candidate with the greatest key.
+  - Comparison-equivalent greatest keys select the last candidate.
+  - Candidate values need not be equality-comparable.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements/vocabulary/Allium structure: PASS.
+  - Modular/single-header max_key tests: PASS.
+  - Max-key compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Doxygen examples: PASS, 173 examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: gybis-api-complete-mapv
 - current_timestamp: 2026-12-30T14:46:58-07:00
 - session_complete: true
