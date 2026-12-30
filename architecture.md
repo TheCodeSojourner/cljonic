@@ -126,6 +126,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rationale: predictable arithmetic failures and sign semantics protect embedded determinism)
   | traces_to(REQ-NUM-015A–REQ-NUM-015L)
 
+λ S4_numeric_selection_coordination(x). NumericSelectionOperation(x) → coordinate(MaxKeyFunction ∧ key_comparison_domain ∧ candidate_result_identity)
+  | key_evaluation(x) → invoke(KeyFunction(candidate)) for_each(candidate) without_materialization
+  | key_domain(x) → inherit_numeric_scalar_comparison_and_compile_time_rejection_policy(REQ-NUM-015M)
+  | tie_resolution(x) → preserve_last_candidate_for_comparison_equivalence
+  | candidate_identity(x) → return_exact_selected_candidate_value ∧ ¬require_candidate_equality
+  | resource_contract(x) → constexpr_if_supported ∧ noexcept_if_supported ∧ nonmutating ∧ nonallocating
+
 λ S5_value_and_failure_semantics(x). collection_update(x) → independently_valid_persistent_result(x)
   | owning_result(x) → independent_of_source_lifetime(x)
   | failure_or_incomplete_result(x) → explicit_predictable_policy(x) ∧ applicable_preflight_or_checked_outcome(x)
