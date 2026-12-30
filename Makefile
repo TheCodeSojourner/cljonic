@@ -98,6 +98,7 @@ COMPILE_FAIL_TARGETS = \
 	is-distinct-compile-fail \
 	map-compile-fail \
 	map-indexed-compile-fail \
+	mapcat-compile-fail \
 	reduce-compile-fail \
 	filter-compile-fail \
 	keep-indexed-compile-fail \
@@ -132,7 +133,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: try-get-in-compile-fail try-peek-compile-fail has-find-compile-fail has-get-compile-fail has-get-in-compile-fail has-last-compile-fail has-nth-compile-fail has-peek-compile-fail
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
-.PHONY: interleave-compile-fail concat-compile-fail
+.PHONY: interleave-compile-fail concat-compile-fail mapcat-compile-fail
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail nth-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
@@ -460,6 +461,9 @@ interleave-compile-fail: cljonic scripts/check-interleave-compile-failures.py
 
 concat-compile-fail: cljonic scripts/check-concat-compile-failures.py
 	@python3 scripts/check-concat-compile-failures.py
+
+mapcat-compile-fail: cljonic scripts/check-mapcat-compile-failures.py
+	@python3 scripts/check-mapcat-compile-failures.py
 
 interpose-compile-fail: cljonic scripts/check-interpose-compile-failures.py
 	@python3 scripts/check-interpose-compile-failures.py

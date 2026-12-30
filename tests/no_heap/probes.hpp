@@ -62,6 +62,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto flatten_probe() noexcept -> bool;
 [[nodiscard]] auto interleave_probe() noexcept -> bool;
 [[nodiscard]] auto concat_probe() noexcept -> bool;
+[[nodiscard]] auto mapcat_probe() noexcept -> bool;
 [[nodiscard]] auto interpose_probe() noexcept -> bool;
 [[nodiscard]] auto frequencies_probe() noexcept -> bool;
 [[nodiscard]] auto group_by_probe() noexcept -> bool;
