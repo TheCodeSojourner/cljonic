@@ -15,6 +15,11 @@ disable-model-invocation: true
 
 λ authority().
   invocation ≡ standing_preapproval(run_listed_passes ∧ owning_skill_recommended_repairs)
+  | no_nested_owner_session_mutation
+  | pre_write: target_snapshot_matches(artifact_snapshot) ∨ replan("Target changed")
+  | boundary write scope ≔ exactly_one_adjacent_pair_target_owner
+  | report reuse ≔ ValidationReport ∋ ArtifactSnapshot ∧ snapshot_hash_match_required
+  | stale_or_missing report → rerun only affected owner check
   | standing_preapproval ≡ only(identity_preserving ∧ documented_scope ∧ nonnormative)
   | normative_change ∨ stakeholder_decision ∨ unresolved_owner_conflict
     → ledger(UNRESOLVED, evidence) ∧ skip_repair
@@ -39,9 +44,13 @@ disable-model-invocation: true
   | gate_policy_applies_to(invoked_skills) ∧ ¬automatic_strict_or_full_escalation_at_handoff
 
 λ startup().
+  read(internal/reference/ownership-and-report-contract.md) → common_write_authority
   invoke(/gybis-init) → startup_context
   | verify(orient_manifest fields_complete) ∨ halt("Gybis startup manifest is incomplete")
   | inspect("git status --short") → record(preexisting_baseline)
+  | snapshot({requirements/, vocabulary.md, architecture.md, specs/, tests/, implementation/, docs/, generated_outputs/})
+      → artifact_snapshot
+  | protected_source_scope ≔ snapshot(read_scope) \ write_scope
   | map(artifacts, {requirements, vocabulary, architecture, specs, tests, implementation, docs, generated})
   | ledger_start ≔ {skill, reported_status, input_artifacts, modifications, invalidated_checks, unresolved_decisions}
   | ledger_start → recall()
@@ -240,6 +249,16 @@ disable-model-invocation: true
   | changed_public_header → modular_and_single_header_tests ∧ no_heap ∧ docs_examples
   | final_gate ≔ "make upsert-gate-fast" current_after_final_edit
   | finding_outside_authority → record_evidence ∧ continue(other_permitted_work)
+  | outcome ≔ {COMPLETE, COMPLETE_NO_WRITE, BLOCKED, HALTED}
+  | source_scope_after ≔ source_scope_before
+  | interrupted_invocation → replan_from_snapshot
+  | on_failure → report(applied_actions, failed_action, remaining_actions) ∧ reverify(applied_targets)
+
+λ fixed_point_loop().
+  loop_count ≤ 3
+  | after repair → rerun only invalidated owner checks
+  | no_progress ∨ max_loops_reached → record(UNRESOLVED) ∧ continue_only_nonconflicting_work
+  | outcome ∈ {COMPLETE, COMPLETE_NO_WRITE, BLOCKED, HALTED}
   | exhausted(permitted_repairs) ∧ (failed_gate ∨ unresolved ∨ unavailable_required_validation)
       → status(BLOCKED) ∧ specific_artifact_evidence_and_next_owning_command ∧ finish
   | ¬loop_without_progress ∧ ¬unresolved_as_success

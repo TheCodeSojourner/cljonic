@@ -16,7 +16,9 @@ disable-model-invocation: true
   | current(evidence) ≡ inputs_match_final_versions ∧ contract_mapping_valid
 
 λ boundaries().
+  read(internal/reference/ownership-and-report-contract.md) → common_write_authority
   forbid(commit ∨ stage ∨ revert ∨ discard_user_edits ∨ run("make git", direct ∨ indirect))
+  | forbid(edit_vendored_gybis ∨ nested_owner_session)
   | human_owns(final_execution("make git") before human_guided_commits ∧ commits)
   | convergence_aggregate_gate ≡ only("make upsert-gate-fast")
   | forbid(run("make upsert-gate", direct ∨ indirect) ∨ run("make upsert-gate-strict", direct ∨ indirect))
@@ -33,6 +35,13 @@ disable-model-invocation: true
   | weed_resolution ≡ human_decision | investigate ∨ skip → unresolved ¬converged
 
 λ gybis_owner_routing().
+  no_nested_owner_session_mutation ≔ true
+  | owner skill invocation ≔ read_only_report_or_explicit_matching_write_plan only
+  | pre_write: target_snapshot_matches(artifact_snapshot) ∨ replan("Target changed")
+  | report_contract ≔ ValidationReport ∋ ArtifactSnapshot
+  | reuse owner report only_if(owner_report.snapshot_hashes_match(current_owner_artifact_snapshot))
+  | stale_or_missing_owner_report → rerun only affected owner check
+  | one layer's write scope ≠ authority_for another layer
   requirements: "/gybis-req-check" | refine: "/gybis-req-refine"
     | propagate: "/gybis-req-propagate" | policy_decision: "/gybis-req-tend"
   | vocabulary: "/gybis-vocab-check" | refine: "/gybis-vocab-refine"
@@ -46,10 +55,13 @@ disable-model-invocation: true
   | no_owner_found → report(blocked)
 
 λ startup().
+  read(internal/reference/ownership-and-report-contract.md) → common_write_authority
   invoke(/gybis-init) → startup_context
   | verify(orient_manifest fields_complete) ∨ halt("Gybis startup manifest is incomplete")
   | inspect("git status --short") → map(API_related_paths,
     {requirements, vocabulary, architecture, specs, tests, implementation, docs, generated})
+  | snapshot(API_related_paths) → artifact_snapshot
+  | report_contract ≔ reuse_only_if(snapshot_hashes_match(artifact_snapshot, ValidationReport.artifact_snapshot))
   | ledger ≔ {skill, reported_status, input_artifacts, input_snapshots,
               modifications, invalidated_checks, unresolved_decisions, validation_status}
   | after(each_gybis_invocation): inspect(status ∧ relevant_diffs) → update(ledger)
@@ -223,6 +235,12 @@ disable-model-invocation: true
   | ¬chain(strict_checks ∨ full_suite_as_automatic_escalation)
   | strict_trace_or_focused_suite only_if(changed_spec_or_impl_invalidates_exact_evidence)
 
+λ fixed_point_loop().
+  loop_count ≤ 3
+  | after edit → rerun only invalidated owning checks
+  | no_progress ∨ max_loops_reached → BLOCKED(exact_blocker)
+  | outcome ∈ {COMPLETE, COMPLETE_NO_WRITE, BLOCKED, HALTED}
+
 λ ledger_snapshot().
   snapshot(artifact) ≔ SHA256(artifact)
   | validation_record ≔ {command, input_snapshots, result, status}
@@ -236,6 +254,10 @@ disable-model-invocation: true
 λ handoff().
   converged only_if(no_new_edits_since_last_relevant_pass ∧ required_checks_current_and_passing
                     ∧ evidence_table_satisfied ∧ no_unresolved_divergence)
+  | outcome ≔ {COMPLETE, COMPLETE_NO_WRITE, APPROVAL_DECLINED, BLOCKED, HALTED}
+  | source_scope_after ≔ source_scope_before
+  | interrupted_invocation → replan_from_snapshot
+  | on_failure → report(applied_actions, failed_action, remaining_actions) ∧ reverify(applied_targets)
   | missing_probe_example_evidence → ¬converged even_if(all_gybis_green)
   | otherwise: identify(invalidated_edge ∧ next_needed_action)
   | final: evidence_table ∧ probe_example_paths_and_cases(added ∨ verified_unchanged)

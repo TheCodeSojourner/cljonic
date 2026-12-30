@@ -32,12 +32,14 @@ disable-model-invocation: true
   | defer(docs/HTML) unless explicit_user_request(generation ∨ rendered_verification)
 
 λ startup().
+  read(internal/reference/ownership-and-report-contract.md) → common_write_authority
   invoke(/gybis-init) → startup_context
   | verify(orient_manifest fields_complete) ∨ halt("Gybis startup manifest is incomplete")
   | read(applicable_repo_instructions)
   | inspect(git_status ∧ relevant_worktree_changes)
   | snapshot({requirements/, vocabulary.md, architecture.md, specs/, src/, tests/, cljonic.hpp,
-             Makefile, CMakeLists.txt, scripts/, spec-to-code-traceability/})
+             Makefile, CMakeLists.txt, scripts/, spec-to-code-traceability/}) → artifact_snapshot
+  | report_contract ≔ reuse_only_if(snapshot_hashes_match(artifact_snapshot, ValidationReport.artifact_snapshot))
   | locate(canonical_api, target_header, owning_code, requirements, vocabulary, architecture,
           specification, tests, documentation, probes)
   | record(domain ∧ semantics ∧ repository_evidence)
@@ -84,6 +86,12 @@ disable-model-invocation: true
 λ direct_owner_semantics().
   nested_owner_sessions ≔ prohibited
   | invoke(owner_skill_as_nested_mutating_session) ≔ prohibited
+  | internal owner skill tools are read-only validation/advisory functions unless explicitly used by direct-owner pipeline
+  | pre_write: target_snapshot_matches(artifact_snapshot) ∨ replan("Target changed")
+  | resolved_write_scope ≔ concrete_paths(affected_artifacts)
+  | approval_scope ≔ ∅ for resolved_repository_mechanical_repairs ∧ ∅ for no_semantic_change
+  | semantic change ∨ undefined stakeholder meaning → stop(exact_conflict) even_if(other_phases_resolvable
+  | on_failure: report(applied_actions, failed_action, remaining_actions) ∧ reverify(applied_targets)
   | owner semantic rules ≔ applied directly in this pipeline
   | requirements owner:
       preserve(designators ∧ provenance ∧ lifecycle)
@@ -257,6 +265,10 @@ disable-model-invocation: true
   complete only_if(all_active_obligations_met ∧ evidence_table_complete
                   ∧ no_heap_pass ∧ example_compile_link_run_pass
                   ∧ focused_trace_pass ∧ aggregate_gate_pass)
+  | outcome ≔ {COMPLETE, COMPLETE_NO_WRITE, BLOCKED, HALTED}
+  | source_scope_after ≔ source_scope_before
+  | interrupted_invocation → replan_from_snapshot
+  | on_failure → report(applied_actions, failed_action, remaining_actions) ∧ reverify(applied_targets)
   | stop only if(exact_contract_impossibility ∨ mutually_exclusive_approved_contract
                  ∨ undefined_stakeholder_semantics ∨ missing_authoritative_evidence)
   | report(exact_conflict ∧ resolutions_applied ∧ unresolved_authority)
