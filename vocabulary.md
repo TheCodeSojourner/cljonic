@@ -1717,6 +1717,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
 - **Examples:** `max(3)` is `3`; `max(3, 1, 2)` is `3`; `max(1, 1L, 2)` returns the earliest `1` converted to the statically selected common type.
 
+### MaxKey
+- **Definition:** The public `max_key(k, x₁, …, xₙ)` selection free function. Unary calls return `x`; binary and variadic calls compare numeric keys produced by invoking `k` once per candidate, using the numeric comparison domain of `Compare`. The candidate with the greatest key is returned unchanged. Ties use comparison equivalence and return the last candidate; candidate values need not be equality-comparable.
+- **Deprecated Synonyms:** maximum by key, numeric key maximum
+- **Related:** Max, Compare, ArithmeticOperandDomain, SafeImplicitConversion, FreeFunction
+- **Usage:** Requirements, architecture, specification, implementation, tests, and documentation
+- **Examples:** `max_key([](const auto value) noexcept { return value.length(); }, first, second)` returns the candidate whose key is greatest; tied keys return the later candidate.
+
 ### VerbPredicate
 - **Definition:** A readable direct-verb predicate name used when the predicate naturally expresses an action-like test.
 - **Deprecated Synonyms:** direct-verb predicate
