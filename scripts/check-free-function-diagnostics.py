@@ -38,6 +38,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-compare.hpp": "fallback",
     "cljonic-min.hpp": "fallback",
     "cljonic-max.hpp": "fallback",
+    "cljonic-max-key.hpp": "fallback",
     "cljonic-greater.hpp": "fallback",
     "cljonic-greater-equal.hpp": "fallback",
     "cljonic-less.hpp": "fallback",
