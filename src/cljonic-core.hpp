@@ -65,7 +65,7 @@
  *   \ref ExplicitConversions "can_to_ulong", \ref ExplicitConversions "can_to_ulong_long",
  *   \ref ExplicitConversions "can_to_ushort", \ref CheckedArithmetic "can_unsigned_bit_shift_right"
  * - \ref CharacterIsValid "character_is_valid", \ref Comp "comp", \ref Compare "compare", \ref Complement "complement",
- *   \ref Conj "conj", \ref Constantly "constantly",
+ *   \ref ConcatFunction "concat", \ref Conj "conj", \ref Constantly "constantly",
  *   \ref Contains "contains", \ref Count "count", \ref CountVariant "count(variant)",
  *   \ref Cycle "cycle"
  * - \ref Dec "dec", \ref Dedupe "dedupe", \ref Deref "deref(atom)", \ref TryResult "deref(TryResult)",
@@ -178,6 +178,7 @@
 #include <cljonic-comp.hpp>
 #include <cljonic-compare.hpp>
 #include <cljonic-complement.hpp>
+#include <cljonic-concat.hpp>
 #include <cljonic-concepts.hpp>
 #include <cljonic-conj.hpp>
 #include <cljonic-constantly.hpp>

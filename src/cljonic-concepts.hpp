@@ -276,6 +276,7 @@ enum class producer_kind {
     dedupe,
     distinct,
     flatten,
+    concat,
     interleave,
     interpose,
     map,
