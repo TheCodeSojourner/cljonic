@@ -1295,6 +1295,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** With source values `1, 2, 4, 1` and predicate `< 3`, traversal yields `4, 1`; the predicate is evaluated on `1, 2, 4` only. An always-true predicate yields an empty producer with count `0`.
 
+### Concat
+- **Definition:** The `concat(source...)` owning finite lazy Producer that sequentially concatenates zero or more admitted cljonic Collection or Producer sources. Zero sources yield an empty producer; unary concat preserves one source; binary and variadic calls exhaust each source in argument order. It owns copies of every source, preserves inputs, uses no heap allocation or dynamic traversal state, and supports exact bounded count. Source and mixed element domains require cljonic source admission and a nothrow storable lossless common element type. Map and Set traversal order remains semantically unordered.
+- **Deprecated Synonyms:** lazy concatenation sequence, hidden lazy sequence
+- **Related:** Producer, CljonicSource, Interleave, Traversal, LogicalTraversalOrder, SafeImplicitConversion, NothrowCollectionElement
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `concat(vector(1, 2), range(10, 13))` yields `1, 2, 10, 11, 12`; `concat()` yields no elements.
+
 ### Interleave
 - **Definition:** The `interleave(source...)` owning finite Producer that round-robins elements across zero or more admitted cljonic Collection or Producer sources. Zero sources yield an empty producer; one source preserves observation order; two or more sources emit each source position before advancing to the next position and stop at the shortest source. It owns copies of all source values and preserves them. Map and Set traversal order remains semantically unordered. External ranges, containers, arrays, and incompatible element domains are rejected at compile time.
 - **Deprecated Synonyms:** lazy interleave sequence, hidden lazy sequence
