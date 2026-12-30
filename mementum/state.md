@@ -1,5 +1,35 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-mapcat-api-closeout
+- current_timestamp: 2026-12-30T13:48:55-07:00
+- session_complete: true
+- task: Complete, converge, and close the mapcat free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, no-heap evidence, Doxygen, traceability, and repository validation.
+- recover: Added binding REQ-FN-089, MapcatFunction and MapcatProducer vocabulary, S2 architecture coordination, an active collection-shaping Allium Mapcat entity, implementation, dedicated modular/single-header tests, compile-failure coverage, no-heap runtime coverage, public-header and cheatsheet publication, a Doxygen example, and traceability convergence. Fully converged owner and weed passes found no remaining mapcat divergence. Corrected the Doxygen/runtime idioms to use const auto callbacks, cljonic add for arithmetic, and cljonic equal for comparisons. Modular/single-header mapcat tests passed 8 assertions each, compile-failure passed, no-heap passed, Allium check/analyse passed, 171 Doxygen examples passed, traceability passed, and make upsert-gate-fast passed.
+- questions:
+  - None unresolved for the mapcat contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - mapcat(callback, source₁, …, sourceₙ) accepts one callback plus one or more admitted cljonic sources.
+  - Callback results are admitted cljonic collections or producers and are traversed one level lazily.
+  - Sources advance in lockstep and terminate at the first exhausted source.
+  - Result is an owning finite lazy MapcatProducer with exact capped count and no result cache.
+  - Map and Set source/result traversal order remains semantically unordered.
+  - Callback and test examples use const auto parameters, cljonic add, and cljonic equal idioms.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+- validation:
+  - Requirements structure: PASS, 454 unique clauses.
+  - Vocabulary structure: PASS, 306 terms.
+  - Allium check/analyse: PASS.
+  - Architecture S5>S4>S3>S2>S1: PASS.
+  - Modular/single-header mapcat tests: PASS, 8 assertions in one case each.
+  - Mapcat compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Docs examples: PASS, 171 examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: gybis-fini-concat-api-complete
 - current_timestamp: 2026-12-30T12:37:09-07:00
 - session_complete: true
