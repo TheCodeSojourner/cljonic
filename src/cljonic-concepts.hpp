@@ -281,6 +281,7 @@ enum class producer_kind {
     interpose,
     map,
     map_indexed,
+    mapcat,
     filter,
     keep,
     keep_indexed,
