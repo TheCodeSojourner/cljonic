@@ -193,24 +193,28 @@ entity Mapv {
     maximum_arity: Integer
     callback_argument_position: Integer
     source_argument_position: Integer
-    callback_is_pure_and_non_allocating: Boolean
-    returns_bounded_transformed_result: Boolean
-    result_is_bounded_owning_collection: Boolean
-    result_capacity_is_source_capacity_bound: Boolean
-    result_element_type_is_callback_result_type: Boolean
-    failure_policy_is_typed: Boolean
+    eager_bounded_vector_result: Boolean
+    sources_advance_in_lockstep: Boolean
+    stops_at_first_exhausted_source: Boolean
+    ignores_remaining_elements: Boolean
+    callback_is_nothrow_copy_constructible: Boolean
+    callback_result_is_nothrow_storable: Boolean
+    map_set_source_order_is_unordered: Boolean
+    invalid_calls_have_targeted_diagnostics: Boolean
     preserves_input: Boolean
 
     invariant MinimumArityIsTwo { this.minimum_arity = 2 }
-    invariant MaximumArityIsTwo { this.maximum_arity = 2 }
+    invariant MaximumArityIsVariable { this.maximum_arity = 2147483647 }
     invariant CallbackIsFirstArgument { this.callback_argument_position = 1 }
     invariant SourceIsSecondArgument { this.source_argument_position = 2 }
-    invariant CallbackIsPureAndNonAllocating { this.callback_is_pure_and_non_allocating = true }
-    invariant ReturnsBoundedTransformedResult { this.returns_bounded_transformed_result = true }
-    invariant ResultIsBoundedOwningCollection { this.result_is_bounded_owning_collection = true }
-    invariant ResultCapacityIsSourceCapacityBound { this.result_capacity_is_source_capacity_bound = true }
-    invariant ResultElementTypeIsCallbackResultType { this.result_element_type_is_callback_result_type = true }
-    invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
+    invariant ResultIsEagerBoundedOwningVector { this.eager_bounded_vector_result = true }
+    invariant SourcesAdvanceInLockstep { this.sources_advance_in_lockstep = true }
+    invariant StopsAtShortestSource { this.stops_at_first_exhausted_source = true }
+    invariant RemainingElementsAreIgnored { this.ignores_remaining_elements = true }
+    invariant CallbackIsNothrowCopyConstructible { this.callback_is_nothrow_copy_constructible = true }
+    invariant CallbackResultIsNothrowStorable { this.callback_result_is_nothrow_storable = true }
+    invariant MapSetSourceOrderIsUnordered { this.map_set_source_order_is_unordered = true }
+    invariant InvalidCallsRejected { this.invalid_calls_have_targeted_diagnostics = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }
 
@@ -906,6 +910,7 @@ actor FrequenciesOperator { identified_by: Frequencies }
 actor ReductionsOperator { identified_by: Reductions }
 actor SplitWithOperator { identified_by: SplitWith }
 actor MapcatOperator { identified_by: Mapcat }
+actor MapvOperator { identified_by: Mapv }
 actor PartitionAllOperator { identified_by: PartitionAll }
 actor PartitionByOperator { identified_by: PartitionBy }
 actor TreeSeqOperator { identified_by: TreeSeq }
@@ -913,7 +918,6 @@ actor KeepOperator { identified_by: Keep }
 actor KeepIndexedOperator { identified_by: KeepIndexed }
 actor RemoveOperator { identified_by: Remove }
 actor ReplaceOperator { identified_by: Replace }
-actor MapvOperator { identified_by: Mapv }
 actor SubvecOperator { identified_by: Subvec }
 actor FindOperator { identified_by: Find }
 actor ReduceKvOperator { identified_by: ReduceKv }
