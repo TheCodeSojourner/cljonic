@@ -1543,6 +1543,15 @@ requires concepts_detail::MapcatCallableComplete&lt;F, Sources...&gt;</td></tr>
 <tr class="memitem:a97dc1d218a22820eaec81e38f7090aae template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a97dc1d218a22820eaec81e38f7090aae">mapcat</a> (const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_mapcat_producer.html">core::MapcatProducer</a>&lt; std::remove_cvref_t&lt; F &gt;, std::remove_cvref_t&lt; Sources &gt;... &gt;</td></tr>
 <tr class="memitem:a84e185949f330d50a6f6b926d41cfd4b" id="r_a84e185949f330d50a6f6b926d41cfd4b"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a84e185949f330d50a6f6b926d41cfd4b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a84e185949f330d50a6f6b926d41cfd4b">mapcat</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ae8b8f872a835e4248d2fe53a6aa8a00a" id="r_ae8b8f872a835e4248d2fe53a6aa8a00a"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
+requires concepts_detail::MapvCallable&lt;F, Sources...&gt;</td></tr>
+<tr class="memitem:ae8b8f872a835e4248d2fe53a6aa8a00a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae8b8f872a835e4248d2fe53a6aa8a00a">mapv</a> (const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; <a class="el" href="namespacecljonic_1_1concepts__detail.html#ab7f167901f819620eb17662bae6897af">concepts_detail::MapvResultType</a>&lt; F, Sources... &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#adf0979434713a65ccae824caef853a7e">concepts_detail::MapvResultCapacity</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt; &gt;</td></tr>
+<tr class="memitem:a2395c70645aa0c92b3bf25288806113f" id="r_a2395c70645aa0c92b3bf25288806113f"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
+requires (sizeof...(Sources) == 0)</td></tr>
+<tr class="memitem:a2395c70645aa0c92b3bf25288806113f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2395c70645aa0c92b3bf25288806113f">mapv</a> (const F &amp;callback) noexcept -&gt; void</td></tr>
+<tr class="memitem:acea57fd39fb2d297214ce80e5c3a6821" id="r_acea57fd39fb2d297214ce80e5c3a6821"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0 &amp;&amp; !concepts_detail::MapvCallable&lt;F, Sources...&gt;)</td></tr>
+<tr class="memitem:acea57fd39fb2d297214ce80e5c3a6821 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acea57fd39fb2d297214ce80e5c3a6821">mapv</a> (const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; void</td></tr>
 <tr class="memitem:aefbd20bea2a53693a3c9dc946ee8dbb8" id="r_aefbd20bea2a53693a3c9dc946ee8dbb8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
 <tr class="memitem:aefbd20bea2a53693a3c9dc946ee8dbb8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aefbd20bea2a53693a3c9dc946ee8dbb8">max</a> (const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</td></tr>
@@ -17718,7 +17727,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00241">241</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00243">243</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -17752,7 +17761,131 @@ requires concepts_detail::MapcatCallableComplete&lt;F, Sources...&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00235">235</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00237">237</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2395c70645aa0c92b3bf25288806113f" name="a2395c70645aa0c92b3bf25288806113f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2395c70645aa0c92b3bf25288806113f">&#9670;&#160;</a></span>mapv() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Sources&gt; <br />
+requires (sizeof...(Sources) == 0)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::mapv </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-mapv_8hpp_source.html#l00086">86</a> of file <a class="el" href="cljonic-mapv_8hpp_source.html">cljonic-mapv.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae8b8f872a835e4248d2fe53a6aa8a00a" name="ae8b8f872a835e4248d2fe53a6aa8a00a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8b8f872a835e4248d2fe53a6aa8a00a">&#9670;&#160;</a></span>mapv() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Sources&gt; <br />
+requires concepts_detail::MapvCallable&lt;F, Sources...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::mapv </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1_vector.html">Vector</a>&lt; <a class="el" href="namespacecljonic_1_1concepts__detail.html#ab7f167901f819620eb17662bae6897af">concepts_detail::MapvResultType</a>&lt; F, Sources... &gt;, <a class="el" href="namespacecljonic_1_1concepts__detail.html#adf0979434713a65ccae824caef853a7e">concepts_detail::MapvResultCapacity</a>&lt; std::remove_cvref_t&lt; Sources &gt;... &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="MapvFunction"></a> The <b>mapv</b> free function eagerly applies a callback to corresponding elements of one or more admitted cljonic sources and returns a bounded owning <a class="el" href="classcljonic_1_1_vector.html">Vector</a>.</p>
+<p>Traversal stops at the first exhausted source. <a class="el" href="classcljonic_1_1_map.html">Map</a> and <a class="el" href="classcljonic_1_1_set.html">Set</a> traversal order is semantically unordered. The callback and source admission rules follow map.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> add_values = [](<span class="keyword">const</span> <span class="keyword">auto</span> lhs, <span class="keyword">const</span> <span class="keyword">auto</span> rhs) <span class="keyword">noexcept</span> {</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>(lhs, rhs);</div>
+<div class="line">  };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> left = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> right = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> result = <a class="code hl_function" href="#ae8b8f872a835e4248d2fe53a6aa8a00a">mapv</a>(add_values, left, right);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(result, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(11, 22)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a> = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int&gt;</a>();</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> shortest = <a class="code hl_function" href="#ae8b8f872a835e4248d2fe53a6aa8a00a">mapv</a>(add_values, left, <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_left = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(4, 5);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_right = <a class="code hl_function" href="#a10bb37017fb997694418fdc5cc328afe">range</a>(10, 13, 1);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="#ae8b8f872a835e4248d2fe53a6aa8a00a">mapv</a>(add_values, runtime_left, runtime_right);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(shortest, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int&gt;</a>()) &amp;&amp; <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(14, 16))</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ae8b8f872a835e4248d2fe53a6aa8a00a"><div class="ttname"><a href="#ae8b8f872a835e4248d2fe53a6aa8a00a">cljonic::core::mapv</a></div><div class="ttdeci">constexpr auto mapv(const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; Vector&lt; concepts_detail::MapvResultType&lt; F, Sources... &gt;, concepts_detail::MapvResultCapacity&lt; std::remove_cvref_t&lt; Sources &gt;... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-mapv_8hpp_source.html#l00061">cljonic-mapv.hpp:61</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-mapv_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-mapv_8hpp_source.html">cljonic-mapv.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acea57fd39fb2d297214ce80e5c3a6821" name="acea57fd39fb2d297214ce80e5c3a6821"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acea57fd39fb2d297214ce80e5c3a6821">&#9670;&#160;</a></span>mapv() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Sources&gt; <br />
+requires (sizeof...(Sources) &gt; 0 &amp;&amp; !concepts_detail::MapvCallable&lt;F, Sources...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::mapv </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Sources &amp;...</td>          <td class="paramname"><span class="paramname"><em>sources</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-mapv_8hpp_source.html#l00093">93</a> of file <a class="el" href="cljonic-mapv_8hpp_source.html">cljonic-mapv.hpp</a>.</p>
 
 </div>
 </div>

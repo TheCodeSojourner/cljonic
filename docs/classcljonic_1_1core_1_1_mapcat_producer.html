@@ -136,16 +136,18 @@ class cljonic::core::MapcatProducer&lt; F, Sources &gt;</div><p><a class="anchor
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated = [](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(2, value); };</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated = [](<span class="keyword">const</span> <span class="keyword">auto</span> value) <span class="keyword">noexcept</span> {</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(2, value);</div>
+<div class="line">  };</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> result = <a class="code hl_function" href="namespacecljonic_1_1core.html#a97dc1d218a22820eaec81e38f7090aae">mapcat</a>(repeated, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 2, 3));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(result) == 6U);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(result), 6U));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(result, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(1, 1, 2, 2, 3, 3)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> runtime_source = <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(7, 8);</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result =</div>
-<div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a97dc1d218a22820eaec81e38f7090aae">mapcat</a>([](<span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(value, value + 1); },</div>
-<div class="line">             runtime_source);</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_result) == 4U &amp;&amp;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_result = <a class="code hl_function" href="namespacecljonic_1_1core.html#a97dc1d218a22820eaec81e38f7090aae">mapcat</a>(</div>
+<div class="line">      [](<span class="keyword">const</span> <span class="keyword">auto</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(value, <a class="code hl_function" href="namespacecljonic_1_1core.html#ac241a2e77c7fb9017bb188c72ebeed4b">add</a>(value, 1)); },</div>
+<div class="line">      runtime_source);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="namespacecljonic_1_1core.html#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_result), 4U) &amp;&amp;</div>
 <div class="line">                 <a class="code hl_function" href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">equal</a>(runtime_result, <a class="code hl_function" href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(7, 8, 8, 9))</div>
 <div class="line">             ? 0</div>
 <div class="line">             : 1;</div>
@@ -153,12 +155,13 @@ class cljonic::core::MapcatProducer&lt; F, Sources &gt;</div><p><a class="anchor
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a4ebeaa5d9bef8520af2e09e8d5aada70"><div class="ttname"><a href="namespacecljonic_1_1core.html#a4ebeaa5d9bef8520af2e09e8d5aada70">cljonic::core::repeat</a></div><div class="ttdeci">constexpr auto repeat(T &amp;&amp;value) noexcept -&gt; Repeat&lt; std::remove_cvref_t&lt; T &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-producer-repeat_8hpp_source.html#l00254">cljonic-producer-repeat.hpp:254</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a640db1afe4f1644b0ecd12a1b88f2e6a"><div class="ttname"><a href="namespacecljonic_1_1core.html#a640db1afe4f1644b0ecd12a1b88f2e6a">cljonic::core::vector</a></div><div class="ttdeci">constexpr auto vector(Args &amp;&amp;... args) noexcept((concepts::NothrowElementConstruction&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, Args &gt; &amp;&amp;...)) -&gt; Vector&lt; concepts_detail::vector_factory_element_t&lt; RequestedElementType, Args... &gt;, sizeof...(Args)&gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-vector_8hpp_source.html#l00405">cljonic-collection-vector.hpp:405</a></div></div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_a97dc1d218a22820eaec81e38f7090aae"><div class="ttname"><a href="namespacecljonic_1_1core.html#a97dc1d218a22820eaec81e38f7090aae">cljonic::core::mapcat</a></div><div class="ttdeci">constexpr auto mapcat(const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; core::MapcatProducer&lt; std::remove_cvref_t&lt; F &gt;, std::remove_cvref_t&lt; Sources &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-mapcat_8hpp_source.html#l00235">cljonic-mapcat.hpp:235</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a97dc1d218a22820eaec81e38f7090aae"><div class="ttname"><a href="namespacecljonic_1_1core.html#a97dc1d218a22820eaec81e38f7090aae">cljonic::core::mapcat</a></div><div class="ttdeci">constexpr auto mapcat(const F &amp;callback, const Sources &amp;... sources) noexcept -&gt; core::MapcatProducer&lt; std::remove_cvref_t&lt; F &gt;, std::remove_cvref_t&lt; Sources &gt;... &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-mapcat_8hpp_source.html#l00237">cljonic-mapcat.hpp:237</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ab7b1359706179af076032e9dad458516"><div class="ttname"><a href="namespacecljonic_1_1core.html#ab7b1359706179af076032e9dad458516">cljonic::core::equal</a></div><div class="ttdeci">constexpr auto equal(const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-equal_8hpp_source.html#l00346">cljonic-equal.hpp:346</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac241a2e77c7fb9017bb188c72ebeed4b"><div class="ttname"><a href="namespacecljonic_1_1core.html#ac241a2e77c7fb9017bb188c72ebeed4b">cljonic::core::add</a></div><div class="ttdeci">constexpr auto add() noexcept -&gt; std::remove_cvref_t&lt; T &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00641">cljonic-arithmetic.hpp:641</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ae55b1afb84b50a22ac27f0ef2f1b3844"><div class="ttname"><a href="namespacecljonic_1_1core.html#ae55b1afb84b50a22ac27f0ef2f1b3844">cljonic::core::count</a></div><div class="ttdeci">constexpr auto count() noexcept</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-variant_8hpp_source.html#l00601">cljonic-collection-variant.hpp:601</a></div></div>
 <div class="ttc" id="anamespacecljonic_html"><div class="ttname"><a href="namespacecljonic.html">cljonic</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00112">112</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00114">114</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a4c943a2afd84f7979fda4e8a3d92a9c1" name="a4c943a2afd84f7979fda4e8a3d92a9c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c943a2afd84f7979fda4e8a3d92a9c1">&#9670;&#160;</a></span>value_type</h2>
@@ -174,7 +177,7 @@ template&lt;typename F, typename... Sources&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00114">114</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -208,7 +211,7 @@ template&lt;typename F, typename... Sources&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00206">206</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00208">208</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -238,7 +241,7 @@ template&lt;typename F, typename... Sources&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00210">210</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00212">212</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -267,7 +270,7 @@ template&lt;typename F, typename... Sources&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00222">222</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00224">224</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -296,7 +299,7 @@ template&lt;typename F, typename... Sources&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00214">214</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00216">216</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>
@@ -325,7 +328,7 @@ template&lt;typename F, typename... Sources&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00218">218</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-mapcat_8hpp_source.html#l00220">220</a> of file <a class="el" href="cljonic-mapcat_8hpp_source.html">cljonic-mapcat.hpp</a>.</p>
 
 </div>
 </div>

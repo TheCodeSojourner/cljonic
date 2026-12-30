@@ -444,6 +444,7 @@ Concepts</h2></td></tr>
 <tr class="memitem:MapEntryFactoryArguments" id="r_MapEntryFactoryArguments"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_map_entry_factory_arguments.html">MapEntryFactoryArguments</a></td></tr>
 <tr class="memitem:MapEntryFactoryElementTypes" id="r_MapEntryFactoryElementTypes"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_map_entry_factory_element_types.html">MapEntryFactoryElementTypes</a></td></tr>
 <tr class="memitem:MapIndexedCallable" id="r_MapIndexedCallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_map_indexed_callable.html">MapIndexedCallable</a></td></tr>
+<tr class="memitem:MapvCallable" id="r_MapvCallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_mapv_callable.html">MapvCallable</a></td></tr>
 <tr class="memitem:MaterializableSource" id="r_MaterializableSource"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_materializable_source.html">MaterializableSource</a></td></tr>
 <tr class="memitem:NextSequenceable" id="r_NextSequenceable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_next_sequenceable.html">NextSequenceable</a></td></tr>
 <tr class="memitem:NextSequenceableCollection" id="r_NextSequenceableCollection"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1concepts__detail_1_1_next_sequenceable_collection.html">NextSequenceableCollection</a></td></tr>
@@ -533,6 +534,8 @@ Typedefs</h2></td></tr>
 <tr class="memitem:ae1c018739bfca9c25a07c7262e57a419 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae1c018739bfca9c25a07c7262e57a419">MapcatResultType</a></td></tr>
 <tr class="memitem:a2a4b5f88536bdd487d585845ced70a03" id="r_a2a4b5f88536bdd487d585845ced70a03"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; </td></tr>
 <tr class="memitem:a2a4b5f88536bdd487d585845ced70a03 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a2a4b5f88536bdd487d585845ced70a03">MapcatElementType</a> = std::ranges::range_value_t&lt;const std::remove_cvref_t&lt;<a class="el" href="#ae1c018739bfca9c25a07c7262e57a419">MapcatResultType</a>&lt;F, Sources...&gt;&gt;&gt;</td></tr>
+<tr class="memitem:ab7f167901f819620eb17662bae6897af" id="r_ab7f167901f819620eb17662bae6897af"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Sources&gt; </td></tr>
+<tr class="memitem:ab7f167901f819620eb17662bae6897af template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab7f167901f819620eb17662bae6897af">MapvResultType</a> = <a class="el" href="#acd03078ebbd961d98d7a20eccc2fec71">MapResultType</a>&lt;F, Sources...&gt;</td></tr>
 <tr class="memitem:a7374f5d60031561f5b3ca2daa0134359" id="r_a7374f5d60031561f5b3ca2daa0134359"><td class="memTemplParams" colspan="2">template&lt;typename RequestedElementType, typename... Args&gt; </td></tr>
 <tr class="memitem:a7374f5d60031561f5b3ca2daa0134359 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7374f5d60031561f5b3ca2daa0134359">range_factory_element_t</a> = <a class="el" href="structcljonic_1_1concepts__detail_1_1range__factory__element__type.html">range_factory_element_type</a>&lt;RequestedElementType, Args...&gt;<a class="el" href="structcljonic_1_1concepts__detail_1_1queue__factory__element__type.html">::type</a></td></tr>
 <tr class="memitem:a2fe556ac0880b5c5d60477ef16bff2f1" id="r_a2fe556ac0880b5c5d60477ef16bff2f1"><td class="memTemplParams" colspan="2">template&lt;typename Source&gt; </td></tr>
@@ -918,6 +921,8 @@ Variables</h2></td></tr>
 <tr class="memitem:abf6841198e6622a15e3333e628094e04 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#abf6841198e6622a15e3333e628094e04">map_parameters_safe_v</a></td></tr>
 <tr class="memitem:a7170435d41687410eef0a49fdcd5be4c" id="r_a7170435d41687410eef0a49fdcd5be4c"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; </td></tr>
 <tr class="memitem:a7170435d41687410eef0a49fdcd5be4c template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a7170435d41687410eef0a49fdcd5be4c">MapResultCapacity</a></td></tr>
+<tr class="memitem:adf0979434713a65ccae824caef853a7e" id="r_adf0979434713a65ccae824caef853a7e"><td class="memTemplParams" colspan="2">template&lt;typename... Sources&gt; </td></tr>
+<tr class="memitem:adf0979434713a65ccae824caef853a7e template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#adf0979434713a65ccae824caef853a7e">MapvResultCapacity</a> = <a class="el" href="#a7170435d41687410eef0a49fdcd5be4c">MapResultCapacity</a>&lt;Sources...&gt;</td></tr>
 <tr class="memitem:a9dfe9f54ebdeddfadf9b703d7d283308" id="r_a9dfe9f54ebdeddfadf9b703d7d283308"><td class="memItemLeft">concept&#160;</td><td class="memItemRight"><a class="el" href="#a9dfe9f54ebdeddfadf9b703d7d283308">DeducedRangeElementType</a></td></tr>
 <tr class="memitem:ab3f077c21cea0bd15d5eb26942575617" id="r_ab3f077c21cea0bd15d5eb26942575617"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ab3f077c21cea0bd15d5eb26942575617">ReduceRequiredParameterCount</a> = 2U</td></tr>
 <tr class="memitem:ab88696ee448750e90271f862b46ea934" id="r_ab88696ee448750e90271f862b46ea934"><td class="memTemplParams" colspan="2">template&lt;typename F, typename Source&gt; </td></tr>
@@ -1398,6 +1403,24 @@ template&lt;typename F, typename... Sources&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00056">56</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7f167901f819620eb17662bae6897af" name="ab7f167901f819620eb17662bae6897af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f167901f819620eb17662bae6897af">&#9670;&#160;</a></span>MapvResultType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Sources&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ab7f167901f819620eb17662bae6897af">cljonic::concepts_detail::MapvResultType</a> = <a class="el" href="#acd03078ebbd961d98d7a20eccc2fec71">MapResultType</a>&lt;F, Sources...&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-mapv_8hpp_source.html#l00017">17</a> of file <a class="el" href="cljonic-mapv_8hpp_source.html">cljonic-mapv.hpp</a>.</p>
 
 </div>
 </div>
@@ -6317,6 +6340,32 @@ template&lt;typename... Sources&gt; </div>
 <div class="ttc" id="anamespacecljonic_html_a41fa65c16edb0a95aa942c48307777d6"><div class="ttname"><a href="namespacecljonic.html#a41fa65c16edb0a95aa942c48307777d6">cljonic::CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</a></div><div class="ttdeci">constexpr std::size_t CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE</div><div class="ttdef"><b>Definition</b> <a href="cljonic-core-collection-maximum-element-count_8hpp_source.html#l00016">cljonic-core-collection-maximum-element-count.hpp:16</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="cljonic-map_8hpp_source.html#l00071">71</a> of file <a class="el" href="cljonic-map_8hpp_source.html">cljonic-map.hpp</a>.</p>
+
+</div>
+</div>
+<a id="adf0979434713a65ccae824caef853a7e" name="adf0979434713a65ccae824caef853a7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf0979434713a65ccae824caef853a7e">&#9670;&#160;</a></span>MapvResultCapacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Sources&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t cljonic::concepts_detail::MapvResultCapacity = <a class="el" href="#a7170435d41687410eef0a49fdcd5be4c">MapResultCapacity</a>&lt;Sources...&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-mapv_8hpp_source.html#l00020">20</a> of file <a class="el" href="cljonic-mapv_8hpp_source.html">cljonic-mapv.hpp</a>.</p>
 
 </div>
 </div>
