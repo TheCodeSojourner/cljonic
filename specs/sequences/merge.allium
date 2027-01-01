@@ -1,0 +1,28 @@
+-- allium: 1
+
+-- Merge free function (REQ-FN-029L).
+-- `merge(&maps)` conjoins Maps left to right and later duplicate keys replace earlier mappings.
+
+entity MergeFunction {
+    canonical_merge_operation: Boolean
+    accepts_one_or_more_maps: Boolean
+    accepts_typed_empty_map_form: Boolean
+    result_is_owning_bounded_map: Boolean
+    left_to_right_mapping_applies: Boolean
+    later_duplicate_key_wins: Boolean
+    input_maps_remain_unchanged: Boolean
+    sum_capacity_or_explicit_capacity_applies: Boolean
+    invalid_calls_have_targeted_merge_diagnostic: Boolean
+
+    invariant CanonicalMergeOperation { this.canonical_merge_operation = true }
+    invariant AcceptsOneOrMoreMaps { this.accepts_one_or_more_maps = true }
+    invariant AcceptsTypedEmptyMapForm { this.accepts_typed_empty_map_form = true }
+    invariant ResultIsOwningBoundedMap { this.result_is_owning_bounded_map = true }
+    invariant LeftToRightMappingApplies { this.left_to_right_mapping_applies = true }
+    invariant LaterDuplicateKeyWins { this.later_duplicate_key_wins = true }
+    invariant InputMapsRemainUnchanged { this.input_maps_remain_unchanged = true }
+    invariant SumCapacityOrExplicitCapacityApplies { this.sum_capacity_or_explicit_capacity_applies = true }
+    invariant InvalidCallsHaveTargetedMergeDiagnostic { this.invalid_calls_have_targeted_merge_diagnostic = true }
+}
+
+actor MergeFunctionOperator { identified_by: MergeFunction }
