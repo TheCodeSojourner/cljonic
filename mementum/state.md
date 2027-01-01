@@ -1,5 +1,32 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-nfirst-convergence
+- current_timestamp: 2027-01-01T14:40:05-07:00
+- session_complete: true
+- task: Converge the nfirst free function across requirements, vocabulary, architecture, Allium specifications, implementation, tests, no-heap evidence, Doxygen, traceability, and repository validation.
+- recover: Added and completed REQ-FN-091, the Nfirst vocabulary and architecture entries, the Nfirst Allium entity, src/cljonic-nfirst.hpp, ordinary and no-heap probes, compile-failure coverage, and public-header/Doxygen publication. Full convergence passed requirements and vocabulary structure, Allium check/analyse, ordinary tests, Nfirst compile-failure, no-heap source/build/symbol/runtime checks, 174 Doxygen examples, strict traceability, and make upsert-gate-fast. The trace snapshot was upserted with ResultIsNextTail and two Nfirst tail-policy obligations; HTML remains deferred.
+- questions:
+  - None unresolved for the Nfirst contract or convergence evidence.
+  - Human review and guided commit remain outstanding.
+- decisions:
+  - nfirst(argument) is exactly next(first(argument)).
+  - The implementation and all evidence remain branch-local; cljonic.hpp and source headers are converged, while rendered HTML stays deferred.
+  - Git mutation remains human-owned for final commits.
+- next:
+  - Human reviews and commits or otherwise finalizes the Nfirst branch changes.
+  - Run final make git only through the human-owned workflow before human-guided commits.
+- validation:
+  - Requirements structure: PASS, 457 unique clauses.
+  - Vocabulary structure: PASS, 309 terms.
+  - Allium check/analyse: PASS.
+  - Ordinary tests: PASS.
+  - Nfirst compile-failure: PASS.
+  - No-heap: PASS, modular and single-header.
+  - Doxygen examples: PASS, 174 compiled and run.
+  - Spec-to-code traceability: PASS.
+  - make upsert-gate-fast: PASS.
+  - HTML generation and make git: deferred/not performed.
+
 - last_session_id: cljonic-api-create-skill-design
 - current_timestamp: 2027-01-01T11:15:15-07:00
 - session_complete: true
