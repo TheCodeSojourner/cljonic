@@ -104,6 +104,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto map_function_probe() noexcept -> bool;
 [[nodiscard]] auto keys_probe() noexcept -> bool;
 [[nodiscard]] auto vals_probe() noexcept -> bool;
+[[nodiscard]] auto merge_probe() noexcept -> bool;
 [[nodiscard]] auto reduce_function_probe() noexcept -> bool;
 [[nodiscard]] auto not_empty_probe() noexcept -> bool;
 [[nodiscard]] auto next_probe() noexcept -> bool;

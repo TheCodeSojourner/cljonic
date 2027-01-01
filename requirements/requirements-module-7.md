@@ -227,6 +227,23 @@ This module specifies specialized domain conveniences built on top of lower modu
   ∧ `Set` lookup preserves its unordered value semantics ∧ Map and Set lookup do not mutate or insert values ∧ `String` index lookup preserves its valid-character and not-found policies
   {source: stakeholder_decided, decided_by: human, timestamp: 2026-12-10, compound_by_design: true}
 
+## Merge
+
+λ REQ-FN-029L(x).
+  ∀ `merge(&maps)` ∧ `merge<K, V, Capacity>(&maps)`: the free function returns an owning `Map<K, V, ResultCapacity>` containing the maps conjoined in left-to-right argument order
+  ∧ `&maps`: accepts zero or more `Map<Key, Value, MapCapacity>` arguments ∧ each map: remains unchanged
+  ∧ untyped form: the first map determines `K` and `V` ∧ every later map key and value: must be exactly compatible or safely convertible to `K` and `V` under `REQ-CONV-001`
+  ∧ `merge<K, V, Capacity>()`: provides a typed empty form ∧ returns an empty `Map<K, V, Capacity>`
+  ∧ untyped multi-map form: `ResultCapacity` equals the sum of the input map capacities ∧ `ResultCapacity` is statically bounded by `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT`
+  ∧ explicit form: `Capacity` equals `ResultCapacity` ∧ Capacity: is at least the sum of the input map capacities and remains within `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT`
+  ∧ duplicate key: replaces the earlier mapping when processing a later map ∧ the later left-to-right mapping wins
+  ∧ no duplicate key or later replacement: each distinct key requires one result slot ∧ duplicate-key replacements require no additional slot
+  ∧ each map: traverses through its existing logical Map order ∧ Map and Set source semantics remain semantically unordered ∧ merge: introduces no public result ordering guarantee
+  ∧ sum overflow, explicit capacity below the sum, unsupported key or value, wrong arity, or untyped zero-map call: rejected at compile time with one targeted `merge` diagnostic
+  ∧ operation: constexpr ∧ noexcept ∧ non-allocating ∧ non-mutating ∧ source-preserving ∧ independent of heap state, RTTI, exceptions, and hidden mutable state
+  rationale: Clojure merge folds maps left to right so the last mapping for a key wins; cljonic preserves that rule while deriving enough bounded Map storage or requiring an explicit capacity, without allocating or changing the inputs
+  {source: stakeholder_decided, decided_by: human, timestamp: 2027-01-01, rationale_source: origin_artifact, origin_artifact: Clojure merge documentation and explicit user approval, rationale_approved_by: human, compound_by_design: true}
+
 ## String Factory
 
 λ REQ-FN-029H(x).
@@ -363,4 +380,4 @@ This module specifies specialized domain conveniences built on top of lower modu
 ## Traceability and Related Requirements
 
 - **Downstream Artifact**: Relational algebra functions (`index`, `project`, `rename`, `join`), string/regex functions, `fits_print`/`print_to`, `Atom<T>`, nested `get_in` lookup, and the test suite (`REQ-TEST-*`).
-- **Governed REQs**: `REQ-FN-023`, `REQ-FN-024`, `REQ-FN-028`, `REQ-FN-030`, `REQ-FN-002J`, `REQ-FN-015`, `REQ-FN-016`, `REQ-FN-017`, `REQ-FN-018`, `REQ-FN-019`, `REQ-FN-020`, `REQ-FN-022`, `REQ-FN-031`, `REQ-PLAT-033`, `REQ-PLAT-034`, `REQ-PLAT-035`, `REQ-PLAT-038`, `REQ-PLAT-039`, `REQ-PLAT-040`, `REQ-PLAT-041`, `REQ-PLAT-042`, `REQ-FN-002K`, `REQ-FN-002O`, `REQ-VAL-022`, `REQ-FN-002I`, `REQ-FN-002I1`, `REQ-FN-021`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029B`, `REQ-FN-029I`, `REQ-FN-029J`, `REQ-FN-029K`, `REQ-FN-029H`, `REQ-FN-029D`, `REQ-FN-029E`, `REQ-FN-029F`, `REQ-FN-029G`, `REQ-PLAT-024`, `REQ-PLAT-025`, `REQ-PLAT-026`, `REQ-PLAT-027`, `REQ-PLAT-028`, `REQ-PLAT-029`, `REQ-PLAT-030`, `REQ-PLAT-031`, `REQ-PLAT-032`, `REQ-TEST-001`, `REQ-TEST-002`, `REQ-TEST-003`, `REQ-TEST-004`, `REQ-TEST-005`.
+- **Governed REQs**: `REQ-FN-023`, `REQ-FN-024`, `REQ-FN-028`, `REQ-FN-030`, `REQ-FN-002J`, `REQ-FN-015`, `REQ-FN-016`, `REQ-FN-017`, `REQ-FN-018`, `REQ-FN-019`, `REQ-FN-020`, `REQ-FN-022`, `REQ-FN-031`, `REQ-PLAT-033`, `REQ-PLAT-034`, `REQ-PLAT-035`, `REQ-PLAT-038`, `REQ-PLAT-039`, `REQ-PLAT-040`, `REQ-PLAT-041`, `REQ-PLAT-042`, `REQ-FN-002K`, `REQ-FN-002O`, `REQ-VAL-022`, `REQ-FN-002I`, `REQ-FN-002I1`, `REQ-FN-021`, `REQ-FN-029`, `REQ-FN-029A`, `REQ-FN-029B`, `REQ-FN-029I`, `REQ-FN-029J`, `REQ-FN-029K`, `REQ-FN-029L`, `REQ-FN-029H`, `REQ-FN-029D`, `REQ-FN-029E`, `REQ-FN-029F`, `REQ-FN-029G`, `REQ-PLAT-024`, `REQ-PLAT-025`, `REQ-PLAT-026`, `REQ-PLAT-027`, `REQ-PLAT-028`, `REQ-PLAT-029`, `REQ-PLAT-030`, `REQ-PLAT-031`, `REQ-PLAT-032`, `REQ-TEST-001`, `REQ-TEST-002`, `REQ-TEST-003`, `REQ-TEST-004`, `REQ-TEST-005`.

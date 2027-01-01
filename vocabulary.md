@@ -1124,6 +1124,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `vals(hash_map(1, 10, 2, 20))` yields a `ValsProducer` that can be observed or counted without mutating the Map.
 
+### MergeFunction
+- **Definition:** The `merge(&maps)` free function that conjoins one or more bounded Maps left to right into an owning bounded Map. A later mapping replaces the earlier mapping for a duplicate key; the source Maps remain unchanged. Untyped calls derive the result types and sum Map capacities. `merge<K, V, Capacity>()` returns a typed empty Map, and explicit typed calls use the caller-selected Capacity.
+- **Deprecated Synonyms:** merge function, Map conjoining
+- **Related:** Map, HashMapFactory, Conj, Assoc, NothrowElementConstruction, CollectionMaximumElementCount
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `merge(hash_map(1, 10, 2, 20), hash_map(2, 200, 3, 30))` returns a Map whose key `2` maps to `200`.
+
 ### KeepFunction
 - **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.
 - **Deprecated Synonyms:** None
