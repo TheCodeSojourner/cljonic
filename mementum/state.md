@@ -1,5 +1,32 @@
 ## Current Session State
 
+- last_session_id: gybis-full-converge-min-key
+- current_timestamp: 2027-01-01T14:40:13-07:00
+- session_complete: true
+- task: Complete and converge the min_key free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, Doxygen, no-heap evidence, traceability, and repository validation.
+- recover: Added binding REQ-NUM-015Z and the MinKey vocabulary term. Added S4 numeric-selection architecture coordination, an active min-key Allium spec, src/cljonic-min-key.hpp implementation, ordinary and no-heap probes, compile-failure registration, public umbrella inclusion, amalgamation, Doxygen, trace snapshot synchronization, and the Core cheatsheet entry. Corrected the no-heap probe assertion after runtime execution. Modular/single-header test suite passes 590/590 tests, min-key compile-failure passes, no-heap passes modular and single-header probes, 174 Doxygen examples pass, traceability passes, and make upsert-gate-fast passes. Repeated full-convergence layer checks and all four adjacent weed edges report no unresolved divergence.
+- questions:
+  - Rendered HTML remains deferred.
+  - Human review and guided commit remain outstanding.
+- decisions:
+  - min_key(k, x) unary returns x.
+  - Binary and variadic min_key calls select the candidate with the least key.
+  - Comparison-equivalent least keys select the last candidate.
+  - Candidate values need not be equality-comparable.
+  - Generated HTML is not regenerated during source convergence.
+- next:
+  - Human runs the final make git gate and commits or otherwise finalizes repository changes.
+- validation:
+  - Requirements and vocabulary structure: PASS.
+  - Architecture and Allium structure: PASS.
+  - 590 modular/single-header tests: PASS.
+  - Min-key compile-failure gate: PASS.
+  - No-heap modular/single-header runtime: PASS.
+  - Doxygen examples: PASS, 174 examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - Git mutations: none performed.
+
 - last_session_id: gybis-fini-nfirst-convergence
 - current_timestamp: 2027-01-01T14:40:05-07:00
 - session_complete: true

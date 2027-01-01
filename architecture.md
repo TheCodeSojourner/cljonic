@@ -126,13 +126,6 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rationale: predictable arithmetic failures and sign semantics protect embedded determinism)
   | traces_to(REQ-NUM-015A–REQ-NUM-015L)
 
-λ S4_numeric_selection_coordination(x). NumericSelectionOperation(x) → coordinate(MaxKeyFunction ∧ key_comparison_domain ∧ candidate_result_identity)
-  | key_evaluation(x) → invoke(KeyFunction(candidate)) for_each(candidate) without_materialization
-  | key_domain(x) → inherit_numeric_scalar_comparison_and_compile_time_rejection_policy(REQ-NUM-015M)
-  | tie_resolution(x) → preserve_last_candidate_for_comparison_equivalence
-  | candidate_identity(x) → return_exact_selected_candidate_value ∧ ¬require_candidate_equality
-  | resource_contract(x) → constexpr_if_supported ∧ noexcept_if_supported ∧ nonmutating ∧ nonallocating
-
 λ S5_value_and_failure_semantics(x). collection_update(x) → independently_valid_persistent_result(x)
   | owning_result(x) → independent_of_source_lifetime(x)
   | failure_or_incomplete_result(x) → explicit_predictable_policy(x) ∧ applicable_preflight_or_checked_outcome(x)
@@ -143,6 +136,13 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
 λ S4_intelligence_intro(x). adapt(x) → profile_gated_evolution(x)
   | profile_evolution(x) → preserve(stable_public_vocabulary ∧ backward_compatible_semantic_contracts)
   | new_capability(x) → introduce_as(explicit_mode) ∧ ¬silent_behavior_drift(x)
+
+λ S4_numeric_selection_coordination(x). NumericSelectionOperation(x) → coordinate(KeyFunction ∧ key_comparison_domain ∧ candidate_result_identity)
+  | key_evaluation(x) → invoke(KeyFunction(candidate)) for_each(candidate) without_materialization
+  | key_domain(x) → inherit_numeric_scalar_comparison_and_compile_time_rejection_policy(REQ-NUM-015M)
+  | responsibility(x) → preserve(candidate_result_identity ∧ resource_contract) ∧ do_not_restate_requirement_selection_behavior
+  | resource_contract(x) → constexpr_if_supported ∧ noexcept_if_supported ∧ nonmutating ∧ nonallocating
+  | traces_to(REQ-NUM-015Y ∧ REQ-NUM-015Z)
 
 λ S4_learning(x). detect(assumption_break) → capture_decision ∧ refine_policy
   | prefer_explicit_deprecation_windows(x)

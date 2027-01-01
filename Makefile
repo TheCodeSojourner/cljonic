@@ -35,6 +35,7 @@ COMPILE_FAIL_TARGETS = \
 	min-compile-fail \
 	max-compile-fail \
 	max-key-compile-fail \
+	min-key-compile-fail \
 	is-zero-compile-fail \
 	is-positive-compile-fail \
 	is-negative-compile-fail \
@@ -405,6 +406,9 @@ max-compile-fail: cljonic scripts/check-min-max-compile-failures.py
 
 max-key-compile-fail: cljonic scripts/check-max-key-compile-failures.py
 	@python3 scripts/check-max-key-compile-failures.py
+
+min-key-compile-fail: cljonic scripts/check-min-key-compile-failures.py
+	@python3 scripts/check-min-key-compile-failures.py
 
 find-compile-fail: cljonic scripts/check-primitive-compile-failures.py
 	@python3 scripts/check-primitive-compile-failures.py --primitive find

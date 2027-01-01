@@ -1,0 +1,35 @@
+-- allium: 3
+
+-- Numeric key minimum selection (REQ-NUM-015Z).
+
+entity MinKeyFunction {
+    accepts_unary_binary_and_variadic_candidates: Boolean
+    unary_returns_candidate_unchanged: Boolean
+    least_key_returns_selected_candidate: Boolean
+    last_candidate_wins_comparison_ties: Boolean
+    rejects_incompatible_keys_or_candidates: Boolean
+    candidate_equality_not_required: Boolean
+    constexpr_noexcept_nonmutating_nonallocating: Boolean
+    no_runtime_preflight: Boolean
+
+    invariant MinKeyAcceptsCandidates {
+        this.accepts_unary_binary_and_variadic_candidates = true
+    }
+    invariant MinKeyUnaryIdentity {
+        this.unary_returns_candidate_unchanged = true
+    }
+    invariant MinKeyLeastKeySelection {
+        this.least_key_returns_selected_candidate = true
+        this.last_candidate_wins_comparison_ties = true
+        this.candidate_equality_not_required = true
+    }
+    invariant MinKeyRejectsUnsupportedDomains {
+        this.rejects_incompatible_keys_or_candidates = true
+    }
+    invariant MinKeyResourceContract {
+        this.constexpr_noexcept_nonmutating_nonallocating = true
+        this.no_runtime_preflight = true
+    }
+}
+
+actor MinKeyFunctionOperator { identified_by: MinKeyFunction }
