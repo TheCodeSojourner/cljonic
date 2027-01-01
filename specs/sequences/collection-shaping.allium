@@ -457,18 +457,22 @@ entity Nfirst {
     minimum_arity: Integer
     maximum_arity: Integer
     source_argument_position: Integer
-    returns_first_of_nested_or_default: Boolean
+    returns_next_of_first: Boolean
     uses_bounded_traversal: Boolean
-    result_is_scalar_element_or_default: Boolean
+    result_is_next_tail: Boolean
+    collection_tail_preserves_order: Boolean
+    producer_tail_uses_next_policy: Boolean
     failure_policy_is_typed: Boolean
     preserves_input: Boolean
 
     invariant MinimumArityIsOne { this.minimum_arity = 1 }
     invariant MaximumArityIsOne { this.maximum_arity = 1 }
     invariant SourceIsFirstArgument { this.source_argument_position = 1 }
-    invariant TypedAbsenceIsDeclared { this.returns_first_of_nested_or_default = true }
+    invariant TypedAbsenceIsDeclared { this.returns_next_of_first = true }
     invariant TraversalIsBounded { this.uses_bounded_traversal = true }
-    invariant ResultIsScalarElementOrDefault { this.result_is_scalar_element_or_default = true }
+    invariant ResultIsNextTail { this.result_is_next_tail = true }
+    invariant CollectionTailPreservesLogicalOrder { this.collection_tail_preserves_order = true }
+    invariant ProducerTailUsesNextPolicy { this.producer_tail_uses_next_policy = true }
     invariant FailurePolicyIsTyped { this.failure_policy_is_typed = true }
     invariant InputIsPreserved { this.preserves_input = true }
 }

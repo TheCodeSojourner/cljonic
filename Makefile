@@ -74,6 +74,7 @@ COMPILE_FAIL_TARGETS = \
 	partition-by-compile-fail \
 	ffirst-compile-fail \
 	fnext-compile-fail \
+	nfirst-compile-fail \
 	first-compile-fail \
 	second-compile-fail \
 	pop-compile-fail \
@@ -131,7 +132,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 
 .PHONY: compile-fail compile-fail-registry
 .PHONY: is-every-compile-fail
-.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail juxt-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
+.PHONY: identity-compile-fail find-compile-fail try-find-compile-fail get-in-compile-fail frequencies-compile-fail group-by-compile-fail distinct-compile-fail some-compile-fail has-some-compile-fail flatten-compile-fail ffirst-compile-fail fnext-compile-fail nfirst-compile-fail first-compile-fail second-compile-fail has-fnext-compile-fail has-ffirst-compile-fail complement-compile-fail every-pred-compile-fail fnil-compile-fail juxt-compile-fail compare-compile-fail numeric-predicates-compile-fail min-max-compile-fail min-compile-fail max-compile-fail is-zero-compile-fail is-positive-compile-fail is-negative-compile-fail is-even-compile-fail is-odd-compile-fail
 .PHONY: try-get-in-compile-fail try-peek-compile-fail has-find-compile-fail has-get-compile-fail has-get-in-compile-fail has-last-compile-fail has-nth-compile-fail has-peek-compile-fail
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
@@ -509,6 +510,9 @@ ffirst-compile-fail: cljonic scripts/check-ffirst-compile-failures.py
 
 fnext-compile-fail: cljonic scripts/check-fnext-compile-failures.py
 	@python3 scripts/check-fnext-compile-failures.py
+
+nfirst-compile-fail: cljonic scripts/check-nfirst-compile-failures.py
+	@python3 scripts/check-nfirst-compile-failures.py
 
 first-compile-fail: cljonic scripts/check-first-compile-failures.py
 	@python3 scripts/check-first-compile-failures.py

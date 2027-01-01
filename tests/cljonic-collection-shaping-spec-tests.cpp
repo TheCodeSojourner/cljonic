@@ -365,7 +365,7 @@ TEST_CASE("Collection shaping positional traversal contracts", "[collection-shap
     TRACE_ID("invariant.Nfirst.SourceIsFirstArgument");
     TRACE_ID("invariant.Nfirst.TypedAbsenceIsDeclared");
     TRACE_ID("invariant.Nfirst.TraversalIsBounded");
-    TRACE_ID("invariant.Nfirst.ResultIsScalarElementOrDefault");
+    TRACE_ID("invariant.Nfirst.ResultIsNextTail");
     TRACE_ID("invariant.Nfirst.FailurePolicyIsTyped");
     TRACE_ID("invariant.Nfirst.InputIsPreserved");
     TRACE_ID("entity-fields.Nnext");

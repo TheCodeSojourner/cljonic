@@ -911,6 +911,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `fnext(vector<int, 4>{10, 20, 30})` is `20`; `fnext(vector<int, 4>{10})` is the default `int` value; `fnext(repeat(3, 7))` is `7`.
 
+### Nfirst
+- **Definition:** The stakeholder-facing free function `nfirst(argument)`, defined exactly as `next(first(argument))` with one argument admitted by `First`. The value returned by `First` must be admitted by `Next`. Collection tails preserve the nested collection's logical tail order, and producer tails follow the existing `Next` observation and ownership policies. `Map` and `Set` traversal remains semantically unordered. The operation adds no result wrapper or nested materialization, preserves input value-owned state, and is `constexpr` when `First` and `Next` support constant evaluation. It is non-throwing, non-allocating, non-mutating, and uses no RTTI. Wrong arities, unsupported outer arguments, and first results unsupported by `Next` are rejected at compile time with a targeted `RejectionDiagnostic` naming `nfirst` and its supported nested domains.
+- **Deprecated Synonyms:** next of first
+- **Related:** First, Next, Rest, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `nfirst(vector<vector<int, 4>, 2>{vector<int, 4>{10, 20}, vector<int, 4>{30}})` yields the tail of the first nested vector; `nfirst(vector<vector<int, 4>, 2>{})` uses typed absence behavior through the composed calls.
+
 ### Frequencies
 - **Definition:** The free function `frequencies(source)` that returns a bounded owning `Map` containing one entry per distinct observed source element, with the element as key and its exact occurrence count as the `std::size_t` value. Its source domain is every capability-compatible `CljonicSource`; producer registration does not require a producer-kind edit to `frequencies`. Result capacity is the source's observable-count bound, saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. Source elements require stable, non-throwing equality and no-throwing storage suitable for Map keys. Map and Set traversal is semantically unordered. MapEntry inputs, external ranges and containers, arrays, unsupported elements, and wrong arities are rejected with targeted diagnostics. The operation preserves input, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
 - **Deprecated Synonyms:** frequency map, element counts

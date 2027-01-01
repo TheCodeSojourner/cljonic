@@ -1941,11 +1941,13 @@ invariant.Next.SupportsSequenceableCollectionDomain
 invariant.Next.SupportsSequenceableProducerDomain
 invariant.Next.TraversalSkipsOneOriginalWindowElement
 invariant.Next.ValueHeldStatePreserved
+invariant.Nfirst.CollectionTailPreservesLogicalOrder
 invariant.Nfirst.FailurePolicyIsTyped
 invariant.Nfirst.InputIsPreserved
 invariant.Nfirst.MaximumArityIsOne
 invariant.Nfirst.MinimumArityIsOne
-invariant.Nfirst.ResultIsScalarElementOrDefault
+invariant.Nfirst.ProducerTailUsesNextPolicy
+invariant.Nfirst.ResultIsNextTail
 invariant.Nfirst.SourceIsFirstArgument
 invariant.Nfirst.TraversalIsBounded
 invariant.Nfirst.TypedAbsenceIsDeclared

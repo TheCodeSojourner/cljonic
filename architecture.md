@@ -612,6 +612,18 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_fnext_and_supported_next_first_domains)
   | traces_to(REQ-FN-053 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
+λ S2_nfirst_function_contract(x). nfirst(argument) → coordinate_one_first_result_with_one_next_tail
+  | mechanism(x) → reuse_the_complete_first_admission_for_the_outer_argument_and_require_next_admission_for_first(argument))
+  | outer_admission(x) → include_every_CljonicSource_and_fixed_arity_member_domain_admitted_by_first)
+  | inner_admission(x) → require_the_outer_first_result_to_be_a_NextSequenceableCollection_or_NextSequenceableProducer)
+  | result(x) → return_next(first(argument))_without_result_wrapper_or_nested_materialization)
+  | collection_tail(x) → preserve_the_nested_collection_kind_and_existing_logical_tail_order)
+  | producer_tail(x) → reuse_the_existing_capability_admitted_next_producer_tail_ownership_and_traversal_policy)
+  | unordered_traversal(x) → retain_Map_and_Set_LogicalTraversalOrder_semantics)
+  | operation_boundary(x) → constexpr_when_first_and_next_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_nfirst_and_supported_nested_domains)
+  | traces_to(REQ-FN-091 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
 λ S2_second_function_contract(x). second(argument) → coordinate_MapEntry_value_projection_or_one_next_tail_with_one_first_observation
   | source_admission(x) → admit_every_capability_compatible_CljonicSource ∧ no_producer_registration_edit)
   | mechanism(x) → for_non_MapEntry_inputs_reuse_the_existing_next_and_first_admission_services_and_return_first(next(argument)))

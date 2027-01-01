@@ -137,6 +137,7 @@ REGISTRY: dict[str, str] = {
     "cljonic-first.hpp": "fallback",
     "cljonic-ffirst.hpp": "fallback",
     "cljonic-fnext.hpp": "fallback",
+    "cljonic-nfirst.hpp": "fallback",
     "cljonic-second.hpp": "fallback",
     "cljonic-last.hpp": "fallback",
     "cljonic-peek.hpp": "fallback",
