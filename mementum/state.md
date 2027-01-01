@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-merge-full-convergence
+- current_timestamp: 2027-01-01T14:40:25-07:00
+- session_complete: true
+- task: Complete, converge, and close the merge free-function API across the repository.
+- recover: Completed REQ-FN-029L and the MergeFunction vocabulary, architecture, Allium, implementation, tests, no-heap probe, Doxygen source example, umbrella, amalgamation, diagnostics, compile-failure, and traceability work. Fixed single-header duplicate inclusion and lint defects in the merge header. Whole-repository convergence passed: requirements 457/457, vocabulary 309 terms, architecture S5-S1, Allium check/analyse clean, merge modular/single-header tests pass 13 assertions each, merge compile-fail pass, no-heap modular/single-header pass, focused trace 10/10, traceability pass, 174 Doxygen examples pass, and make upsert-gate-fast pass. The extracted merge example compiled, linked, and exited zero. Rendered HTML remains deferred.
+- questions:
+  - None unresolved for the merge contract or implementation.
+  - Human review and guided commit remain outstanding.
+- decisions:
+  - merge(&maps) binds untyped and typed explicit capacity forms under REQ-FN-029L.
+  - Duplicate keys are replaced left to right; later mappings win.
+  - All merge evidence remains in requirements, vocabulary, architecture, specs, tests, implementation, no-heap probes, Doxygen source, and traceability.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred until the human final-gate workflow.
+- validation:
+  - Requirements/vocabulary/architecture/Allium structure: PASS.
+  - Merge modular/single-header tests: PASS, 13 assertions each.
+  - Merge compile-failure gate: PASS.
+  - No-heap modular/single-header runtime: PASS.
+  - Traceability: PASS, 10/10 merge obligations.
+  - Doxygen examples: PASS, 174 compiled and executed.
+  - Whole-repository adjacent checks and weeds: PASS.
+  - `make upsert-gate-fast`: PASS.
+  - Git mutations and rendered HTML: none performed.
+
 - last_session_id: cljonic-api-create-skill-design
 - current_timestamp: 2027-01-01T11:15:15-07:00
 - session_complete: true
