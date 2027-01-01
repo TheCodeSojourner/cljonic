@@ -106,6 +106,7 @@ entity-fields.Mapv
 entity-fields.MaxFunction
 entity-fields.MaxKeyFunction
 entity-fields.MinFunction
+entity-fields.MinKeyFunction
 entity-fields.Next
 entity-fields.Nfirst
 entity-fields.Nnext
@@ -1919,6 +1920,11 @@ invariant.MinFunction.MinLeastCommonTypeSelection
 invariant.MinFunction.MinRejectsUnsupportedDomains
 invariant.MinFunction.MinResourceContract
 invariant.MinFunction.MinUnaryIdentity
+invariant.MinKeyFunction.MinKeyAcceptsCandidates
+invariant.MinKeyFunction.MinKeyLeastKeySelection
+invariant.MinKeyFunction.MinKeyRejectsUnsupportedDomains
+invariant.MinKeyFunction.MinKeyResourceContract
+invariant.MinKeyFunction.MinKeyUnaryIdentity
 invariant.Next.CollectionResultIsLazyDropProducer
 invariant.Next.ConstexprCapable
 invariant.Next.ConstructionDefersTraversalAndCallbacks

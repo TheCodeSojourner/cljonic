@@ -21,6 +21,7 @@ namespace cljonic::no_heap::probes {
 [[nodiscard]] auto min_probe() noexcept -> bool;
 [[nodiscard]] auto max_probe() noexcept -> bool;
 [[nodiscard]] auto max_key_probe() noexcept -> bool;
+[[nodiscard]] auto min_key_probe() noexcept -> bool;
 [[nodiscard]] auto max_count_probe() noexcept -> bool;
 [[nodiscard]] auto core_probe() noexcept -> bool;
 [[nodiscard]] auto count_probe() noexcept -> bool;

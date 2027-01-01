@@ -7,9 +7,9 @@ namespace {
            assoc_in_probe() && can_assoc_probe() && can_conj_probe() && character_is_valid_probe() &&
            concepts_probe() && cycle_probe() && config_probe() && conj_probe() && contains_probe() &&
            conversion_probe() && max_count_probe() && arithmetic_probe() && core_probe() && count_probe() &&
-           comp_probe() && compare_probe() && min_probe() && max_probe() && max_key_probe() && greater_probe() &&
-           greater_equal_probe() && less_probe() && less_equal_probe() && disj_probe() && dissoc_probe() &&
-           fits_into_probe() && get_probe() && get_in_probe() && into_probe() && identity_probe() &&
+           comp_probe() && compare_probe() && min_probe() && max_probe() && max_key_probe() && min_key_probe() &&
+           greater_probe() && greater_equal_probe() && less_probe() && less_equal_probe() && disj_probe() &&
+           dissoc_probe() && fits_into_probe() && get_probe() && get_in_probe() && into_probe() && identity_probe() &&
            constantly_probe() && complement_probe() && every_pred_probe() && fnil_probe() && juxt_probe() &&
            iterate_probe() && empty_probe() && is_empty_probe() && is_zero_probe() && is_positive_probe() &&
            is_negative_probe() && is_even_probe() && is_odd_probe() && is_every_probe() && first_probe() &&
