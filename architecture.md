@@ -849,6 +849,12 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | domain_boundary(x) → admit_exactly_one(CljonicMap) ∧ reject(external_ranges ∧ containers ∧ scalar ∧ producer ∧ MapEntry ∧ wrong_arity)
   | traces_to(REQ-FN-029K)
 
+λ S2_merge_with_contract(x). merge_with(callback, maps...) → bounded_owned_Map
+  | mechanism(x) → coordinate(Map_copies ∧ safe_callback_copy ∧ left_to_right_duplicate_fold ∧ lossless_result_storage)
+  | responsibility(x) → isolate(Map_copy_storage ∧ callback_result_storage ∧ left_to_right_accumulator_update)
+  | resource_boundary(x) → preserve(no_heap ∧ bounded_capacity ∧ constexpr_when_supported ∧ no_hidden_mutable_state)
+  | traces_to(REQ-FN-029L)
+
 λ S2_split_with_contract(x). split_with(predicate, source) → pair(TakeWhile(predicate, source) ∧ DropWhile(predicate, source))
   | predicate_and_source_admission(x) → inherit(REQ-FN-041)
   | ownership(x) → independent_predicate_and_source_copies_for_both_views

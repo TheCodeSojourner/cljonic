@@ -1,6 +1,6 @@
 ---
 created: 2026-08-05
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 status: draft
 ---
 
@@ -17,7 +17,7 @@ and factories. The active free-function surface includes
 primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `has_rest`, and `rest`; higher-order operations `map`, `reduce`, `filter`,
 `filterv`, `take`, `drop`, `take_while`, `drop_while`, `take_last`, `drop_last`,
-`butlast`, `last`, `juxt`, `keep`, `keep_indexed`, `keys`, and `vals`; producer materialization
+`butlast`, `last`, `juxt`, `keep`, `keep_indexed`, `keys`, `vals`, and `merge_with`; producer materialization
 through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
 `try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
@@ -1116,6 +1116,13 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Related:** ValsFunction, Map, MapEntry, Seq, Producer
 - **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
 - **Examples:** `vals(hash_map(1, 10, 2, 20))` yields a `ValsProducer` that can be observed or counted without mutating the Map.
+
+### MergeWithFunction
+- **Definition:** The canonical left-to-right Map merging free function `merge_with(callback, map₁, …, mapₙ)`. It accepts one callback and zero or more cljonic Maps, copies unique keys and values, and invokes the callback only for duplicate keys with the accumulated and later values. Source Maps remain unchanged; Map traversal and result insertion order remain semantically unordered.
+- **Deprecated Synonyms:** merge-with function
+- **Related:** Map, SafeImplicitConversion, NothrowElementConstruction, NothrowStableEqualityComparable
+- **Usage:** Requirements, architecture, specification, tests, implementation, and documentation
+- **Examples:** `merge_with([](int lhs, int rhs) noexcept { return lhs + rhs; }, hash_map(1, 10), hash_map(1, 3, 2, 20))` returns a bounded Map with key 1 mapped to 13 and key 2 mapped to 20.
 
 ### KeepFunction
 - **Definition:** The `keep(transformer, source)` free function returning an owning finite lazy `KeepProducer`. It invokes a nonthrowing transformer once per visited source element, retains exactly the present `TryResult<T>` values, and preserves present false/zero/default-valued T values. Traversal and count remain bounded by the source observation window.

@@ -101,6 +101,7 @@ COMPILE_FAIL_TARGETS = \
 	map-indexed-compile-fail \
 	mapcat-compile-fail \
 	mapv-compile-fail \
+	merge-with-compile-fail \
 	reduce-compile-fail \
 	filter-compile-fail \
 	keep-indexed-compile-fail \
@@ -136,7 +137,7 @@ GIT_INDEPENDENT_CHECKS = lint-check complexity-cli header-guards diagnostic-cove
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
 .PHONY: pop-compile-fail dissoc-compile-fail disj-compile-fail drop-last-compile-fail take-last-compile-fail nthnext-compile-fail nthrest-compile-fail has-next-compile-fail has-rest-compile-fail has-first-compile-fail has-second-compile-fail
 .PHONY: interleave-compile-fail concat-compile-fail mapcat-compile-fail
-.PHONY: mapv-compile-fail
+.PHONY: mapv-compile-fail merge-with-compile-fail
 .PHONY: interpose-compile-fail take-compile-fail drop-compile-fail split-at-compile-fail split-with-compile-fail nth-compile-fail take-nth-compile-fail partition-compile-fail partition-all-compile-fail partition-by-compile-fail next-compile-fail
 .PHONY: distclean
 .PHONY: _git-preflight _git-prepare _git-checks _git-resource-checks _git-probe
@@ -473,6 +474,9 @@ mapcat-compile-fail: cljonic scripts/check-mapcat-compile-failures.py
 
 mapv-compile-fail: cljonic scripts/check-mapv-compile-failures.py
 	@python3 scripts/check-mapv-compile-failures.py
+
+merge-with-compile-fail: cljonic scripts/check-merge-with-compile-failures.py
+	@python3 scripts/check-merge-with-compile-failures.py
 
 interpose-compile-fail: cljonic scripts/check-interpose-compile-failures.py
 	@python3 scripts/check-interpose-compile-failures.py

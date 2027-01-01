@@ -1,0 +1,30 @@
+-- allium: 1
+
+-- MergeWith free function (REQ-FN-029L).
+-- `merge_with(callback, map₁, …, mapₙ)` merges copied Map entries from left to right.
+
+entity MergeWithFunction {
+    canonical_merge_with_operation: Boolean
+    callback_is_nothrow_copy_constructible: Boolean
+    callback_combines_duplicate_values: Boolean
+    unique_keys_are_copied: Boolean
+    maps_are_processed_left_to_right: Boolean
+    result_is_bounded_owned_map: Boolean
+    zero_maps_require_explicit_result_domain: Boolean
+    source_maps_remain_unchanged: Boolean
+    map_traversal_is_unordered: Boolean
+    invalid_calls_have_targeted_merge_with_diagnostic: Boolean
+
+    invariant CanonicalMergeWithOperation { this.canonical_merge_with_operation = true }
+    invariant CallbackIsNothrowCopyConstructible { this.callback_is_nothrow_copy_constructible = true }
+    invariant CallbackCombinesDuplicateValues { this.callback_combines_duplicate_values = true }
+    invariant UniqueKeysAreCopied { this.unique_keys_are_copied = true }
+    invariant MapsAreProcessedLeftToRight { this.maps_are_processed_left_to_right = true }
+    invariant ResultIsBoundedOwnedMap { this.result_is_bounded_owned_map = true }
+    invariant ZeroMapsRequireExplicitResultDomain { this.zero_maps_require_explicit_result_domain = true }
+    invariant SourceMapsRemainUnchanged { this.source_maps_remain_unchanged = true }
+    invariant MapTraversalIsUnordered { this.map_traversal_is_unordered = true }
+    invariant InvalidCallsHaveTargetedDiagnostic { this.invalid_calls_have_targeted_merge_with_diagnostic = true }
+}
+
+actor MergeWithFunctionOperator { identified_by: MergeWithFunction }

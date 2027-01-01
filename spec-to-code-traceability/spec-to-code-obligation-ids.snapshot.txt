@@ -105,6 +105,7 @@ entity-fields.MapIndexed
 entity-fields.Mapv
 entity-fields.MaxFunction
 entity-fields.MaxKeyFunction
+entity-fields.MergeWithFunction
 entity-fields.MinFunction
 entity-fields.Next
 entity-fields.Nfirst
@@ -1914,6 +1915,16 @@ invariant.MaxKeyFunction.MaxKeyGreatestKeySelection
 invariant.MaxKeyFunction.MaxKeyRejectsUnsupportedDomains
 invariant.MaxKeyFunction.MaxKeyResourceContract
 invariant.MaxKeyFunction.MaxKeyUnaryIdentity
+invariant.MergeWithFunction.CallbackCombinesDuplicateValues
+invariant.MergeWithFunction.CallbackIsNothrowCopyConstructible
+invariant.MergeWithFunction.CanonicalMergeWithOperation
+invariant.MergeWithFunction.InvalidCallsHaveTargetedDiagnostic
+invariant.MergeWithFunction.MapsAreProcessedLeftToRight
+invariant.MergeWithFunction.MapTraversalIsUnordered
+invariant.MergeWithFunction.ResultIsBoundedOwnedMap
+invariant.MergeWithFunction.SourceMapsRemainUnchanged
+invariant.MergeWithFunction.UniqueKeysAreCopied
+invariant.MergeWithFunction.ZeroMapsRequireExplicitResultDomain
 invariant.MinFunction.MinAcceptsUnaryBinaryAndVariadic
 invariant.MinFunction.MinLeastCommonTypeSelection
 invariant.MinFunction.MinRejectsUnsupportedDomains
