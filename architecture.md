@@ -866,7 +866,12 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | responsibility(x) → implement_later_mapping_replacement_without_mutating_source_maps
   | resource_boundary(x) → preserve(no_heap ∧ bounded_result ∧ no_hidden_mutation)
   | component_boundary(x) → expose(one owning Map implementation surface ∧ retain_arity_and_capacity_decision_in_requirements_and_specification)
-  | traces_to(REQ-FN-029L)
+
+λ S2_merge_with_contract(x). merge_with(callback, maps...) → bounded_owned_Map
+  | mechanism(x) → coordinate(Map_copies ∧ safe_callback_copy ∧ left_to_right_duplicate_fold ∧ lossless_result_storage)
+  | responsibility(x) → isolate(Map_copy_storage ∧ callback_result_storage ∧ left_to_right_accumulator_update)
+  | resource_boundary(x) → preserve(no_heap ∧ bounded_capacity ∧ constexpr_when_supported ∧ no_hidden_mutable_state)
+  | traces_to(REQ-FN-029M)
 
 λ S2_split_with_contract(x). split_with(predicate, source) → pair(TakeWhile(predicate, source) ∧ DropWhile(predicate, source))
   | predicate_and_source_admission(x) → inherit(REQ-FN-041)

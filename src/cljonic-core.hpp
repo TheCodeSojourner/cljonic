@@ -94,8 +94,8 @@
  * - \ref Last "last", \ref Less "less", \ref LessEqual "less_equal"
  * - make_keyword_enum_name_map, \ref MapFunction "map", \ref MapEntryFactory "map_entry",
  *   \ref MapIndexedFunction "map_indexed", \ref MapcatFunction "mapcat", \ref MapvFunction "mapv",
- *   \ref Max "max", \ref MaxKey "max_key", \ref MergeFunction "merge", merge_with, \ref Min "min",
- *   \ref MinKey "min_key", min_key,
+ *   \ref Max "max", \ref MaxKey "max_key", \ref MergeFunction "merge",
+ *   \ref MergeWithFunction "merge_with", \ref Min "min", \ref MinKey "min_key",
  *   \ref Mod "mod", \ref Mult "mult"
  * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
@@ -248,6 +248,7 @@
 #include <cljonic-max.hpp>
 #include <cljonic-merge.hpp>
 #include <cljonic-min-key.hpp>
+#include <cljonic-merge-with.hpp>
 #include <cljonic-min.hpp>
 #include <cljonic-next.hpp>
 #include <cljonic-nfirst.hpp>
