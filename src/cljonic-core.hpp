@@ -246,9 +246,9 @@
 #include <cljonic-mapv.hpp>
 #include <cljonic-max-key.hpp>
 #include <cljonic-max.hpp>
+#include <cljonic-merge-with.hpp>
 #include <cljonic-merge.hpp>
 #include <cljonic-min-key.hpp>
-#include <cljonic-merge-with.hpp>
 #include <cljonic-min.hpp>
 #include <cljonic-next.hpp>
 #include <cljonic-nfirst.hpp>
