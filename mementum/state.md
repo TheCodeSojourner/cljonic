@@ -1,5 +1,33 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-merge-with-api-complete
+- current_timestamp: 2027-01-01T14:40:17-07:00
+- session_complete: true
+- task: Complete and converge the merge_with free-function API across requirements, vocabulary, architecture, Allium specifications, tests, implementation, no-heap evidence, Doxygen, traceability, and repository validation.
+- recover: Added binding REQ-FN-029L, MergeWithFunction vocabulary, S2 merge_with architecture coordination, and a dedicated active Allium merge-with spec. Implemented src/cljonic-merge-with.hpp, public core umbrella and amalgamation inclusion, ordinary modular/single-header tests, compile-failure registration, dedicated no-heap probe and harness registration, and a Doxygen executable example. Corrected a runtime test fixture, removed direct umbrella-duplication includes, split the implementation fold helper to satisfy complexity limits, and updated diagnostic coverage and traceability. Owner requirements/vocabulary/architecture/spec checks pass; merge_with focused tests pass 12 assertions in modular and single-header builds; compile-failure and no-heap pass; docs-examples compiles 174 examples; traceability and make upsert-gate-fast pass. Whole-repository adjacent weeds found no remaining merge_with divergence.
+- questions:
+  - None unresolved for the merge_with contract or implementation.
+  - Rendered HTML remains deferred.
+- decisions:
+  - merge_with(callback, map₁, …, mapₙ) copies one or more admitted cljonic Maps and combines duplicate keys left-to-right with callback(value-in-result, value-in-latter).
+  - Zero Maps require explicit key, value, and capacity template domains and return an empty bounded Map.
+  - Map traversal and duplicate-key result insertion remain semantically unordered.
+  - Result storage and callback conversion remain nonthrowing and bounded under existing repository policies.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+  - Rendered HTML remains deferred.
+  - No generated HTML, staging, commit, or Git mutation was performed by the convergence session.
+- validation:
+  - Requirements structure: PASS, 457 unique clauses.
+  - Vocabulary structure: PASS, 309 terms.
+  - Allium merge-with check/analyse/plan: PASS, 11 obligations.
+  - Modular/single-header merge_with tests: PASS, 12 assertions in one test case each.
+  - Merge-with compile-failure gate: PASS.
+  - No-heap suite: PASS.
+  - Docs examples: PASS, 174 examples.
+  - Traceability: PASS.
+  - `make upsert-gate-fast`: PASS.
+
 - last_session_id: cljonic-api-create-skill-design
 - current_timestamp: 2027-01-01T11:15:15-07:00
 - session_complete: true
