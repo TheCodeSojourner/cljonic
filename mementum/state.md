@@ -1,5 +1,29 @@
 ## Current Session State
 
+- last_session_id: cljonic-api-create-skill-design
+- current_timestamp: 2027-01-01T11:15:15-07:00
+- session_complete: true
+- task: Design and refine the cljonic-api-create skill for branch-local, lightweight free-function API creation.
+- recover: Read the existing cljonic-api-complete and cljonic-api-converge skills and the recent session commit patterns. Added .agents/skills/cljonic-api-create/SKILL.md using the repository nucleus lambda notation. The skill creates requirements/vocabulary/architecture/specification/test/compile-failure/probe/Doxygen-source/implementation scaffold artifacts, validates them with narrow compile-only checks, and leaves heavy convergence to cljonic-full-converge-auto. It never updates cljonic.hpp or docs/, never runs no-heap or aggregate/full/strict suites, and never performs Git mutations. Recent history indicates shared vocabulary/architecture/Makefile/core-header/amalgamation/traceability files are merge-sensitive; independent API-specific files should merge better when shared generated outputs are deferred.
+- questions:
+  - None unresolved in the skill contract.
+  - Human review and guided commit remain outstanding.
+- decisions:
+  - Branch creation, checkout, rebase, merge, conflict resolution, staging, committing, pushing, and PR operations remain human-owned.
+  - Git reads may inspect status, diff, revision, branch context, and logs.
+  - cljonic-api-create may compile direct modular/ordinary test and source translations, compile-failure sources, probe sources, and Doxygen source examples with -c or an equivalent compile-only mode.
+  - It must not link or execute Doxygen examples or no-heap probes.
+  - It must not refresh trace snapshots or diagnostics registries and must not update umbrella/amalgamation/HTML output.
+  - It uses a max five-pass fixed-point loop and reports CREATED, CREATED_NO_WRITE, CREATED_WITH_DEFERRED_VALIDATION, BLOCKED, or HALTED.
+  - Heavy runtime, generated output, traceability, and repository-wide convergence remain for cljonic-full-converge-auto.
+- next:
+  - Human reviews and commits or otherwise finalizes the new skill.
+  - If approved, invoke cljonic-api-create only after the human has created and checked out the API branch.
+- validation:
+  - Skill file: PASS for diff whitespace and explicit deferred-surface regression invariants.
+  - Git mutations: none performed.
+  - Heavy make processes: none run.
+
 - last_session_id: gybis-fini-max-key-coverage
 - current_timestamp: 2026-12-30T15:39:35-07:00
 - session_complete: true
