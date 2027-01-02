@@ -1,5 +1,31 @@
 ## Current Session State
 
+- last_session_id: gybis-fini-nfirst-diagnostics
+- current_timestamp: 2027-01-01T18:12:07-07:00
+- session_complete: true
+- task: Distill, check, refine, weed, and finalize complementary Nfirst, HasNfirst, and TryNfirst compile diagnostics across repository layers.
+- recover: Expanded Doxygen runtime examples and added targeted pair, tuple, producer, collection, MapEntry, and wrong-arity diagnostics for the three APIs. Distilled pair/tuple and wrong-arity diagnostic policy into requirements, vocabulary, architecture, and Allium specs. Added focused test TRACE_ID coverage and synchronized the traceability snapshot. Gybis check, refine, and weed phases pass. Full tests, Nfirst compile-failure gate, Allium check/analyse, 179 Doxygen examples, and strict traceability pass.
+- questions:
+  - None unresolved for the Nfirst diagnostic contract.
+  - Rendered HTML remains deferred.
+  - Human review and guided commit remain outstanding for repository source changes.
+- decisions:
+  - Nfirst, HasNfirst, and TryNfirst reject wrong arity and unsupported inner domains with API-specific targeted diagnostics.
+  - Pair and tuple first elements must be admitted by Next for all three APIs.
+  - Generated HTML is not regenerated during this diagnostic distillation session.
+- next:
+  - Human reviews and commits or otherwise finalizes repository changes.
+- validation:
+  - Requirements structure: PASS, 462 unique clauses.
+  - Vocabulary structure: PASS, 315 terms.
+  - Architecture structure: PASS.
+  - Allium check/analyse: PASS.
+  - Full test suite: PASS.
+  - Nfirst compile-failure gate: PASS.
+  - Doxygen examples: PASS, 179 examples.
+  - Strict traceability: PASS.
+  - Git mutation in this session: mementum memory commit only.
+
 - last_session_id: gybis-full-converge-min-key
 - current_timestamp: 2027-01-01T14:40:13-07:00
 - session_complete: true
