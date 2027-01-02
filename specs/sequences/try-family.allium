@@ -2,6 +2,7 @@
 -- REQ-FN-062 through REQ-FN-068 / REQ-ERR-011:
 -- try_find, try_get, try_get_in, try_first, try_last, try_nth, try_peek,
 -- try_ffirst, try_fnext, and try_some
+-- also try_nfirst
 -- preserve their convenience operations while carrying explicit presence.
 
 entity TryLookupSequenceFamily {
@@ -12,6 +13,7 @@ entity TryLookupSequenceFamily {
     supports_try_last: Boolean
     supports_try_ffirst: Boolean
     supports_try_fnext: Boolean
+    supports_try_nfirst: Boolean
     supports_try_some: Boolean
     supports_try_nth: Boolean
     supports_try_peek: Boolean
@@ -21,6 +23,7 @@ entity TryLookupSequenceFamily {
     try_last_has_presence_api: Boolean
     try_ffirst_has_presence_api: Boolean
     try_fnext_has_presence_api: Boolean
+    try_nfirst_has_presence_api: Boolean
     try_some_has_presence_api: Boolean
     try_nth_has_presence_api: Boolean
     try_peek_has_presence_api: Boolean
@@ -31,6 +34,7 @@ entity TryLookupSequenceFamily {
     try_last_presence_api_name: String
     try_ffirst_presence_api_name: String
     try_fnext_presence_api_name: String
+    try_nfirst_presence_api_name: String
     try_some_presence_api_name: String
     try_nth_presence_api_name: String
     try_peek_presence_api_name: String
@@ -51,6 +55,7 @@ entity TryLookupSequenceFamily {
     invariant TryLastSupported { this.supports_try_last = true }
     invariant TryFfirstSupported { this.supports_try_ffirst = true }
     invariant TryFnextSupported { this.supports_try_fnext = true }
+    invariant TryNfirstSupported { this.supports_try_nfirst = true }
     invariant TrySomeSupported { this.supports_try_some = true }
     invariant TryNthSupported { this.supports_try_nth = true }
     invariant TryPeekSupported { this.supports_try_peek = true }
@@ -61,6 +66,7 @@ entity TryLookupSequenceFamily {
     invariant TryLastPresenceApiName { this.try_last_presence_api_name = "has_last" }
     invariant TryFfirstPresenceApiName { this.try_ffirst_presence_api_name = "has_ffirst" }
     invariant TryFnextPresenceApiName { this.try_fnext_presence_api_name = "has_fnext" }
+    invariant TryNfirstPresenceApiName { this.try_nfirst_presence_api_name = "has_nfirst" }
     invariant TrySomePresenceApiName { this.try_some_presence_api_name = "has_some" }
     invariant TryNthPresenceApiName { this.try_nth_presence_api_name = "has_nth" }
     invariant TryPeekPresenceApiName { this.try_peek_presence_api_name = "has_peek" }
@@ -70,6 +76,7 @@ entity TryLookupSequenceFamily {
     invariant TryLastPresenceApiCorrespondence { this.try_last_has_presence_api = true }
     invariant TryFfirstPresenceApiCorrespondence { this.try_ffirst_has_presence_api = true }
     invariant TryFnextPresenceApiCorrespondence { this.try_fnext_has_presence_api = true }
+    invariant TryNfirstPresenceApiCorrespondence { this.try_nfirst_has_presence_api = true }
     invariant TrySomePresenceApiCorrespondence { this.try_some_has_presence_api = true }
     invariant TryNthPresenceApiCorrespondence { this.try_nth_has_presence_api = true }
     invariant TryPeekPresenceApiCorrespondence { this.try_peek_has_presence_api = true }

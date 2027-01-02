@@ -1,0 +1,43 @@
+-- allium: 3
+
+-- REQ-FN-093: try_nfirst returns explicit presence for nfirst.
+
+entity TryNfirst {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    argument_admitted_by_nfirst_compile_time: Boolean
+    returns_try_result: Boolean
+    present_result_is_nfirst_tail: Boolean
+    absent_result_is_typed_default: Boolean
+    presence_matches_has_nfirst: Boolean
+    pair_and_tuple_domains_supported: Boolean
+    pair_and_tuple_inner_first_must_admit_next: Boolean
+    wrong_arity_is_targeted_rejection: Boolean
+    map_entry_key_domain_supported: Boolean
+    no_implicit_unwrap: Boolean
+    no_heap_allocation: Boolean
+    constexpr_when_supported: Boolean
+    non_mutating: Boolean
+    unsupported_calls_have_targeted_diagnostic: Boolean
+
+    invariant PublicApiNameIsTryNfirst { this.public_api_name = "try_nfirst" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant ArgumentAdmissionIsCompileTimeNfirstDomain { this.argument_admitted_by_nfirst_compile_time = true }
+    invariant ReturnsTryResult { this.returns_try_result = true }
+    invariant PresentResultIsNfirstTail { this.present_result_is_nfirst_tail = true }
+    invariant AbsentResultIsTypedDefault { this.absent_result_is_typed_default = true }
+    invariant PresenceMatchesHasNfirst { this.presence_matches_has_nfirst = true }
+    invariant PairAndTupleDomainsSupported { this.pair_and_tuple_domains_supported = true }
+    invariant PairAndTupleInnerAdmissionIsNext { this.pair_and_tuple_inner_first_must_admit_next = true }
+    invariant WrongArityIsTargetedRejection { this.wrong_arity_is_targeted_rejection = true }
+    invariant MapEntryKeyDomainSupported { this.map_entry_key_domain_supported = true }
+    invariant NoImplicitUnwrap { this.no_implicit_unwrap = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant NonMutating { this.non_mutating = true }
+    invariant UnsupportedCallsHaveTargetedDiagnostic { this.unsupported_calls_have_targeted_diagnostic = true }
+}
+
+actor TryNfirstOperator { identified_by: TryNfirst }

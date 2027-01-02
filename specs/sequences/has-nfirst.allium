@@ -1,0 +1,49 @@
+-- allium: 3
+
+-- REQ-FN-092: has_nfirst reports whether nfirst has an observable nested tail.
+
+entity HasNfirst {
+    public_api_name: String
+    minimum_arity: Integer
+    maximum_arity: Integer
+    argument_admitted_by_first_compile_time: Boolean
+    inner_result_admitted_by_next_compile_time: Boolean
+    collection_empty_or_inner_tail_empty_returns_false: Boolean
+    producer_uses_next_tail_presence: Boolean
+    map_entry_key_uses_next_presence: Boolean
+    pair_and_tuple_domains_supported: Boolean
+    pair_and_tuple_inner_first_must_admit_next: Boolean
+    wrong_arity_is_targeted_rejection: Boolean
+    no_exact_count_prepass: Boolean
+    no_complete_materialization: Boolean
+    returns_boolean: Boolean
+    constexpr_when_supported: Boolean
+    no_heap_allocation: Boolean
+    no_exceptions: Boolean
+    no_rtti: Boolean
+    non_mutating: Boolean
+    unsupported_calls_have_targeted_diagnostic: Boolean
+
+    invariant PublicApiNameIsHasNfirst { this.public_api_name = "has_nfirst" }
+    invariant MinimumArityIsOne { this.minimum_arity = 1 }
+    invariant MaximumArityIsOne { this.maximum_arity = 1 }
+    invariant ArgumentAdmissionIsCompileTimeFirstDomain { this.argument_admitted_by_first_compile_time = true }
+    invariant InnerAdmissionIsCompileTimeNextDomain { this.inner_result_admitted_by_next_compile_time = true }
+    invariant EmptyAndInnerTailAbsentReturnsFalse { this.collection_empty_or_inner_tail_empty_returns_false = true }
+    invariant ProducerUsesNextPresence { this.producer_uses_next_tail_presence = true }
+    invariant MapEntryKeyUsesNextPresence { this.map_entry_key_uses_next_presence = true }
+    invariant PairAndTupleDomainsSupported { this.pair_and_tuple_domains_supported = true }
+    invariant PairAndTupleInnerAdmissionIsNext { this.pair_and_tuple_inner_first_must_admit_next = true }
+    invariant WrongArityIsTargetedRejection { this.wrong_arity_is_targeted_rejection = true }
+    invariant NoExactCountPrepass { this.no_exact_count_prepass = true }
+    invariant NoCompleteMaterialization { this.no_complete_materialization = true }
+    invariant ReturnsBoolean { this.returns_boolean = true }
+    invariant ConstexprWhenSupported { this.constexpr_when_supported = true }
+    invariant NoHeapAllocation { this.no_heap_allocation = true }
+    invariant NoExceptions { this.no_exceptions = true }
+    invariant NoRtti { this.no_rtti = true }
+    invariant NonMutating { this.non_mutating = true }
+    invariant UnsupportedCallsHaveTargetedDiagnostic { this.unsupported_calls_have_targeted_diagnostic = true }
+}
+
+actor HasNfirstOperator { identified_by: HasNfirst }
