@@ -17,6 +17,7 @@ using cljonic::core::try_fnext;
 using cljonic::core::try_get;
 using cljonic::core::try_get_in;
 using cljonic::core::try_last;
+using cljonic::core::try_nfirst;
 using cljonic::core::try_some;
 
 TEST_CASE("Try lookup and nested lookup family", "[try-family]") {
@@ -29,6 +30,9 @@ TEST_CASE("Try lookup and nested lookup family", "[try-family]") {
     TRACE_ID("invariant.TryLookupSequenceFamily.TryPeekSupported");
     TRACE_ID("invariant.TryLookupSequenceFamily.TryFfirstSupported");
     TRACE_ID("invariant.TryLookupSequenceFamily.TryFnextSupported");
+    TRACE_ID("invariant.TryLookupSequenceFamily.TryNfirstSupported");
+    TRACE_ID("invariant.TryLookupSequenceFamily.TryNfirstPresenceApiName");
+    TRACE_ID("invariant.TryLookupSequenceFamily.TryNfirstPresenceApiCorrespondence");
     TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeSupported");
     TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeSourceIsCljonicSource");
     TRACE_ID("invariant.TryLookupSequenceFamily.TrySomeRegistrationNeedsNoSourceConsumerEdit");
@@ -81,6 +85,7 @@ TEST_CASE("Try sequence access family", "[try-family]") {
     STATIC_REQUIRE(present(try_fnext(values)));
     STATIC_REQUIRE(deref(try_fnext(values)) == 20);
     STATIC_REQUIRE(!present(try_fnext(empty)));
+    STATIC_REQUIRE(present(try_nfirst(nested)));
 
     constexpr auto result = try_some([](int value) constexpr noexcept { return value > 10 ? value : 0; }, values);
     STATIC_REQUIRE(present(result));

@@ -16,6 +16,7 @@ TEST_CASE("min_key implements unary, binary, and variadic key selection", "[min-
 
     STATIC_REQUIRE(equal(min_key([](const int value) noexcept { return value; }, 7), 7));
     STATIC_REQUIRE(equal(min_key([](const int value) noexcept { return rem(value, 5); }, 4, 9), 9));
+    STATIC_REQUIRE(equal(min_key([](const int value) noexcept { return value; }, 4, 9), 4));
     STATIC_REQUIRE(equal(min_key([](const int value) noexcept { return rem(value, 2); }, 3, 1, 5), 5));
     STATIC_REQUIRE(noexcept(min_key([](const int value) noexcept { return value; }, 1, 2)));
 
@@ -23,4 +24,5 @@ TEST_CASE("min_key implements unary, binary, and variadic key selection", "[min-
     const int runtime_value = runtime_raw;
     CHECK(equal(min_key([](const int value) noexcept { return mult(value, 2); }, runtime_value, 4), 4));
     CHECK(equal(min_key([](const int value) noexcept { return rem(value, 5); }, 4, 9), 9));
+    CHECK(equal(min_key([](const int value) noexcept { return value; }, runtime_value, 9), 6));
 }

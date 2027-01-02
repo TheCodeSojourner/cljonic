@@ -43,23 +43,23 @@ TEST_CASE("Fnext free function operations", "[fnext]") {
 
     TRACE_ID("invariant.Fnext.CollectionTailPreservesLogicalOrder");
     TRACE_ID("invariant.Fnext.TypedAbsenceUsesDefaultElement");
-    STATIC_REQUIRE(fnext(values) == 20);
-    STATIC_REQUIRE(fnext(empty) == 0);
-    STATIC_REQUIRE(fnext(singleton) == 0);
-    STATIC_REQUIRE(fnext(queue_values) == 20);
-    STATIC_REQUIRE(fnext(text) == 'B');
+    STATIC_REQUIRE(equal(fnext(values), 20));
+    STATIC_REQUIRE(equal(fnext(empty), 0));
+    STATIC_REQUIRE(equal(fnext(singleton), 0));
+    STATIC_REQUIRE(equal(fnext(queue_values), 20));
+    STATIC_REQUIRE(equal(fnext(text), 'B'));
 
     TRACE_ID("invariant.Fnext.ProducerTailUsesNextAndFirstPolicies");
-    STATIC_REQUIRE(fnext(repeated) == 7);
-    STATIC_REQUIRE(fnext(ranged) == 12);
-    STATIC_REQUIRE(fnext(cycled) == 20);
+    STATIC_REQUIRE(equal(fnext(repeated), 7));
+    STATIC_REQUIRE(equal(fnext(ranged), 12));
+    STATIC_REQUIRE(equal(fnext(cycled), 20));
 
     TRACE_ID("invariant.Fnext.MapAndSetTailRemainUnordered");
     constexpr auto map_values = hash_map(1, 100, 2, 200);
     constexpr auto set_values = hash_set(10, 20);
     STATIC_REQUIRE(HasAdmittedFnext<decltype(map_values)>);
     STATIC_REQUIRE(HasAdmittedFnext<decltype(set_values)>);
-    STATIC_REQUIRE(contains(map_values, fnext(map_values).key));
+    STATIC_REQUIRE(contains(map_values, first(fnext(map_values))));
     STATIC_REQUIRE(contains(set_values, fnext(set_values)));
 
     TRACE_ID("invariant.Fnext.NoResultWrapperIsDeclared");
@@ -68,9 +68,9 @@ TEST_CASE("Fnext free function operations", "[fnext]") {
 
     TRACE_ID("invariant.Fnext.RepeatedTraversalPreservesSourceState");
     TRACE_ID("invariant.Fnext.CallbackEffectsFollowNextAndFirst");
-    STATIC_REQUIRE(fnext(values) == fnext(values));
-    STATIC_REQUIRE(count(values) == 3);
-    STATIC_REQUIRE(values(0) == 10);
+    STATIC_REQUIRE(equal(fnext(values), fnext(values)));
+    STATIC_REQUIRE(equal(count(values), 3U));
+    STATIC_REQUIRE(equal(values(0), 10));
 
     TRACE_ID("invariant.Fnext.UnsupportedCallsHaveTargetedDiagnostics");
     TRACE_ID("invariant.Fnext.DiagnosticsNameFnextAndSupportedDomains");
@@ -85,7 +85,7 @@ TEST_CASE("Fnext free function operations", "[fnext]") {
     volatile int raw = 70;
     int runtime_value = raw;
     const auto runtime_values = vector(runtime_value, 80, 90);
-    REQUIRE(fnext(runtime_values) == 80);
-    REQUIRE(count(runtime_values) == 3);
-    REQUIRE(runtime_values(0) == runtime_value);
+    REQUIRE(equal(fnext(runtime_values), 80));
+    REQUIRE(equal(count(runtime_values), 3U));
+    REQUIRE(equal(runtime_values(0), runtime_value));
 }

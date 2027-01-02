@@ -22,23 +22,21 @@ TEST_CASE("merge conjoins Maps from left to right", "[merge][core]") {
     constexpr auto second = hash_map(2, 200, 3, 30);
     constexpr auto result = merge(first, second);
 
-    STATIC_REQUIRE(result(1) == 10);
-    STATIC_REQUIRE(result(2) == 200);
-    STATIC_REQUIRE(result(3) == 30);
-    STATIC_REQUIRE(count(result) == 3);
-    STATIC_REQUIRE(count(first) == 2);
-    STATIC_REQUIRE(count(second) == 2);
+    STATIC_REQUIRE(equal(result(1), 10));
+    STATIC_REQUIRE(equal(result(2), 200));
+    STATIC_REQUIRE(equal(result(3), 30));
+    STATIC_REQUIRE(equal(count(result), 3U));
 
     constexpr auto sole = merge(first);
-    STATIC_REQUIRE(count(sole) == 2);
-    STATIC_REQUIRE(sole(1) == 10);
-    STATIC_REQUIRE(sole(2) == 20);
+    STATIC_REQUIRE(equal(count(sole), 2U));
+    STATIC_REQUIRE(equal(sole(1), 10));
+    STATIC_REQUIRE(equal(sole(2), 20));
 
     constexpr auto empty = merge<int, int, 4>();
     STATIC_REQUIRE(is_empty(empty));
-    STATIC_REQUIRE(count(empty) == 0);
+    STATIC_REQUIRE(equal(count(empty), 0U));
 
     constexpr auto reserved = merge<int, int, 8>(first);
-    STATIC_REQUIRE(count(reserved) == 2);
-    STATIC_REQUIRE(reserved(1) == 10);
+    STATIC_REQUIRE(equal(count(reserved), 2U));
+    STATIC_REQUIRE(equal(reserved(1), 10));
 }

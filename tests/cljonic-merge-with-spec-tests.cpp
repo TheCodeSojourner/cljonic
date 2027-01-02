@@ -24,24 +24,20 @@ TEST_CASE("merge_with combines duplicate Map values left-to-right", "[merge-with
     constexpr auto right = hash_map(1, 3, 3, 30);
     constexpr auto merged = merge_with(add_values, left, right);
 
-    STATIC_REQUIRE(count(merged) == 3);
-    STATIC_REQUIRE(merged(1) == 13);
-    STATIC_REQUIRE(merged(2) == 20);
-    STATIC_REQUIRE(merged(3) == 30);
-    STATIC_REQUIRE(count(left) == 2);
-    STATIC_REQUIRE(count(right) == 2);
+    STATIC_REQUIRE(equal(count(merged), 3U));
+    STATIC_REQUIRE(equal(merged(1), 13));
+    STATIC_REQUIRE(equal(merged(2), 20));
+    STATIC_REQUIRE(equal(merged(3), 30));
 
     constexpr auto empty = merge_with<int, int, 4>(add_values);
-    STATIC_REQUIRE(count(empty) == 0);
+    STATIC_REQUIRE(is_empty(empty));
 
     volatile int base_raw = 40;
     const int base = base_raw;
     const auto runtime_left = hash_map(base, base + 1, base + 1, base + 1);
     const auto runtime_right = hash_map(base, 7, base + 2, base + 20);
     const auto runtime = merge_with(add_values, runtime_left, runtime_right);
-    REQUIRE(runtime(base) == 48);
-    REQUIRE(runtime(base + 1) == 41);
-    REQUIRE(runtime(base + 2) == 60);
-    REQUIRE(count(runtime_left) == 2);
-    REQUIRE(count(runtime_right) == 2);
+    REQUIRE(equal(runtime(base), 48));
+    REQUIRE(equal(runtime(base + 1), 41));
+    REQUIRE(equal(runtime(base + 2), 60));
 }

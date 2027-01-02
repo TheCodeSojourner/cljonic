@@ -13,9 +13,11 @@ namespace cljonic::no_heap::probes {
     const auto nested_text = vector(string("ABC"));
     const auto nested_producer = vector(repeat(3, value));
 
-    return nfirst(nested)(0) == 80 && count(nfirst(empty_outer)) == 0 && count(nfirst(empty_inner)) == 0 &&
-           nfirst(nested_queue)(0) == 80 && nfirst(nested_text)(0) == 'B' && nfirst(nested_producer)(0) == value &&
-           count(nested) == 1 && nested(0)(0) == value;
+    return equal(nfirst(nested)(0), 80) && equal(count(nfirst(empty_outer)), 0U) &&
+           equal(count(nfirst(empty_inner)), 0U) && equal(nfirst(nested_queue)(0), 80) &&
+           equal(nfirst(nested_text)(0), 'B') && equal(nfirst(nested_producer)(0), value) && has_nfirst(nested) &&
+           present(try_nfirst(nested)) && equal(deref(try_nfirst(nested))(0), 80) && !has_nfirst(empty_outer) &&
+           !present(try_nfirst(empty_outer)) && equal(count(nested), 1U) && equal(nested(0)(0), value);
 }
 
 } // namespace cljonic::no_heap::probes

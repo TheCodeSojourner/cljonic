@@ -697,6 +697,35 @@ PRIMITIVES = {
             "singleton": "static_assert(!cljonic::core::present(cljonic::core::try_fnext(cljonic::core::vector(10))));",
         },
     },
+    "nfirst": {
+        "diagnostic_anchor": "cljonic::nfirst:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::nfirst(42);", "cljonic::nfirst"),
+        },
+        "pass_cases": {
+            "nested": "static_assert(cljonic::core::equal(cljonic::core::nfirst(cljonic::core::vector(cljonic::core::vector(10, 20, 30)))(0), 20));",
+        },
+    },
+    "has_nfirst": {
+        "diagnostic_anchor": "cljonic::has_nfirst:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::has_nfirst(42);", "cljonic::has_nfirst"),
+        },
+        "pass_cases": {
+            "present": "static_assert(cljonic::core::has_nfirst(cljonic::core::vector(cljonic::core::vector(10, 20, 30))));",
+            "absent": "static_assert(!cljonic::core::has_nfirst(cljonic::core::vector(cljonic::core::vector(10))));",
+        },
+    },
+    "try_nfirst": {
+        "diagnostic_anchor": "cljonic::try_nfirst:",
+        "diagnostic_cases": {
+            "unsupported-scalar": ("(void)cljonic::core::try_nfirst(42);", "cljonic::try_nfirst"),
+        },
+        "pass_cases": {
+            "present": "static_assert(cljonic::core::present(cljonic::core::try_nfirst(cljonic::core::vector(cljonic::core::vector(10, 20, 30)))));",
+            "absent": "static_assert(!cljonic::core::present(cljonic::core::try_nfirst(cljonic::core::vector(cljonic::core::vector(10)))));",
+        },
+    },
     "try_some": {
         "diagnostic_anchor": "cljonic::try_some:",
         "diagnostic_cases": {

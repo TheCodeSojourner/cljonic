@@ -14,6 +14,8 @@ CASES = (
     ("floating-key", "[](const int value) noexcept { return cljonic::core::mult(value, 1.5); }, 1, 2"),
     ("boolean-key", "[](const int value) noexcept { return value > 0; }, 1, 2"),
     ("throwing-key", "[](const int value) { return value; }, 1, 2"),
+    ("binary-candidate-mismatch", "[](const int value) noexcept { return value; }, 1, 2L"),
+    ("variadic-candidate-mismatch", "[](const int value) noexcept { return value; }, 1, 2, 3L"),
 )
 
 
