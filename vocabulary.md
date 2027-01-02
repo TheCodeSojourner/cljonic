@@ -20,7 +20,7 @@ primitive operations such as `first`, `has_first`, `next`, `has_next`,
 `butlast`, `last`, `juxt`, `keep`, `keep_indexed`, `keys`, `vals`, and `merge_with`; producer materialization
 through `into`, preflighted by `fits_into`; and presence-carrying lookup and sequence operations
 `try_get`, `try_find`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`,
-`try_fnext`, and `try_some`. Sequence conversion (`seq`) converts
+`try_fnext`, `try_nfirst`, and `try_some`. Sequence conversion (`seq`) converts
 collections and supported producers to bounded `Vector` values under
 `REQ-SEQ-010`. The `interleave` free function is a binding producer operation
 under `REQ-FN-069`; it round-robins one or more cljonic source values and stops
@@ -914,9 +914,23 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 ### Nfirst
 - **Definition:** The stakeholder-facing free function `nfirst(argument)`, defined exactly as `next(first(argument))` with one argument admitted by `First`. The value returned by `First` must be admitted by `Next`. Collection tails preserve the nested collection's logical tail order, and producer tails follow the existing `Next` observation and ownership policies. `Map` and `Set` traversal remains semantically unordered. The operation adds no result wrapper or nested materialization, preserves input value-owned state, and is `constexpr` when `First` and `Next` support constant evaluation. It is non-throwing, non-allocating, non-mutating, and uses no RTTI. Wrong arities, unsupported outer arguments, and first results unsupported by `Next` are rejected at compile time with a targeted `RejectionDiagnostic` naming `nfirst` and its supported nested domains.
 - **Deprecated Synonyms:** next of first
-- **Related:** First, Next, Rest, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
+- **Related:** First, Next, Rest, HasNfirst, TryNfirst, SequenceableCollection, Producer, RejectionDiagnostic, LogicalTraversalOrder
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
 - **Examples:** `nfirst(vector<vector<int, 4>, 2>{vector<int, 4>{10, 20}, vector<int, 4>{30}})` yields the tail of the first nested vector; `nfirst(vector<vector<int, 4>, 2>{})` uses typed absence behavior through the composed calls.
+
+### HasNfirst
+- **Definition:** The presence-carrying preflight for `nfirst(argument)`. It reports whether `next(first(argument))` has an observable tail result. It preserves the outer `First` and inner `Next` admission and observation contracts, supports admitted pair and tuple domains, returns false for empty outer values or absent inner tails, performs no exact counting or nested materialization, and is constexpr when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI. Wrong arity and unsupported collection, producer, MapEntry, pair, or tuple inner domains are rejected at compile time with a targeted `RejectionDiagnostic` naming `has_nfirst`.
+- **Deprecated Synonyms:** nfirst presence predicate
+- **Related:** Nfirst, TryNfirst, First, Next, HasNext, TryResult
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `has_nfirst(vector(10, 20, 30))` is false for an inner scalar value; `has_nfirst(vector(vector(10, 20, 30)))` is true; `has_nfirst(Vector<Vector<int, 4>, 2>{})` is false.
+
+### TryNfirst
+- **Definition:** The presence-carrying `nfirst(argument)` alternative. It returns `TryResult<T>` containing the nested tail with explicit presence true, or `T{}` with presence false, exactly when `nfirst` has no observable result. It shares `has_nfirst` presence semantics and the same outer, inner, bounded, collection, producer, MapEntry, pair, tuple, and diagnostic domains. Wrong arity and unsupported inner domains are rejected at compile time with a targeted `RejectionDiagnostic` naming `try_nfirst`.
+- **Deprecated Synonyms:** presence-carrying nfirst
+- **Related:** Nfirst, HasNfirst, TryResult, Present, Deref
+- **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
+- **Examples:** `try_nfirst(vector(vector(10, 20, 30)))` is present with `vector(20, 30)`; `try_nfirst(vector(Vector<int, 4>{}))` is absent.
 
 ### Frequencies
 - **Definition:** The free function `frequencies(source)` that returns a bounded owning `Map` containing one entry per distinct observed source element, with the element as key and its exact occurrence count as the `std::size_t` value. Its source domain is every capability-compatible `CljonicSource`; producer registration does not require a producer-kind edit to `frequencies`. Result capacity is the source's observable-count bound, saturated at `CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE`. Source elements require stable, non-throwing equality and no-throwing storage suitable for Map keys. Map and Set traversal is semantically unordered. MapEntry inputs, external ranges and containers, arrays, unsupported elements, and wrong arities are rejected with targeted diagnostics. The operation preserves input, is `constexpr` when supported, non-throwing, non-allocating, non-mutating, and uses no RTTI.
@@ -1571,11 +1585,11 @@ The existing lowercase `repeat(value)` and `repeat(count, value)` factories are 
 - **Examples:** `try_peek(vector(10, 20))` is present with candidate `20`; `try_peek(queue(10, 20))` is present with candidate `10`; `try_peek(Vector<int, 4>{})` is absent with candidate `0`.
 
 ### TryLookupSequenceFamily
-- **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`, `try_fnext`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, and `has_some` remain independently useful and may share a presence decision.
+- **Definition:** The presence-carrying lookup and sequence family comprising `try_get`, `try_get_in`, `try_first`, `try_last`, `try_nth`, `try_ffirst`, `try_fnext`, `try_nfirst`, and `try_some`. Each function preserves the admitted domain and candidate semantics of its corresponding convenience function while replacing default-only absence with an explicit `TryResult<T>`. Existing preflights such as `contains`, `has_first`, `has_fnext`, `has_nfirst`, and `has_some` remain independently useful and may share a presence decision.
 - **Deprecated Synonyms:** lookup presence family, try sequence family
 - **Related:** TryResult, TryFind, Present, Deref, Fallback, Lookup, Indexed, Seqable
 - **Usage:** Requirements, architecture, specifications, tests, implementation, and documentation
-- **Examples:** `try_get(m, key)`, `try_get_in(root, path)`, `try_first(source)`, `try_last(source)`, `try_nth(source, index)`, `try_ffirst(source)`, `try_fnext(source)`, and `try_some(predicate, source)`.
+- **Examples:** `try_get(m, key)`, `try_get_in(root, path)`, `try_first(source)`, `try_last(source)`, `try_nth(source, index)`, `try_ffirst(source)`, `try_fnext(source)`, `try_nfirst(source)`, and `try_some(predicate, source)`.
 
 ### Present
 - **Definition:** The convenience presence predicate `present(result)` for a `TryResult<T>`. It returns the aggregate's explicit presence state and does not inspect or compare the candidate value. When `operator bool()` is provided, it is equivalent to `Present` semantics. `Present` is distinct from a preflight predicate: it reports the already-computed result, while `contains`, `has_*`, and `can_*` may independently measure feasibility or lookup presence before or alongside an operation.
