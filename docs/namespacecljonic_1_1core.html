@@ -129,6 +129,9 @@ Namespaces</h2></td></tr>
 <tr class="memitem:is_5Fevery_5Fdetail" id="r_is_5Fevery_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1is__every__detail.html">is_every_detail</a></td></tr>
 <tr class="memitem:juxt_5Fdetail" id="r_juxt_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1juxt__detail.html">juxt_detail</a></td></tr>
 <tr class="memitem:max_5Fkey_5Fdetail" id="r_max_5Fkey_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1max__key__detail.html">max_key_detail</a></td></tr>
+<tr class="memitem:merge_5Fwith_5Fdetail" id="r_merge_5Fwith_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1merge__with__detail.html">merge_with_detail</a></td></tr>
+<tr class="memitem:min_5Fkey_5Fdetail" id="r_min_5Fkey_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1min__key__detail.html">min_key_detail</a></td></tr>
+<tr class="memitem:nfirst_5Fdetail" id="r_nfirst_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1nfirst__detail.html">nfirst_detail</a></td></tr>
 <tr class="memitem:nth_5Fdetail" id="r_nth_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1nth__detail.html">nth_detail</a></td></tr>
 <tr class="memitem:partition_5Fby_5Fdetail" id="r_partition_5Fby_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1partition__by__detail.html">partition_by_detail</a></td></tr>
 <tr class="memitem:some_5Fdetail" id="r_some_5Fdetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacecljonic_1_1core_1_1some__detail.html">some_detail</a></td></tr>
@@ -172,6 +175,7 @@ Classes</h2></td></tr>
 Concepts</h2></td></tr>
 <tr class="memitem:KeepCallable" id="r_KeepCallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1core_1_1_keep_callable.html">KeepCallable</a></td></tr>
 <tr class="memitem:KeepIndexedCallable" id="r_KeepIndexedCallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1core_1_1_keep_indexed_callable.html">KeepIndexedCallable</a></td></tr>
+<tr class="memitem:TryNfirstAdmittedInner" id="r_TryNfirstAdmittedInner"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptcljonic_1_1core_1_1_try_nfirst_admitted_inner.html">TryNfirstAdmittedInner</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -1314,6 +1318,42 @@ requires (sizeof...(Args) != 1U)</td></tr>
 <tr class="memitem:a5c61fbf648f731225c48be4611414d58" id="r_a5c61fbf648f731225c48be4611414d58"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts_detail::NextSequenceable&lt;C&gt;)</td></tr>
 <tr class="memitem:a5c61fbf648f731225c48be4611414d58 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5c61fbf648f731225c48be4611414d58">has_next</a> (const C &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:aaa6f5d7fa7726f16d35f428522adf8ea" id="r_aaa6f5d7fa7726f16d35f428522adf8ea"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</td></tr>
+<tr class="memitem:aaa6f5d7fa7726f16d35f428522adf8ea template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a> (Types &amp;&amp;... values) noexcept -&gt; void</td></tr>
+<tr class="memitem:a4645e8a0de5a9535cdf8a9b0a4de1023" id="r_a4645e8a0de5a9535cdf8a9b0a4de1023"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename C::value_type&gt;</td></tr>
+<tr class="memitem:a4645e8a0de5a9535cdf8a9b0a4de1023 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4645e8a0de5a9535cdf8a9b0a4de1023">has_nfirst</a> (const C &amp;source) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a46e282eeb1e24966c48404e9c61816d7" id="r_a46e282eeb1e24966c48404e9c61816d7"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename P::value_type&gt;</td></tr>
+<tr class="memitem:a46e282eeb1e24966c48404e9c61816d7 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a46e282eeb1e24966c48404e9c61816d7">has_nfirst</a> (const P &amp;source) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a7fe3a9a81d516b80754b0f7cd3564e8e" id="r_a7fe3a9a81d516b80754b0f7cd3564e8e"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;KeyType&gt;</td></tr>
+<tr class="memitem:a7fe3a9a81d516b80754b0f7cd3564e8e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7fe3a9a81d516b80754b0f7cd3564e8e">has_nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; bool</td></tr>
+<tr class="memitem:abf7e2f4e88ecf03713d0919810a36b68" id="r_abf7e2f4e88ecf03713d0919810a36b68"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;FirstType&gt;</td></tr>
+<tr class="memitem:abf7e2f4e88ecf03713d0919810a36b68 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abf7e2f4e88ecf03713d0919810a36b68">has_nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a861327e2ef733032446f9a077739b79c" id="r_a861327e2ef733032446f9a077739b79c"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</td></tr>
+<tr class="memitem:a861327e2ef733032446f9a077739b79c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a861327e2ef733032446f9a077739b79c">has_nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; bool</td></tr>
+<tr class="memitem:a34ea7c8557adf90e470ade96f6da6f23" id="r_a34ea7c8557adf90e470ade96f6da6f23"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:a34ea7c8557adf90e470ade96f6da6f23 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a34ea7c8557adf90e470ade96f6da6f23">has_nfirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a40c54033c220265ad1c05731c081a892" id="r_a40c54033c220265ad1c05731c081a892"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename C::value_type&gt;)</td></tr>
+<tr class="memitem:a40c54033c220265ad1c05731c081a892 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a40c54033c220265ad1c05731c081a892">has_nfirst</a> (const C &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a3c654ec5921e9c8cec7cf2eaebbc085d" id="r_a3c654ec5921e9c8cec7cf2eaebbc085d"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename P::value_type&gt;)</td></tr>
+<tr class="memitem:a3c654ec5921e9c8cec7cf2eaebbc085d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3c654ec5921e9c8cec7cf2eaebbc085d">has_nfirst</a> (const P &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2d19e8ceab29a64352e7bdd075a0a68c" id="r_a2d19e8ceab29a64352e7bdd075a0a68c"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;KeyType&gt;)</td></tr>
+<tr class="memitem:a2d19e8ceab29a64352e7bdd075a0a68c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2d19e8ceab29a64352e7bdd075a0a68c">has_nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; void</td></tr>
+<tr class="memitem:ab76ef2797cb807c27e12ad81ed1090e5" id="r_ab76ef2797cb807c27e12ad81ed1090e5"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;FirstType&gt;)</td></tr>
+<tr class="memitem:ab76ef2797cb807c27e12ad81ed1090e5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab76ef2797cb807c27e12ad81ed1090e5">has_nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2084fe0bc306d355c5250401346b959e" id="r_a2084fe0bc306d355c5250401346b959e"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</td></tr>
+<tr class="memitem:a2084fe0bc306d355c5250401346b959e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2084fe0bc306d355c5250401346b959e">has_nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; void</td></tr>
 <tr class="memitem:a5fa00a162505472d3887df3112d1db00" id="r_a5fa00a162505472d3887df3112d1db00"><td class="memTemplParams" colspan="2">template&lt;concepts_detail::NextSequenceable C&gt; </td></tr>
 <tr class="memitem:a5fa00a162505472d3887df3112d1db00 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5fa00a162505472d3887df3112d1db00">has_rest</a> (const C &amp;value) noexcept -&gt; bool</td></tr>
 <tr class="memitem:abea73f56c5de6669f7da8881b7b82cba" id="r_abea73f56c5de6669f7da8881b7b82cba"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
@@ -1586,6 +1626,56 @@ requires (!arithmetic_detail::IntegerArithmeticPair&lt;Lhs, Rhs&gt;)</td></tr>
 <tr class="memitem:a862e41500a6a8846ef8057c6a4657925" id="r_a862e41500a6a8846ef8057c6a4657925"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename Third, typename... Rest&gt; <br />
 requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Rest...&gt;)</td></tr>
 <tr class="memitem:a862e41500a6a8846ef8057c6a4657925 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a862e41500a6a8846ef8057c6a4657925">max</a> (const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; void</td></tr>
+<tr class="memitem:a7f329346a77ce05a89358cb687b55e31" id="r_a7f329346a77ce05a89358cb687b55e31"><td class="memTemplParams" colspan="2">template&lt;typename F, typename K, typename V, std::size_t Capacity, typename... RestMaps&gt; <br />
+requires merge_with_detail::MergeWithCallable&lt;F, K, V&gt; &amp;&amp; merge_with_detail::MergeWithMapPack&lt;K, V, RestMaps...&gt;</td></tr>
+<tr class="memitem:a7f329346a77ce05a89358cb687b55e31 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7f329346a77ce05a89358cb687b55e31">merge_with</a> (const F &amp;callback, const <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt; &amp;first, const RestMaps &amp;... rest) noexcept -&gt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, <a class="el" href="namespacecljonic_1_1core_1_1merge__with__detail.html#aa8ec1cd2a0a35d06efbd9e4735402f21">merge_with_detail::merge_with_capacity</a>&lt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt;, RestMaps... &gt;()&gt;</td></tr>
+<tr class="memitem:ac6d5e3e7443bdc2ee0d899f548225368" id="r_ac6d5e3e7443bdc2ee0d899f548225368"><td class="memTemplParams" colspan="2">template&lt;typename K, typename V, std::size_t Capacity = 0U, typename F&gt; <br />
+requires merge_with_detail::MergeWithCallable&lt;F, K, V&gt;</td></tr>
+<tr class="memitem:ac6d5e3e7443bdc2ee0d899f548225368 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac6d5e3e7443bdc2ee0d899f548225368">merge_with</a> (const F &amp;callback) noexcept -&gt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt;</td></tr>
+<tr class="memitem:a233d8b9471063fade7cefc2325dd15d3" id="r_a233d8b9471063fade7cefc2325dd15d3"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:a233d8b9471063fade7cefc2325dd15d3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a233d8b9471063fade7cefc2325dd15d3">merge_with</a> (const F &amp;callback) noexcept -&gt; void</td></tr>
+<tr class="memitem:a2ccc634ecc52113d426106a5ad4ae168" id="r_a2ccc634ecc52113d426106a5ad4ae168"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Args&gt; <br />
+requires (sizeof...(Args) &gt;= 1U &amp;&amp; !(sizeof...(Args) == 1U &amp;&amp; (concepts::CljonicMap&lt;Args&gt; &amp;&amp; ...)))</td></tr>
+<tr class="memitem:a2ccc634ecc52113d426106a5ad4ae168 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2ccc634ecc52113d426106a5ad4ae168">merge_with</a> (const F &amp;callback, const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:ac5f2a40ef3f7a71bb0c1aa56f2982f86" id="r_ac5f2a40ef3f7a71bb0c1aa56f2982f86"><td class="memTemplParams" colspan="2">template&lt;typename... Maps&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a590f33ab00ab7a4b7a91fc1119177e72">cljonic::concepts_detail::merge_deduced_arguments_v</a>&lt; typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a><br class="typebreak" />
+&lt;std::remove_cvref_t&lt;Maps&gt;...&gt;::key_type, typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt;std::remove_cvref_t<br class="typebreak" />
+&lt;Maps&gt;...&gt;::value_type, std::remove_cvref_t&lt;Maps&gt;...&gt;)</td></tr>
+<tr class="memitem:ac5f2a40ef3f7a71bb0c1aa56f2982f86 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac5f2a40ef3f7a71bb0c1aa56f2982f86">merge</a> (const Maps &amp;... maps) -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::key_type, typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::value_type, <a class="el" href="namespacecljonic_1_1concepts__detail.html#ac3f0d8a686ed7fd37e191382702a8e56">cljonic::concepts_detail::merge_capacity_v</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt; &gt;</td></tr>
+<tr class="memitem:aaa9e514e3e012c9930e0021716c2efaa" id="r_aaa9e514e3e012c9930e0021716c2efaa"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:aaa9e514e3e012c9930e0021716c2efaa template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaa9e514e3e012c9930e0021716c2efaa">merge</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:abc92bc6f58fd43aa357573ddf8595e6e" id="r_abc92bc6f58fd43aa357573ddf8595e6e"><td class="memTemplParams" colspan="2">template&lt;typename Arg, typename... Rest&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts_1_1_cljonic_map.html">cljonic::concepts::CljonicMap</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt; || (!<a class="el" href="conceptcljonic_1_1concepts_1_1_cljonic_map.html">cljonic::concepts::CljonicMap</a>&lt;std::remove_cvref_t&lt;Rest&gt;&gt; || ...))</td></tr>
+<tr class="memitem:abc92bc6f58fd43aa357573ddf8595e6e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abc92bc6f58fd43aa357573ddf8595e6e">merge</a> (const Arg &amp;arg, const Rest &amp;... rest) noexcept -&gt; void</td></tr>
+<tr class="memitem:a118d03441db60ac8c77ee55a35500149" id="r_a118d03441db60ac8c77ee55a35500149"><td class="memTemplParams" colspan="2">template&lt;typename Key, typename Value, std::size_t Capacity&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a6f5bc9cafa55258093c532e2a644921b">cljonic::concepts_detail::merge_explicit_empty_arguments_v</a>&lt;Key, Value, Capacity&gt;)</td></tr>
+<tr class="memitem:a118d03441db60ac8c77ee55a35500149 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a118d03441db60ac8c77ee55a35500149">merge</a> () noexcept -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; Key, Value, Capacity &gt;</td></tr>
+<tr class="memitem:a94550982f31ff34854092845aa6e49b2" id="r_a94550982f31ff34854092845aa6e49b2"><td class="memTemplParams" colspan="2">template&lt;typename Key, typename Value, std::size_t Capacity, typename... Maps&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a78ad9208295f6336f4db61ae6ca4d765">cljonic::concepts_detail::merge_explicit_arguments_v</a>&lt;Key, Value, Capacity, std::remove_cvref_t&lt;Maps&gt;...&gt; &amp;&amp; sizeof...(Maps) &gt; 0U)</td></tr>
+<tr class="memitem:a94550982f31ff34854092845aa6e49b2 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a94550982f31ff34854092845aa6e49b2">merge</a> (const Maps &amp;... maps) noexcept -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; Key, Value, Capacity &gt;</td></tr>
+<tr class="memitem:a2c13fefd02e3a85d65f6bab5d8d87594" id="r_a2c13fefd02e3a85d65f6bab5d8d87594"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename Candidate&gt; <br />
+requires min_key_detail::MinKeyUnary&lt;KeyFunction, Candidate&gt;</td></tr>
+<tr class="memitem:a2c13fefd02e3a85d65f6bab5d8d87594 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2c13fefd02e3a85d65f6bab5d8d87594">min_key</a> (const KeyFunction &amp;key, const Candidate &amp;candidate) noexcept -&gt; std::remove_cvref_t&lt; Candidate &gt;</td></tr>
+<tr class="memitem:aedc62bd0051593d513f59dfd6dfff215" id="r_aedc62bd0051593d513f59dfd6dfff215"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename Candidate&gt; <br />
+requires (!min_key_detail::MinKeyUnary&lt;KeyFunction, Candidate&gt;)</td></tr>
+<tr class="memitem:aedc62bd0051593d513f59dfd6dfff215 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aedc62bd0051593d513f59dfd6dfff215">min_key</a> (const KeyFunction &amp;key, const Candidate &amp;candidate) noexcept -&gt; void</td></tr>
+<tr class="memitem:acc01bf0446ed76f14090e13e5a84a0e4" id="r_acc01bf0446ed76f14090e13e5a84a0e4"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename Lhs, typename Rhs&gt; <br />
+requires min_key_detail::MinKeyBinary&lt;KeyFunction, Lhs, Rhs&gt;</td></tr>
+<tr class="memitem:acc01bf0446ed76f14090e13e5a84a0e4 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acc01bf0446ed76f14090e13e5a84a0e4">min_key</a> (const KeyFunction &amp;key, const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; std::remove_cvref_t&lt; Lhs &gt;</td></tr>
+<tr class="memitem:a22f7f982d8c5ec80d5ba65e7cfa67aa1" id="r_a22f7f982d8c5ec80d5ba65e7cfa67aa1"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename Lhs, typename Rhs&gt; <br />
+requires (!min_key_detail::MinKeyBinary&lt;KeyFunction, Lhs, Rhs&gt;)</td></tr>
+<tr class="memitem:a22f7f982d8c5ec80d5ba65e7cfa67aa1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a22f7f982d8c5ec80d5ba65e7cfa67aa1">min_key</a> (const KeyFunction &amp;key, const Lhs &amp;lhs, const Rhs &amp;rhs) noexcept -&gt; void</td></tr>
+<tr class="memitem:aefdbc3784ae5543afe34e0ef2ac26126" id="r_aefdbc3784ae5543afe34e0ef2ac26126"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires min_key_detail::MinKeyVariadic&lt;KeyFunction, First, Second, Third, Rest...&gt;</td></tr>
+<tr class="memitem:aefdbc3784ae5543afe34e0ef2ac26126 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aefdbc3784ae5543afe34e0ef2ac26126">min_key</a> (const KeyFunction &amp;key, const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; std::remove_cvref_t&lt; First &gt;</td></tr>
+<tr class="memitem:a63f31d3cabc50aae8abc54604bb62d10" id="r_a63f31d3cabc50aae8abc54604bb62d10"><td class="memTemplParams" colspan="2">template&lt;typename KeyFunction, typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!min_key_detail::MinKeyVariadic&lt;KeyFunction, First, Second, Third, Rest...&gt;)</td></tr>
+<tr class="memitem:a63f31d3cabc50aae8abc54604bb62d10 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a63f31d3cabc50aae8abc54604bb62d10">min_key</a> (const KeyFunction &amp;key, const First &amp;first, const Second &amp;second, const Third &amp;third, const Rest &amp;... rest) noexcept -&gt; void</td></tr>
+<tr class="memitem:ace6b4d2f75b05d9aed2d358064d5393e" id="r_ace6b4d2f75b05d9aed2d358064d5393e"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</td></tr>
+<tr class="memitem:ace6b4d2f75b05d9aed2d358064d5393e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ace6b4d2f75b05d9aed2d358064d5393e">min_key</a> (Args &amp;&amp;... args) noexcept -&gt; void</td></tr>
 <tr class="memitem:aa91269ec554bb400a071040b45a43690" id="r_aa91269ec554bb400a071040b45a43690"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires concepts::SupportedIntegralScalar&lt;T&gt;</td></tr>
 <tr class="memitem:aa91269ec554bb400a071040b45a43690 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa91269ec554bb400a071040b45a43690">min</a> (const T &amp;value) noexcept -&gt; std::remove_cvref_t&lt; T &gt;</td></tr>
@@ -1614,6 +1704,42 @@ requires (!arithmetic_detail::IntegerArithmeticPack&lt;First, Second, Third, Res
 <tr class="memitem:a1054430fca47dbb595cb4063ddeb6643" id="r_a1054430fca47dbb595cb4063ddeb6643"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
 requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !concepts_detail::NextSequenceableProducer&lt;C&gt;)</td></tr>
 <tr class="memitem:a1054430fca47dbb595cb4063ddeb6643 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1054430fca47dbb595cb4063ddeb6643">next</a> (const C &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:afb7b1499f5315ad8f5e0b0df92210429" id="r_afb7b1499f5315ad8f5e0b0df92210429"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</td></tr>
+<tr class="memitem:afb7b1499f5315ad8f5e0b0df92210429 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a> (Types &amp;&amp;... values) noexcept -&gt; void</td></tr>
+<tr class="memitem:a71536cc78f5901479f400426660f501b" id="r_a71536cc78f5901479f400426660f501b"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename C::value_type&gt;</td></tr>
+<tr class="memitem:a71536cc78f5901479f400426660f501b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a71536cc78f5901479f400426660f501b">nfirst</a> (const C &amp;source) noexcept -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td></tr>
+<tr class="memitem:a1ec6559e51e7121b3ef8f02c33370acc" id="r_a1ec6559e51e7121b3ef8f02c33370acc"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename P::value_type&gt;</td></tr>
+<tr class="memitem:a1ec6559e51e7121b3ef8f02c33370acc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1ec6559e51e7121b3ef8f02c33370acc">nfirst</a> (const P &amp;source) noexcept -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td></tr>
+<tr class="memitem:a6e9a0e02a88d765f538866ba3a570329" id="r_a6e9a0e02a88d765f538866ba3a570329"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;KeyType&gt;</td></tr>
+<tr class="memitem:a6e9a0e02a88d765f538866ba3a570329 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6e9a0e02a88d765f538866ba3a570329">nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(entry)))</td></tr>
+<tr class="memitem:aa26350c4243407f140a01b71fe8d07ea" id="r_aa26350c4243407f140a01b71fe8d07ea"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;FirstType&gt;</td></tr>
+<tr class="memitem:aa26350c4243407f140a01b71fe8d07ea template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa26350c4243407f140a01b71fe8d07ea">nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(value)))</td></tr>
+<tr class="memitem:ae57ff54cb0ed1c4cd04f8455a206cc96" id="r_ae57ff54cb0ed1c4cd04f8455a206cc96"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</td></tr>
+<tr class="memitem:ae57ff54cb0ed1c4cd04f8455a206cc96 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae57ff54cb0ed1c4cd04f8455a206cc96">nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(value)))</td></tr>
+<tr class="memitem:a9488c05cc7fe1c5cbb1484d724af901b" id="r_a9488c05cc7fe1c5cbb1484d724af901b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:a9488c05cc7fe1c5cbb1484d724af901b template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a9488c05cc7fe1c5cbb1484d724af901b">nfirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a1d8348be703f0845ebe487169a2d602a" id="r_a1d8348be703f0845ebe487169a2d602a"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename C::value_type&gt;)</td></tr>
+<tr class="memitem:a1d8348be703f0845ebe487169a2d602a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1d8348be703f0845ebe487169a2d602a">nfirst</a> (const C &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a33e20993cf86daacf99a2cf2a13be899" id="r_a33e20993cf86daacf99a2cf2a13be899"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename P::value_type&gt;)</td></tr>
+<tr class="memitem:a33e20993cf86daacf99a2cf2a13be899 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a33e20993cf86daacf99a2cf2a13be899">nfirst</a> (const P &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:a442298cc7e07888a8f5453237293589d" id="r_a442298cc7e07888a8f5453237293589d"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;KeyType&gt;)</td></tr>
+<tr class="memitem:a442298cc7e07888a8f5453237293589d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a442298cc7e07888a8f5453237293589d">nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; void</td></tr>
+<tr class="memitem:a509ee2d22eebbb60fe461791cb3f6424" id="r_a509ee2d22eebbb60fe461791cb3f6424"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;FirstType&gt;)</td></tr>
+<tr class="memitem:a509ee2d22eebbb60fe461791cb3f6424 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a509ee2d22eebbb60fe461791cb3f6424">nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a9a9ba729f59ec30bac644bb6a379d5d5" id="r_a9a9ba729f59ec30bac644bb6a379d5d5"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</td></tr>
+<tr class="memitem:a9a9ba729f59ec30bac644bb6a379d5d5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a9a9ba729f59ec30bac644bb6a379d5d5">nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; void</td></tr>
 <tr class="memitem:ad481fe594037250da60f69b9ca450210" id="r_ad481fe594037250da60f69b9ca450210"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; </td></tr>
 <tr class="memitem:ad481fe594037250da60f69b9ca450210 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad481fe594037250da60f69b9ca450210">not_empty</a> (const C &amp;collection) noexcept -&gt; C</td></tr>
 <tr class="memitem:ac0f17e40a2d3e4a859b4da68993a1bab" id="r_ac0f17e40a2d3e4a859b4da68993a1bab"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; <br />
@@ -1961,6 +2087,42 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</td></t
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c" id="r_af982864927b004c94ce7ac1a7d01669c"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires (sizeof...(Args) != 2)</td></tr>
 <tr class="memitem:af982864927b004c94ce7ac1a7d01669c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af982864927b004c94ce7ac1a7d01669c">take</a> (const Args &amp;... args) noexcept -&gt; void</td></tr>
+<tr class="memitem:a538b6f227df67c7909555e85f82bb927" id="r_a538b6f227df67c7909555e85f82bb927"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</td></tr>
+<tr class="memitem:a538b6f227df67c7909555e85f82bb927 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a538b6f227df67c7909555e85f82bb927">try_nfirst</a> (Types &amp;&amp;... values) noexcept -&gt; void</td></tr>
+<tr class="memitem:a31237c11d2941445b086c69bf8f31613" id="r_a31237c11d2941445b086c69bf8f31613"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires TryNfirstAdmittedInner&lt;typename C::value_type&gt;</td></tr>
+<tr class="memitem:a31237c11d2941445b086c69bf8f31613 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a31237c11d2941445b086c69bf8f31613">try_nfirst</a> (const C &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:ad12a1f15c3f4726368d2e8de64aab39a" id="r_ad12a1f15c3f4726368d2e8de64aab39a"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires TryNfirstAdmittedInner&lt;typename P::value_type&gt;</td></tr>
+<tr class="memitem:ad12a1f15c3f4726368d2e8de64aab39a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad12a1f15c3f4726368d2e8de64aab39a">try_nfirst</a> (const P &amp;source) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(source))&gt; &gt;</td></tr>
+<tr class="memitem:a374cf6f5b73926c0e1d5e525b408f425" id="r_a374cf6f5b73926c0e1d5e525b408f425"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires TryNfirstAdmittedInner&lt;KeyType&gt;</td></tr>
+<tr class="memitem:a374cf6f5b73926c0e1d5e525b408f425 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a374cf6f5b73926c0e1d5e525b408f425">try_nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(entry))&gt; &gt;</td></tr>
+<tr class="memitem:ab601fb796bb0ebce3c4199e4e2c0542d" id="r_ab601fb796bb0ebce3c4199e4e2c0542d"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires TryNfirstAdmittedInner&lt;FirstType&gt;</td></tr>
+<tr class="memitem:ab601fb796bb0ebce3c4199e4e2c0542d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab601fb796bb0ebce3c4199e4e2c0542d">try_nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(value))&gt; &gt;</td></tr>
+<tr class="memitem:abe149187f5f22b9d3d60cfe19c2e6d9a" id="r_abe149187f5f22b9d3d60cfe19c2e6d9a"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; TryNfirstAdmittedInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</td></tr>
+<tr class="memitem:abe149187f5f22b9d3d60cfe19c2e6d9a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abe149187f5f22b9d3d60cfe19c2e6d9a">try_nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(value))&gt; &gt;</td></tr>
+<tr class="memitem:a7d7b32aaf8421db889472348cd78a181" id="r_a7d7b32aaf8421db889472348cd78a181"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:a7d7b32aaf8421db889472348cd78a181 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7d7b32aaf8421db889472348cd78a181">try_nfirst</a> (const T &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa829b733939b655b87a186d6b859748e" id="r_aa829b733939b655b87a186d6b859748e"><td class="memTemplParams" colspan="2">template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;typename C::value_type&gt;)</td></tr>
+<tr class="memitem:aa829b733939b655b87a186d6b859748e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa829b733939b655b87a186d6b859748e">try_nfirst</a> (const C &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:aa27e079a6e3e2c2ac0d5166a1fe46a88" id="r_aa27e079a6e3e2c2ac0d5166a1fe46a88"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;typename P::value_type&gt;)</td></tr>
+<tr class="memitem:aa27e079a6e3e2c2ac0d5166a1fe46a88 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aa27e079a6e3e2c2ac0d5166a1fe46a88">try_nfirst</a> (const P &amp;source) noexcept -&gt; void</td></tr>
+<tr class="memitem:ab41d334b0cd7869e45a7cb99e2557500" id="r_ab41d334b0cd7869e45a7cb99e2557500"><td class="memTemplParams" colspan="2">template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;KeyType&gt;)</td></tr>
+<tr class="memitem:ab41d334b0cd7869e45a7cb99e2557500 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab41d334b0cd7869e45a7cb99e2557500">try_nfirst</a> (const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;entry) noexcept -&gt; void</td></tr>
+<tr class="memitem:a78badb2e23bcffc9e6793998285225b1" id="r_a78badb2e23bcffc9e6793998285225b1"><td class="memTemplParams" colspan="2">template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;FirstType&gt;)</td></tr>
+<tr class="memitem:a78badb2e23bcffc9e6793998285225b1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a78badb2e23bcffc9e6793998285225b1">try_nfirst</a> (const std::pair&lt; FirstType, SecondType &gt; &amp;value) noexcept -&gt; void</td></tr>
+<tr class="memitem:a7f482bd6f7f69f9e2257ff7abc64d033" id="r_a7f482bd6f7f69f9e2257ff7abc64d033"><td class="memTemplParams" colspan="2">template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!TryNfirstAdmittedInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</td></tr>
+<tr class="memitem:a7f482bd6f7f69f9e2257ff7abc64d033 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7f482bd6f7f69f9e2257ff7abc64d033">try_nfirst</a> (const std::tuple&lt; Types... &gt; &amp;value) noexcept -&gt; void</td></tr>
 <tr class="memitem:acca305c3505b321e1552cfc024e336f8" id="r_acca305c3505b321e1552cfc024e336f8"><td class="memTemplParams" colspan="2">template&lt;concepts::CljonicMap Map&gt; </td></tr>
 <tr class="memitem:acca305c3505b321e1552cfc024e336f8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#acca305c3505b321e1552cfc024e336f8">vals</a> (const <a class="el" href="classcljonic_1_1_map.html">Map</a> &amp;map) noexcept -&gt; <a class="el" href="classcljonic_1_1core_1_1_vals_producer.html">ValsProducer</a>&lt; <a class="el" href="classcljonic_1_1_map.html">Map</a> &gt;</td></tr>
 <tr class="memitem:a4b0a343cfdebc49b886bf406b1b28f82" id="r_a4b0a343cfdebc49b886bf406b1b28f82"><td class="memTemplParams" colspan="2">template&lt;typename Arg&gt; <br />
@@ -8108,7 +8270,7 @@ requires (sizeof...(Args) != 2)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00214">214</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00227">227</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -8142,7 +8304,7 @@ requires concepts_detail::CountedSourceArguments&lt;Count, Source&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00198">198</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00211">211</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -8176,7 +8338,7 @@ requires (!concepts_detail::CountedSourceArguments&lt;Count, Source&gt;)</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00205">205</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-drop_8hpp_source.html#l00218">218</a> of file <a class="el" href="cljonic-drop_8hpp_source.html">cljonic-drop.hpp</a>.</p>
 
 </div>
 </div>
@@ -10088,28 +10250,24 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> map_values = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 100, 2, 200);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> cycled = <a class="code hl_function" href="#a9891c05cf464593f376cf0519e143b7d">cycle</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30));</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(values) == 20);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(<a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>) == 0);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(singleton) == 0);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(repeated) == 7);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(ranged) == 12);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(queue_values) == 20);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(text) == <span class="charliteral">&#39;B&#39;</span>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(values), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(<a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>), 0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(singleton), 0));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(repeated), 7));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(ranged), 12));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(queue_values), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(text), <span class="charliteral">&#39;B&#39;</span>));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#afbe0149a87d079c21fa08548f2ad735a">contains</a>(set_values, <a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(set_values)));</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#afbe0149a87d079c21fa08548f2ad735a">contains</a>(map_values, <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(map_values))));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(cycled) == 20);</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(values) == 3);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(cycled), 20));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 70;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, 80, 90);</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(runtime_values) == 80 &amp;&amp; <a class="code hl_function" href="#ae55b1afb84b50a22ac27f0ef2f1b3844">count</a>(runtime_values) == 3 &amp;&amp;</div>
-<div class="line">                 runtime_values(0) == runtime_value</div>
-<div class="line">             ? 0</div>
-<div class="line">             : 1;</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#ad60d7d1e8dc29607432b13080035f03a">fnext</a>(runtime_values), 80) ? 0 : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_ad60d7d1e8dc29607432b13080035f03a"><div class="ttname"><a href="#ad60d7d1e8dc29607432b13080035f03a">cljonic::core::fnext</a></div><div class="ttdeci">constexpr auto fnext(const C &amp;source) noexcept -&gt; decltype(first(next(source)))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00057">cljonic-fnext.hpp:57</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ad60d7d1e8dc29607432b13080035f03a"><div class="ttname"><a href="#ad60d7d1e8dc29607432b13080035f03a">cljonic::core::fnext</a></div><div class="ttdeci">constexpr auto fnext(const C &amp;source) noexcept -&gt; decltype(first(next(source)))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00053">cljonic-fnext.hpp:53</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00057">57</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00053">53</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -10139,7 +10297,7 @@ requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !conc
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00068">68</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00064">64</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -10168,7 +10326,7 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00062">62</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00058">58</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -13084,6 +13242,402 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-has-next_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-has-next_8hpp_source.html">cljonic-has-next.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a4645e8a0de5a9535cdf8a9b0a4de1023" name="a4645e8a0de5a9535cdf8a9b0a4de1023"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4645e8a0de5a9535cdf8a9b0a4de1023">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[1/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename C::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="HasNfirst"></a> The <b>has_nfirst</b> free function reports whether <span class="tt">nfirst(argument)</span> has an observable tail result.</p>
+<p>It preserves the outer <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> admission and the inner <span class="tt"><a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a></span> presence contract. Wrong arity and unsupported collection, producer, <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>, pair, or tuple inner domains are rejected with targeted diagnostics naming <span class="tt"><a class="el" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a></span>.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> nested = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 2&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(10, 20, 30),</div>
+<div class="line">                                                    <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(40, 50));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> singleton = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_outer = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 2&gt;();</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_inner = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 1&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>());</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> entry = <a class="code hl_function" href="#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20), 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated_nested = <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(nested));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(singleton));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(empty_outer));</div>
+<div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(empty_inner));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(entry));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(repeated_nested));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 70;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_nested =</div>
+<div class="line">      <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 1&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(runtime_value, 80, 90));</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_empty_inner = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 1&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>());</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_entry = <a class="code hl_function" href="#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(runtime_value, 80, 90), 100);</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_repeated_nested = <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(runtime_nested) &amp;&amp; <a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(runtime_entry) &amp;&amp;</div>
+<div class="line">                 <a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(runtime_repeated_nested) &amp;&amp;</div>
+<div class="line">                 !<a class="code hl_function" href="#aaa6f5d7fa7726f16d35f428522adf8ea">has_nfirst</a>(runtime_empty_inner)</div>
+<div class="line">             ? 0</div>
+<div class="line">             : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_aaa6f5d7fa7726f16d35f428522adf8ea"><div class="ttname"><a href="#aaa6f5d7fa7726f16d35f428522adf8ea">cljonic::core::has_nfirst</a></div><div class="ttdeci">constexpr auto has_nfirst(Types &amp;&amp;... values) noexcept -&gt; void</div><div class="ttdef"><b>Definition</b> <a href="cljonic-has-nfirst_8hpp_source.html#l00010">cljonic-has-nfirst.hpp:10</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00061">61</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a40c54033c220265ad1c05731c081a892" name="a40c54033c220265ad1c05731c081a892"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40c54033c220265ad1c05731c081a892">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[2/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename C::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00110">110</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7fe3a9a81d516b80754b0f7cd3564e8e" name="a7fe3a9a81d516b80754b0f7cd3564e8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fe3a9a81d516b80754b0f7cd3564e8e">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[3/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;KeyType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00084">84</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2d19e8ceab29a64352e7bdd075a0a68c" name="a2d19e8ceab29a64352e7bdd075a0a68c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d19e8ceab29a64352e7bdd075a0a68c">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[4/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;KeyType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00124">124</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a46e282eeb1e24966c48404e9c61816d7" name="a46e282eeb1e24966c48404e9c61816d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46e282eeb1e24966c48404e9c61816d7">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[5/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename P::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00070">70</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3c654ec5921e9c8cec7cf2eaebbc085d" name="a3c654ec5921e9c8cec7cf2eaebbc085d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c654ec5921e9c8cec7cf2eaebbc085d">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[6/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename P::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00117">117</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abf7e2f4e88ecf03713d0919810a36b68" name="abf7e2f4e88ecf03713d0919810a36b68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf7e2f4e88ecf03713d0919810a36b68">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[7/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;FirstType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00090">90</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab76ef2797cb807c27e12ad81ed1090e5" name="ab76ef2797cb807c27e12ad81ed1090e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab76ef2797cb807c27e12ad81ed1090e5">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[8/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;FirstType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00131">131</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a861327e2ef733032446f9a077739b79c" name="a861327e2ef733032446f9a077739b79c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a861327e2ef733032446f9a077739b79c">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[9/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2084fe0bc306d355c5250401346b959e" name="a2084fe0bc306d355c5250401346b959e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2084fe0bc306d355c5250401346b959e">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[10/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a34ea7c8557adf90e470ade96f6da6f23" name="a34ea7c8557adf90e470ade96f6da6f23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34ea7c8557adf90e470ade96f6da6f23">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[11/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00103">103</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aaa6f5d7fa7726f16d35f428522adf8ea" name="aaa6f5d7fa7726f16d35f428522adf8ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa6f5d7fa7726f16d35f428522adf8ea">&#9670;&#160;</a></span>has_nfirst() <span class="overload">[12/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::has_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">Types &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-has-nfirst_8hpp_source.html#l00010">10</a> of file <a class="el" href="cljonic-has-nfirst_8hpp_source.html">cljonic-has-nfirst.hpp</a>.</p>
 
 </div>
 </div>
@@ -18339,6 +18893,313 @@ requires max_key_detail::MaxKeyBinary&lt;KeyFunction, Lhs, Rhs&gt;</div>
 
 </div>
 </div>
+<a id="a118d03441db60ac8c77ee55a35500149" name="a118d03441db60ac8c77ee55a35500149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a118d03441db60ac8c77ee55a35500149">&#9670;&#160;</a></span>merge() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, std::size_t Capacity&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a6f5bc9cafa55258093c532e2a644921b">cljonic::concepts_detail::merge_explicit_empty_arguments_v</a>&lt;Key, Value, Capacity&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; Key, Value, Capacity &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge_8hpp_source.html#l00135">135</a> of file <a class="el" href="cljonic-merge_8hpp_source.html">cljonic-merge.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abc92bc6f58fd43aa357573ddf8595e6e" name="abc92bc6f58fd43aa357573ddf8595e6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc92bc6f58fd43aa357573ddf8595e6e">&#9670;&#160;</a></span>merge() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Arg, typename... Rest&gt; <br />
+requires (!<a class="el" href="conceptcljonic_1_1concepts_1_1_cljonic_map.html">cljonic::concepts::CljonicMap</a>&lt;std::remove_cvref_t&lt;Arg&gt;&gt; || (!<a class="el" href="conceptcljonic_1_1concepts_1_1_cljonic_map.html">cljonic::concepts::CljonicMap</a>&lt;std::remove_cvref_t&lt;Rest&gt;&gt; || ...))</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge </td>
+          <td>(</td>
+          <td class="paramtype">const Arg &amp;</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-merge_8hpp_source.html">cljonic-merge.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aaa9e514e3e012c9930e0021716c2efaa" name="aaa9e514e3e012c9930e0021716c2efaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa9e514e3e012c9930e0021716c2efaa">&#9670;&#160;</a></span>merge() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge </td>
+          <td>(</td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge_8hpp_source.html#l00119">119</a> of file <a class="el" href="cljonic-merge_8hpp_source.html">cljonic-merge.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac5f2a40ef3f7a71bb0c1aa56f2982f86" name="ac5f2a40ef3f7a71bb0c1aa56f2982f86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5f2a40ef3f7a71bb0c1aa56f2982f86">&#9670;&#160;</a></span>merge() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Maps&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a590f33ab00ab7a4b7a91fc1119177e72">cljonic::concepts_detail::merge_deduced_arguments_v</a>&lt; typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a><br class="typebreak" />
+&lt;std::remove_cvref_t&lt;Maps&gt;...&gt;::key_type, typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt;std::remove_cvref_t<br class="typebreak" />
+&lt;Maps&gt;...&gt;::value_type, std::remove_cvref_t&lt;Maps&gt;...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge </td>
+          <td>(</td>
+          <td class="paramtype">const Maps &amp;...</td>          <td class="paramname"><span class="paramname"><em>maps</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::key_type, typename <a class="el" href="structcljonic_1_1concepts__detail_1_1merge__factory__types.html">cljonic::concepts_detail::merge_factory_types</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::value_type, <a class="el" href="namespacecljonic_1_1concepts__detail.html#ac3f0d8a686ed7fd37e191382702a8e56">cljonic::concepts_detail::merge_capacity_v</a>&lt; std::remove_cvref_t&lt; Maps &gt;... &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="MergeFunction"></a> The <b>merge</b> free function conjoins one or more Maps in left-to-right argument order. A key from a later <a class="el" href="classcljonic_1_1_map.html">Map</a> replaces the earlier mapping for that key; the source Maps remain unchanged. The result is a bounded owning <a class="el" href="classcljonic_1_1_map.html">Map</a>.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a> = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(1, 10, 2, 20);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a> = <a class="code hl_function" href="#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(2, 200, 3, 30);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> merged = <a class="code hl_function" href="#ac5f2a40ef3f7a71bb0c1aa56f2982f86">merge</a>(<a class="code hl_function" href="#adb02dad56164c31954cc8115063110cd">first</a>, <a class="code hl_function" href="#af51451145ab024d220607497980679c6">second</a>);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(merged(1), 10));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(merged(2), 200));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(merged(3), 30));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a> = <a class="code hl_function" href="#ac5f2a40ef3f7a71bb0c1aa56f2982f86">merge&lt;int, int, 4&gt;</a>();</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#ad17861689674830cc7fb660fd3044601">empty</a>));</div>
+<div class="line">  <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_ac5f2a40ef3f7a71bb0c1aa56f2982f86"><div class="ttname"><a href="#ac5f2a40ef3f7a71bb0c1aa56f2982f86">cljonic::core::merge</a></div><div class="ttdeci">constexpr auto merge(const Maps &amp;... maps) -&gt; cljonic::Map&lt; typename cljonic::concepts_detail::merge_factory_types&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::key_type, typename cljonic::concepts_detail::merge_factory_types&lt; std::remove_cvref_t&lt; Maps &gt;... &gt;::value_type, cljonic::concepts_detail::merge_capacity_v&lt; std::remove_cvref_t&lt; Maps &gt;... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-merge_8hpp_source.html#l00106">cljonic-merge.hpp:106</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-merge_8hpp_source.html#l00106">106</a> of file <a class="el" href="cljonic-merge_8hpp_source.html">cljonic-merge.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a94550982f31ff34854092845aa6e49b2" name="a94550982f31ff34854092845aa6e49b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94550982f31ff34854092845aa6e49b2">&#9670;&#160;</a></span>merge() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, std::size_t Capacity, typename... Maps&gt; <br />
+requires (<a class="el" href="namespacecljonic_1_1concepts__detail.html#a78ad9208295f6336f4db61ae6ca4d765">cljonic::concepts_detail::merge_explicit_arguments_v</a>&lt;Key, Value, Capacity, std::remove_cvref_t&lt;Maps&gt;...&gt; &amp;&amp; sizeof...(Maps) &gt; 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge </td>
+          <td>(</td>
+          <td class="paramtype">const Maps &amp;...</td>          <td class="paramname"><span class="paramname"><em>maps</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1_map.html">cljonic::Map</a>&lt; Key, Value, Capacity &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge_8hpp_source.html#l00142">142</a> of file <a class="el" href="cljonic-merge_8hpp_source.html">cljonic-merge.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac6d5e3e7443bdc2ee0d899f548225368" name="ac6d5e3e7443bdc2ee0d899f548225368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6d5e3e7443bdc2ee0d899f548225368">&#9670;&#160;</a></span>merge_with() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename K, typename V, std::size_t Capacity = 0U, typename F&gt; <br />
+requires merge_with_detail::MergeWithCallable&lt;F, K, V&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge_with </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge-with_8hpp_source.html#l00132">132</a> of file <a class="el" href="cljonic-merge-with_8hpp_source.html">cljonic-merge-with.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a233d8b9471063fade7cefc2325dd15d3" name="a233d8b9471063fade7cefc2325dd15d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a233d8b9471063fade7cefc2325dd15d3">&#9670;&#160;</a></span>merge_with() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge_with </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge-with_8hpp_source.html#l00139">139</a> of file <a class="el" href="cljonic-merge-with_8hpp_source.html">cljonic-merge-with.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2ccc634ecc52113d426106a5ad4ae168" name="a2ccc634ecc52113d426106a5ad4ae168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ccc634ecc52113d426106a5ad4ae168">&#9670;&#160;</a></span>merge_with() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Args&gt; <br />
+requires (sizeof...(Args) &gt;= 1U &amp;&amp; !(sizeof...(Args) == 1U &amp;&amp; (concepts::CljonicMap&lt;Args&gt; &amp;&amp; ...)))</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge_with </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge-with_8hpp_source.html#l00147">147</a> of file <a class="el" href="cljonic-merge-with_8hpp_source.html">cljonic-merge-with.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7f329346a77ce05a89358cb687b55e31" name="a7f329346a77ce05a89358cb687b55e31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f329346a77ce05a89358cb687b55e31">&#9670;&#160;</a></span>merge_with() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename K, typename V, std::size_t Capacity, typename... RestMaps&gt; <br />
+requires merge_with_detail::MergeWithCallable&lt;F, K, V&gt; &amp;&amp; merge_with_detail::MergeWithMapPack&lt;K, V, RestMaps...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::merge_with </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const RestMaps &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, <a class="el" href="namespacecljonic_1_1core_1_1merge__with__detail.html#aa8ec1cd2a0a35d06efbd9e4735402f21">merge_with_detail::merge_with_capacity</a>&lt; <a class="el" href="classcljonic_1_1_map.html">Map</a>&lt; K, V, Capacity &gt;, RestMaps... &gt;()&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-merge-with_8hpp_source.html#l00116">116</a> of file <a class="el" href="cljonic-merge-with_8hpp_source.html">cljonic-merge-with.hpp</a>.</p>
+
+</div>
+</div>
 <a id="aa6560cdb038632a0e7b05482025a07bd" name="aa6560cdb038632a0e7b05482025a07bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa6560cdb038632a0e7b05482025a07bd">&#9670;&#160;</a></span>min() <span class="overload">[1/7]</span></h2>
 
@@ -18599,6 +19460,300 @@ requires (!concepts::SupportedIntegralScalar&lt;T&gt;)</div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-min_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-min_8hpp_source.html">cljonic-min.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ace6b4d2f75b05d9aed2d358064d5393e" name="ace6b4d2f75b05d9aed2d358064d5393e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace6b4d2f75b05d9aed2d358064d5393e">&#9670;&#160;</a></span>min_key() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; <br />
+requires (sizeof...(Args) == 0U)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00162">162</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2c13fefd02e3a85d65f6bab5d8d87594" name="a2c13fefd02e3a85d65f6bab5d8d87594"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c13fefd02e3a85d65f6bab5d8d87594">&#9670;&#160;</a></span>min_key() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename Candidate&gt; <br />
+requires min_key_detail::MinKeyUnary&lt;KeyFunction, Candidate&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Candidate &amp;</td>          <td class="paramname"><span class="paramname"><em>candidate</em></span>&#160;) -&gt; std::remove_cvref_t&lt; Candidate &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="MinKey"></a> The <b>min_key</b> free function returns the candidate with the least numeric key.</p>
+<p>Unary <code>min_key(k, x)</code> returns <code>x</code>. Binary and variadic calls invoke <code>k</code> for each candidate and return the exact candidate associated with the least key. Comparison-equivalent keys select the last candidate.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">static_assert</span>(</div>
+<div class="line">      <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#a2c13fefd02e3a85d65f6bab5d8d87594">min_key</a>([](<span class="keyword">const</span> <span class="keyword">auto</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> value; }, 7), 7));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(</div>
+<div class="line">      <a class="code hl_function" href="#a2c13fefd02e3a85d65f6bab5d8d87594">min_key</a>([](<span class="keyword">const</span> <span class="keyword">auto</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_function" href="#abbb751004f92071ac7cc67aae01eee9a">rem</a>(value, 5); }, 4, 9),</div>
+<div class="line">      9));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 6;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> result =</div>
+<div class="line">      <a class="code hl_function" href="#a2c13fefd02e3a85d65f6bab5d8d87594">min_key</a>([](<span class="keyword">const</span> <span class="keywordtype">int</span> value) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_function" href="#aa9740167256188d33f3f45abf278b837">mult</a>(value, 2); },</div>
+<div class="line">              runtime_value, 4);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(result, 4) ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_a2c13fefd02e3a85d65f6bab5d8d87594"><div class="ttname"><a href="#a2c13fefd02e3a85d65f6bab5d8d87594">cljonic::core::min_key</a></div><div class="ttdeci">constexpr auto min_key(const KeyFunction &amp;key, const Candidate &amp;candidate) noexcept -&gt; std::remove_cvref_t&lt; Candidate &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-min-key_8hpp_source.html#l00096">cljonic-min-key.hpp:96</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aedc62bd0051593d513f59dfd6dfff215" name="aedc62bd0051593d513f59dfd6dfff215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc62bd0051593d513f59dfd6dfff215">&#9670;&#160;</a></span>min_key() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename Candidate&gt; <br />
+requires (!min_key_detail::MinKeyUnary&lt;KeyFunction, Candidate&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Candidate &amp;</td>          <td class="paramname"><span class="paramname"><em>candidate</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aefdbc3784ae5543afe34e0ef2ac26126" name="aefdbc3784ae5543afe34e0ef2ac26126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefdbc3784ae5543afe34e0ef2ac26126">&#9670;&#160;</a></span>min_key() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires min_key_detail::MinKeyVariadic&lt;KeyFunction, First, Second, Third, Rest...&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; std::remove_cvref_t&lt; First &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a63f31d3cabc50aae8abc54604bb62d10" name="a63f31d3cabc50aae8abc54604bb62d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63f31d3cabc50aae8abc54604bb62d10">&#9670;&#160;</a></span>min_key() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename First, typename Second, typename Third, typename... Rest&gt; <br />
+requires (!min_key_detail::MinKeyVariadic&lt;KeyFunction, First, Second, Third, Rest...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const First &amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Second &amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Third &amp;</td>          <td class="paramname"><span class="paramname"><em>third</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rest &amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00152">152</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acc01bf0446ed76f14090e13e5a84a0e4" name="acc01bf0446ed76f14090e13e5a84a0e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc01bf0446ed76f14090e13e5a84a0e4">&#9670;&#160;</a></span>min_key() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename Lhs, typename Rhs&gt; <br />
+requires min_key_detail::MinKeyBinary&lt;KeyFunction, Lhs, Rhs&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; std::remove_cvref_t&lt; Lhs &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00113">113</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a22f7f982d8c5ec80d5ba65e7cfa67aa1" name="a22f7f982d8c5ec80d5ba65e7cfa67aa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22f7f982d8c5ec80d5ba65e7cfa67aa1">&#9670;&#160;</a></span>min_key() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyFunction, typename Lhs, typename Rhs&gt; <br />
+requires (!min_key_detail::MinKeyBinary&lt;KeyFunction, Lhs, Rhs&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::min_key </td>
+          <td>(</td>
+          <td class="paramtype">const KeyFunction &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Lhs &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Rhs &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-min-key_8hpp_source.html#l00128">128</a> of file <a class="el" href="cljonic-min-key_8hpp_source.html">cljonic-min-key.hpp</a>.</p>
 
 </div>
 </div>
@@ -19057,6 +20212,392 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-next_8hpp_source.html#l00402">402</a> of file <a class="el" href="cljonic-next_8hpp_source.html">cljonic-next.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a71536cc78f5901479f400426660f501b" name="a71536cc78f5901479f400426660f501b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71536cc78f5901479f400426660f501b">&#9670;&#160;</a></span>nfirst() <span class="overload">[1/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename C::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="anchor" id="Nfirst"></a> The <b>nfirst</b> free function is exactly <span class="tt">next(first(argument))</span>.</p>
+<p>It accepts one argument admitted by <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span>. The value returned by <span class="tt"><a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a></span> must itself be admitted by <span class="tt"><a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a></span>. Wrong arity and unsupported collection, producer, <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>, pair, or tuple inner domains are rejected with targeted diagnostics naming <span class="tt"><a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a></span>. Collection tails preserve their nested collection's logical tail order, and producer tails follow the existing <span class="tt"><a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a></span> observation and ownership policy. <span class="tt"><a class="el" href="classcljonic_1_1_map.html">Map</a></span> and <span class="tt"><a class="el" href="classcljonic_1_1_set.html">Set</a></span> tails remain semantically unordered.</p>
+<p><b>Examples</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;cljonic.hpp&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic.html">cljonic</a>;</div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacecljonic_1_1core.html">cljonic::core</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> nested = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 2&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(10, 20, 30),</div>
+<div class="line">                                                    <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(40, 50));</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_outer = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 2&gt;();</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> empty_inner = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 1&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>());</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> entry_with_nested_key = <a class="code hl_function" href="#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30), 40);</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> repeated_nested = <a class="code hl_function" href="#a4ebeaa5d9bef8520af2e09e8d5aada70">repeat</a>(3, <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(nested)(0), 20));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(entry_with_nested_key), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(20, 30)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(repeated_nested), <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(20, 30)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(empty_outer)));</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aefd25d10f4f6c107b858532a58ab3baf">is_empty</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(empty_inner)));</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> runtime_value = 70;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_nested =</div>
+<div class="line">      <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;Vector&lt;int, 4&gt;</a>, 1&gt;(<a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector&lt;int, 4&gt;</a>(runtime_value, 80, 90));</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(runtime_nested)(0), 80) ? 0 : 1;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_afb7b1499f5315ad8f5e0b0df92210429"><div class="ttname"><a href="#afb7b1499f5315ad8f5e0b0df92210429">cljonic::core::nfirst</a></div><div class="ttdeci">constexpr auto nfirst(Types &amp;&amp;... values) noexcept -&gt; void</div><div class="ttdef"><b>Definition</b> <a href="cljonic-nfirst_8hpp_source.html#l00020">cljonic-nfirst.hpp:20</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00063">63</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1d8348be703f0845ebe487169a2d602a" name="a1d8348be703f0845ebe487169a2d602a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d8348be703f0845ebe487169a2d602a">&#9670;&#160;</a></span>nfirst() <span class="overload">[2/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename C::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00103">103</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6e9a0e02a88d765f538866ba3a570329" name="a6e9a0e02a88d765f538866ba3a570329"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e9a0e02a88d765f538866ba3a570329">&#9670;&#160;</a></span>nfirst() <span class="overload">[3/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;KeyType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(entry)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00075">75</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a442298cc7e07888a8f5453237293589d" name="a442298cc7e07888a8f5453237293589d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a442298cc7e07888a8f5453237293589d">&#9670;&#160;</a></span>nfirst() <span class="overload">[4/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;KeyType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00115">115</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1ec6559e51e7121b3ef8f02c33370acc" name="a1ec6559e51e7121b3ef8f02c33370acc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ec6559e51e7121b3ef8f02c33370acc">&#9670;&#160;</a></span>nfirst() <span class="overload">[5/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires nfirst_detail::NfirstInner&lt;typename P::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(source)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00069">69</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a33e20993cf86daacf99a2cf2a13be899" name="a33e20993cf86daacf99a2cf2a13be899"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33e20993cf86daacf99a2cf2a13be899">&#9670;&#160;</a></span>nfirst() <span class="overload">[6/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;typename P::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00109">109</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa26350c4243407f140a01b71fe8d07ea" name="aa26350c4243407f140a01b71fe8d07ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa26350c4243407f140a01b71fe8d07ea">&#9670;&#160;</a></span>nfirst() <span class="overload">[7/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires nfirst_detail::NfirstInner&lt;FirstType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(value)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00082">82</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a509ee2d22eebbb60fe461791cb3f6424" name="a509ee2d22eebbb60fe461791cb3f6424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a509ee2d22eebbb60fe461791cb3f6424">&#9670;&#160;</a></span>nfirst() <span class="overload">[8/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!nfirst_detail::NfirstInner&lt;FirstType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00122">122</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae57ff54cb0ed1c4cd04f8455a206cc96" name="ae57ff54cb0ed1c4cd04f8455a206cc96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae57ff54cb0ed1c4cd04f8455a206cc96">&#9670;&#160;</a></span>nfirst() <span class="overload">[9/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; decltype(<a class="el" href="#a8ea2306b7dd2a07c6f7b52d828051fb7">next</a>(<a class="el" href="#adb02dad56164c31954cc8115063110cd">first</a>(value)))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00089">89</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a9a9ba729f59ec30bac644bb6a379d5d5" name="a9a9ba729f59ec30bac644bb6a379d5d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a9ba729f59ec30bac644bb6a379d5d5">&#9670;&#160;</a></span>nfirst() <span class="overload">[10/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!nfirst_detail::NfirstInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00129">129</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a9488c05cc7fe1c5cbb1484d724af901b" name="a9488c05cc7fe1c5cbb1484d724af901b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9488c05cc7fe1c5cbb1484d724af901b">&#9670;&#160;</a></span>nfirst() <span class="overload">[11/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00096">96</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="afb7b1499f5315ad8f5e0b0df92210429" name="afb7b1499f5315ad8f5e0b0df92210429"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb7b1499f5315ad8f5e0b0df92210429">&#9670;&#160;</a></span>nfirst() <span class="overload">[12/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::nfirst </td>
+          <td>(</td>
+          <td class="paramtype">Types &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-nfirst_8hpp_source.html#l00020">20</a> of file <a class="el" href="cljonic-nfirst_8hpp_source.html">cljonic-nfirst.hpp</a>.</p>
 
 </div>
 </div>
@@ -24059,7 +25600,7 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> values = <a class="code hl_function" href="#a640db1afe4f1644b0ecd12a1b88f2e6a">vector</a>(10, 20, 30);</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> singleton = <a class="code hl_class" href="classcljonic_1_1_vector.html">Vector&lt;int, 3&gt;</a>{10};</div>
 <div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(<a class="code hl_function" href="#acd640a5b158cd665e43aa445a5c41a2a">try_fnext</a>(values)));</div>
-<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(<a class="code hl_function" href="#acd640a5b158cd665e43aa445a5c41a2a">try_fnext</a>(values)) == 20);</div>
+<div class="line">  <span class="keyword">static_assert</span>(<a class="code hl_function" href="#ab7b1359706179af076032e9dad458516">equal</a>(<a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(<a class="code hl_function" href="#acd640a5b158cd665e43aa445a5c41a2a">try_fnext</a>(values)), 20));</div>
 <div class="line">  <span class="keyword">static_assert</span>(!<a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(<a class="code hl_function" href="#acd640a5b158cd665e43aa445a5c41a2a">try_fnext</a>(singleton)));</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_value = 20;</div>
@@ -24068,9 +25609,9 @@ template&lt;concepts_detail::NextSequenceableCollection C&gt; </div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a>(runtime_result) &amp;&amp; <a class="code hl_function" href="#aeaba11d8d5255e22f05669d0c583607f">deref</a>(runtime_result) == runtime_value ? 0</div>
 <div class="line">                                                                           : 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacecljonic_1_1core_html_acd640a5b158cd665e43aa445a5c41a2a"><div class="ttname"><a href="#acd640a5b158cd665e43aa445a5c41a2a">cljonic::core::try_fnext</a></div><div class="ttdeci">constexpr auto try_fnext(const C &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(fnext(source))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00099">cljonic-fnext.hpp:99</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1core_html_acd640a5b158cd665e43aa445a5c41a2a"><div class="ttname"><a href="#acd640a5b158cd665e43aa445a5c41a2a">cljonic::core::try_fnext</a></div><div class="ttdeci">constexpr auto try_fnext(const C &amp;source) noexcept -&gt; TryResult&lt; std::remove_cvref_t&lt; decltype(fnext(source))&gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-fnext_8hpp_source.html#l00095">cljonic-fnext.hpp:95</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00099">99</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00095">95</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -24100,7 +25641,7 @@ requires (!concepts_detail::NextSequenceableCollection&lt;C&gt; &amp;&amp; !conc
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00118">118</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00114">114</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -24129,7 +25670,7 @@ template&lt;concepts_detail::NextSequenceableProducer P&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00108">108</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cljonic-fnext_8hpp_source.html#l00104">104</a> of file <a class="el" href="cljonic-fnext_8hpp_source.html">cljonic-fnext.hpp</a>.</p>
 
 </div>
 </div>
@@ -24554,6 +26095,366 @@ template&lt;concepts::CljonicProducer P&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="cljonic-last_8hpp_source.html#l00162">162</a> of file <a class="el" href="cljonic-last_8hpp_source.html">cljonic-last.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a31237c11d2941445b086c69bf8f31613" name="a31237c11d2941445b086c69bf8f31613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31237c11d2941445b086c69bf8f31613">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[1/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires TryNfirstAdmittedInner&lt;typename C::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(source))&gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00068">68</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa829b733939b655b87a186d6b859748e" name="aa829b733939b655b87a186d6b859748e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa829b733939b655b87a186d6b859748e">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[2/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::SequenceableCollection C&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;typename C::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00131">131</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a374cf6f5b73926c0e1d5e525b408f425" name="a374cf6f5b73926c0e1d5e525b408f425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a374cf6f5b73926c0e1d5e525b408f425">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[3/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires TryNfirstAdmittedInner&lt;KeyType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(entry))&gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00090">90</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab41d334b0cd7869e45a7cb99e2557500" name="ab41d334b0cd7869e45a7cb99e2557500"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab41d334b0cd7869e45a7cb99e2557500">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[4/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename KeyType, typename ValueType&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;KeyType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcljonic_1_1_map_entry.html">MapEntry</a>&lt; KeyType, ValueType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00145">145</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad12a1f15c3f4726368d2e8de64aab39a" name="ad12a1f15c3f4726368d2e8de64aab39a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad12a1f15c3f4726368d2e8de64aab39a">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[5/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires TryNfirstAdmittedInner&lt;typename P::value_type&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(source))&gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00079">79</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa27e079a6e3e2c2ac0d5166a1fe46a88" name="aa27e079a6e3e2c2ac0d5166a1fe46a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa27e079a6e3e2c2ac0d5166a1fe46a88">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[6/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::CljonicProducer P&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;typename P::value_type&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00138">138</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab601fb796bb0ebce3c4199e4e2c0542d" name="ab601fb796bb0ebce3c4199e4e2c0542d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab601fb796bb0ebce3c4199e4e2c0542d">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[7/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires TryNfirstAdmittedInner&lt;FirstType&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(value))&gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00101">101</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a78badb2e23bcffc9e6793998285225b1" name="a78badb2e23bcffc9e6793998285225b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78badb2e23bcffc9e6793998285225b1">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[8/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FirstType, typename SecondType&gt; <br />
+requires (!TryNfirstAdmittedInner&lt;FirstType&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; FirstType, SecondType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00152">152</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abe149187f5f22b9d3d60cfe19c2e6d9a" name="abe149187f5f22b9d3d60cfe19c2e6d9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe149187f5f22b9d3d60cfe19c2e6d9a">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[9/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; TryNfirstAdmittedInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structcljonic_1_1_try_result.html">TryResult</a>&lt; std::remove_cvref_t&lt; decltype(<a class="el" href="#afb7b1499f5315ad8f5e0b0df92210429">nfirst</a>(value))&gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00112">112</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7f482bd6f7f69f9e2257ff7abc64d033" name="a7f482bd6f7f69f9e2257ff7abc64d033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f482bd6f7f69f9e2257ff7abc64d033">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[10/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) &gt;= 1) &amp;&amp; (!TryNfirstAdmittedInner&lt;std::tuple_element_t&lt;0, std::tuple&lt;Types...&gt;&gt;&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const std::tuple&lt; Types... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00159">159</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7d7b32aaf8421db889472348cd78a181" name="a7d7b32aaf8421db889472348cd78a181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d7b32aaf8421db889472348cd78a181">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[11/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires (!concepts::SequenceableCollection&lt;T&gt; &amp;&amp; !concepts::CljonicProducer&lt;T&gt; &amp;&amp; !<a class="el" href="namespacecljonic_1_1concepts__detail.html#a3889b714b08533483ca70718c5f1d55c">concepts_detail::is_cljonic_map_entry_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00124">124</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a538b6f227df67c7909555e85f82bb927" name="a538b6f227df67c7909555e85f82bb927"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a538b6f227df67c7909555e85f82bb927">&#9670;&#160;</a></span>try_nfirst() <span class="overload">[12/12]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Types&gt; <br />
+requires (sizeof...(Types) != 1)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto cljonic::core::try_nfirst </td>
+          <td>(</td>
+          <td class="paramtype">Types &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td> -&gt; void</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cljonic-try-nfirst_8hpp_source.html#l00011">11</a> of file <a class="el" href="cljonic-try-nfirst_8hpp_source.html">cljonic-try-nfirst.hpp</a>.</p>
 
 </div>
 </div>

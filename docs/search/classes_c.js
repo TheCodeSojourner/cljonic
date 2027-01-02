@@ -15,5 +15,9 @@ var searchData=
   ['mapindexedproducertraits_12',['MapIndexedProducerTraits',['../structcljonic_1_1core_1_1_map_indexed_producer_traits.html',1,'cljonic::core']]],
   ['mapparameterssafe_13',['MapParametersSafe',['../structcljonic_1_1concepts__detail_1_1_map_parameters_safe.html',1,'cljonic::concepts_detail']]],
   ['mapparameterssafe_3c_20params_2c_20std_3a_3aindex_5fsequence_3c_20index_2e_2e_2e_20_3e_2c_20sources_2e_2e_2e_20_3e_14',['MapParametersSafe&lt; Params, std::index_sequence&lt; Index... &gt;, Sources... &gt;',['../structcljonic_1_1concepts__detail_1_1_map_parameters_safe_3_01_params_00_01std_1_1index__sequencbe3da1d69b22b986d584878a3f7797d2.html',1,'cljonic::concepts_detail']]],
-  ['mapproducer_15',['MapProducer',['../classcljonic_1_1core_1_1_map_producer.html',1,'cljonic::core']]]
+  ['mapped_5ftype_15',['mapped_type',['../structcljonic_1_1concepts__detail_1_1merge__map__traits.html',1,'cljonic::concepts_detail']]],
+  ['mapproducer_16',['MapProducer',['../classcljonic_1_1core_1_1_map_producer.html',1,'cljonic::core']]],
+  ['merge_5ffactory_5ftypes_17',['merge_factory_types',['../structcljonic_1_1concepts__detail_1_1merge__factory__types.html',1,'cljonic::concepts_detail']]],
+  ['merge_5fmap_5ftraits_18',['merge_map_traits',['../structcljonic_1_1concepts__detail_1_1merge__map__traits.html',1,'cljonic::concepts_detail']]],
+  ['merge_5fmap_5ftraits_3c_20cljonic_3a_3amap_3c_20key_2c_20value_2c_20capacity_20_3e_20_3e_19',['merge_map_traits&lt; cljonic::Map&lt; Key, Value, Capacity &gt; &gt;',['../structcljonic_1_1concepts__detail_1_1merge__map__traits_3_01cljonic_1_1_map_3_01_key_00_01_value_00_01_capacity_01_4_01_4.html',1,'cljonic::concepts_detail']]]
 ];

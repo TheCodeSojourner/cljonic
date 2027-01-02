@@ -11,5 +11,12 @@ var searchData=
   ['maxkeybinary_8',['MaxKeyBinary',['../conceptcljonic_1_1core_1_1max__key__detail_1_1_max_key_binary.html',1,'cljonic::core::max_key_detail']]],
   ['maxkeycandidatepack_9',['MaxKeyCandidatePack',['../conceptcljonic_1_1core_1_1max__key__detail_1_1_max_key_candidate_pack.html',1,'cljonic::core::max_key_detail']]],
   ['maxkeyunary_10',['MaxKeyUnary',['../conceptcljonic_1_1core_1_1max__key__detail_1_1_max_key_unary.html',1,'cljonic::core::max_key_detail']]],
-  ['maxkeyvariadic_11',['MaxKeyVariadic',['../conceptcljonic_1_1core_1_1max__key__detail_1_1_max_key_variadic.html',1,'cljonic::core::max_key_detail']]]
+  ['maxkeyvariadic_11',['MaxKeyVariadic',['../conceptcljonic_1_1core_1_1max__key__detail_1_1_max_key_variadic.html',1,'cljonic::core::max_key_detail']]],
+  ['mergewithcallable_12',['MergeWithCallable',['../conceptcljonic_1_1core_1_1merge__with__detail_1_1_merge_with_callable.html',1,'cljonic::core::merge_with_detail']]],
+  ['mergewithlatermap_13',['MergeWithLaterMap',['../conceptcljonic_1_1core_1_1merge__with__detail_1_1_merge_with_later_map.html',1,'cljonic::core::merge_with_detail']]],
+  ['mergewithmappack_14',['MergeWithMapPack',['../conceptcljonic_1_1core_1_1merge__with__detail_1_1_merge_with_map_pack.html',1,'cljonic::core::merge_with_detail']]],
+  ['minkeybinary_15',['MinKeyBinary',['../conceptcljonic_1_1core_1_1min__key__detail_1_1_min_key_binary.html',1,'cljonic::core::min_key_detail']]],
+  ['minkeycandidatepack_16',['MinKeyCandidatePack',['../conceptcljonic_1_1core_1_1min__key__detail_1_1_min_key_candidate_pack.html',1,'cljonic::core::min_key_detail']]],
+  ['minkeyunary_17',['MinKeyUnary',['../conceptcljonic_1_1core_1_1min__key__detail_1_1_min_key_unary.html',1,'cljonic::core::min_key_detail']]],
+  ['minkeyvariadic_18',['MinKeyVariadic',['../conceptcljonic_1_1core_1_1min__key__detail_1_1_min_key_variadic.html',1,'cljonic::core::min_key_detail']]]
 ];

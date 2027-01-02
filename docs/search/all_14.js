@@ -13,6 +13,7 @@ var searchData=
   ['unsigned_5fvalue_5ffits_5fchar_10',['unsigned_value_fits_char',['../namespacecljonic_1_1concepts__detail.html#a1fb29103b68deec639740ad527003d69',1,'cljonic::concepts_detail']]],
   ['unsupported_5fsigned_5fzero_11',['unsupported_signed_zero',['../namespacecljonic_1_1core.html#acbc01f7d5beec88712c8a83855efae0eade8bcec8be2a85e971d762ba3743f003',1,'cljonic::core']]],
   ['update_5fmax_5fkey_5fselection_12',['update_max_key_selection',['../namespacecljonic_1_1core_1_1max__key__detail.html#ac061f317405738e7cbbfa193a9d710dc',1,'cljonic::core::max_key_detail']]],
-  ['upper_13',['upper',['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_bracket.html#ab1ec5fdff7194cf9a24bcd9a0ab01fc8',1,'cljonic::core::conversion_detail::FloatingBracket::upper'],['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_neighbors.html#a8b25d6c65bce40d7fca908a144899e96',1,'cljonic::core::conversion_detail::FloatingNeighbors::upper']]],
-  ['userdefinedorderedpair_14',['UserDefinedOrderedPair',['../conceptcljonic_1_1concepts__detail_1_1_user_defined_ordered_pair.html',1,'cljonic::concepts_detail']]]
+  ['update_5fmin_5fkey_5fselection_13',['update_min_key_selection',['../namespacecljonic_1_1core_1_1min__key__detail.html#ad5dd5f6801316c4d5c625630316adda2',1,'cljonic::core::min_key_detail']]],
+  ['upper_14',['upper',['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_bracket.html#ab1ec5fdff7194cf9a24bcd9a0ab01fc8',1,'cljonic::core::conversion_detail::FloatingBracket::upper'],['../structcljonic_1_1core_1_1conversion__detail_1_1_floating_neighbors.html#a8b25d6c65bce40d7fca908a144899e96',1,'cljonic::core::conversion_detail::FloatingNeighbors::upper']]],
+  ['userdefinedorderedpair_15',['UserDefinedOrderedPair',['../conceptcljonic_1_1concepts__detail_1_1_user_defined_ordered_pair.html',1,'cljonic::concepts_detail']]]
 ];

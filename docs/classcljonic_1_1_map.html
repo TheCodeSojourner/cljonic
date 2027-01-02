@@ -198,7 +198,7 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">  <span class="comment">// The factory is the idiomatic way to create maps. It accepts</span></div>
 <div class="line">  <span class="comment">// alternating keys and values.</span></div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> factory_map = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{1}, Value{10}, Key{2}, Value{20});</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> factory_map = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{1}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{10}, Key{2}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{20});</div>
 <div class="line">  <span class="keyword">static_assert</span>(factory_map(Key{2}).amount == 20);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Explicit key, value, and capacity types create an empty Map with room</span></div>
@@ -210,12 +210,12 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The factory also works with runtime values.</span></div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_amount = 40;</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_factory = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{4}, Value{runtime_amount});</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_factory = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{4}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{runtime_amount});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Runtime CTAD deduces Map&lt;Key, Value, 1&gt; from the map_entry value.</span></div>
-<div class="line">  <span class="keyword">auto</span> runtime = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{3}, Value{30});</div>
+<div class="line">  <span class="keyword">auto</span> runtime = <a class="code hl_function" href="namespacecljonic_1_1core.html#af9739f91841611b6ccb0a56ed37f9645">hash_map</a>(Key{3}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{30});</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacecljonic_1_1core.html#ac8c17b4c6b6ce68dfa2ab9d978046eb6">present</a> = runtime(Key{3});</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> missing = runtime(Key{4}, Value{77});</div>
+<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> missing = runtime(Key{4}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{77});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A standard view pipeline can use an existing Map as its source and</span></div>
 <div class="line">  <span class="comment">// Construct another Map from the transformed entries.</span></div>
@@ -229,12 +229,12 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="line">  <span class="comment">// explicit. A later duplicate key replaces the earlier value (i.e., the</span></div>
 <div class="line">  <span class="comment">// right-most value associated with a duplicate key).</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> literal =</div>
-<div class="line">      hash_map&lt;Key, Value, 2&gt;(Key{1}, Value{10}, Key{1}, Value{20});</div>
+<div class="line">      hash_map&lt;Key, Value, 2&gt;(Key{1}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{10}, Key{1}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{20});</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A Map is callable for present-key lookup and missing-key fallback.</span></div>
 <div class="line">  <span class="keyword">static_assert</span>(literal(Key{1}).amount == 20);</div>
 <div class="line">  <span class="keyword">static_assert</span>(literal(Key{2}).amount == 0);</div>
-<div class="line">  <span class="keyword">static_assert</span>(literal(Key{2}, Value{99}).amount == 99);</div>
+<div class="line">  <span class="keyword">static_assert</span>(literal(Key{2}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{99}).amount == 99);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// ---------------------------------------------------------------------------</span></div>
 <div class="line">  <span class="comment">// C++ interoperability: a Map supports const traversal and exposes a</span></div>
@@ -242,7 +242,7 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="line">  <span class="comment">// storage, retaining only the bounded prefix that fits the capacity.</span></div>
 <div class="line">  <span class="comment">// ---------------------------------------------------------------------------</span></div>
 <div class="line">  <span class="keyword">static</span> <span class="keyword">constexpr</span> AccountEntry source_entries[] = {</div>
-<div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{10}, Value{100}), <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{20}, Value{200})};</div>
+<div class="line">      <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{10}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{100}), <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{20}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{200})};</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> source_span = std::span{source_entries};</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> from_span = AccountMap{source_span};</div>
 <div class="line">  <span class="keyword">static_assert</span>(from_span(Key{10}).amount == 100);</div>
@@ -253,8 +253,8 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="line">  <span class="keyword">static_assert</span>(from_span_ctad.view().size() == 2);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Constructing a Map from a runtime C++ array/span</span></div>
-<div class="line">  AccountEntry runtime_buffer[] = {<a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{100}, Value{1000}),</div>
-<div class="line">                                   <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{200}, Value{2000})};</div>
+<div class="line">  AccountEntry runtime_buffer[] = {<a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{100}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{1000}),</div>
+<div class="line">                                   <a class="code hl_function" href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">map_entry</a>(Key{200}, <a class="code hl_variable" href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">Value</a>{2000})};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> runtime_from_span =</div>
 <div class="line">      <a class="code hl_function" href="#aaa75ad4584c6df3dabfcc0640df894b7">Map&lt;Key, Value, 4&gt;</a>{std::span&lt;const AccountEntry&gt;{runtime_buffer, 2}};</div>
 <div class="line"> </div>
@@ -279,6 +279,7 @@ class cljonic::Map&lt; KeyType, ValueType, CapacityValue &gt;</div><p><a class="
 <div class="ttc" id="aclasscljonic_1_1_map_html"><div class="ttname"><a href="classcljonic_1_1_map.html">cljonic::Map</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map_8hpp_source.html#l00140">cljonic-collection-map.hpp:140</a></div></div>
 <div class="ttc" id="aclasscljonic_1_1_map_html_aaa75ad4584c6df3dabfcc0640df894b7"><div class="ttname"><a href="#aaa75ad4584c6df3dabfcc0640df894b7">cljonic::Map::Map</a></div><div class="ttdeci">constexpr Map(SourceRange &amp;&amp;source) noexcept((concepts::NothrowRangeConstruction&lt; value_type, SourceRange &gt;))</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map_8hpp_source.html#l00173">cljonic-collection-map.hpp:173</a></div></div>
 <div class="ttc" id="aclasscljonic_1_1_map_html_afc4b7c32a76b2eba3c76fd6ca345c48e"><div class="ttname"><a href="#afc4b7c32a76b2eba3c76fd6ca345c48e">cljonic::Map::operator==</a></div><div class="ttdeci">constexpr auto operator==(const Map &amp;other) const noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map_8hpp_source.html#l00211">cljonic-collection-map.hpp:211</a></div></div>
+<div class="ttc" id="anamespacecljonic_1_1concepts__detail_html_a14ad906d2026ef9acaaac7c0394d1d66"><div class="ttname"><a href="namespacecljonic_1_1concepts__detail.html#a14ad906d2026ef9acaaac7c0394d1d66">cljonic::concepts_detail::Value</a></div><div class="ttdeci">constexpr bool Value</div><div class="ttdef"><b>Definition</b> <a href="cljonic-merge_8hpp_source.html#l00046">cljonic-merge.hpp:46</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html"><div class="ttname"><a href="namespacecljonic_1_1core.html">cljonic::core</a></div><div class="ttdef"><b>Definition</b> <a href="cljonic-arithmetic_8hpp_source.html#l00052">cljonic-arithmetic.hpp:52</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_a9ad89b2da321b5072a628a8a836a1b7c"><div class="ttname"><a href="namespacecljonic_1_1core.html#a9ad89b2da321b5072a628a8a836a1b7c">cljonic::core::map_entry</a></div><div class="ttdeci">constexpr auto map_entry(Args &amp;&amp;... args) noexcept -&gt; MapEntry&lt; concepts_detail::map_entry_factory_key_type_t&lt; RequestedKeyType, RequestedValueType, Args... &gt;, concepts_detail::map_entry_factory_value_type_t&lt; RequestedKeyType, RequestedValueType, Args... &gt; &gt;</div><div class="ttdef"><b>Definition</b> <a href="cljonic-collection-map-entry_8hpp_source.html#l00175">cljonic-collection-map-entry.hpp:175</a></div></div>
 <div class="ttc" id="anamespacecljonic_1_1core_html_ac8c17b4c6b6ce68dfa2ab9d978046eb6"><div class="ttname"><a href="namespacecljonic_1_1core.html#ac8c17b4c6b6ce68dfa2ab9d978046eb6">cljonic::core::present</a></div><div class="ttdeci">constexpr auto present(const TryResult&lt; T &gt; &amp;result) noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> <a href="cljonic-presence_8hpp_source.html#l00012">cljonic-presence.hpp:12</a></div></div>
