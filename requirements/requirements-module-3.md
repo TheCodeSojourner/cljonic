@@ -281,7 +281,7 @@ This module defines the concrete, array-backed, bounded collection types (`Vecto
   ∧ ∀ `Set<T, N>` ∨ `Vector<T, N>`: the lookup result and `get` return type are the stored element type `T`
   ∧ ∀ `String<N>`: the lookup result and `get` return type are `char`
   | related_surface_refinements: `REQ-COLL-020V`–`020Y`
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-10-15, compound_by_design: true}
 
 λ REQ-COLL-020S(x).
   ∀ context: the lifecycle classification is `RequirementsBacked` for `Indexed`, `Lookup`, `Associative`, and `Conjable`, and for `count`, `get`, `contains`, `conj`, `assoc`, `can_assoc`, `dissoc`, `disj`, `peek`, `pop`, `first`, `next`, and `has_next` over their supported collection and next-supported producer inputs

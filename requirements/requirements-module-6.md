@@ -191,7 +191,7 @@ This module specifies the checked fixed-width `NumericPolicy`, scalar comparison
     Statically detectable unsupported floating types are rejected at compile time. Undetectable environmental restrictions are documented as unsupported configurations outside the contract. Non-binary formats remain unapproved.
   | boundaries:
     Range rules use representable values, not exponent-field comparisons alone. Wrapping, saturation, and other loss policies remain unapproved. Implementation requires an operation-level behavioral specification.
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-06, compound_by_design: true}
 
 λ REQ-NUM-013(x).
   | local_definitions:

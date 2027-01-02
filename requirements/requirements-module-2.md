@@ -188,7 +188,7 @@ This module establishes the C++20 concept capability framework, result status ou
   ∧ ∀ third-party type ∧ ∀ new type: must never be able to declare itself `Seqable`; the library provides no concept-specialization point, trait hook, adopter-supplied trait, or opt-in mechanism that confers the capability
   ∧ ∀ structural similarity to a supported collection: does not confer `Seqable` ∧ never substitutes for cljonic-owned `NominalCollectionRecognition` (`REQ-CAP-009`, `REQ-COLL-001`)
   rationale: capability identity is library-owned; an external declaration point would let a type claim sequence semantics cljonic cannot guarantee, trace, or constrain at the public API boundary
-  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human}
+  {source: stakeholder_decided, decided_by: human, timestamp: 2026-11-07, rationale_source: origin_artifact, rationale_approved_by: human, compound_by_design: true}
 
 ## Canonical Type, Result, and Status Model
 
