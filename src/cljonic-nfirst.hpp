@@ -15,12 +15,21 @@ concept NfirstInner = concepts_detail::NextSequenceable<std::remove_cvref_t<T>>;
 
 } // namespace nfirst_detail
 
+template <typename... Types>
+    requires(sizeof...(Types) != 1)
+constexpr auto nfirst([[maybe_unused]] Types&&... values) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Types...>,
+                  "cljonic::nfirst: expected exactly one argument admitted by first.");
+}
+
 /** \anchor Nfirst
  * The \b nfirst free function is exactly `next(first(argument))`.
  *
- * It accepts one argument admitted by `first`. The value returned by `first` must itself be admitted by `next`.
- * Collection tails preserve their nested collection's logical tail order, and producer tails follow the existing
- * `next` observation and ownership policy. `Map` and `Set` tails remain semantically unordered.
+ * It accepts one argument admitted by `first`. The value returned by `first` must itself be admitted by `next`. Wrong
+ * arity and unsupported collection, producer, MapEntry, pair, or tuple inner domains are rejected with targeted
+ * diagnostics naming `nfirst`. Collection tails preserve their nested collection's logical tail order, and producer
+ * tails follow the existing `next` observation and ownership policy. `Map` and `Set` tails remain semantically
+ * unordered.
  *
  * \b Examples
  ~~~~~{.cpp}
@@ -29,17 +38,23 @@ concept NfirstInner = concepts_detail::NextSequenceable<std::remove_cvref_t<T>>;
  using namespace cljonic::core;
 
  int main() {
-   constexpr auto nested =
-       vector(Vector<int, 4>{10, 20, 30}, Vector<int, 4>{40, 50});
-   constexpr auto empty_outer = Vector<Vector<int, 4>, 2>{};
-   constexpr auto empty_inner = vector(Vector<int, 4>{});
-   constexpr auto runtime_nested =
-       vector(Vector<int, 4>{70, 80}, Vector<int, 4>{90});
+   constexpr auto nested = vector<Vector<int, 4>, 2>(vector<int, 4>(10, 20, 30),
+                                                     vector<int, 4>(40, 50));
+   constexpr auto empty_outer = vector<Vector<int, 4>, 2>();
+   constexpr auto empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   constexpr auto entry_with_nested_key = map_entry(vector(10, 20, 30), 40);
+   constexpr auto repeated_nested = repeat(3, vector(10, 20, 30));
 
-   static_assert(nfirst(nested)(0) == 20);
-   static_assert(count(nfirst(empty_outer)) == 0);
-   static_assert(count(nfirst(empty_inner)) == 0);
-   return nfirst(runtime_nested)(0) == 80 ? 0 : 1;
+   static_assert(equal(nfirst(nested)(0), 20));
+   static_assert(equal(nfirst(entry_with_nested_key), vector(20, 30)));
+   static_assert(equal(nfirst(repeated_nested), vector(20, 30)));
+   static_assert(is_empty(nfirst(empty_outer)));
+   static_assert(is_empty(nfirst(empty_inner)));
+
+   const int runtime_value = 70;
+   const auto runtime_nested =
+       vector<Vector<int, 4>, 1>(vector<int, 4>(runtime_value, 80, 90));
+   return equal(nfirst(runtime_nested)(0), 80) ? 0 : 1;
  }
  ~~~~~
  */
@@ -100,6 +115,20 @@ template <typename KeyType, typename ValueType>
 constexpr auto nfirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
     static_assert(concepts_detail::dependent_false<KeyType>,
                   "cljonic::nfirst: the first MapEntry key must be admitted by next.");
+}
+
+template <typename FirstType, typename SecondType>
+    requires(!nfirst_detail::NfirstInner<FirstType>)
+constexpr auto nfirst([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<FirstType>,
+                  "cljonic::nfirst: the first pair element must be admitted by next.");
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (!nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>)
+constexpr auto nfirst([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<std::tuple_element_t<0, std::tuple<Types...>>>,
+                  "cljonic::nfirst: the first tuple element must be admitted by next.");
 }
 
 } // namespace cljonic::core

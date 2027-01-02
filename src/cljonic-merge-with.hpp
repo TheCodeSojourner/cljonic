@@ -32,25 +32,26 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto add_values = [](int lhs, int rhs) noexcept {
+  constexpr auto add_values = [](const auto lhs, const auto rhs) noexcept {
     return lhs + rhs;
   };
   constexpr auto left = hash_map(1, 10, 2, 20);
   constexpr auto right = hash_map(1, 3, 3, 30);
   constexpr auto merged = merge_with(add_values, left, right);
-  static_assert(merged(1) == 13);
-  static_assert(merged(2) == 20);
-  static_assert(merged(3) == 30);
-  static_assert(count(merged) == 3);
-  static_assert(count(left) == 2 && count(right) == 2);
+  static_assert(equal(merged(1), 13));
+  static_assert(equal(merged(2), 20));
+  static_assert(equal(merged(3), 30));
+  static_assert(equal(count(merged), 3U));
 
   constexpr auto empty = merge_with<int, int, 4>(add_values);
-  static_assert(count(empty) == 0);
+  static_assert(is_empty(empty));
 
   const auto runtime_left = hash_map(4, 40, 5, 50);
   const auto runtime_right = hash_map(4, 7, 6, 60);
   const auto runtime = merge_with(add_values, runtime_left, runtime_right);
-  return runtime(4) == 47 && runtime(5) == 50 && runtime(6) == 60 ? 0 : 1;
+  return equal(runtime(4), 47) && equal(runtime(5), 50) && equal(runtime(6), 60)
+             ? 0
+             : 1;
 }
 ~~~~~
  */

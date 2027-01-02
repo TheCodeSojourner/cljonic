@@ -99,6 +99,15 @@ template <typename KeyFunction, typename Candidate>
     return candidate;
 }
 
+template <typename KeyFunction, typename Candidate>
+    requires(!min_key_detail::MinKeyUnary<KeyFunction, Candidate>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const Candidate& candidate) noexcept
+    -> void {
+    static_assert(concepts_detail::dependent_false<KeyFunction, Candidate>,
+                  "cljonic::min_key: key function must be nothrow invocable and return an admitted numeric key for one "
+                  "candidate.");
+}
+
 template <typename KeyFunction, typename Lhs, typename Rhs>
     requires min_key_detail::MinKeyBinary<KeyFunction, Lhs, Rhs>
 [[nodiscard]] constexpr auto min_key(const KeyFunction& key, const Lhs& lhs, const Rhs& rhs) noexcept
@@ -114,6 +123,16 @@ template <typename KeyFunction, typename Lhs, typename Rhs>
     return lhs;
 }
 
+template <typename KeyFunction, typename Lhs, typename Rhs>
+    requires(!min_key_detail::MinKeyBinary<KeyFunction, Lhs, Rhs>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const Lhs& lhs,
+                       [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(
+        concepts_detail::dependent_false<KeyFunction, Lhs, Rhs>,
+        "cljonic::min_key: key function or candidate mismatch: use a nothrow key function with admitted numeric "
+        "key results and matching candidate types.");
+}
+
 template <typename KeyFunction, typename First, typename Second, typename Third, typename... Rest>
     requires min_key_detail::MinKeyVariadic<KeyFunction, First, Second, Third, Rest...>
 [[nodiscard]] constexpr auto min_key(const KeyFunction& key, const First& first, const Second& second,
@@ -126,6 +145,16 @@ template <typename KeyFunction, typename First, typename Second, typename Third,
     min_key_detail::update_min_key_selection(key, selected, selected_key, third);
     (min_key_detail::update_min_key_selection(key, selected, selected_key, rest), ...);
     return selected;
+}
+
+template <typename KeyFunction, typename First, typename Second, typename Third, typename... Rest>
+    requires(!min_key_detail::MinKeyVariadic<KeyFunction, First, Second, Third, Rest...>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const First& first,
+                       [[maybe_unused]] const Second& second, [[maybe_unused]] const Third& third,
+                       [[maybe_unused]] const Rest&... rest) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<KeyFunction, First, Second, Third, Rest...>,
+                  "cljonic::min_key: key function or candidate mismatch: use a nothrow key function with admitted "
+                  "numeric key results and matching candidate types.");
 }
 
 template <typename... Args>

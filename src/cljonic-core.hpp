@@ -80,7 +80,7 @@
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
  * - \ref HasFfirst "has_ffirst", \ref HasFind "has_find", \ref HasFirst "has_first", \ref HasFnext "has_fnext",
  *   \ref HasGet "has_get", \ref HasGetIn "has_get_in", \ref HasLast "has_last", \ref HasNext "has_next",
- *   \ref HasNth "has_nth", \ref HasPeek "has_peek",
+ *   \ref HasNfirst "has_nfirst", \ref HasNth "has_nth", \ref HasPeek "has_peek",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", \ref HasSecond "has_second", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
@@ -97,7 +97,7 @@
  *   \ref Max "max", \ref MaxKey "max_key", \ref MergeFunction "merge",
  *   \ref MergeWithFunction "merge_with", \ref Min "min", \ref MinKey "min_key",
  *   \ref Mod "mod", \ref Mult "mult"
- * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
+ * - \ref Negate "negate", \ref Next "next", \ref Nfirst "nfirst", nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
  * - partial, \ref Partition "partition", \ref PartitionAll "partition_all", \ref PartitionBy "partition_by",
  *   \ref Peek "peek", \ref Pop "pop",
@@ -119,7 +119,8 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFfirst "try_ffirst", \ref TryFind "try_find",
  *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
- *   \ref TryLast "try_last", \ref TryNth "try_nth", \ref TryPeek "try_peek", \ref TrySome "try_some"
+ *   \ref TryLast "try_last", \ref TryNfirst "try_nfirst", \ref TryNth "try_nth", \ref TryPeek "try_peek",
+ *   \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - \ref ValsFunction "vals", \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
@@ -220,6 +221,7 @@
 #include <cljonic-has-get.hpp>
 #include <cljonic-has-last.hpp>
 #include <cljonic-has-next.hpp>
+#include <cljonic-has-nfirst.hpp>
 #include <cljonic-has-rest.hpp>
 #include <cljonic-has-second.hpp>
 #include <cljonic-identity.hpp>
@@ -280,6 +282,7 @@
 #include <cljonic-take-last.hpp>
 #include <cljonic-take-nth.hpp>
 #include <cljonic-take.hpp>
+#include <cljonic-try-nfirst.hpp>
 #include <cljonic-try-result.hpp>
 #include <cljonic-vals.hpp>
 

@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstddef>
-#include <tuple>
 #include <utility>
 
 #include <cljonic-collection-map.hpp>
@@ -89,11 +88,9 @@ int main() {
   constexpr auto first = hash_map(1, 10, 2, 20);
   constexpr auto second = hash_map(2, 200, 3, 30);
   constexpr auto merged = merge(first, second);
-  static_assert(merged(1) == 10);
-  static_assert(merged(2) == 200);
-  static_assert(merged(3) == 30);
-  static_assert(count(first) == 2);
-  static_assert(count(second) == 2);
+  static_assert(equal(merged(1), 10));
+  static_assert(equal(merged(2), 200));
+  static_assert(equal(merged(3), 30));
 
   constexpr auto empty = merge<int, int, 4>();
   static_assert(is_empty(empty));

@@ -32,24 +32,20 @@ namespace cljonic::core {
    constexpr auto map_values = hash_map(1, 100, 2, 200);
    constexpr auto cycled = cycle(vector(10, 20, 30));
 
-   static_assert(fnext(values) == 20);
-   static_assert(fnext(empty) == 0);
-   static_assert(fnext(singleton) == 0);
-   static_assert(fnext(repeated) == 7);
-   static_assert(fnext(ranged) == 12);
-   static_assert(fnext(queue_values) == 20);
-   static_assert(fnext(text) == 'B');
+   static_assert(equal(fnext(values), 20));
+   static_assert(equal(fnext(empty), 0));
+   static_assert(equal(fnext(singleton), 0));
+   static_assert(equal(fnext(repeated), 7));
+   static_assert(equal(fnext(ranged), 12));
+   static_assert(equal(fnext(queue_values), 20));
+   static_assert(equal(fnext(text), 'B'));
    static_assert(contains(set_values, fnext(set_values)));
    static_assert(contains(map_values, first(fnext(map_values))));
-   static_assert(fnext(cycled) == 20);
-   static_assert(count(values) == 3);
+   static_assert(equal(fnext(cycled), 20));
 
    const int runtime_value = 70;
    const auto runtime_values = vector(runtime_value, 80, 90);
-   return fnext(runtime_values) == 80 && count(runtime_values) == 3 &&
-                  runtime_values(0) == runtime_value
-              ? 0
-              : 1;
+   return equal(fnext(runtime_values), 80) ? 0 : 1;
  }
  ~~~~~
  */
@@ -84,7 +80,7 @@ constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
    constexpr auto values = vector(10, 20, 30);
    constexpr auto singleton = Vector<int, 3>{10};
    static_assert(present(try_fnext(values)));
-   static_assert(deref(try_fnext(values)) == 20);
+   static_assert(equal(deref(try_fnext(values)), 20));
    static_assert(!present(try_fnext(singleton)));
 
    const auto runtime_value = 20;

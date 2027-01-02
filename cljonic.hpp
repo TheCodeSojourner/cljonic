@@ -91,7 +91,7 @@
  *   \ref GreaterEqual "greater_equal", \ref GroupBy "group_by"
  * - \ref HasFfirst "has_ffirst", \ref HasFind "has_find", \ref HasFirst "has_first", \ref HasFnext "has_fnext",
  *   \ref HasGet "has_get", \ref HasGetIn "has_get_in", \ref HasLast "has_last", \ref HasNext "has_next",
- *   \ref HasNth "has_nth", \ref HasPeek "has_peek",
+ *   \ref HasNfirst "has_nfirst", \ref HasNth "has_nth", \ref HasPeek "has_peek",
  *   has_re_find, has_re_matches,
  *   \ref HasRest "has_rest", \ref HasSecond "has_second", \ref HasSome "has_some",
  *   \ref HashMapFactory "hash_map", \ref HashSetFactory "hash_set", \ref HoldsVariant "holds(variant)"
@@ -108,7 +108,7 @@
  *   \ref Max "max", \ref MaxKey "max_key", \ref MergeFunction "merge",
  *   \ref MergeWithFunction "merge_with", \ref Min "min", \ref MinKey "min_key",
  *   \ref Mod "mod", \ref Mult "mult"
- * - \ref Negate "negate", \ref Next "next", nfirst, nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
+ * - \ref Negate "negate", \ref Next "next", \ref Nfirst "nfirst", nnext, not_any, \ref NotEmpty "not_empty", \ref NotEqual "not_equal",
  *   not_every, \ref Nth "nth", \ref NthNext "nthnext", \ref NthRest "nthrest"
  * - partial, \ref Partition "partition", \ref PartitionAll "partition_all", \ref PartitionBy "partition_by",
  *   \ref Peek "peek", \ref Pop "pop",
@@ -130,7 +130,8 @@
  *   \ref ExplicitConversions "to_uint", \ref ExplicitConversions "to_ulong", \ref ExplicitConversions "to_ulong_long",
  *   \ref ExplicitConversions "to_ushort", tree_seq, \ref TryFfirst "try_ffirst", \ref TryFind "try_find",
  *   \ref TryFirst "try_first", \ref TryFnext "try_fnext", \ref TryGet "try_get", \ref TryGetIn "try_get_in",
- *   \ref TryLast "try_last", \ref TryNth "try_nth", \ref TryPeek "try_peek", \ref TrySome "try_some"
+ *   \ref TryLast "try_last", \ref TryNfirst "try_nfirst", \ref TryNth "try_nth", \ref TryPeek "try_peek",
+ *   \ref TrySome "try_some"
  * - \ref CheckedArithmetic "unsigned_bit_shift_right", update, update_in, update_keys, update_vals
  * - \ref ValsFunction "vals", \ref VariantFactory "variant", vec, \ref cljonic::vector "vector"
  * - zipmap
@@ -11664,6 +11665,14 @@ constexpr auto distinct([[maybe_unused]] const Args&... args) noexcept -> concep
 #include <ranges>
 
 
+namespace cljonic::concepts_detail {
+
+template <typename Count, typename Source>
+concept DropProducerDefaultConstructible =
+    std::is_nothrow_default_constructible_v<Count> && concepts::NothrowCollectionElement<Source>;
+
+} // namespace cljonic::concepts_detail
+
 namespace cljonic::core {
 
 /** \anchor Drop
@@ -11735,6 +11744,11 @@ template <typename Count, typename Source>
 class DropProducer {
   public:
     using value_type = std::ranges::range_value_t<const Source>;
+
+    constexpr DropProducer() noexcept
+        requires cljonic::concepts_detail::DropProducerDefaultConstructible<Count, Source>
+        : source_(Source{}) {
+    }
 
     class const_iterator {
       public:
@@ -16495,24 +16509,20 @@ namespace cljonic::core {
    constexpr auto map_values = hash_map(1, 100, 2, 200);
    constexpr auto cycled = cycle(vector(10, 20, 30));
 
-   static_assert(fnext(values) == 20);
-   static_assert(fnext(empty) == 0);
-   static_assert(fnext(singleton) == 0);
-   static_assert(fnext(repeated) == 7);
-   static_assert(fnext(ranged) == 12);
-   static_assert(fnext(queue_values) == 20);
-   static_assert(fnext(text) == 'B');
+   static_assert(equal(fnext(values), 20));
+   static_assert(equal(fnext(empty), 0));
+   static_assert(equal(fnext(singleton), 0));
+   static_assert(equal(fnext(repeated), 7));
+   static_assert(equal(fnext(ranged), 12));
+   static_assert(equal(fnext(queue_values), 20));
+   static_assert(equal(fnext(text), 'B'));
    static_assert(contains(set_values, fnext(set_values)));
    static_assert(contains(map_values, first(fnext(map_values))));
-   static_assert(fnext(cycled) == 20);
-   static_assert(count(values) == 3);
+   static_assert(equal(fnext(cycled), 20));
 
    const int runtime_value = 70;
    const auto runtime_values = vector(runtime_value, 80, 90);
-   return fnext(runtime_values) == 80 && count(runtime_values) == 3 &&
-                  runtime_values(0) == runtime_value
-              ? 0
-              : 1;
+   return equal(fnext(runtime_values), 80) ? 0 : 1;
  }
  ~~~~~
  */
@@ -16547,7 +16557,7 @@ constexpr auto fnext([[maybe_unused]] const C& source) noexcept -> void {
    constexpr auto values = vector(10, 20, 30);
    constexpr auto singleton = Vector<int, 3>{10};
    static_assert(present(try_fnext(values)));
-   static_assert(deref(try_fnext(values)) == 20);
+   static_assert(equal(deref(try_fnext(values)), 20));
    static_assert(!present(try_fnext(singleton)));
 
    const auto runtime_value = 20;
@@ -18688,6 +18698,283 @@ constexpr auto has_last([[maybe_unused]] Args&&... args) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-has-last.hpp
+// Begin cljonic-has-nfirst.hpp
+#pragma once
+
+// Begin cljonic-nfirst.hpp
+#pragma once
+
+
+#include <tuple>
+#include <type_traits>
+
+namespace cljonic::core {
+
+namespace nfirst_detail {
+
+template <typename T>
+concept NfirstInner = concepts_detail::NextSequenceable<std::remove_cvref_t<T>>;
+
+} // namespace nfirst_detail
+
+template <typename... Types>
+    requires(sizeof...(Types) != 1)
+constexpr auto nfirst([[maybe_unused]] Types&&... values) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Types...>,
+                  "cljonic::nfirst: expected exactly one argument admitted by first.");
+}
+
+/** \anchor Nfirst
+ * The \b nfirst free function is exactly `next(first(argument))`.
+ *
+ * It accepts one argument admitted by `first`. The value returned by `first` must itself be admitted by `next`. Wrong
+ * arity and unsupported collection, producer, MapEntry, pair, or tuple inner domains are rejected with targeted
+ * diagnostics naming `nfirst`. Collection tails preserve their nested collection's logical tail order, and producer
+ * tails follow the existing `next` observation and ownership policy. `Map` and `Set` tails remain semantically
+ * unordered.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector<Vector<int, 4>, 2>(vector<int, 4>(10, 20, 30),
+                                                     vector<int, 4>(40, 50));
+   constexpr auto empty_outer = vector<Vector<int, 4>, 2>();
+   constexpr auto empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   constexpr auto entry_with_nested_key = map_entry(vector(10, 20, 30), 40);
+   constexpr auto repeated_nested = repeat(3, vector(10, 20, 30));
+
+   static_assert(equal(nfirst(nested)(0), 20));
+   static_assert(equal(nfirst(entry_with_nested_key), vector(20, 30)));
+   static_assert(equal(nfirst(repeated_nested), vector(20, 30)));
+   static_assert(is_empty(nfirst(empty_outer)));
+   static_assert(is_empty(nfirst(empty_inner)));
+
+   const int runtime_value = 70;
+   const auto runtime_nested =
+       vector<Vector<int, 4>, 1>(vector<int, 4>(runtime_value, 80, 90));
+   return equal(nfirst(runtime_nested)(0), 80) ? 0 : 1;
+ }
+ ~~~~~
+ */
+template <concepts::SequenceableCollection C>
+    requires nfirst_detail::NfirstInner<typename C::value_type>
+[[nodiscard]] constexpr auto nfirst(const C& source) noexcept -> decltype(next(first(source))) {
+    return next(first(source));
+}
+
+template <concepts::CljonicProducer P>
+    requires nfirst_detail::NfirstInner<typename P::value_type>
+[[nodiscard]] constexpr auto nfirst(const P& source) noexcept -> decltype(next(first(source))) {
+    return next(first(source));
+}
+
+template <typename KeyType, typename ValueType>
+    requires nfirst_detail::NfirstInner<KeyType>
+[[nodiscard]] constexpr auto nfirst(const MapEntry<KeyType, ValueType>& entry) noexcept
+    -> decltype(next(first(entry))) {
+    return next(first(entry));
+}
+
+template <typename FirstType, typename SecondType>
+    requires nfirst_detail::NfirstInner<FirstType>
+[[nodiscard]] constexpr auto nfirst(const std::pair<FirstType, SecondType>& value) noexcept
+    -> decltype(next(first(value))) {
+    return next(first(value));
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>
+[[nodiscard]] constexpr auto nfirst(const std::tuple<Types...>& value) noexcept -> decltype(next(first(value))) {
+    return next(first(value));
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
+             !concepts_detail::is_cljonic_map_entry_v<T>)
+constexpr auto nfirst([[maybe_unused]] const T& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::nfirst: expected one argument admitted by first whose result admits next.");
+}
+
+template <concepts::SequenceableCollection C>
+    requires(!nfirst_detail::NfirstInner<typename C::value_type>)
+constexpr auto nfirst([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>, "cljonic::nfirst: the first result must be admitted by next.");
+}
+
+template <concepts::CljonicProducer P>
+    requires(!nfirst_detail::NfirstInner<typename P::value_type>)
+constexpr auto nfirst([[maybe_unused]] const P& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<P>, "cljonic::nfirst: the first result must be admitted by next.");
+}
+
+template <typename KeyType, typename ValueType>
+    requires(!nfirst_detail::NfirstInner<KeyType>)
+constexpr auto nfirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<KeyType>,
+                  "cljonic::nfirst: the first MapEntry key must be admitted by next.");
+}
+
+template <typename FirstType, typename SecondType>
+    requires(!nfirst_detail::NfirstInner<FirstType>)
+constexpr auto nfirst([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<FirstType>,
+                  "cljonic::nfirst: the first pair element must be admitted by next.");
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (!nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>)
+constexpr auto nfirst([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<std::tuple_element_t<0, std::tuple<Types...>>>,
+                  "cljonic::nfirst: the first tuple element must be admitted by next.");
+}
+
+} // namespace cljonic::core
+// End cljonic-nfirst.hpp
+
+namespace cljonic::core {
+
+template <typename... Types>
+    requires(sizeof...(Types) != 1)
+constexpr auto has_nfirst([[maybe_unused]] Types&&... values) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Types...>,
+                  "cljonic::has_nfirst: expected exactly one argument admitted by nfirst.");
+}
+
+/** \anchor HasNfirst
+ * The \b has_nfirst free function reports whether `nfirst(argument)` has an observable tail result.
+ *
+ * It preserves the outer `first` admission and the inner `next` presence contract. Wrong arity and unsupported
+ * collection, producer, MapEntry, pair, or tuple inner domains are rejected with targeted diagnostics naming
+ * `has_nfirst`.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector<Vector<int, 4>, 2>(vector<int, 4>(10, 20, 30),
+                                                     vector<int, 4>(40, 50));
+   constexpr auto singleton = vector(vector(10));
+   constexpr auto empty_outer = vector<Vector<int, 4>, 2>();
+   constexpr auto empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   constexpr auto entry = map_entry(vector(10, 20), 30);
+   constexpr auto repeated_nested = repeat(3, vector(10, 20, 30));
+
+   static_assert(has_nfirst(nested));
+   static_assert(!has_nfirst(singleton));
+   static_assert(!has_nfirst(empty_outer));
+   static_assert(!has_nfirst(empty_inner));
+   static_assert(has_nfirst(entry));
+   static_assert(has_nfirst(repeated_nested));
+
+   const int runtime_value = 70;
+   const auto runtime_nested =
+       vector<Vector<int, 4>, 1>(vector<int, 4>(runtime_value, 80, 90));
+   const auto runtime_empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   const auto runtime_entry = map_entry(vector(runtime_value, 80, 90), 100);
+   const auto runtime_repeated_nested = repeat(3, vector(10, 20, 30));
+
+   return has_nfirst(runtime_nested) && has_nfirst(runtime_entry) &&
+                  has_nfirst(runtime_repeated_nested) &&
+                  !has_nfirst(runtime_empty_inner)
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <concepts::SequenceableCollection C>
+    requires nfirst_detail::NfirstInner<typename C::value_type>
+[[nodiscard]] constexpr auto has_nfirst(const C& source) noexcept -> bool {
+    if (source.count() == 0U) {
+        return false;
+    }
+    return has_next(first(source));
+}
+
+template <concepts::CljonicProducer P>
+    requires nfirst_detail::NfirstInner<typename P::value_type>
+[[nodiscard]] constexpr auto has_nfirst(const P& source) noexcept -> bool {
+    if constexpr (CLJONIC_COLLECTION_MAXIMUM_ELEMENT_COUNT_VALUE == 0U) {
+        return false;
+    } else {
+        const auto outer = std::ranges::begin(source);
+        if (outer == std::ranges::end(source)) {
+            return false;
+        }
+        return has_next(*outer);
+    }
+}
+
+template <typename KeyType, typename ValueType>
+    requires nfirst_detail::NfirstInner<KeyType>
+[[nodiscard]] constexpr auto has_nfirst(const MapEntry<KeyType, ValueType>& entry) noexcept -> bool {
+    return has_next(entry.key);
+}
+
+template <typename FirstType, typename SecondType>
+    requires nfirst_detail::NfirstInner<FirstType>
+[[nodiscard]] constexpr auto has_nfirst(const std::pair<FirstType, SecondType>& value) noexcept -> bool {
+    return has_next(first(value));
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>
+[[nodiscard]] constexpr auto has_nfirst(const std::tuple<Types...>& value) noexcept -> bool {
+    return has_next(first(value));
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
+             !concepts_detail::is_cljonic_map_entry_v<T>)
+constexpr auto has_nfirst([[maybe_unused]] const T& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::has_nfirst: expected one argument admitted by nfirst.");
+}
+
+template <concepts::SequenceableCollection C>
+    requires(!nfirst_detail::NfirstInner<typename C::value_type>)
+constexpr auto has_nfirst([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::has_nfirst: the first result must be admitted by next.");
+}
+
+template <concepts::CljonicProducer P>
+    requires(!nfirst_detail::NfirstInner<typename P::value_type>)
+constexpr auto has_nfirst([[maybe_unused]] const P& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<P>,
+                  "cljonic::has_nfirst: the first result must be admitted by next.");
+}
+
+template <typename KeyType, typename ValueType>
+    requires(!nfirst_detail::NfirstInner<KeyType>)
+constexpr auto has_nfirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<KeyType>,
+                  "cljonic::has_nfirst: the first MapEntry key must be admitted by next.");
+}
+
+template <typename FirstType, typename SecondType>
+    requires(!nfirst_detail::NfirstInner<FirstType>)
+constexpr auto has_nfirst([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<FirstType>,
+                  "cljonic::has_nfirst: the first pair element must be admitted by next.");
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (!nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>)
+constexpr auto has_nfirst([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<std::tuple_element_t<0, std::tuple<Types...>>>,
+                  "cljonic::has_nfirst: the first tuple element must be admitted by next.");
+}
+
+} // namespace cljonic::core
+// End cljonic-has-nfirst.hpp
 // Begin cljonic-has-rest.hpp
 #pragma once
 
@@ -22224,25 +22511,26 @@ using namespace cljonic;
 using namespace cljonic::core;
 
 int main() {
-  constexpr auto add_values = [](int lhs, int rhs) noexcept {
+  constexpr auto add_values = [](const auto lhs, const auto rhs) noexcept {
     return lhs + rhs;
   };
   constexpr auto left = hash_map(1, 10, 2, 20);
   constexpr auto right = hash_map(1, 3, 3, 30);
   constexpr auto merged = merge_with(add_values, left, right);
-  static_assert(merged(1) == 13);
-  static_assert(merged(2) == 20);
-  static_assert(merged(3) == 30);
-  static_assert(count(merged) == 3);
-  static_assert(count(left) == 2 && count(right) == 2);
+  static_assert(equal(merged(1), 13));
+  static_assert(equal(merged(2), 20));
+  static_assert(equal(merged(3), 30));
+  static_assert(equal(count(merged), 3U));
 
   constexpr auto empty = merge_with<int, int, 4>(add_values);
-  static_assert(count(empty) == 0);
+  static_assert(is_empty(empty));
 
   const auto runtime_left = hash_map(4, 40, 5, 50);
   const auto runtime_right = hash_map(4, 7, 6, 60);
   const auto runtime = merge_with(add_values, runtime_left, runtime_right);
-  return runtime(4) == 47 && runtime(5) == 50 && runtime(6) == 60 ? 0 : 1;
+  return equal(runtime(4), 47) && equal(runtime(5), 50) && equal(runtime(6), 60)
+             ? 0
+             : 1;
 }
 ~~~~~
  */
@@ -22346,7 +22634,6 @@ constexpr auto merge_with([[maybe_unused]] const F& callback, [[maybe_unused]] c
 #pragma once
 
 #include <cstddef>
-#include <tuple>
 #include <utility>
 
 
@@ -22431,11 +22718,9 @@ int main() {
   constexpr auto first = hash_map(1, 10, 2, 20);
   constexpr auto second = hash_map(2, 200, 3, 30);
   constexpr auto merged = merge(first, second);
-  static_assert(merged(1) == 10);
-  static_assert(merged(2) == 200);
-  static_assert(merged(3) == 30);
-  static_assert(count(first) == 2);
-  static_assert(count(second) == 2);
+  static_assert(equal(merged(1), 10));
+  static_assert(equal(merged(2), 200));
+  static_assert(equal(merged(3), 30));
 
   constexpr auto empty = merge<int, int, 4>();
   static_assert(is_empty(empty));
@@ -22591,6 +22876,15 @@ template <typename KeyFunction, typename Candidate>
     return candidate;
 }
 
+template <typename KeyFunction, typename Candidate>
+    requires(!min_key_detail::MinKeyUnary<KeyFunction, Candidate>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const Candidate& candidate) noexcept
+    -> void {
+    static_assert(concepts_detail::dependent_false<KeyFunction, Candidate>,
+                  "cljonic::min_key: key function must be nothrow invocable and return an admitted numeric key for one "
+                  "candidate.");
+}
+
 template <typename KeyFunction, typename Lhs, typename Rhs>
     requires min_key_detail::MinKeyBinary<KeyFunction, Lhs, Rhs>
 [[nodiscard]] constexpr auto min_key(const KeyFunction& key, const Lhs& lhs, const Rhs& rhs) noexcept
@@ -22606,6 +22900,16 @@ template <typename KeyFunction, typename Lhs, typename Rhs>
     return lhs;
 }
 
+template <typename KeyFunction, typename Lhs, typename Rhs>
+    requires(!min_key_detail::MinKeyBinary<KeyFunction, Lhs, Rhs>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const Lhs& lhs,
+                       [[maybe_unused]] const Rhs& rhs) noexcept -> void {
+    static_assert(
+        concepts_detail::dependent_false<KeyFunction, Lhs, Rhs>,
+        "cljonic::min_key: key function or candidate mismatch: use a nothrow key function with admitted numeric "
+        "key results and matching candidate types.");
+}
+
 template <typename KeyFunction, typename First, typename Second, typename Third, typename... Rest>
     requires min_key_detail::MinKeyVariadic<KeyFunction, First, Second, Third, Rest...>
 [[nodiscard]] constexpr auto min_key(const KeyFunction& key, const First& first, const Second& second,
@@ -22618,6 +22922,16 @@ template <typename KeyFunction, typename First, typename Second, typename Third,
     min_key_detail::update_min_key_selection(key, selected, selected_key, third);
     (min_key_detail::update_min_key_selection(key, selected, selected_key, rest), ...);
     return selected;
+}
+
+template <typename KeyFunction, typename First, typename Second, typename Third, typename... Rest>
+    requires(!min_key_detail::MinKeyVariadic<KeyFunction, First, Second, Third, Rest...>)
+constexpr auto min_key([[maybe_unused]] const KeyFunction& key, [[maybe_unused]] const First& first,
+                       [[maybe_unused]] const Second& second, [[maybe_unused]] const Third& third,
+                       [[maybe_unused]] const Rest&... rest) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<KeyFunction, First, Second, Third, Rest...>,
+                  "cljonic::min_key: key function or candidate mismatch: use a nothrow key function with admitted "
+                  "numeric key results and matching candidate types.");
 }
 
 template <typename... Args>
@@ -22728,111 +23042,6 @@ constexpr auto min([[maybe_unused]] const First& first, [[maybe_unused]] const S
 
 } // namespace cljonic::core
 // End cljonic-min.hpp
-// Begin cljonic-nfirst.hpp
-#pragma once
-
-
-#include <tuple>
-#include <type_traits>
-
-namespace cljonic::core {
-
-namespace nfirst_detail {
-
-template <typename T>
-concept NfirstInner = concepts_detail::NextSequenceable<std::remove_cvref_t<T>>;
-
-} // namespace nfirst_detail
-
-/** \anchor Nfirst
- * The \b nfirst free function is exactly `next(first(argument))`.
- *
- * It accepts one argument admitted by `first`. The value returned by `first` must itself be admitted by `next`.
- * Collection tails preserve their nested collection's logical tail order, and producer tails follow the existing
- * `next` observation and ownership policy. `Map` and `Set` tails remain semantically unordered.
- *
- * \b Examples
- ~~~~~{.cpp}
- #include "cljonic.hpp"
- using namespace cljonic;
- using namespace cljonic::core;
-
- int main() {
-   constexpr auto nested =
-       vector(Vector<int, 4>{10, 20, 30}, Vector<int, 4>{40, 50});
-   constexpr auto empty_outer = Vector<Vector<int, 4>, 2>{};
-   constexpr auto empty_inner = vector(Vector<int, 4>{});
-   constexpr auto runtime_nested =
-       vector(Vector<int, 4>{70, 80}, Vector<int, 4>{90});
-
-   static_assert(nfirst(nested)(0) == 20);
-   static_assert(count(nfirst(empty_outer)) == 0);
-   static_assert(count(nfirst(empty_inner)) == 0);
-   return nfirst(runtime_nested)(0) == 80 ? 0 : 1;
- }
- ~~~~~
- */
-template <concepts::SequenceableCollection C>
-    requires nfirst_detail::NfirstInner<typename C::value_type>
-[[nodiscard]] constexpr auto nfirst(const C& source) noexcept -> decltype(next(first(source))) {
-    return next(first(source));
-}
-
-template <concepts::CljonicProducer P>
-    requires nfirst_detail::NfirstInner<typename P::value_type>
-[[nodiscard]] constexpr auto nfirst(const P& source) noexcept -> decltype(next(first(source))) {
-    return next(first(source));
-}
-
-template <typename KeyType, typename ValueType>
-    requires nfirst_detail::NfirstInner<KeyType>
-[[nodiscard]] constexpr auto nfirst(const MapEntry<KeyType, ValueType>& entry) noexcept
-    -> decltype(next(first(entry))) {
-    return next(first(entry));
-}
-
-template <typename FirstType, typename SecondType>
-    requires nfirst_detail::NfirstInner<FirstType>
-[[nodiscard]] constexpr auto nfirst(const std::pair<FirstType, SecondType>& value) noexcept
-    -> decltype(next(first(value))) {
-    return next(first(value));
-}
-
-template <typename... Types>
-    requires(sizeof...(Types) >= 1) && nfirst_detail::NfirstInner<std::tuple_element_t<0, std::tuple<Types...>>>
-[[nodiscard]] constexpr auto nfirst(const std::tuple<Types...>& value) noexcept -> decltype(next(first(value))) {
-    return next(first(value));
-}
-
-template <typename T>
-    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
-             !concepts_detail::is_cljonic_map_entry_v<T>)
-constexpr auto nfirst([[maybe_unused]] const T& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<T>,
-                  "cljonic::nfirst: expected one argument admitted by first whose result admits next.");
-}
-
-template <concepts::SequenceableCollection C>
-    requires(!nfirst_detail::NfirstInner<typename C::value_type>)
-constexpr auto nfirst([[maybe_unused]] const C& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<C>, "cljonic::nfirst: the first result must be admitted by next.");
-}
-
-template <concepts::CljonicProducer P>
-    requires(!nfirst_detail::NfirstInner<typename P::value_type>)
-constexpr auto nfirst([[maybe_unused]] const P& source) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<P>, "cljonic::nfirst: the first result must be admitted by next.");
-}
-
-template <typename KeyType, typename ValueType>
-    requires(!nfirst_detail::NfirstInner<KeyType>)
-constexpr auto nfirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
-    static_assert(concepts_detail::dependent_false<KeyType>,
-                  "cljonic::nfirst: the first MapEntry key must be admitted by next.");
-}
-
-} // namespace cljonic::core
-// End cljonic-nfirst.hpp
 // Begin cljonic-not-empty.hpp
 #pragma once
 
@@ -26360,6 +26569,169 @@ constexpr auto take_nth([[maybe_unused]] const Args&... args) noexcept -> void {
 
 } // namespace cljonic::core
 // End cljonic-take-nth.hpp
+// Begin cljonic-try-nfirst.hpp
+#pragma once
+
+
+namespace cljonic::core {
+
+template <typename... Types>
+    requires(sizeof...(Types) != 1)
+constexpr auto try_nfirst([[maybe_unused]] Types&&... values) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<Types...>,
+                  "cljonic::try_nfirst: expected exactly one argument admitted by nfirst.");
+}
+
+/** \anchor TryNfirst
+ * The \b try_nfirst free function applies `nfirst(argument)` and carries explicit presence.
+ *
+ * It returns a present result for an observable nested tail and an absent `TryResult<T>` for typed absence. Wrong
+ * arity and unsupported collection, producer, MapEntry, pair, or tuple inner domains are rejected with targeted
+ * diagnostics naming `try_nfirst`.
+ *
+ * \b Examples
+ ~~~~~{.cpp}
+ #include "cljonic.hpp"
+ using namespace cljonic;
+ using namespace cljonic::core;
+
+ int main() {
+   constexpr auto nested = vector<Vector<int, 4>, 1>(vector<int, 4>(10, 20, 30));
+   constexpr auto singleton = vector<Vector<int, 4>, 1>(vector<int, 4>(10));
+   constexpr auto empty_outer = vector<Vector<int, 4>, 2>();
+   constexpr auto empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   constexpr auto entry = map_entry(vector(10, 20, 30), 40);
+   constexpr auto repeated_nested = repeat(3, vector(10, 20, 30));
+
+   static_assert(present(try_nfirst(nested)));
+   static_assert(equal(deref(try_nfirst(nested)), vector(20, 30)));
+   static_assert(!present(try_nfirst(singleton)));
+   static_assert(!present(try_nfirst(empty_outer)));
+   static_assert(!present(try_nfirst(empty_inner)));
+   static_assert(present(try_nfirst(entry)));
+   static_assert(equal(deref(try_nfirst(entry)), vector(20, 30)));
+   static_assert(present(try_nfirst(repeated_nested)));
+
+   const int runtime_value = 70;
+   const auto runtime_nested =
+       vector<Vector<int, 4>, 1>(vector<int, 4>(runtime_value, 80, 90));
+   const auto runtime_empty_inner = vector<Vector<int, 4>, 1>(vector<int, 4>());
+   const auto runtime_entry = map_entry(vector(runtime_value, 80, 90), 100);
+   const auto runtime_repeated_nested = repeat(3, vector(10, 20, 30));
+
+   return present(try_nfirst(runtime_nested)) &&
+                  equal(deref(try_nfirst(runtime_nested)), vector(80, 90)) &&
+                  present(try_nfirst(runtime_entry)) &&
+                  present(try_nfirst(runtime_repeated_nested)) &&
+                  !present(try_nfirst(runtime_empty_inner))
+              ? 0
+              : 1;
+ }
+ ~~~~~
+ */
+template <typename T>
+concept TryNfirstAdmittedInner = nfirst_detail::NfirstInner<std::remove_cvref_t<T>>;
+
+template <concepts::SequenceableCollection C>
+    requires TryNfirstAdmittedInner<typename C::value_type>
+[[nodiscard]] constexpr auto try_nfirst(const C& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(nfirst(source))>> {
+    using T = std::remove_cvref_t<decltype(nfirst(source))>;
+    if (!has_nfirst(source)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{nfirst(source), true};
+}
+
+template <concepts::CljonicProducer P>
+    requires TryNfirstAdmittedInner<typename P::value_type>
+[[nodiscard]] constexpr auto try_nfirst(const P& source) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(nfirst(source))>> {
+    using T = std::remove_cvref_t<decltype(nfirst(source))>;
+    if (!has_nfirst(source)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{nfirst(source), true};
+}
+
+template <typename KeyType, typename ValueType>
+    requires TryNfirstAdmittedInner<KeyType>
+[[nodiscard]] constexpr auto try_nfirst(const MapEntry<KeyType, ValueType>& entry) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(nfirst(entry))>> {
+    using T = std::remove_cvref_t<decltype(nfirst(entry))>;
+    if (!has_nfirst(entry)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{nfirst(entry), true};
+}
+
+template <typename FirstType, typename SecondType>
+    requires TryNfirstAdmittedInner<FirstType>
+[[nodiscard]] constexpr auto try_nfirst(const std::pair<FirstType, SecondType>& value) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(nfirst(value))>> {
+    using T = std::remove_cvref_t<decltype(nfirst(value))>;
+    if (!has_nfirst(value)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{nfirst(value), true};
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && TryNfirstAdmittedInner<std::tuple_element_t<0, std::tuple<Types...>>>
+[[nodiscard]] constexpr auto try_nfirst(const std::tuple<Types...>& value) noexcept
+    -> TryResult<std::remove_cvref_t<decltype(nfirst(value))>> {
+    using T = std::remove_cvref_t<decltype(nfirst(value))>;
+    if (!has_nfirst(value)) {
+        return TryResult<T>{T{}, false};
+    }
+    return TryResult<T>{nfirst(value), true};
+}
+
+template <typename T>
+    requires(!concepts::SequenceableCollection<T> && !concepts::CljonicProducer<T> &&
+             !concepts_detail::is_cljonic_map_entry_v<T>)
+constexpr auto try_nfirst([[maybe_unused]] const T& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<T>,
+                  "cljonic::try_nfirst: expected one argument admitted by nfirst.");
+}
+
+template <concepts::SequenceableCollection C>
+    requires(!TryNfirstAdmittedInner<typename C::value_type>)
+constexpr auto try_nfirst([[maybe_unused]] const C& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<C>,
+                  "cljonic::try_nfirst: the first collection result must be admitted by next.");
+}
+
+template <concepts::CljonicProducer P>
+    requires(!TryNfirstAdmittedInner<typename P::value_type>)
+constexpr auto try_nfirst([[maybe_unused]] const P& source) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<P>,
+                  "cljonic::try_nfirst: the first producer result must be admitted by next.");
+}
+
+template <typename KeyType, typename ValueType>
+    requires(!TryNfirstAdmittedInner<KeyType>)
+constexpr auto try_nfirst([[maybe_unused]] const MapEntry<KeyType, ValueType>& entry) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<KeyType>,
+                  "cljonic::try_nfirst: the first MapEntry key must be admitted by next.");
+}
+
+template <typename FirstType, typename SecondType>
+    requires(!TryNfirstAdmittedInner<FirstType>)
+constexpr auto try_nfirst([[maybe_unused]] const std::pair<FirstType, SecondType>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<FirstType>,
+                  "cljonic::try_nfirst: the first pair element must be admitted by next.");
+}
+
+template <typename... Types>
+    requires(sizeof...(Types) >= 1) && (!TryNfirstAdmittedInner<std::tuple_element_t<0, std::tuple<Types...>>>)
+constexpr auto try_nfirst([[maybe_unused]] const std::tuple<Types...>& value) noexcept -> void {
+    static_assert(concepts_detail::dependent_false<std::tuple_element_t<0, std::tuple<Types...>>>,
+                  "cljonic::try_nfirst: the first tuple element must be admitted by next.");
+}
+
+} // namespace cljonic::core
+// End cljonic-try-nfirst.hpp
 // Begin cljonic-vals.hpp
 #pragma once
 

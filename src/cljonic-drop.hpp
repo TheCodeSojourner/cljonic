@@ -7,6 +7,14 @@
 #include <cljonic-concepts.hpp>
 #include <cljonic-core-collection-maximum-element-count.hpp>
 
+namespace cljonic::concepts_detail {
+
+template <typename Count, typename Source>
+concept DropProducerDefaultConstructible =
+    std::is_nothrow_default_constructible_v<Count> && concepts::NothrowCollectionElement<Source>;
+
+} // namespace cljonic::concepts_detail
+
 namespace cljonic::core {
 
 /** \anchor Drop
@@ -78,6 +86,11 @@ template <typename Count, typename Source>
 class DropProducer {
   public:
     using value_type = std::ranges::range_value_t<const Source>;
+
+    constexpr DropProducer() noexcept
+        requires cljonic::concepts_detail::DropProducerDefaultConstructible<Count, Source>
+        : source_(Source{}) {
+    }
 
     class const_iterator {
       public:
