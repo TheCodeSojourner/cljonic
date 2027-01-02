@@ -356,7 +356,7 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | traces_to(REQ-ERR-011 ∧ REQ-FN-060 ∧ REQ-FN-061)
 
 λ S2_try_lookup_sequence_family(x). try_lookup_sequence_family(x) →
-  try_get(x) ∧ try_get_in(x) ∧ try_first(x) ∧ try_last(x) ∧ try_nth(x) ∧ try_peek(x) ∧ try_ffirst(x) ∧ try_fnext(x) ∧ try_some(x)
+  try_get(x) ∧ try_get_in(x) ∧ try_first(x) ∧ try_last(x) ∧ try_nth(x) ∧ try_peek(x) ∧ try_ffirst(x) ∧ try_fnext(x) ∧ try_nfirst(x) ∧ try_some(x)
   | mechanism(x) → preserve_existing_operation_admission_and_derive_presence_from_authoritative_access_or_match
   | responsibility(x) → share_one_TryResult<T>_surface_without_replacing_find_get_first_last_nth_or_some
   | preflight_role(x) → contains_has_first_has_fnext_and_has_some_remain_independent_public_presence_queries
@@ -623,6 +623,27 @@ The embedded-first policy keeps resource bounds, deterministic outcomes, and val
   | operation_boundary(x) → constexpr_when_first_and_next_support_constant_evaluation ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
   | rejected_domain(x) → emit_one_targeted_RejectionDiagnostic_naming_nfirst_and_supported_nested_domains)
   | traces_to(REQ-FN-091 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_has_nfirst_function_contract(x). has_nfirst(argument) → report_observable_result_of_nfirst(argument)
+  | mechanism(x) → derive_presence_from_first(argument)_and_has_next(first(argument))
+  | collection_presence(x) → reject_empty_outer_values_and_inner_tails_without_a_nested_tail_element)
+  | producer_presence(x) → derive_presence_from_one_observed_outer_first_value_and_existing_next_tail_presence)
+  | MapEntry_presence(x) → derive_presence_from_the_key_as_the_inner_first_value)
+  | fixed_arity_presence(x) → support_admitted_pair_and_tuple_domains)
+  | state_boundary(x) → preserve_source_and_callback_state ∧ no_exact_count_pass ∧ no_complete_materialization)
+  | operation_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → reject_wrong_arity_and_unsupported_outer_or_inner_collection_producer_MapEntry_pair_tuple_domains_with_one_targeted_RejectionDiagnostic_naming_has_nfirst)
+  | traces_to(REQ-FN-092 ∧ REQ-FN-091 ∧ REQ-FN-002A1 ∧ REQ-FN-002A2 ∧ REQ-FN-002A9 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
+
+λ S2_try_nfirst_function_contract(x). try_nfirst(argument) → carry_nfirst_result_with_explicit_presence
+  | mechanism(x) → use_nfirst(argument)_for_the_present_candidate_and_has_nfirst(argument)_for_presence)
+  | absent_result(x) → return_TryResult<T>{T{}, false}_without_implicit_unwrapping)
+  | present_result(x) → return_the_exact_nested_tail_value_with_presence_true)
+  | fixed_arity_admission(x) → support_admitted_collection_producer_MapEntry_pair_and_tuple_domains)
+  | state_boundary(x) → preserve_source_and_callback_state ∧ no_materialized_nested_result_cache)
+  | operation_boundary(x) → constexpr_when_supported ∧ noexcept ∧ non_allocating ∧ non_mutating ∧ no_RTTI)
+  | rejected_domain(x) → reject_wrong_arity_and_unsupported_outer_or_inner_collection_producer_MapEntry_pair_tuple_domains_with_one_targeted_RejectionDiagnostic_naming_try_nfirst)
+  | traces_to(REQ-FN-093 ∧ REQ-FN-092 ∧ REQ-FN-091 ∧ REQ-ERR-011 ∧ REQ-SEQ-022 ∧ REQ-DIAG-009)
 
 λ S2_second_function_contract(x). second(argument) → coordinate_MapEntry_value_projection_or_one_next_tail_with_one_first_observation
   | source_admission(x) → admit_every_capability_compatible_CljonicSource ∧ no_producer_registration_edit)
